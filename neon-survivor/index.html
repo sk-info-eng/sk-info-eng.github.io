@@ -9,6 +9,8 @@
 <meta property="og:description" content="撃つのは自動。逃げて、拾って、強くなる。無料ブラウザゲーム">
 <meta property="og:type" content="website">
 <!-- ▼AdSense（ca-pub-5697674722051274 を自分のパブリッシャーIDに置き換える） -->
+<link rel="alternate" hreflang="ja" href="https://sk-info-eng.github.io/neon-survivor/">
+<link rel="alternate" hreflang="en" href="https://sk-info-eng.github.io/neon-survivor/en/">
 <meta name="google-adsense-account" content="ca-pub-5697674722051274">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
 <!-- ▲AdSense -->
@@ -25,7 +27,8 @@ a{color:var(--cy)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;justify-content:space-between;max-width:1100px;margin:0 auto;padding:16px max(3vw,12px) 10px}
 .top h1{margin:0;font:400 clamp(26px,4.6vw,40px)/1.05 "Dela Gothic One",sans-serif;color:#fff;text-shadow:0 0 18px rgba(63,240,255,.55)}
 .top p{margin:0;color:var(--mute);font-size:14px}
-.tb{display:flex;gap:8px}
+.tb{display:flex;gap:8px;align-items:center}
+.tb .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #3a2a78;color:var(--ink);text-decoration:none;font-size:14px}
 .tb button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #3a2a78;background:#1a1040;color:var(--ink)}
 .stage{position:relative;max-width:1100px;margin:0 auto;padding:0 max(3vw,12px)}
 .cab{position:relative;height:clamp(440px,74vh,760px);border-radius:18px;overflow:hidden;border:2px solid #3a2a78;box-shadow:0 0 0 6px #140b34,0 0 40px rgba(124,77,255,.35)}
@@ -87,7 +90,7 @@ a{color:var(--cy)}
 </div>
 <header class="top">
   <div><h1>ネオン・サバイバー</h1><p>撃つのは自動。逃げて、拾って、強くなる。</p></div>
-  <div class="tb"><button id="snd" type="button">音 ON</button><button id="pz" type="button">一時停止</button></div>
+  <div class="tb"><a class="lang" href="en/" hreflang="en" lang="en">English</a><button id="snd" type="button">音 ON</button><button id="pz" type="button">一時停止</button></div>
 </header>
 <main>
 <div class="stage"><div class="cab">
@@ -152,6 +155,7 @@ a{color:var(--cy)}
   <span>© 2026 ネオン・サバイバー</span>
   <a href="about.html">このサイトについて・お問い合わせ</a>
   <a href="privacy.html">プライバシーポリシー</a>
+  <a href="en/" hreflang="en" lang="en">English</a>
 </footer>
 <script>
 // ---- AdSense 起動（パブリッシャーIDが未設定のあいだはプレースホルダー表示）
