@@ -40,6 +40,12 @@ a{color:var(--cy)}
 .nick input{font:inherit;font-size:16px;min-height:44px;width:12em;padding:0 12px;border-radius:10px;border:1px solid #5b49a8;background:#140b34;color:#fff}
 .mini{list-style:none;margin:14px auto 0;padding:0;max-width:300px;text-align:left;font-size:14px}
 .mini li{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid #2a1d5c}.mini li span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mini li span:last-child{color:var(--au);font-weight:800}
+.core{color:var(--au);font-weight:800}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;width:min(860px,100%);margin:12px auto 0}
+.sh{min-height:44px;padding:10px 12px;border-radius:12px;border:2px solid #5b49a8;background:#1a1040;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:2px}
+.sh b{color:#fff;font-size:15px}.sh span{font-size:13px;color:#cfc4f5}.sh i{font-style:normal;font-size:13px;font-weight:800;color:var(--au)}
+.sh.ok{border-color:var(--au);box-shadow:0 0 14px rgba(255,210,63,.3)}.sh.mx i{color:var(--cy)}.sh:disabled{opacity:.55;cursor:default}
+.rst{margin-top:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #5b49a8;background:transparent;color:var(--mute);font-size:13px}
 .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .sub{margin-top:16px;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--cy);background:transparent;color:var(--cy);font-weight:800}
 #rmsg{color:var(--cy);font-weight:800}
@@ -100,6 +106,9 @@ a{color:var(--cy)}
     <p>敵を倒してジェムを集め、レベルアップで能力を選ぼう</p>
     <p>50コンボごとに <b style="color:var(--au)">FEVER</b>（連射2倍・経験値2倍）</p>
     <div class="nick"><label for="nick">ニックネーム</label><input id="nick" maxlength="12" placeholder="名無し" autocomplete="off"></div>
+    <p>遊ぶほど <b style="color:var(--au)">コア</b> がたまり、強化ショップで永続パワーアップ</p>
+    <p class="core">所持コア <span id="coreS">0</span>　<span id="powS"></span></p>
+    <button class="sub" id="shopS" type="button">強化ショップ</button>
     <button class="big" id="go" type="button">スタート</button>
     <ol class="mini" id="mini"></ol>
   </div></div>
@@ -108,10 +117,17 @@ a{color:var(--cy)}
     <div class="cards" id="cards"></div>
   </div></div>
   <div class="ov" id="ovO" hidden><div>
-    <h2>GAME OVER</h2><p id="best"></p><p id="rmsg"></p>
+    <h2>GAME OVER</h2><p id="best"></p><p id="rmsg"></p><p class="core" id="earn"></p>
     <div class="stats" id="stats"></div>
-    <div class="row2"><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button></div>
+    <div class="row2"><button class="sub" id="shopO" type="button">強化ショップ</button><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button></div>
     <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
+  </div></div>
+  <div class="ov" id="ovU" hidden><div style="width:100%">
+    <h2>強化ショップ</h2><p class="core">所持コア <span id="coreU">0</span></p>
+    <p style="font-size:14px">コアはプレイ終了時に、撃破数・生存時間・到達レベルに応じてもらえます。強化はずっと残ります。</p>
+    <div class="shop" id="shop"></div>
+    <div class="row2"><button class="big" id="shopX" type="button">戻る</button></div>
+    <button class="rst" id="shopR" type="button">強化をリセット（コアは全額返却）</button>
   </div></div>
 </div></div>
 <div class="hint"><span><b>PC</b> WASD／矢印キーで移動、P で一時停止</span><span><b>スマホ</b> 画面をドラッグして移動</span><span>カードは ノーマル／レア×2／レジェンド×3 の当たり付き</span></div>
@@ -147,6 +163,14 @@ a{color:var(--cy)}
     <li>緑：20秒以降に登場。小さくて速い敵です。</li>
     <li>ピンク：55秒以降に登場。大きく硬く、ぶつかるとダメージが大きい敵です。</li>
     <li>金：まれに出現。倒すとJACKPOT。</li>
+  </ul>
+  <h3>永続強化（やり込み要素）</h3>
+  <p>プレイが終わるたびに、撃破数・生存時間・到達レベルに応じて<b>コア</b>がもらえます。スタート画面やゲームオーバー画面の「強化ショップ」でコアを使うと、最大HP・攻撃力・連射などがずっと強化されたままになります。</p>
+  <ul>
+    <li>最初は「最大HP」「攻撃力」「コア収集」がおすすめ。安くて効果がわかりやすいです。</li>
+    <li>「初期弾数」と「復活」は高価ですが、終盤の生存力が大きく変わります。</li>
+    <li>全部MAXにしたら「限界突破」。上限なしで少しずつ強くなり続けます。</li>
+    <li>強化はこの端末（ブラウザ）に保存されます。「強化をリセット」で使ったコアを全額返してもらい、振り直すこともできます。</li>
   </ul>
   <p>ランキングはこの端末（ブラウザ）に保存されます。ブラウザのデータを消すとリセットされます。</p>
 </section>
@@ -185,9 +209,23 @@ const UP=[
 {n:'爆裂',d:'撃破時に爆発、範囲と威力アップ',f:s=>s.boom++},
 {n:'再生',d:'毎秒 HP +1',f:s=>s.regen++},
 {n:'鉄壁',d:'最大HP +25、全回復',f:s=>{s.mhp+=25}}];
+// ---- 永続強化（メタ進行）：localStorage 'neonMeta' に {c:所持コア,e:累計獲得,u:{id:レベル}} を保存
+const MSPEC={hp:[10,30,1.5],atk:[10,40,1.5],rate:[10,40,1.5],spd:[8,30,1.5],mag:[6,25,1.5],crit:[10,50,1.5],regen:[5,60,1.6],armor:[8,60,1.55],xp:[8,50,1.5],gain:[10,40,1.5],shot:[2,400,2],rev:[2,600,2.5],lim:[0,300,1.12]};// id:[最大Lv(0=無制限),基本コスト,コスト倍率]
+const MTXT={hp:['最大HP','最大HP +10'],atk:['攻撃力','ダメージ +6%'],rate:['連射','発射間隔 -4%'],spd:['俊足','移動速度 +4%'],mag:['吸引','ジェム吸引範囲 +15%'],crit:['会心','クリティカル率 +2%'],regen:['再生','毎秒 HP +0.3'],armor:['装甲','受けるダメージ -5%'],xp:['学習','経験値 +6%'],gain:['コア収集','獲得コア +10%'],shot:['初期弾数','最初から弾数 +1'],rev:['復活','倒れても1回 HP50%で復活'],lim:['限界突破','ダメージと最大HP +2%（上限なし）']};
+let meta={c:0,e:0,u:{}};
+try{const m=JSON.parse(localStorage.getItem('neonMeta')||'null');if(m&&typeof m=='object')meta={c:Math.max(0,Math.floor(+m.c||0)),e:Math.max(0,Math.floor(+m.e||0)),u:(m.u&&typeof m.u=='object')?m.u:{}}}catch(e){}
+const ml=k=>Math.max(0,Math.floor(+meta.u[k]||0));
+const mcost=k=>{const[,b,g]=MSPEC[k];return Math.round(b*Math.pow(g,ml(k)))};
+const mmax=k=>MSPEC[k][0]&&ml(k)>=MSPEC[k][0];
+function msave(){try{localStorage.setItem('neonMeta',JSON.stringify(meta))}catch(e){}}
+function applyMeta(S){const st=S.st,lim=1+ml('lim')*.02;
+st.mhp=Math.round((st.mhp+ml('hp')*10)*lim);st.dmg*=(1+ml('atk')*.06)*lim;st.rate*=Math.pow(.96,ml('rate'));st.spd*=1+ml('spd')*.04;
+st.mag*=1+ml('mag')*.15;st.crit+=ml('crit')*.02;st.regen+=ml('regen')*.3;st.shots+=ml('shot');
+S.dmgT=Math.pow(.95,ml('armor'));S.xpm=1+ml('xp')*.06;S.rev=ml('rev');S.p.hp=st.mhp}
+function coresFor(r){return Math.floor((r.kills/5+r.time/5+r.lv*2)*(1+ml('gain')*.1))}
 const RK=['ノーマル','レア ×2','レジェンド ×3'];
 function reset(){S={p:{x:W/2,y:H/2,r:12,hp:100,inv:0},en:[],bl:[],gm:[],pt:[],tx:[],zp:[],t:0,sp:.5,fire:0,lv:1,xp:0,need:5,score:0,kills:0,combo:0,mx:0,ct:0,fever:0,shake:0,flash:0,oa:0,wave:0,ban:null,run:true,paused:false,ch:null,
-st:{dmg:10,rate:.42,shots:1,pierce:0,crit:.05,spd:210,mag:80,chain:0,orbit:0,boom:0,regen:0,mhp:100}}}
+st:{dmg:10,rate:.42,shots:1,pierce:0,crit:.05,spd:210,mag:80,chain:0,orbit:0,boom:0,regen:0,mhp:100}};applyMeta(S)}
 // ---- sound
 const lastS={};
 function tone(f,d,ty,v,sl){if(!AC||mute)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(40,f*sl),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
@@ -249,7 +287,8 @@ function over(){S.run=false;if(S.score>best){best=S.score;try{localStorage.setIt
 const t=Math.floor(S.t);$('best').textContent=S.score>=best?'ベスト更新！':'ベスト '+best.toLocaleString();
 $('stats').innerHTML=[['スコア',S.score.toLocaleString()],['生存',Math.floor(t/60)+':'+String(t%60).padStart(2,'0')],['レベル',S.lv],['撃破',S.kills],['最大コンボ',S.mx],['ベスト',best.toLocaleString()]].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('');
 $('ovO').hidden=false;$('re').focus();$('cpm').textContent='';$('cpt').hidden=true;$('rmsg').textContent='';
-const fin={score:S.score,lv:S.lv,kills:S.kills,combo:S.mx,time:t};lastRun=fin;$('rmsg').textContent=submit(fin)}
+const fin={score:S.score,lv:S.lv,kills:S.kills,combo:S.mx,time:t};lastRun=fin;$('rmsg').textContent=submit(fin);
+const got=coresFor(fin);meta.c+=got;meta.e+=got;msave();$('earn').textContent='+{n} コア獲得（所持 {c}）'.replace('{n}',got.toLocaleString()).replace('{c}',meta.c.toLocaleString());renderMeta()}
 // ---- share & ranking（自前サイト版：この端末のブラウザに上位10件を保存）
 // オンラインランキングにしたくなったら、この submit/load を Firebase 等に差し替える
 let rows=[],lastRun=null,myAt=null;
@@ -271,6 +310,21 @@ rows.sort((a,b)=>b.score-a.score);rows=rows.slice(0,10);const pos=rows.findIndex
 try{localStorage.setItem(RKEY,JSON.stringify(rows))}catch(e){}myAt=pos>=0?at:null;renderRank();
 return pos>=0?'この端末のランキング '+(pos+1)+'位':''}
 load();renderRank();
+// ---- 強化ショップ
+let shopFrom=null,rstArm=false;
+function renderMeta(){const pw=Object.keys(MSPEC).reduce((a,k)=>a+ml(k),0);
+$('coreS').textContent=meta.c.toLocaleString();$('coreU').textContent=meta.c.toLocaleString();$('powS').textContent=pw?'強化度 '+pw:'';
+$('shop').innerHTML=Object.keys(MSPEC).map(k=>{const mx=mmax(k),c=mcost(k),ok=!mx&&meta.c>=c,M=MSPEC[k][0];
+return`<button class="sh${ok?' ok':''}${mx?' mx':''}" type="button" data-k="${k}"${ok?'':' disabled'}><b>${MTXT[k][0]}　<small>Lv ${ml(k)}${M?'/'+M:''}</small></b><span>${MTXT[k][1]}</span><i>${mx?'MAX':c.toLocaleString()+' コア'}</i></button>`}).join('');
+$('shopR').textContent='強化をリセット（コアは全額返却）';rstArm=false}
+function openShop(from){shopFrom=from;$(from).hidden=true;renderMeta();$('ovU').hidden=false;$('shopX').focus()}
+$('shopS').onclick=()=>openShop('ovS');$('shopO').onclick=()=>openShop('ovO');
+$('shopX').onclick=()=>{$('ovU').hidden=true;if(shopFrom)$(shopFrom).hidden=false;renderMeta()};
+$('shop').addEventListener('click',e=>{const b=e.target.closest('.sh');if(!b||b.disabled)return;const k=b.dataset.k;if(mmax(k))return;const c=mcost(k);if(meta.c<c)return;
+meta.c-=c;meta.u[k]=ml(k)+1;msave();sfx('lv');renderMeta();const nb=$('shop').querySelector(`[data-k="${k}"]`);if(nb&&!nb.disabled)nb.focus()});
+$('shopR').onclick=()=>{if(!rstArm){rstArm=true;$('shopR').textContent='もう一度押すとリセットします';return}
+let back=0;for(const k in MSPEC){const[,b,g]=MSPEC[k];for(let i=0;i<ml(k);i++)back+=Math.round(b*Math.pow(g,i))}meta.c+=back;meta.u={};msave();renderMeta()};
+renderMeta();
 // ---- update
 function upd(dt){const p=S.p,st=S.st;S.t+=dt;
 let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
@@ -289,11 +343,11 @@ if(dead)S.bl.splice(i,1)}
 S.oa+=dt*3.4;if(st.orbit)for(let k=0;k<st.orbit;k++){const a=S.oa+k*6.283/st.orbit,ox=p.x+Math.cos(a)*62,oy=p.y+Math.sin(a)*62;for(const e of S.en)if(e.oc<=0&&hyp(e.x-ox,e.y-oy)<e.r+10){hurt(e,st.dmg*.9,false);e.oc=.3;e.kx+=Math.cos(a)*200;e.ky+=Math.sin(a)*200}}
 const kd=Math.pow(.004,dt);
 for(const e of S.en){const a=Math.atan2(p.y-e.y,p.x-e.x);e.x+=(Math.cos(a)*e.s+e.kx)*dt;e.y+=(Math.sin(a)*e.s+e.ky)*dt;e.kx*=kd;e.ky*=kd;e.fl-=dt;e.oc-=dt;
-if(p.inv<=0&&hyp(e.x-p.x,e.y-p.y)<e.r+p.r){p.hp-=e.r>20?18:10;p.inv=.7;S.shake=14;sfx('hit');burst(p.x,p.y,'#ff4d8d',20,240);if(p.hp<=0){over();return}}}
+if(p.inv<=0&&hyp(e.x-p.x,e.y-p.y)<e.r+p.r){p.hp-=(e.r>20?18:10)*S.dmgT;p.inv=.7;S.shake=14;sfx('hit');burst(p.x,p.y,'#ff4d8d',20,240);if(p.hp<=0){if(S.rev>0){S.rev--;p.hp=st.mhp*.5;p.inv=2;S.flash=.5;banner('REVIVE!','#7cff6b');sfx('leg');burst(p.x,p.y,'#7cff6b',60,420);for(const o of S.en){const a=Math.atan2(o.y-p.y,o.x-p.x);o.kx+=Math.cos(a)*900;o.ky+=Math.sin(a)*900}}else{over();return}}}}
 for(let i=S.en.length;i--;){const e=S.en[i];if(e.hp<=0){S.en.splice(i,1);kill(e)}}
 const md=Math.pow(.05,dt);
 for(let i=S.gm.length;i--;){const g=S.gm[i];const d=hyp(p.x-g.x,p.y-g.y);if(d<st.mag||g.m){g.m=1;g.vx+=(p.x-g.x)/d*1600*dt;g.vy+=(p.y-g.y)/d*1600*dt}else{g.vx*=md;g.vy*=md}
-g.x+=g.vx*dt;g.y+=g.vy*dt;if(d<p.r+6){S.gm.splice(i,1);S.xp+=g.v*(S.fever>0?2:1);S.score+=g.v;sfx('gem')}}
+g.x+=g.vx*dt;g.y+=g.vy*dt;if(d<p.r+6){S.gm.splice(i,1);S.xp+=g.v*(S.fever>0?2:1)*S.xpm;S.score+=g.v;sfx('gem')}}
 if(S.xp>=S.need&&!S.ch)levelUp();
 S.ct-=dt;if(S.ct<=0&&S.combo){if(S.combo>=10)txt(p.x,p.y-30,'COMBO END','#a99bd6',14);S.combo=0}
 S.fever=Math.max(0,S.fever-dt);
@@ -333,7 +387,7 @@ cx.restore();
 cx.fillStyle='#0009';cx.fillRect(0,0,W,8);cx.fillStyle=fv?`hsl(${hue},95%,60%)`:'#3ff0ff';cx.fillRect(0,0,W*Math.min(1,S.xp/S.need),8);
 cx.textAlign='left';cx.textBaseline='top';cx.font='800 15px "M PLUS 1p",sans-serif';cx.fillStyle='#efe9ff';
 const t=Math.floor(S.t);cx.fillText(`Lv ${S.lv}　${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}　撃破 ${S.kills}`,14,16);
-cx.font='800 22px "M PLUS 1p",sans-serif';cx.fillStyle='#ffd23f';cx.fillText(S.score.toLocaleString(),14,38);
+cx.font='800 22px "M PLUS 1p",sans-serif';cx.fillStyle='#ffd23f';cx.fillText(S.score.toLocaleString(),14,38);if(S.rev){cx.font='800 15px "M PLUS 1p",sans-serif';cx.fillStyle='#7cff6b';cx.fillText('♥'.repeat(S.rev),14,64)}
 if(S.combo>=3){const z=Math.min(64,24+S.combo*.4),mult=1+Math.floor(S.combo/10)*.5;cx.textAlign='right';cx.font=`400 ${z}px "Dela Gothic One",sans-serif`;
 cx.fillStyle=fv?`hsl(${(hue+180)%360},100%,65%)`:S.combo>=30?'#ff4d8d':'#3ff0ff';cx.fillText(S.combo+' COMBO',W-14,16);
 cx.font='800 15px "M PLUS 1p",sans-serif';cx.fillStyle='#efe9ff';cx.fillText('スコア ×'+mult+(fv?'  FEVER ×2':''),W-14,20+z);
