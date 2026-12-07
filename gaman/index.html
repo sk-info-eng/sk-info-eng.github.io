@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガマンの実｜無料ブラウザゲーム</title>
+<meta name="description" content="触らないほど、気持ちいい。待つほど倍々に育つ実を、腐る前に収穫する我慢系ドパゲー。誘惑に負けずにハイスコアを狙う無料ブラウザゲーム。PC・スマホ対応、インストール不要。">
+<meta property="og:title" content="ガマンの実">
+<meta property="og:description" content="触らないほど、気持ちいい。我慢するほど報酬が倍々になる無料ブラウザゲーム">
+<meta property="og:type" content="website">
+<!-- ▼AdSense -->
+<meta name="google-adsense-account" content="ca-pub-5697674722051274">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
+<!-- ▲AdSense -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: いたずらっぽい夜の温室。誘惑してくるゲーム自身がしゃべる
+   IDEA: 夜の枝に一つだけ実る光る果実。触らなければ育ち、熟しすぎると腐る
+   PICTURE: 画面いっぱいのキャンバスに果実・枝・誘惑バブル・破裂演出
+   COLOUR and TYPE: 深いすもも色の夜 + 金〜桃色の果実 + 若葉の緑 / Dela Gothic One + M PLUS Rounded 1c
+   LAYOUT: 上にスコア帯、中央に果実ステージ、下に熟度メーター。オーバーレイで開始・結果 */
+:root{color-scheme:dark;--bg:#1b0f2e;--bg2:#2c1747;--ink:#fff3e6;--dim:#c6a9d9;--gold:#ffcf3d;--pink:#ff4f8b;--leaf:#46c98a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 80% at 50% 40%,var(--bg2),var(--bg) 70%);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;touch-action:manipulation}
+a{color:var(--gold)}
+#app{position:relative;max-width:760px;height:clamp(500px,82vh,820px);margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-radius:18px;overflow:hidden;border:2px solid #4a2a6e;box-shadow:0 0 0 6px #140a24,0 0 40px #ff4f8b33;background:radial-gradient(120% 80% at 50% 40%,var(--bg2),var(--bg) 70%);user-select:none;-webkit-user-select:none}
+.wrap{padding:0 max(3vw,10px)}
+/* 広告枠：ゲーム画面やボタンから離して配置（誤タップ防止） */
+.ad{text-align:center;color:var(--dim);font-size:12px}
+.ad .lbl{display:block;font-size:11px;color:#8a6fa3;margin-bottom:2px}
+.ad-top{max-width:728px;min-height:90px;margin:12px auto 16px;padding:0 12px}
+.ad-rect{width:300px;max-width:100%;min-height:250px;margin:8px auto 24px}
+.ad.ph ins{display:none!important}
+.ad.ph::after{content:"広告スペース（AdSense設定後に表示）";display:grid;place-items:center;min-height:inherit;border:2px dashed #4a2a6e;border-radius:12px}
+.guide{max-width:760px;margin:0 auto;padding:28px max(3vw,12px) 8px;color:#e6d3f0}
+.guide h2{margin:0 0 8px;font:26px/1.1 "Dela Gothic One",sans-serif;color:var(--ink)}
+.guide h3{margin:18px 0 6px;color:var(--ink);font-size:18px}
+.guide p,.guide li{font-size:15px}
+.foot{max-width:760px;margin:0 auto;padding:18px max(3vw,12px) 36px;border-top:1px solid #3a2458;color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(max-width:600px){.ad-top{min-height:60px}#app{height:clamp(480px,80vh,720px)}}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}
+.logo{font:24px/1.05 "Dela Gothic One",sans-serif;letter-spacing:.02em}
+.logo small{display:block;font:500 13px/1.3 "M PLUS Rounded 1c";color:var(--dim)}
+.sc{text-align:right}
+.sc b{display:block;font:30px/1 "Dela Gothic One",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.sc span{font-size:13px;color:var(--dim)}
+#stage{position:relative}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+footer{padding:8px 16px 14px}
+.meter{display:flex;gap:4px}
+.meter i{flex:1;height:10px;border-radius:5px;background:#ffffff1c;transition:background .2s}
+.meter i.on{background:linear-gradient(90deg,var(--gold),var(--pink))}
+.info{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:var(--dim)}
+.info b{color:var(--ink)}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#12081fd9;backdrop-filter:blur(4px);z-index:5}
+.ov[hidden]{display:none}
+.card{max-width:420px;width:100%;text-align:center}
+.card h1{font:clamp(40px,11vw,56px)/1.05 "Dela Gothic One",sans-serif;margin:0 0 6px;background:linear-gradient(180deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h2{font:32px/1.1 "Dela Gothic One",sans-serif;margin:0 0 8px}
+.lead{margin:0 0 14px;color:var(--dim)}
+.rules{text-align:left;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#ffffff10;list-style:none}
+.rules li{padding:4px 0 4px 1.6em;text-indent:-1.6em}
+.rules li::before{content:"● ";color:var(--gold)}
+button{font:800 18px "M PLUS Rounded 1c",sans-serif;min-height:52px;padding:0 32px;border:0;border-radius:26px;color:#2a1036;background:linear-gradient(180deg,var(--gold),#ff9a4f);box-shadow:0 6px 0 #a8452a,0 10px 24px #0007;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #a8452a}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.big{font:clamp(44px,13vw,64px)/1 "Dela Gothic One",sans-serif;color:var(--gold);margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.stats div{padding:10px;border-radius:12px;background:#ffffff10;font-size:13px;color:var(--dim)}
+.stats b{display:block;font-size:20px;color:var(--ink)}
+.rank{font:20px/1.2 "Dela Gothic One",sans-serif;color:var(--pink);margin-bottom:4px}
+.best{font-size:14px;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<!-- 広告①：ページ上部（data-ad-slot は AdSense の広告ユニットIDに置き換え） -->
+<div class="ad ad-top"><span class="lbl">広告</span>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="1111111111" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+</div>
+<main>
+<div class="wrap"><div id="app">
+  <header>
+    <div class="logo">ガマンの実<small id="fruitNo">1 / 10 個め</small></div>
+    <div class="sc"><b id="score">0</b><span id="combo">コンボ ×1.0</span></div>
+  </header>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div class="ov" id="title">
+      <div class="card">
+        <h1>ガマンの実</h1>
+        <p class="lead">触らないほど、気持ちいい。</p>
+        <ul class="rules">
+          <li>実はさわらずに待つほど大きく育ち、収穫ボーナスが倍々に増えます</li>
+          <li>実をタップすると収穫。でも熟しすぎるとヒビが入り、腐って0点</li>
+          <li>「今すぐ+10！」などの誘惑バブルが飛んできます。押すと小さくもらえるけど、実は半分に縮み、コンボも消えます</li>
+          <li>ヒビが入った実を救うには…誘惑に負けるのも手です</li>
+          <li>10個の実で合計スコアを競います</li>
+        </ul>
+        <button id="startBtn">ガマンをはじめる</button>
+        <p class="best" id="bestTitle"></p>
+      </div>
+    </div>
+    <div class="ov" id="result" hidden>
+      <div class="card">
+        <h2>収穫おわり</h2>
+        <div class="rank" id="rank"></div>
+        <div class="big" id="final">0</div>
+        <p class="best" id="bestRes"></p>
+        <div class="stats">
+          <div><b id="sHarv">0</b>収穫した実</div>
+          <div><b id="sRot">0</b>腐らせた実</div>
+          <div><b id="sTempt">0</b>誘惑に負けた回数</div>
+          <div><b id="sMax">-</b>最高の熟し具合</div>
+        </div>
+        <button id="againBtn">もう一度ガマンする</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="meter" id="meter"></div>
+    <div class="info"><span>熟し具合 <b id="tierName">青い</b></span><span>いま収穫で <b id="value">+0</b></span></div>
+  </footer>
+</div></div>
+<section class="guide">
+  <h2>遊び方と攻略</h2>
+  <p>ガマンの実は、「押すほど得をする」普通のクリックゲームとは逆に、<b>押さずに我慢するほど報酬が増える</b>ゲームです。枝に実った果実を、腐る前のぎりぎりで収穫して高得点を狙います。</p>
+  <h3>基本の流れ</h3>
+  <ol>
+    <li>実は触らずに待つと育ちます。熟し具合は「青い」から「宇宙」まで8段階で、収穫倍率は ×1 から ×300 まで上がります。</li>
+    <li>実をタップすると収穫。そのときの熟し具合に応じた点がもらえます。</li>
+    <li>熟しすぎるとヒビが入り、すぐに腐って0点になります。腐るタイミングは実ごとにランダムです。</li>
+    <li>実は全部で10個。合計スコアで称号が決まります。</li>
+  </ol>
+  <h3>誘惑バブルに注意</h3>
+  <ul>
+    <li>「今すぐ+10！」などのバブルが下から飛んできます。押すと少し点がもらえますが、実が半分に縮み、コンボも消えます。</li>
+    <li>ただし、ヒビが入った実を救いたいときは、あえて誘惑に負けて実を縮めるのも作戦です。</li>
+  </ul>
+  <h3>スコアを伸ばすコツ</h3>
+  <ul>
+    <li><b>コンボを育てる</b>：腐らせず、誘惑にも負けずに収穫を続けると、コンボ倍率が0.5ずつ上がります。</li>
+    <li><b>ヒビを見逃さない</b>：実が「×　×」の顔になって震えだしたら危険信号。後半の実ほどヒビから腐るまでが短くなります。</li>
+    <li><b>ニセの震えもある</b>：大きく育つと、腐らないのに震えることがあります。慌てて収穫しすぎないように。</li>
+  </ul>
+  <p>自己ベストはこの端末（ブラウザ）に保存されます。ブラウザのデータを消すとリセットされます。</p>
+</section>
+<!-- 広告②：ページ下部（レクタングル） -->
+<div class="ad ad-rect"><span class="lbl">広告</span>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="2222222222" data-ad-format="rectangle"></ins>
+</div>
+</main>
+<footer class="foot">
+  <span>© 2026 ガマンの実</span>
+  <a href="about.html">このサイトについて・お問い合わせ</a>
+  <a href="privacy.html">プライバシーポリシー</a>
+</footer>
+<script>
+// ---- AdSense 起動（パブリッシャーIDが未設定のあいだはプレースホルダー表示）
+(()=>{const ins=[...document.querySelectorAll('ins.adsbygoogle')];
+const ready=ins.length&&!/X{4}/.test(ins[0].dataset.adClient||'');
+ins.forEach(el=>{if(ready){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}else el.parentElement.classList.add('ph')})})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const TIERS=[[0,'青い',1],[2,'うれかけ',2],[4,'食べごろ',4],[6.5,'あまあま',8],[9.5,'とろける',16],[13,'伝説',40],[17,'神',100],[22,'宇宙',300]];
+const TEMPTS=['今すぐ+10！','ボーナス！','タップで得','押して！','無料','+20 GET','いいこと','早く！'];
+const TOTAL=10;
+const meter=$('meter');meter.innerHTML=TIERS.map(()=>'<i></i>').join('');
+const bars=[...meter.children];
+let W=0,H=0,DPR=1;
+const resize=()=>{const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)};
+const ro=new ResizeObserver(resize);ro.observe(cv);
+let best=0;try{best=+localStorage.getItem('gaman-best')||0}catch(e){}
+const showBest=()=>{$('bestTitle').textContent=best?`自己ベスト ${best.toLocaleString()}`:''};showBest();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- audio ----
+let ac=null,hum=null,humG=null;
+const initAudio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!hum){hum=ac.createOscillator();humG=ac.createGain();hum.type='triangle';humG.gain.value=0;hum.connect(humG).connect(ac.destination);hum.start()}}catch(e){ac=null}};
+const tone=(f,d=.12,type='sine',v=.18,slide=1)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)};
+const arp=(n)=>{const sc=[0,4,7,12,16,19,24,28,31,36];for(let i=0;i<n;i++)setTimeout(()=>tone(523*2**(sc[i%sc.length]/12),.18,'square',.07),i*55)};
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+// ---- state ----
+let S;
+const newFruit=()=>{const i=S.idx;const burst=3.5+Math.random()**.85*22;S.age=0;S.burstAt=burst;S.warn=Math.max(.45,1-i*.05);S.fake=0;S.alive=true;S.pop=0;S.nextTempt=1+Math.random()*1.5};
+const reset=()=>{S={idx:0,score:0,shown:0,combo:1,harv:0,rot:0,tempt:0,maxTier:0,decoys:[],parts:[],texts:[],shake:0,flash:0,flashCol:'#fff',phase:'grow',wait:0,t:0};newFruit();updHud()};
+const tierOf=a=>{let k=0;for(let i=0;i<TIERS.length;i++)if(a>=TIERS[i][0])k=i;return k};
+const valueNow=()=>Math.round(10*TIERS[tierOf(S.age)][2]*S.combo);
+const updHud=()=>{$('fruitNo').textContent=`${Math.min(S.idx+1,TOTAL)} / ${TOTAL} 個め`;$('combo').textContent=`コンボ ×${S.combo.toFixed(1)}`;const k=tierOf(S.age);bars.forEach((b,i)=>b.classList.toggle('on',S.phase==='grow'&&i<=k));$('tierName').textContent=S.phase==='grow'?TIERS[k][1]:'—';$('value').textContent=S.phase==='grow'?'+'+valueNow().toLocaleString():'+0'};
+
+// ---- geometry ----
+const fruitPos=()=>({x:W/2,y:H*.46,r:Math.min(W,H)*.07*(1+Math.min(S.age,26)*.085)});
+
+// ---- fx helpers ----
+const burstParts=(x,y,n,cols,spd=6,grav=.18)=>{n=Math.min(n,reduce?40:320);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=Math.random()*spd+1;S.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:1,dec:.008+Math.random()*.02,col:cols[i%cols.length],sz:2+Math.random()*5,g:grav,coin:Math.random()<.25})}};
+const say=(x,y,txt,size=28,col='#fff')=>S.texts.push({x,y,txt,size,col,life:1});
+
+// ---- actions ----
+const harvest=()=>{const f=fruitPos(),k=tierOf(S.age),v=valueNow();S.score+=v;S.harv++;S.maxTier=Math.max(S.maxTier,k);S.combo=+(S.combo+.5).toFixed(1);
+  burstParts(f.x,f.y,30+k*k*12+v/20,['#ffcf3d','#ff4f8b','#ffe9a8','#ff9a4f','#46c98a','#fff'],5+k*1.6);
+  S.shake=6+k*4;S.flash=.25+k*.08;S.flashCol='#ffe7a0';
+  say(f.x,f.y-f.r-10,`+${v.toLocaleString()}`,34+k*5,'#ffcf3d');say(f.x,f.y+f.r+30,`${TIERS[k][1]}！ ×${TIERS[k][2]}`,22+k*2,'#ff8fb5');
+  if(k>=5)say(W/2,H*.16,k>=7?'宇宙級ガマン!!!':k>=6?'神ガマン!!':'伝説のガマン!',36,'#fff');
+  arp(2+k);tone(80,.4,'sine',.3,.5);buzz(k>=5?[30,40,60]:20);endFruit()};
+const rot=()=>{const f=fruitPos();S.rot++;S.combo=1;burstParts(f.x,f.y,80,['#6b4a2e','#8a6a3f','#4a3a28','#9b8b5a'],5,.3);S.shake=10;S.flash=.3;S.flashCol='#5a3b1e';say(f.x,f.y,'腐った…',40,'#c9a66b');say(f.x,f.y+44,'欲ばりすぎ',20,'#c6a9d9');tone(200,.6,'sawtooth',.15,.2);buzz([80,40,80]);endFruit()};
+const endFruit=()=>{S.alive=false;S.phase='anim';S.wait=1.3;S.decoys.forEach(d=>{burstParts(d.x,d.y,8,['#ffffff88'],2,.05)});S.decoys=[];updHud()};
+const takeTempt=d=>{S.tempt++;S.score+=d.val;S.combo=1;S.age*=.5;burstParts(d.x,d.y,24,['#9ff','#fff','#f9f'],4,.1);say(d.x,d.y,`+${d.val}`,26,'#aef');say(W/2,H*.16,'誘惑に負けた…',24,'#c6a9d9');tone(880,.08,'square',.1,1.5);tone(330,.3,'sine',.12,.5);buzz(10);updHud()};
+
+// ---- input ----
+cv.addEventListener('pointerdown',e=>{if(S.phase!=='grow')return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  for(let i=S.decoys.length-1;i>=0;i--){const d=S.decoys[i];if(Math.hypot(x-d.x,y-d.y)<d.r+10){S.decoys.splice(i,1);takeTempt(d);return}}
+  const f=fruitPos();if(Math.hypot(x-f.x,y-f.y)<f.r*1.15+12)harvest()});
+
+// ---- loop ----
+let last=performance.now();
+const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;
+  if(S.phase==='grow'){S.age+=dt;
+    if(S.age>=S.burstAt)rot();
+    else{S.nextTempt-=dt;if(S.nextTempt<=0){const r=Math.min(W,H)*.075+8;S.decoys.push({x:r+Math.random()*(W-2*r),y:H+r,r,vy:-(40+Math.random()*50+S.idx*4),ph:Math.random()*6,label:TEMPTS[Math.random()*TEMPTS.length|0],val:10+(Math.random()*3|0)*5});S.nextTempt=Math.max(.6,1.8-S.idx*.08)+Math.random()*1.4}
+      const pk=tierOf(S.age);if(pk>tierOf(S.age-dt)){tone(392*2**(pk/4),.25,'triangle',.12,1.5);say(W/2,H*.82,`${TIERS[pk][1]}  ×${TIERS[pk][2]}`,24,'#ffcf3d');S.flash=.12;S.flashCol='#ffcf3d'}
+      if(S.age>8&&Math.random()<dt*.25)S.fake=.5}
+    S.fake=Math.max(0,S.fake-dt);updHud()}
+  else if(S.phase==='anim'){S.wait-=dt;if(S.wait<=0){S.idx++;if(S.idx>=TOTAL)finish();else{S.phase='grow';newFruit();updHud()}}}
+  if(ac&&humG){const on=S.phase==='grow';humG.gain.setTargetAtTime(on?Math.min(.06,.012+S.age*.003):0,ac.currentTime,.08);hum.frequency.setTargetAtTime(90*2**(Math.min(S.age,26)/9),ac.currentTime,.1)}
+  S.decoys=S.decoys.filter(d=>{d.y+=d.vy*dt;d.ph+=dt*2;return d.y>-d.r*2});
+  S.parts=S.parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.life-=p.dec;return p.life>0});
+  S.texts=S.texts.filter(t=>{t.y-=40*dt;t.life-=dt*.8;return t.life>0});
+  const target=S.score;S.shown+=(target-S.shown)*Math.min(1,dt*8);if(Math.abs(target-S.shown)<1)S.shown=target;$('score').textContent=Math.round(S.shown).toLocaleString();
+  S.shake*=.88;S.flash=Math.max(0,S.flash-dt*1.2);
+  draw();requestAnimationFrame(step)};
+
+// ---- draw ----
+const stars=Array.from({length:60},()=>({x:Math.random(),y:Math.random()*.7,s:Math.random()*1.6+.4,p:Math.random()*6}));
+const draw=()=>{ctx.save();ctx.clearRect(0,0,W,H);
+  if(!reduce&&S.shake>.3)ctx.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);
+  for(const s of stars){ctx.globalAlpha=.3+.3*Math.sin(S.t*1.5+s.p);ctx.fillStyle='#fff';ctx.fillRect(s.x*W,s.y*H,s.s,s.s)}ctx.globalAlpha=1;
+  const f=fruitPos();
+  // branch
+  ctx.strokeStyle='#4a2c2a';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-10,H*.08);ctx.quadraticCurveTo(W*.35,H*.02,W/2,H*.1);ctx.quadraticCurveTo(W*.7,H*.16,W+10,H*.06);ctx.stroke();
+  const leaf=(x,y,a,s)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#2e8f5f';ctx.beginPath();ctx.ellipse(s,0,s,s*.42,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#46c98a';ctx.beginPath();ctx.ellipse(s,-s*.1,s*.9,s*.25,0,0,Math.PI*2);ctx.fill();ctx.restore()};
+  leaf(W*.25,H*.06,.4,22);leaf(W*.78,H*.12,-.5,26);leaf(W*.5,H*.1,-2.4,18);
+  if(S.alive){
+    const growing=S.phase==='grow',danger=growing&&S.age>S.burstAt-S.warn,k=tierOf(S.age);
+    let jx=0,jy=0;const trem=(danger?6:0)+(S.fake>0?4:0)+Math.max(0,S.age-6)*.25;if(!reduce&&trem){jx=(Math.random()-.5)*trem;jy=(Math.random()-.5)*trem}
+    const x=f.x+jx,y=f.y+jy;
+    ctx.strokeStyle='#4a2c2a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(W/2,H*.1);ctx.quadraticCurveTo(W/2+8,(H*.1+y-f.r)/2,x,y-f.r+2);ctx.stroke();
+    // glow
+    const gl=ctx.createRadialGradient(x,y,f.r*.5,x,y,f.r*2.4);gl.addColorStop(0,`rgba(255,${200-k*12},${80+k*10},${.15+k*.05})`);gl.addColorStop(1,'rgba(255,80,140,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,f.r*2.4,0,7);ctx.fill();
+    // body
+    const pulse=1+Math.sin(S.t*(3+k))*.015*(1+k*.3);const r=f.r*pulse;
+    const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);
+    const c1=['#c8f08a','#e8e070','#ffd84a','#ffb347','#ff8a5c','#ff5f86','#ff4fb0','#c46bff'][k];
+    g.addColorStop(0,'#fffbe0');g.addColorStop(.35,c1);g.addColorStop(1,k<2?'#5f9a3a':'#b0245a');
+    ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,r,r*1.05,0,0,7);ctx.fill();
+    ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.ellipse(x-r*.38,y-r*.45,r*.18,r*.1,-.6,0,7);ctx.fill();
+    leaf(x+2,y-r,-.9,r*.35);
+    // face: getting excited
+    ctx.fillStyle='#3a1030';const ey=y-r*.05,ex=r*.28,es=Math.max(2,r*.07);
+    if(danger){ctx.font=`${r*.35}px sans-serif`;ctx.textAlign='center';ctx.fillText('×  ×',x,ey+r*.1)}
+    else{ctx.beginPath();ctx.arc(x-ex,ey,es,0,7);ctx.arc(x+ex,ey,es,0,7);ctx.fill()}
+    ctx.strokeStyle='#3a1030';ctx.lineWidth=Math.max(2,r*.04);ctx.beginPath();
+    if(danger)ctx.arc(x,y+r*.35,r*.12,Math.PI,0);else ctx.arc(x,y+r*.18,r*(.08+k*.02),0,Math.PI);ctx.stroke();
+    if(k>=2&&!danger){ctx.fillStyle='#ff5f8655';ctx.beginPath();ctx.arc(x-ex*1.5,ey+r*.15,r*.1,0,7);ctx.arc(x+ex*1.5,ey+r*.15,r*.1,0,7);ctx.fill()}
+    // cracks
+    if(danger){const p=1-(S.burstAt-S.age)/S.warn;ctx.strokeStyle='#2a0a10';ctx.lineWidth=2.5;for(let i=0;i<5;i++){const a=i*1.3+.4;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95);ctx.lineTo(x+Math.cos(a+.2)*r*(.95-p*.5),y+Math.sin(a+.2)*r*(.95-p*.5));ctx.lineTo(x+Math.cos(a-.1)*r*(.95-p*.8),y+Math.sin(a-.1)*r*(.95-p*.8));ctx.stroke()}
+      ctx.fillStyle='#fff';ctx.font='800 20px "M PLUS Rounded 1c",sans-serif';ctx.textAlign='center';ctx.fillText('ヒビが！',x,y+r+34)}
+  }
+  // decoys
+  for(const d of S.decoys){const x=d.x+Math.sin(d.ph)*12;const g=ctx.createRadialGradient(x-d.r*.3,d.y-d.r*.3,2,x,d.y,d.r);g.addColorStop(0,'#ffffffee');g.addColorStop(.6,'#8fe9ffaa');g.addColorStop(1,'#d07bff99');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,d.y,d.r,0,7);ctx.fill();ctx.strokeStyle='#ffffffcc';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#3b1460';let fs=Math.max(12,d.r*.32);ctx.font=`800 ${fs}px "M PLUS Rounded 1c",sans-serif`;const tw=ctx.measureText(d.label).width;if(tw>d.r*1.6){fs*=d.r*1.6/tw;ctx.font=`800 ${fs}px "M PLUS Rounded 1c",sans-serif`}ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(d.label,x,d.y);d.x=Math.max(d.r,Math.min(W-d.r,d.x))}
+  ctx.textBaseline='alphabetic';
+  // particles
+  for(const p of S.parts){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.col;if(p.coin){ctx.beginPath();ctx.arc(p.x,p.y,p.sz*1.3,0,7);ctx.fill()}else ctx.fillRect(p.x,p.y,p.sz,p.sz)}
+  ctx.globalAlpha=1;
+  for(const t of S.texts){ctx.globalAlpha=Math.min(1,t.life*1.5);ctx.font=`${t.size}px "Dela Gothic One",sans-serif`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#1b0f2e';const sz=1+Math.max(0,t.life-.85)*2;ctx.save();ctx.translate(t.x,t.y);ctx.scale(sz,sz);ctx.strokeText(t.txt,0,0);ctx.fillStyle=t.col;ctx.fillText(t.txt,0,0);ctx.restore()}
+  ctx.globalAlpha=1;ctx.restore();
+  if(S.flash>0){ctx.globalAlpha=Math.min(.6,S.flash);ctx.fillStyle=S.flashCol;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}};
+
+// ---- flow ----
+const RANKS=[[0,'誘惑まみれ'],[1500,'ちょいガマン'],[5000,'ガマン上手'],[15000,'ガマンの達人'],[40000,'ガマン仙人'],[100000,'悟りの果樹園']];
+const finish=()=>{S.phase='end';const sc=S.score;const nb=sc>best;if(nb){best=sc;try{localStorage.setItem('gaman-best',best)}catch(e){}}
+  $('final').textContent=sc.toLocaleString();$('rank').textContent=RANKS.filter(r=>sc>=r[0]).pop()[1];
+  $('bestRes').textContent=nb?'自己ベスト更新！':`自己ベスト ${best.toLocaleString()}`;
+  $('sHarv').textContent=S.harv;$('sRot').textContent=S.rot;$('sTempt').textContent=S.tempt;$('sMax').textContent=S.harv?TIERS[S.maxTier][1]:'-';
+  $('result').hidden=false;showBest();if(nb)arp(8);updHud()};
+const start=()=>{initAudio();$('title').hidden=true;$('result').hidden=true;reset();tone(523,.1,'square',.08);};
+$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);
+reset();S.phase='title';updHud();requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>
