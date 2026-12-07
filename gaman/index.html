@@ -187,7 +187,7 @@ const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 // ---- state ----
 let S;
-const newFruit=()=>{const i=S.idx;const burst=3.5+Math.random()**.85*22;S.age=0;S.burstAt=burst;S.warn=Math.max(.45,1-i*.05);S.fake=0;S.alive=true;S.pop=0;S.nextTempt=1+Math.random()*1.5};
+const newFruit=()=>{const i=S.idx;const burst=5+Math.random()**.9*20;S.age=0;S.burstAt=burst;S.warn=Math.max(.6,1.1-i*.05);S.fake=0;S.alive=true;S.pop=0;S.nextTempt=1.5+Math.random()*1.5};
 const reset=()=>{S={idx:0,score:0,shown:0,combo:1,harv:0,rot:0,tempt:0,maxTier:0,decoys:[],parts:[],texts:[],shake:0,flash:0,flashCol:'#fff',phase:'grow',wait:0,t:0};newFruit();updHud()};
 const tierOf=a=>{let k=0;for(let i=0;i<TIERS.length;i++)if(a>=TIERS[i][0])k=i;return k};
 const valueNow=()=>Math.round(10*TIERS[tierOf(S.age)][2]*S.combo);
@@ -213,15 +213,15 @@ const takeTempt=d=>{S.tempt++;S.score+=d.val;S.combo=1;S.age*=.5;burstParts(d.x,
 
 // ---- input ----
 cv.addEventListener('pointerdown',e=>{if(S.phase!=='grow')return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  for(let i=S.decoys.length-1;i>=0;i--){const d=S.decoys[i];if(Math.hypot(x-d.x,y-d.y)<d.r+10){S.decoys.splice(i,1);takeTempt(d);return}}
-  const f=fruitPos();if(Math.hypot(x-f.x,y-f.y)<f.r*1.15+12)harvest()});
+  const f=fruitPos();if(Math.hypot(x-f.x,y-f.y)<f.r*1.05+8){harvest();return}
+  for(let i=S.decoys.length-1;i>=0;i--){const d=S.decoys[i],dx=d.x+Math.sin(d.ph)*12;if(Math.hypot(x-dx,y-d.y)<d.r+8){S.decoys.splice(i,1);takeTempt(d);return}}});
 
 // ---- loop ----
 let last=performance.now();
 const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;
   if(S.phase==='grow'){S.age+=dt;
     if(S.age>=S.burstAt)rot();
-    else{S.nextTempt-=dt;if(S.nextTempt<=0){const r=Math.min(W,H)*.075+8;S.decoys.push({x:r+Math.random()*(W-2*r),y:H+r,r,vy:-(40+Math.random()*50+S.idx*4),ph:Math.random()*6,label:TEMPTS[Math.random()*TEMPTS.length|0],val:10+(Math.random()*3|0)*5});S.nextTempt=Math.max(.6,1.8-S.idx*.08)+Math.random()*1.4}
+    else{S.nextTempt-=dt;if(S.nextTempt<=0){const r=Math.min(W,H)*.075+8;S.decoys.push({x:r+Math.random()*(W-2*r),y:H+r,r,vy:-(40+Math.random()*50+S.idx*4),ph:Math.random()*6,label:TEMPTS[Math.random()*TEMPTS.length|0],val:10+(Math.random()*3|0)*5});S.nextTempt=Math.max(1,2.2-S.idx*.12)+Math.random()*1.4}
       const pk=tierOf(S.age);if(pk>tierOf(S.age-dt)){tone(392*2**(pk/4),.25,'triangle',.12,1.5);say(W/2,H*.82,`${TIERS[pk][1]}  ×${TIERS[pk][2]}`,24,'#ffcf3d');S.flash=.12;S.flashCol='#ffcf3d'}
       if(S.age>8&&Math.random()<dt*.25)S.fake=.5}
     S.fake=Math.max(0,S.fake-dt);updHud()}
