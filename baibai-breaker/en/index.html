@@ -51,6 +51,13 @@ a{color:var(--cy)}
 .low h3{margin:18px 0 4px;font-size:17px;color:#fff}
 .low p,.low li{color:#d6e2ff;max-width:62ch}
 .low .ad{width:300px;max-width:100%;min-height:250px;margin:0 auto}
+.coins{color:var(--au);font-weight:800;margin-top:10px}
+.upg{display:grid;gap:8px;margin:12px 0 0;text-align:left}
+.upg>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid #23407a;border-radius:12px;background:#0d1d42}
+.upg b{color:#fff}.upg small{display:block;color:var(--mute);font-size:13px}.upg span{color:var(--cy);font-size:14px}
+.upg button{grid-row:span 2;min-height:44px;min-width:92px;padding:0 12px;border-radius:10px;border:1px solid var(--au);background:transparent;color:var(--au);font-weight:800}
+.upg button:disabled{opacity:.4;cursor:default}
+.ov .hintp{font-size:13px;color:var(--mute);margin-top:10px}
 footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid #13244d}
 @media(max-width:600px){.cab{height:clamp(520px,78vh,760px)}.ad-top{min-height:50px}.low{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -75,13 +82,20 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
       <li>Tough <b style="color:#c77dff">BOSS</b> blocks appear from stage 3, and balls speed up over time</li>
       <li>From stage 2, enemies fire <b style="color:#ff4fd8">bullet patterns</b>. A hit freezes your paddle for a moment. Destroy an enemy with a ball to clear all bullets and get +15 balls</li>
     </ul>
-    <button class="big" id="go" type="button">Start</button>
+    <button class="big" id="go" type="button">Start</button><button class="sub" id="upB" type="button">Upgrades</button>
+    <p class="coins" id="coinS"></p>
   </div></div>
   <div class="ov" id="ovO" hidden><div>
-    <h2>GAME OVER</h2><p id="best"></p>
+    <h2>GAME OVER</h2><p id="best"></p><p class="coins" id="earn"></p>
     <div class="stats" id="stats"></div>
-    <div class="row2"><button class="sub" id="cp" type="button">Copy score</button><button class="big" id="re" type="button">Play again</button></div>
+    <div class="row2"><button class="sub" id="cp" type="button">Copy score</button><button class="big" id="re" type="button">Play again</button><button class="sub" id="upB2" type="button">Upgrades</button></div>
     <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
+  </div></div>
+  <div class="ov" id="ovU" hidden><div style="max-width:520px;width:100%">
+    <h2>Upgrades</h2><p class="coins" id="coinU"></p>
+    <div class="upg" id="upL"></div>
+    <p class="hintp" id="upH"></p>
+    <button class="big" id="upX" type="button">Back</button>
   </div></div>
 </div></div>
 <div class="hint"><span><b>PC</b> Mouse or ←→ keys to move, click or Space to launch, P to pause</span><span><b>Phone</b> Swipe left and right to move, tap to launch</span></div>
@@ -134,14 +148,14 @@ else if(k=='melt')arp([392,523,659,784,1047,1319,1568,2093],45,'square',.05)}
 // ---- setup
 function buildStage(s){const g=[];const top=2+s*2.6+s*s*.35;
 for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(s<3&&r>=ROWS-(3-s)*2){g.push(null);continue}if(R()<.08){g.push(null);continue}
-const q=R();const t=q<.07?1:q<.15?2:0;const hp=t==1?1:Math.max(1,Math.round(top*(.35+.65*(1-r/ROWS))*(.6+R()*.6)));g.push({hp,mh:hp,t,fl:0})}
+const q=R();const gl=.07+lv('luck')*.015,t=q<gl?1:q<gl+.08?2:0;const hp=t==1?1:Math.max(1,Math.round(top*(.35+.65*(1-r/ROWS))*(.6+R()*.6)));g.push({hp,mh:hp,t,fl:0})}
 if(s>=3){const nb=s>=6?2:1,cs=[];for(let k=0;k<nb;k++){let c0;do{c0=R()*(COLS-1)|0}while(cs.some(c=>Math.abs(c-c0)<2));cs.push(c0);const r0=1+k*2,hp=Math.round(top*(18+s*2)),o={hp,mh:hp,t:3,fl:0,boss:1,c0,r0};for(const[dr,dc]of[[0,0],[0,1],[1,0],[1,1]])g[(r0+dr)*COLS+c0+dc]=o}}
 S.grid=g;S.top=top;S.off=0;S.ts=0;S.sm=1;S.en=[];S.bl=[];S.enT=3;S.stun=0;
 const ks=[['×2',140,520],['+3',110,430]];if(s>=3)ks.push(['×3',100,610]);if(s>=5)ks.push(['×2',90,360]);
-S.gates=ks.map((k,i)=>({id:i,k:k[0],w:k[1],y:k[2],x:R()*(WW-k[1]),v:(70+s*12)*(R()<.5?-1:1),pulse:0}))}
-function reset(){S={st:1,lives:3,score:0,balls:[],pt:[],tx:[],caps:[],px:WW/2,pw:96,wide:0,fire:0,hold:1,holdT:2.5,t:0,hits:[],rate:0,maxB:1,maxR:0,shake:0,flash:0,ban:null,clear:0,run:1,paused:0,melt:0,bricks:0};buildStage(1);S.balls=trio()}
+S.gates=ks.map((k,i)=>({id:i,k:k[0],w:k[1]*(1+lv('gate')*.08),y:k[2],x:R()*(WW-k[1]*(1+lv('gate')*.08)),v:(70+s*12)*(R()<.5?-1:1),pulse:0}))}
+function reset(){S={st:1,lives:3+lv('life'),score:0,balls:[],pt:[],tx:[],caps:[],px:WW/2,pw:96,wide:0,fire:0,hold:1,holdT:2.5,t:0,hits:[],rate:0,maxB:1,maxR:0,shake:0,flash:0,ban:null,clear:0,run:1,paused:0,melt:0,bricks:0};buildStage(1);S.balls=trio()}
 function newBall(x,y,a){return{x,y,vx:Math.cos(a)*SPD,vy:Math.sin(a)*SPD,gc:{}}}
-function trio(){return[-.35,0,.35].map(d=>newBall(S.px,PY-8,-Math.PI/2+d))}
+function trio(){const n=3+lv('balls');return Array.from({length:n},(_,i)=>newBall(S.px,PY-8,-Math.PI/2+(i/(n-1)-.5)*(.7+n*.04)))}
 // ---- input
 const keys={};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==' '&&S&&S.run){launch();e.preventDefault()}if(k=='p')togglePause()});
@@ -168,7 +182,7 @@ function cell(x,y){const c=Math.floor((x-GX)/CW),r=Math.floor((y-GY-S.off)/CH);i
 function hue(b){return b.t==3?'#a64dff':b.t==1?'#ffd23f':b.t==2?'#2a2f45':`hsl(${190+Math.min(1,b.hp/S.top)*140},90%,${60-Math.min(1,b.hp/S.top)*12}%)`}
 function center(i){const b=S.grid[i];if(b&&b.boss)return[GX+(b.c0+1)*CW,GY+S.off+(b.r0+1)*CH];return[GX+(i%COLS+.5)*CW,GY+S.off+(Math.floor(i/COLS)+.5)*CH]}
 function damage(i,d){const b=S.grid[i];if(!b||b.hp<=0)return;b.hp-=d;b.fl=.06;S.hits.push(S.t);const m=1+Math.floor(S.rate/50);S.score+=d*S.st*m;sfx('hit');
-if(b.hp<=0){const[x,y]=center(i);burst(x,y,hue({hp:b.mh,t:b.t}),10,180);S.score+=b.mh*10*S.st*m;sfx('brk');
+if(b.hp<=0){const[x,y]=center(i);burst(x,y,hue({hp:b.mh,t:b.t}),10,180);S.score+=b.mh*10*S.st*m;S.bricks++;sfx('brk');
 if(b.t==1){S.caps.push({x,y,k:['SPLIT','WIDE','FIRE','+10'][R()*4|0]})}
 if(b.t==3){burst(x,y,'#c77dff',60,360);S.shake=Math.max(S.shake,14);S.flash=.25;banner('BOSS DOWN!','#c77dff');sfx('clear');S.caps.push({x:x-24,y,k:'SPLIT'},{x:x+24,y,k:['WIDE','FIRE','+10'][R()*3|0]})}
 if(b.t==2){sfx('boom');S.shake=Math.max(S.shake,10);burst(x,y,'#ff8a3f',30,320);txt(x,y,'BOOM!','#ff8a3f',20);const c=i%COLS,r=Math.floor(i/COLS);
@@ -183,9 +197,24 @@ else for(let j=0;j<10&&S.balls.length<CAP;j++)S.balls.push(newBall(S.px,PY-10,-M
 function over(){S.run=0;if(S.score>best){best=S.score;try{localStorage.setItem('baibaiBest',best)}catch(e){}}
 last={score:S.score,st:S.st,maxB:S.maxB,maxR:S.maxR};$('best').textContent=S.score>=best?'New best!':'Best '+best.toLocaleString();
 $('stats').innerHTML=[['Score',S.score.toLocaleString()],['Stage',S.st],['Max balls',S.maxB],['Max hits/s',S.maxR],['Best',best.toLocaleString()]].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('');
-$('cpm').textContent='';$('cpt').hidden=true;$('ovO').hidden=false;$('re').focus()}
+$('cpm').textContent='';$('cpt').hidden=true;$('ovO').hidden=false;$('re').focus();const e=Math.max(1,(S.st-1)*12+Math.floor(S.bricks/15)+Math.floor(S.maxB/25));M.c+=e;M.runs=(M.runs||0)+1;saveM();$('earn').textContent=TX.earn.replace('{e}',e).replace('{c}',M.c)}
 $('cp').onclick=async()=>{const r=last;if(!r)return;const s=`I scored ${r.score.toLocaleString()} in Baibai Breaker! Stage ${r.st} / ${r.maxB} balls / ${r.maxR} hits/s ${location.href}`;
 try{await navigator.clipboard.writeText(s);$('cpm').textContent='Copied!'}catch(e){$('cpt').hidden=false;$('cpt').value=s;$('cpt').select();$('cpm').textContent='Select the text below and copy it'}};
+// ---- meta progression: medals earned each run buy permanent upgrades
+const TX={"coin": "medals", "have": "Medals: {c}", "earn": "+{e} medals (you have {c})", "lv": "Lv", "max": "MAX", "buy": "Buy", "hint": "You earn medals every run (stage reached, blocks broken, max balls). Upgrades are permanent.", "names": {"balls": ["Starting balls", "Balls at the start of each stage"], "paddle": ["Paddle width", "Width of your paddle"], "gate": ["Gate width", "Width of every gate"], "luck": ["Gold blocks", "Share of gold blocks that drop items"], "armor": ["Armor", "Freeze time when a bullet hits"], "slow": ["Gravity control", "How fast blocks creep down"], "life": ["Lives", "Lives at the start"]}, "ball": " balls", "sec": "s"};
+const UPG=[{k:'balls',max:5,base:40,v:l=>(3+l)+TX.ball},{k:'paddle',max:5,base:30,v:l=>Math.round((96+l*6)/96*100)+'%'},{k:'gate',max:5,base:35,v:l=>(100+l*8)+'%'},
+{k:'luck',max:5,base:30,v:l=>(7+l*1.5)+'%'},{k:'armor',max:5,base:25,v:l=>(.8*(1-l*.15)).toFixed(2)+TX.sec},{k:'slow',max:5,base:35,v:l=>(100-l*6)+'%'},{k:'life',max:2,base:150,v:l=>3+l}];
+let M={c:0,lv:{}};try{const o=JSON.parse(localStorage.getItem('baibaiMeta')||'null');if(o&&typeof o=='object')M={c:Math.max(0,Math.floor(+o.c||0)),runs:+o.runs||0,lv:o.lv&&typeof o.lv=='object'?o.lv:{}}}catch(e){}
+function lv(k){const u=UPG.find(x=>x.k==k);return Math.max(0,Math.min(u?u.max:0,Math.floor(+M.lv[k]||0)))}
+const cost=u=>Math.round(u.base*Math.pow(1.7,lv(u.k)));
+function saveM(){try{localStorage.setItem('baibaiMeta',JSON.stringify(M))}catch(e){}}
+function showCoins(){const t=TX.have.replace('{c}',M.c);$('coinS').textContent=t;$('coinU').textContent=t}
+function renderUp(){showCoins();$('upH').textContent=TX.hint;$('upL').innerHTML=UPG.map(u=>{const l=lv(u.k),mx=l>=u.max,c=cost(u),n=TX.names[u.k];
+return `<div><b>${n[0]} <span>${TX.lv} ${l}/${u.max}</span><small>${n[1]}: ${u.v(l)}${mx?'':' → '+u.v(l+1)}</small></b><button type="button" data-k="${u.k}" ${mx||M.c<c?'disabled':''}>${mx?TX.max:TX.buy+' '+c}</button></div>`}).join('')}
+$('upL').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const u=UPG.find(x=>x.k==b.dataset.k);if(!u||lv(u.k)>=u.max)return;const c=cost(u);if(M.c<c)return;M.c-=c;M.lv[u.k]=lv(u.k)+1;saveM();renderUp();sfx('item')});
+let upFrom=null;function openUp(from){upFrom=from;$(from).hidden=true;renderUp();$('ovU').hidden=false;$('upX').focus()}
+$('upB').onclick=()=>openUp('ovS');$('upB2').onclick=()=>openUp('ovO');$('upX').onclick=()=>{$('ovU').hidden=true;$(upFrom||'ovS').hidden=false;showCoins()};
+showCoins();
 // ---- danmaku enemies (original designs: hex pod / star spinner / triangle sniper)
 const EN={pod:{c:'#35e8ff',r:18,hp:25,hs:12},spin:{c:'#ff4fd8',r:20,hp:40,hs:14},snipe:{c:'#ffd23f',r:17,hp:30,hs:12}};
 function spawnEn(){const ks=['pod'];if(S.st>=4)ks.push('spin');if(S.st>=6)ks.push('snipe');const k=ks[R()*ks.length|0],d=EN[k],hp=Math.round(d.hp+S.st*d.hs),l=R()<.5;
@@ -198,7 +227,7 @@ if(e.k=='pod'){const o=R()*6.28;for(let j=0;j<10;j++)shoot(e.x,e.y,o+j*.628,120+
 else if(e.k=='spin'){if(e.t%4<2){e.a+=.42;shoot(e.x,e.y,e.a,140+S.st*4,EN.spin.c);shoot(e.x,e.y,e.a+Math.PI,140+S.st*4,EN.spin.c)}e.cd=.1}
 else{const ap=Math.atan2(PY-e.y,S.px-e.x);for(let j=-2;j<=2;j++)shoot(e.x,e.y,ap+j*.16,200+S.st*5,EN.snipe.c);e.cd=2.2}}
 for(let i=S.bl.length;i--;){const q=S.bl[i];q.x+=q.vx*dt;q.y+=q.vy*dt;const dx=Math.abs(q.x-S.px);
-if(q.y>=PY-3&&q.y<=PY+14&&dx<=S.pw/2+2){S.bl.splice(i,1);S.stun=.8;S.shake=Math.max(S.shake,10);sfx('lose');txt(S.px,PY-22,'STUN!','#ff4f4f',18);continue}
+if(q.y>=PY-3&&q.y<=PY+14&&dx<=S.pw/2+2){S.bl.splice(i,1);S.stun=.8*(1-lv('armor')*.15);S.shake=Math.max(S.shake,10);sfx('lose');txt(S.px,PY-22,'STUN!','#ff4f4f',18);continue}
 if(!q.g&&Math.abs(q.y-PY)<22&&dx<S.pw/2+24){q.g=1;S.score+=20*S.st;if(R()<.5)txt(q.x,q.y-12,'GRAZE','#c9f2ff',12)}
 if(q.y>WH+10||q.y<-10||q.x<-10||q.x>WW+10)S.bl.splice(i,1)}}
 function hitEn(b){for(const e of S.en){if(e.hp<=0)continue;const dx=b.x-e.x,dy=b.y-e.y,d2=dx*dx+dy*dy,rr2=(e.r+4)*(e.r+4);if(d2>=rr2)continue;
@@ -212,12 +241,12 @@ let k=0;for(;k<15&&S.balls.length<CAP;k++)S.balls.push(newBall(e.x,e.y,-Math.PI/
 // ---- difficulty: blocks descend toward the red line, balls speed up
 const DL=PY-130;
 function lowRow(){for(let i=S.grid.length;i--;){const b=S.grid[i];if(b&&b.hp>0)return Math.floor(i/COLS)}return -1}
-function descend(dt){S.ts+=dt;S.off+=(4+S.st*1.6)*(1+S.ts/35)*dt;S.sm=Math.min(1.45,1+(S.st-1)*.04+S.ts*.005);const lo=lowRow();
+function descend(dt){S.ts+=dt;S.off+=(4+S.st*1.6)*(1+S.ts/35)*(1-lv('slow')*.06)*dt;S.sm=Math.min(1.45,1+(S.st-1)*.04+S.ts*.005);const lo=lowRow();
 if(lo>=0&&GY+S.off+(lo+1)*CH>=DL){S.lives--;sfx('lose');S.shake=18;S.flash=.3;banner('DANGER!','#ff4f4f');S.off=0;S.ts=0;if(S.lives<=0){over();return 1}}}
 // ---- update
 function upd(dt){S.t+=dt;
 S.stun=Math.max(0,(S.stun||0)-dt);if(!S.stun){if(keys.arrowleft||keys.a)S.px-=520*dt;if(keys.arrowright||keys.d)S.px+=520*dt}
-S.pw=S.wide>0?150:96;S.px=clampN(S.px,S.pw/2,WW-S.pw/2);S.wide=Math.max(0,S.wide-dt);S.fire=Math.max(0,S.fire-dt);
+S.pw=(S.wide>0?150:96)+lv('paddle')*6;S.px=clampN(S.px,S.pw/2,WW-S.pw/2);S.wide=Math.max(0,S.wide-dt);S.fire=Math.max(0,S.fire-dt);
 while(S.hits.length&&S.hits[0]<S.t-1)S.hits.shift();S.rate=S.hits.length;S.maxR=Math.max(S.maxR,S.rate);
 if(S.rate>=100&&S.melt<=0){S.melt=6;banner('MELTDOWN!!','#ffd23f');sfx('melt');S.flash=.3}S.melt-=dt;
 for(const g of S.gates){g.x+=g.v*dt;if(g.x<0){g.x=0;g.v=Math.abs(g.v)}if(g.x+g.w>WW){g.x=WW-g.w;g.v=-Math.abs(g.v)}g.pulse=Math.max(0,g.pulse-dt)}
@@ -281,7 +310,7 @@ for(const q of S.tx){cx.globalAlpha=Math.min(1,q.life*2.5);cx.font=`800 ${q.z}px
 // HUD
 cx.textAlign='left';cx.textBaseline='top';cx.font='800 14px "M PLUS 1p",sans-serif';cx.fillStyle='#9fb2dc';cx.fillText('STAGE '+S.st,12,10);
 cx.font='800 22px "M PLUS 1p",sans-serif';cx.fillStyle='#ffd23f';cx.fillText(S.score.toLocaleString(),12,28);
-for(let i=0;i<3;i++){cx.fillStyle=i<S.lives?'#ff4fd8':'#26315a';cx.beginPath();cx.arc(WW-20-i*20,20,7,0,6.283);cx.fill()}
+for(let i=0;i<3+lv('life');i++){cx.fillStyle=i<S.lives?'#ff4fd8':'#26315a';cx.beginPath();cx.arc(WW-20-i*20,20,7,0,6.283);cx.fill()}
 const n=S.balls.length;cx.textAlign='center';cx.font=`400 ${Math.min(44,20+Math.log2(n+1)*3.5)}px "Dela Gothic One",sans-serif`;cx.fillStyle=n>=CAP?'#ffd23f':'#e9fbff';cx.fillText(n+(n==1?' ball':' balls'),WW/2,8);
 if(S.rate>=10){cx.textAlign='right';cx.font='800 14px "M PLUS 1p",sans-serif';cx.fillStyle=S.rate>=100?'#ffd23f':'#35e8ff';cx.fillText(S.rate+' HIT/s  ×'+(1+Math.floor(S.rate/50)),WW-12,34)}
 if(S.fire>0||S.wide>0){cx.textAlign='left';cx.font='800 12px "M PLUS 1p",sans-serif';cx.fillStyle='#ff9a3f';cx.fillText((S.fire>0?'FIRE '+S.fire.toFixed(1)+'s  ':'')+(S.wide>0?'WIDE '+S.wide.toFixed(1)+'s':''),12,PY+22)}
