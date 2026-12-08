@@ -23,6 +23,11 @@ jobs:
           python-version: "3.12"
       - name: Build trends page
         run: python tools/trends/build.py
+        env:
+          # X（旧Twitter）のトレンドを取るときだけ、リポジトリの Secrets に X_BEARER_TOKEN を登録する
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          # X は1回 $0.01。取りに行く間隔（分）。Variables に X_INTERVAL_MIN を置けば変えられる
+          X_INTERVAL_MIN: ${{ vars.X_INTERVAL_MIN || '180' }}
       - name: Commit if changed
         run: |
           if git diff --quiet -- trends; then

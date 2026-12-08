@@ -131,7 +131,7 @@ footer li{margin:3px 0}
 <div class="bar-top"><div class="wrap"><a href="../">ドパゲームズ</a><span>統計データ</span></div></div>
 <header><div class="wrap">
   <h1>きょうのトレンド統計</h1>
-  <p class="meta"><span>更新 <b id="asof">—</b></span><span>更新頻度 <b>約15分ごと</b></span><span>出典 <b>Google Trends／Wikimedia／Bluesky</b></span></p>
+  <p class="meta"><span>更新 <b id="asof">—</b></span><span>更新頻度 <b>約15分ごと</b></span><span>出典 <b>Google Trends／Wikimedia／Bluesky／X</b></span></p>
   <p class="lead" id="lead"></p>
 </div></header>
 <main class="wrap">
@@ -164,8 +164,15 @@ footer li{margin:3px 0}
     <p class="src">出典：Bluesky（app.bsky.unspecced.getTrends）。ジャンルは Bluesky のカテゴリをもとに分類。</p>
   </section>
 
+  <section id="xsec" hidden>
+    <h2><span class="no">図7</span>X（旧Twitter）のトレンド（日本）</h2>
+    <p class="cap">X が発表している日本のトレンドと投稿数（投稿数が公開されていない語は棒なし）。<span id="xAt"></span></p>
+    <div class="hbar" id="xBars"></div>
+    <p class="src">出典：X API（Trends by WOEID）・丸の色はジャンル（当サイトによる自動分類）</p>
+  </section>
+
   <section id="daily">
-    <h2><span class="no">図7</span><span id="dailyTitle">Wikipedia日本語版の日別閲覧数</span></h2>
+    <h2><span class="no">図8</span><span id="dailyTitle">Wikipedia日本語版の日別閲覧数</span></h2>
     <p class="cap">1日あたりの閲覧数（人による閲覧のみ、過去30日）。単位：百万回。</p>
     <div class="fig" id="fig"><svg role="img" aria-label="Wikipedia日本語版の日別閲覧数の推移"></svg><div class="tip" id="tip"></div></div>
     <p class="src">出典：Wikimedia Analytics API（CC0）</p>
@@ -176,6 +183,7 @@ footer li{margin:3px 0}
   <ol>
     <li>Google急上昇ワード：Data source: <a href="https://trends.google.com/trending?geo=JP">Google Trends</a>（https://www.google.com/trends）。数値は「おおよその検索数」の区分の下限（例：1,000+）。</li>
     <li>Wikipedia閲覧数：<a href="https://doc.wikimedia.org/analytics-api/">Wikimedia Analytics API</a>（CC0）。前日1日分。メインページ・検索ページ等は除外。前日分は翌日に反映されます。</li>
+    <li>Xトレンド：X API（Trends by WOEID、日本）。約3時間ごとに取得。</li>
     <li>Blueskyトレンド：Bluesky の公開API（app.bsky.unspecced.getTrends）。投稿数は Bluesky が示す値です。</li>
     <li>ジャンルは当サイトによる分類で、各サービスの公式な分類ではありません。誤りを含む場合があります。</li>
     <li>Google・Wikipedia・Bluesky の数値は定義が異なるため、相互に大小を比較することはできません。</li>
@@ -205,7 +213,7 @@ const SRCS = () => [
   ["google_us", "図3", "Google 急上昇ワード（アメリカ）", "おおよその検索数（区分の下限）", "Data source: Google Trends"],
   ["wiki_ja", "図4", "Wikipedia 日本語版 閲覧数上位", META.wikiNote.ja + "（回）", "出典：Wikimedia Analytics API"],
   ["wiki_en", "図5", "Wikipedia 英語版 閲覧数上位", META.wikiNote.en + "（回）", "出典：Wikimedia Analytics API"]];
-const SHORT = {google_jp: "Google 日本", google_us: "Google 米国", wiki_ja: "Wikipedia 日本語", wiki_en: "Wikipedia 英語", bsky: "Bluesky"};
+const SHORT = {google_jp: "Google 日本", google_us: "Google 米国", wiki_ja: "Wikipedia 日本語", wiki_en: "Wikipedia 英語", bsky: "Bluesky", x_jp: "X 日本"};
 
 function renderHead() {
   const ranked = rankedGenres(); if (!ranked.length) return;
@@ -233,7 +241,7 @@ function donut() {
   $("donut").innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="ジャンル構成のドーナツグラフ">${segs}</svg><div class="c"><b>${n}</b><span>${sel ? esc(sel) + "（" + (n / tot * 100).toFixed(1) + "%）" : "語"}</span></div>`;
   $("legend").innerHTML = `<button aria-pressed="${!sel}" data-g=""><i style="background:var(--ink)"></i>すべて</button>` +
     ranked.map(([g, c]) => `<button aria-pressed="${sel === g}" class="${sel && sel !== g ? "dim" : ""}" data-g="${esc(g)}"><i style="background:${c}"></i>${esc(g)} <span class="num">${count(g)}</span></button>`).join("");
-  $("stacks").innerHTML = [...SRCS(), ["bsky"]].map(([id]) => {
+  $("stacks").innerHTML = [...SRCS(), ["bsky"], ["x_jp"]].map(([id]) => {
     const rows = DATA.filter(r => r.src === id); if (!rows.length) return "";
     const segs = GENRES.filter(([g]) => count(g, rows)).map(([g, c]) => `<i title="${esc(g)} ${count(g, rows)}語" style="width:${count(g, rows) / rows.length * 100}%;background:${c};opacity:${!sel || sel === g ? 1 : .2}"></i>`).join("");
     const top = GENRES.map(([g]) => [g, count(g, rows)]).sort((a, b) => b[1] - a[1])[0];
@@ -310,7 +318,17 @@ const LINE5 = ["#0b3a6e","#d1392f","#2e8b57","#d99a1e","#8e44ad"];
 const BCAT = {entertainment: "エンタメ", "video-games": "エンタメ", culture: "エンタメ", sports: "スポーツ", politics: "政治・社会", news: "政治・社会", science: "経済・テック", technology: "経済・テック", tech: "経済・テック", business: "経済・テック"};
 let bskyLiveAt = null;
 const bskyRows = () => DATA.filter(r => r.src === "bsky");
+function renderX() {
+  const rows = DATA.filter(r => r.src === "x_jp");
+  $("xsec").hidden = !rows.length; if (!rows.length) return;
+  set("xAt", META.xAt ? `（${META.xAt} 取得）` : "");
+  const max = Math.max(1, ...rows.map(r => r.value));
+  const sorted = rows.slice().sort((a, b) => (b.value - a.value) || (a.rank - b.rank));
+  $("xBars").innerHTML = sorted.map(r => { const dim = sel && r.genre !== sel ? " dim" : "";
+    return `<span class="n${dim}"><i class="gd" style="background:${COL[r.genre]}"></i><a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.term)}（${esc(r.genre)}）">${esc(r.term)}</a></span><span class="b${dim}"><i style="width:calc((100% - 6em) * ${(r.value / max).toFixed(4)});background:var(--navy)"></i><span class="num">${r.value ? fmt(r.value) : r.rank + "位"}</span></span>`; }).join("");
+}
 function renderBsky() {
+  renderX();
   const rows = bskyRows().slice().sort((a, b) => b.value - a.value);
   const max = Math.max(1, ...rows.map(r => r.value));
   if (rows.length) { set("k3", rows[0].term); set("k3d", `投稿数 ${fmt(rows[0].value)}・${rows[0].genre}`); }
