@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一筆パリン｜なぞって割る爽快ゲーム</title>
+<meta name="description" content="ガラス玉を一筆書きでなぞって、指を離すと順番にパリパリ割れていく無料のブラウザゲーム。長く引くほど倍率アップ、地雷に触れたらドカン。PCでもスマホでも遊べます。">
+<meta property="og:title" content="一筆パリン">
+<meta property="og:description" content="なぞって、離して、パリパリパリッ。一筆書きでガラス玉を割りまくる無料ブラウザゲーム">
+<meta property="og:type" content="website">
+<!-- ▼AdSense -->
+<meta name="google-adsense-account" content="ca-pub-5697674722051274">
+<script async data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
+<script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
+<!-- ▲AdSense -->
+<link rel="alternate" hreflang="ja" href="https://sk-info-eng.github.io/shatter-stroke/">
+<link rel="alternate" hreflang="en" href="https://sk-info-eng.github.io/shatter-stroke/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 広告①：ページ上部（横長）。data-ad-slot は AdSense で作った広告ユニットのIDに置き換え -->
+<div class="ad ad-top"><span class="lbl">広告</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="7777777777" data-ad-format="horizontal" data-full-width-responsive="true"></ins></div>
+<header class="top">
+  <div><h1>一筆パリン</h1><p>なぞって、離して、パリパリパリッ。</p></div>
+  <div class="tb"><a class="lang" href="en/" hreflang="en" lang="en">English</a><button id="snd" type="button">音 ON</button><button id="pz" type="button">一時停止</button></div>
+</header>
+<main>
+<div class="stage"><div class="cab">
+  <canvas id="cv"></canvas>
+  <div class="ov" id="ovS"><div>
+    <h2>一筆パリン</h2>
+    <ul>
+      <li>指（マウス）を押したまま、ガラス玉を<b>一筆書き</b>でなぞってつなげます</li>
+      <li>指を離すと、なぞった順に<b>パリパリパリッ</b>と割れていきます。長くつなぐほど1個ごとの得点が上がり、時間も増えます</li>
+      <li>同じ色を続けてなぞると <b>×2・×3…</b> とボーナス。<b style="color:#ffb800">金の玉</b>は一筆の合計が2倍、時計の玉は +3秒、黒い点の玉は<b style="color:#ff8a3f">爆発</b>してまわりも割ります</li>
+      <li><b style="color:#ff4f6a">赤いトゲトゲ</b>は地雷。線が触れるとその一筆は失敗で −4秒。地雷は動くので、引いた線にぶつかってくることも</li>
+      <li>インクには限りがあります。FEVER 中はインク無限・地雷も割れて得点3倍</li>
+    </ul>
+    <button class="big" id="go" type="button">スタート</button>
+    <p class="bestS" id="bestS"></p>
+  </div></div>
+  <div class="ov" id="ovO" hidden><div>
+    <h2>TIME UP</h2><p id="best"></p>
+    <div class="stats" id="stats"></div>
+    <div class="row2"><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button></div>
+    <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
+  </div></div>
+</div></div>
+<div class="hint"><span><b>PC</b> ドラッグでなぞる、離して割る、Pで一時停止、Mで消音</span><span><b>スマホ</b> 指でなぞって、離して割る</span></div>
+<section class="low">
+  <div>
+    <h2>遊び方とコツ</h2>
+    <p>一筆パリンは、画面いっぱいにただようガラス玉を一筆書きでなぞってつなぎ、指を離した瞬間に順番に割っていく時間制のゲームです。割れるスピードはどんどん加速し、長い一筆ほど音も得点も気持ちよく駆け上がっていきます。</p>
+    <h3>長く、同じ色で</h3>
+    <p>1個目より2個目、2個目より3個目と、後ろの玉ほど得点が高くなります。さらに同じ色を続けてなぞると倍率がかかるので、色の流れを見ながら線を引くのがコツです。</p>
+    <h3>地雷をよける</h3>
+    <p>赤いトゲトゲの地雷に線が触れると、その一筆は全部無効になり、残り時間が4秒減ります。地雷は動いているので、長く引いている間に線へ近づいてこないか注意しましょう。</p>
+    <h3>特別な玉</h3>
+    <ul>
+      <li><b>金の玉</b>：その一筆の合計得点が2倍（2個なら4倍）</li>
+      <li><b>時計の玉</b>：残り時間 +3秒</li>
+      <li><b>爆弾の玉</b>：割れるとまわりの玉も巻き込んで割る</li>
+    </ul>
+    <h3>FEVER</h3>
+    <p>割った玉の数で FEVER ゲージがたまり、満タンになると8秒間のフィーバー。時間が止まり、インクは無限、地雷も割れて大量得点のチャンスです。</p>
+  </div>
+  <!-- 広告②：遊び方の横（レクタングル） -->
+  <div class="ad ad-rect"><span class="lbl">広告</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="8888888888" data-ad-format="rectangle" data-full-width-responsive="true"></ins></div>
+</section>
+</main>
+<footer><span>© 2026 一筆パリン</span><a href="about.html">このサイトについて・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="../">ほかのゲームも遊ぶ</a><a href="en/" hreflang="en" lang="en">English</a></footer>
+<script>for(const _ of document.querySelectorAll('ins.adsbygoogle'))try{adsbygoogle.push({})}catch(e){}</script>
+<script src="game.js"></script>
+</body>
+</html>
