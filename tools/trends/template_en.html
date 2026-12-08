@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trending Now: Today's Trend Stats</title>
-<meta name="description" content="What the US and the English-speaking web are talking about right now: Google Trends, top Wikipedia articles and Bluesky trends, sorted by topic and shown as charts. Updated every 15 minutes.">
+<meta name="description" content="What the US, the UK and the English-speaking web are talking about right now: Google Trends, top Wikipedia articles and Bluesky trends, sorted by topic and shown as charts. Updated every 15 minutes.">
 <meta name="google-adsense-account" content="ca-pub-5697674722051274">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://sk-info-eng.github.io/en/trends/">
@@ -121,6 +121,7 @@ footer li{margin:3px 0}
 .hbar .b span{font-size:12.5px;white-space:nowrap;color:var(--mute)}
 .hbar .dim{opacity:.18}
 .chart{padding-bottom:28px}
+.regsel{font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 26px 3px 11px;margin-left:10px;vertical-align:middle;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 13px) 55%,calc(100% - 9px) 55%;background-size:4px 4px;background-repeat:no-repeat;cursor:pointer}
 .fig.live{height:280px}
 .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:8px 0 0}
 .lg span{display:inline-flex;align-items:center;gap:6px}
@@ -216,7 +217,7 @@ footer h2{font-size:14px;color:var(--mute)}
 <footer><div class="wrap">
   <h2>Notes</h2>
   <ol>
-    <li>Google trending searches: Data source: <a href="https://trends.google.com/trending?geo=US">Google Trends</a> (https://www.google.com/trends), United States. Values are the lower bound of Google's approximate search volume band (e.g. 1,000+).</li>
+    <li>Google trending searches: Data source: <a href="https://trends.google.com/trending?geo=US">Google Trends</a> (https://www.google.com/trends). United States by default; pick another country from the menu. Values are the lower bound of Google's approximate search volume band (e.g. 1,000+).</li>
     <li>Wikipedia views: <a href="https://doc.wikimedia.org/analytics-api/">Wikimedia Analytics API</a> (CC0), English Wikipedia, previous full day. The Main Page, search pages and similar are excluded. Each day appears the following day.</li>
     <li>Bluesky trends: Bluesky public API (app.bsky.unspecced.getTrends). Post counts are as reported by Bluesky.</li>
     <li>Categories are assigned by this site, not by the services themselves, and may contain mistakes.</li>
@@ -229,6 +230,14 @@ footer h2{font-size:14px;color:var(--mute)}
 let DATA = __DATA__;
 let DAILY = __DAILY__;
 let META = __META__;
+let REG = __REG__;
+const REGN = __REGN__;
+const GSRC = "google_us", RDEF = "US";
+let reg = RDEF;
+try { reg = localStorage.getItem("trendRegionEn") || RDEF; } catch (e) {}
+const regName = () => (REGN.find(([c]) => c === reg) || REGN[0])[1];
+const applyReg = () => { if (!REG[reg]) reg = RDEF; if (REG[reg]) DATA = DATA.filter(r => r.src !== GSRC).concat(REG[reg]); };
+applyReg();
 let BHIST = __BHIST__;
 const GENRES = [["Entertainment","#e05a8a"],["Sports","#3fb67d"],["Politics","#5b7cfa"],["Crime & Accidents","#f0715a"],["Business & Tech","#f2b53d"],["World","#38bdd8"],["History & Culture","#b08968"],["Other","#b6bdc8"]];
 const COL = Object.fromEntries(GENRES);
@@ -261,7 +270,7 @@ function renderHead() {
     set("k4d", `${md(a.date)} · ${ch >= 0 ? "+" : "−"}${Math.abs(ch).toFixed(1)}% vs. prior day`);
   }
   const rest = ranked.slice(1, 3).map(([g]) => `${g} (${count(g)})`).join(" and ");
-  set("lead", `${DATA.length} topics from US Google trending searches, the most-read English Wikipedia articles and Bluesky trends. The biggest category is ${top} with ${topN} topics (${pct}%)${rest ? ", followed by " + rest : ""}.`);
+  set("lead", `${DATA.length} topics from Google trending searches in ${/^(United|Philippines)/.test(regName()) ? "the " : ""}${regName()}, the most-read English Wikipedia articles and Bluesky trends. The biggest category is ${top} with ${topN} topics (${pct}%)${rest ? ", followed by " + rest : ""}.`);
 }
 
 function donut() {
@@ -289,12 +298,19 @@ function render() {
     const rows = DATA.filter(r => r.src === id).slice(0, id.startsWith("wiki") ? 15 : 20).sort((a, b) => b.value - a.value || a.rank - b.rank);
     const max = Math.max(1, ...rows.map(r => r.value));
     const isG = id.startsWith("google");
-    return `<div class="chart" id="${id}"><h2>${esc(name)}</h2><p class="cap">${esc(unit)}</p><div class="hbar">${rows.map(r => {
+    const rsel = id === GSRC && REGN.length > 1 ? `<select class="regsel" id="regsel" aria-label="Region">${REGN.filter(([c]) => REG[c]).map(([c, n]) => `<option value="${c}"${c === reg ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>` : "";
+    return `<div class="chart" id="${id}"><h2>${esc(name)}${rsel}</h2><p class="cap">${esc(unit)}</p><div class="hbar">${rows.map(r => {
       const dim = sel && r.genre !== sel ? " dim" : "";
       return `<span class="n${dim}"><i class="gd" style="background:${COL[r.genre]}"></i><a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.term)} (${esc(r.genre)})">${esc(r.term)}</a></span><span class="b${dim}"><i style="width:calc((100% - 5.5em) * ${(r.value / max).toFixed(4)});background:var(--navy)"></i><span class="num">${isG ? esc(r.valueLabel) : fmt(r.value)}${fresh.has(r.id) ? ' <b style="color:#d1392f">New</b>' : ""}</span></span>`;
     }).join("")}</div></div>`;
   }).join("");
 }
+$("grid4").addEventListener("change", e => {
+  if (e.target.id !== "regsel") return;
+  reg = e.target.value; prevTerms = null;
+  try { reg === RDEF ? localStorage.removeItem("trendRegionEn") : localStorage.setItem("trendRegionEn", reg); } catch (err) {}
+  applyReg(); renderHead(); render(); renderBsky();
+});
 const pick = g => { sel = g || null; render(); renderBsky(); };
 $("legend").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.g === sel ? null : b.dataset.g); });
 $("donut").addEventListener("click", e => { const p = e.target.closest("path"); if (p) pick(sel === p.dataset.g ? null : p.dataset.g); });
@@ -340,7 +356,7 @@ async function poll() {
     const j = await r.json();
     if (!j.meta || j.meta.asof === META.asof) return;
     prevTerms = new Set(DATA.filter(x => x.src.startsWith("google")).map(x => x.src + x.term));
-    DATA = j.rows; DAILY = j.daily; META = j.meta;
+    DATA = j.rows; DAILY = j.daily; META = j.meta; if (j.reg) REG = j.reg; applyReg();
     renderHead(); render(); draw(); if (j.bhist) BHIST = j.bhist; renderBsky();
   } catch (e) {}
 }
