@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>きょうのトレンド統計</title>
-<meta name="claude:search" content="日本とアメリカのGoogle急上昇ワードとWikipedia閲覧数ランキングを一枚にまとめた統計ページ。話題をエンタメ・スポーツ・政治などのジャンルに分類し、ジャンルで絞り込めます。新聞のランキング面のような白地の紙面で、色分けしたマス目とバーで見せます。">
-<meta name="description" content="Google急上昇ワードとWikipedia閲覧数から、いま話題のことばをジャンル別にまとめた統計ページ。15分ごとに自動更新。">
+<meta name="claude:search" content="日本のGoogle急上昇ワード、Wikipedia日本語版の閲覧数、Xのトレンドを一枚にまとめた統計ページ。話題をジャンルに分類し、グラフで見せます。">
+<meta name="description" content="日本のGoogle急上昇ワードとWikipedia日本語版の閲覧数から、いま話題のことばをジャンル別にまとめた統計ページ。15分ごとに自動更新。">
 <meta name="google-adsense-account" content="ca-pub-5697674722051274">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://sk-info-eng.github.io/trends/">
+<link rel="alternate" hreflang="ja" href="https://sk-info-eng.github.io/trends/">
+<link rel="alternate" hreflang="en" href="https://sk-info-eng.github.io/en/trends/">
 <meta property="og:title" content="きょうのトレンド統計">
 <meta property="og:description" content="いま話題のことばをジャンル別に。Google急上昇ワードとWikipedia閲覧数のまとめ（約15分ごとに自動更新）。">
 <meta property="og:url" content="https://sk-info-eng.github.io/trends/">
@@ -133,6 +135,7 @@ body{font-family:Inter,"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;fon
 .topnav{padding-top:18px}
 .topnav .wrap{display:flex;justify-content:space-between;align-items:center}
 .brand{color:var(--mute);text-decoration:none;font-size:13px;font-weight:500}
+.navr{display:flex;align-items:center;gap:14px}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
 .pdot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
 header{border:0;padding:18px 0 8px}
@@ -170,17 +173,17 @@ footer h2{font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
-<nav class="topnav"><div class="wrap"><a href="../" class="brand">ドパゲームズ</a><span class="pill"><i class="pdot"></i>自動更新中</span></div></nav>
+<nav class="topnav"><div class="wrap"><a href="../" class="brand">ドパゲームズ</a><span class="navr"><span class="pill"><i class="pdot"></i>自動更新中</span><a href="../en/trends/" class="brand" hreflang="en" lang="en">English</a></span></div></nav>
 <header><div class="wrap">
   <h1>きょうのトレンド統計</h1>
-  <p class="meta"><span>更新 <b id="asof">—</b></span><span>更新頻度 <b>約15分ごと</b></span><span>出典 <b>Google Trends／Wikimedia／Bluesky／X</b></span></p>
+  <p class="meta"><span>更新 <b id="asof">—</b></span><span>更新頻度 <b>約15分ごと</b></span><span>出典 <b>Google Trends／Wikimedia／X</b></span></p>
   <p class="lead" id="lead"></p>
 </div></header>
 <main class="wrap">
   <dl class="kpis" aria-label="主要指標">
     <div class="kpi"><dt>集計対象の語数</dt><dd class="num" id="k1">—</dd><span class="d">すべてのデータ元の合計</span></div>
     <div class="kpi"><dt>最も多いジャンル</dt><dd id="k2">—</dd><span class="d" id="k2d"></span></div>
-    <div class="kpi"><dt>Bluesky トレンド1位</dt><dd id="k3" style="font-size:clamp(17px,2vw,22px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</dd><span class="d" id="k3d"></span></div>
+    <div class="kpi"><dt>Google 急上昇 1位</dt><dd id="k3" style="font-size:clamp(17px,2vw,22px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</dd><span class="d" id="k3d"></span></div>
     <div class="kpi"><dt>Wikipedia日本語版 閲覧数</dt><dd class="num" id="k4">—</dd><span class="d" id="k4d"></span></div>
   </dl>
 
@@ -195,14 +198,6 @@ footer h2{font-size:14px;color:var(--mute)}
 
   <section id="rankings">
     <div class="two" id="grid4"></div>
-  </section>
-
-  <section id="live">
-    <h2>Bluesky トレンド</h2>
-    <p class="cap">投稿数・1分ごとに更新<span id="bskyAt"></span></p>
-    <div class="hbar" id="bskyBars"></div>
-    <div class="chart" style="margin-top:26px"><h3 class="h3">上位5トレンドの推移</h3>
-    <div class="fig live" id="liveFig"><svg role="img" aria-label="Blueskyトレンドの投稿数の推移"></svg><div class="tip" id="ltip"></div></div><div class="lg" id="liveLg"></div></div>
   </section>
 
   <section id="xsec" hidden>
@@ -223,9 +218,8 @@ footer h2{font-size:14px;color:var(--mute)}
     <li>Google急上昇ワード：Data source: <a href="https://trends.google.com/trending?geo=JP">Google Trends</a>（https://www.google.com/trends）。数値は「おおよその検索数」の区分の下限（例：1,000+）。</li>
     <li>Wikipedia閲覧数：<a href="https://doc.wikimedia.org/analytics-api/">Wikimedia Analytics API</a>（CC0）。前日1日分。メインページ・検索ページ等は除外。前日分は翌日に反映されます。</li>
     <li>Xトレンド：X API（Trends by WOEID、日本）。約3時間ごとに取得。</li>
-    <li>Blueskyトレンド：Bluesky の公開API（app.bsky.unspecced.getTrends）。投稿数は Bluesky が示す値です。</li>
     <li>ジャンルは当サイトによる分類で、各サービスの公式な分類ではありません。誤りを含む場合があります。</li>
-    <li>Google・Wikipedia・Bluesky の数値は定義が異なるため、相互に大小を比較することはできません。</li>
+    <li>Google・Wikipedia・X の数値は定義が異なるため、相互に大小を比較することはできません。</li>
   </ol>
   <p><a href="../">ドパゲームズ トップ</a> ・ 運営：ふんいき相場編集部 ・ <a href="../neon-survivor/about.html">運営者情報</a> ・ <a href="../privacy.html">プライバシーポリシー</a> ・ お問い合わせ：info@funikisouba.com</p>
 </div></footer>
@@ -234,7 +228,6 @@ footer h2{font-size:14px;color:var(--mute)}
 let DATA = __DATA__;
 let DAILY = __DAILY__;
 let META = __META__;
-let BHIST = __BHIST__;
 const GENRES = [["エンタメ","#e05a8a"],["スポーツ","#3fb67d"],["政治・社会","#5b7cfa"],["事件・事故","#f0715a"],["経済・テック","#f2b53d"],["国際","#38bdd8"],["歴史・文化","#b08968"],["その他","#b6bdc8"]];
 const COL = Object.fromEntries(GENRES);
 const LINE = ["#0b3a6e","#d1392f","#2e8b57","#d99a1e","#8e44ad"];
@@ -249,10 +242,9 @@ const count = (g, rows = DATA) => rows.filter(r => r.genre === g).length;
 const rankedGenres = () => GENRES.filter(([g]) => count(g) > 0).sort((a, b) => count(b[0]) - count(a[0]));
 const SRCS = () => [
   ["google_jp", "", "Google 急上昇 日本", "検索数（目安）", "Data source: Google Trends"],
-  ["google_us", "", "Google 急上昇 アメリカ", "検索数（目安）", "Data source: Google Trends"],
-  ["wiki_ja", "", "Wikipedia 日本語版", META.wikiNote.ja, "出典：Wikimedia Analytics API"],
-  ["wiki_en", "", "Wikipedia 英語版", META.wikiNote.en, "出典：Wikimedia Analytics API"]];
-const SHORT = {google_jp: "Google 日本", google_us: "Google 米国", wiki_ja: "Wikipedia 日本語", wiki_en: "Wikipedia 英語", bsky: "Bluesky", x_jp: "X 日本"};
+  ["wiki_ja", "", "Wikipedia 日本語版", META.wikiNote.ja, "出典：Wikimedia Analytics API"]
+];
+const SHORT = {google_jp: "Google 急上昇", wiki_ja: "Wikipedia", x_jp: "X トレンド"};
 
 function renderHead() {
   const ranked = rankedGenres(); if (!ranked.length) return;
@@ -267,7 +259,10 @@ function renderHead() {
     set("k4d", `${md(a.date)}・前日比 ${ch >= 0 ? "+" : "−"}${Math.abs(ch).toFixed(1)}%`);
   }
   const rest = ranked.slice(1, 3).map(([g]) => `${g}（${count(g)}語）`).join("、");
-  set("lead", `日本・アメリカの Google 急上昇ワード、Wikipedia 日本語版・英語版の閲覧数上位、Bluesky のトレンド、計${DATA.length}語を集計しました。最も多いジャンルは${top}で${topN}語（${pct}%）${rest ? "、次いで" + rest : ""}です。`);
+  const g1 = DATA.filter(r => r.src === "google_jp").sort((a, b) => a.rank - b.rank)[0];
+  if (g1) { set("k3", g1.term); set("k3d", `検索数 ${g1.valueLabel}・${g1.genre}`); }
+  const hasX = DATA.some(r => r.src === "x_jp");
+  set("lead", `Google 急上昇ワード、Wikipedia 日本語版の閲覧数上位${hasX ? "、X のトレンド" : ""}から、計${DATA.length}語を集計しました。最も多いジャンルは${top}で${topN}語（${pct}%）${rest ? "、次いで" + rest : ""}です。`);
 }
 
 function donut() {
@@ -280,7 +275,7 @@ function donut() {
   $("donut").innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="ジャンル構成のドーナツグラフ">${segs}</svg><div class="c"><b>${n}</b><span>${sel ? esc(sel) + "（" + (n / tot * 100).toFixed(1) + "%）" : "語"}</span></div>`;
   $("legend").innerHTML = `<button aria-pressed="${!sel}" data-g=""><i style="background:var(--ink)"></i>すべて</button>` +
     ranked.map(([g, c]) => `<button aria-pressed="${sel === g}" class="${sel && sel !== g ? "dim" : ""}" data-g="${esc(g)}"><i style="background:${c}"></i>${esc(g)} <span class="num">${count(g)}</span></button>`).join("");
-  $("stacks").innerHTML = [...SRCS(), ["bsky"], ["x_jp"]].map(([id]) => {
+  $("stacks").innerHTML = [...SRCS(), ["x_jp"]].map(([id]) => {
     const rows = DATA.filter(r => r.src === id); if (!rows.length) return "";
     const segs = GENRES.filter(([g]) => count(g, rows)).map(([g, c]) => `<i title="${esc(g)} ${count(g, rows)}語" style="width:${count(g, rows) / rows.length * 100}%;background:${c};opacity:${!sel || sel === g ? 1 : .2}"></i>`).join("");
     const top = GENRES.map(([g]) => [g, count(g, rows)]).sort((a, b) => b[1] - a[1])[0];
@@ -301,7 +296,7 @@ function render() {
     }).join("")}</div></div>`;
   }).join("");
 }
-const pick = g => { sel = g || null; render(); renderBsky(); };
+const pick = g => { sel = g || null; render(); renderX(); };
 $("legend").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.g === sel ? null : b.dataset.g); });
 $("donut").addEventListener("click", e => { const p = e.target.closest("path"); if (p) pick(sel === p.dataset.g ? null : p.dataset.g); });
 
@@ -313,11 +308,12 @@ function draw() {
   set("dailyTitle", "Wikipedia 日本語版の閲覧数"); set("dailyNote", `過去30日・最多は${md(peak.date)}の${(peak.views / 1e6).toFixed(1)}M（平均の${(peak.views / avg).toFixed(1)}倍）`);
   const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   const L = 40, R = 14, T = 22, B = 26, n = DAILY.length;
-  const vs = DAILY.map(d => d.views), lo = Math.floor(Math.min(...vs) * 0.9 / 5e6) * 5e6, hi = Math.ceil(Math.max(...vs) * 1.05 / 5e6) * 5e6;
+  const vs = DAILY.map(d => d.views), rg = Math.max(...vs) * 1.05 - Math.min(...vs) * 0.9, p10 = Math.pow(10, Math.floor(Math.log10(rg / 5))), st = [1, 2, 5, 10].map(k => k * p10).find(k => rg / k <= 6);
+  const lo = Math.floor(Math.min(...vs) * 0.9 / st) * st, hi = Math.ceil(Math.max(...vs) * 1.05 / st) * st;
   const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
   const pts = DAILY.map((d, i) => `${x(i).toFixed(1)},${y(d.views).toFixed(1)}`).join(" ");
   let g = "";
-  for (let v = lo; v <= hi; v += 5e6) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v / 1e6}</text>`;
+  for (let v = lo; v <= hi; v += st) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v / 1e6}</text>`;
   const step = W < 520 ? 10 : 5;
   DAILY.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === n - 1 ? "end" : i === 0 ? "start" : "middle"}">${d.date.slice(5).replace("-", "/")}</text>`; });
   g += `<line x1="${L}" x2="${W - R}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${W - R}" y="${y(avg) - 6}" text-anchor="end">平均 ${(avg / 1e6).toFixed(1)}</text>`;
@@ -346,17 +342,12 @@ async function poll() {
     if (!j.meta || j.meta.asof === META.asof) return;
     prevTerms = new Set(DATA.filter(x => x.src.startsWith("google")).map(x => x.src + x.term));
     DATA = j.rows; DAILY = j.daily; META = j.meta;
-    renderHead(); render(); draw(); if (j.bhist) BHIST = j.bhist; renderBsky();
+    renderHead(); render(); draw(); renderX();
   } catch (e) {}
 }
 setInterval(poll, 120000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 
-/* Bluesky トレンド：ページ上で1分ごとに最新を取得（失敗したら埋め込みデータのまま） */
-const LINE5 = ["#5b7cfa","#f0715a","#3fb67d","#f2b53d","#a78bfa"];
-const BCAT = {entertainment: "エンタメ", "video-games": "エンタメ", culture: "エンタメ", sports: "スポーツ", politics: "政治・社会", news: "政治・社会", science: "経済・テック", technology: "経済・テック", tech: "経済・テック", business: "経済・テック"};
-let bskyLiveAt = null;
-const bskyRows = () => DATA.filter(r => r.src === "bsky");
 function renderX() {
   const rows = DATA.filter(r => r.src === "x_jp");
   $("xsec").hidden = !rows.length; if (!rows.length) return;
@@ -366,69 +357,7 @@ function renderX() {
   $("xBars").innerHTML = sorted.map(r => { const dim = sel && r.genre !== sel ? " dim" : "";
     return `<span class="n${dim}"><i class="gd" style="background:${COL[r.genre]}"></i><a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.term)}（${esc(r.genre)}）">${esc(r.term)}</a></span><span class="b${dim}"><i style="width:calc((100% - 6em) * ${(r.value / max).toFixed(4)});background:var(--navy)"></i><span class="num">${r.value ? fmt(r.value) : r.rank + "位"}</span></span>`; }).join("");
 }
-function renderBsky() {
-  renderX();
-  const rows = bskyRows().slice().sort((a, b) => b.value - a.value);
-  const max = Math.max(1, ...rows.map(r => r.value));
-  if (rows.length) { set("k3", rows[0].term); set("k3d", `投稿数 ${fmt(rows[0].value)}・${rows[0].genre}`); }
-  set("bskyAt", bskyLiveAt ? `（${bskyLiveAt.toLocaleTimeString("ja-JP", {hour: "2-digit", minute: "2-digit"})} 取得）` : "");
-  $("bskyBars").innerHTML = rows.length ? rows.map(r => { const dim = sel && r.genre !== sel ? " dim" : "";
-    return `<span class="n${dim}"><i class="gd" style="background:${COL[r.genre]}"></i><a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.term)}（${esc(r.genre)}）">${esc(r.term)}</a></span><span class="b${dim}"><i style="width:calc((100% - 7em) * ${(r.value / max).toFixed(4)});background:var(--navy)"></i><span class="num">${fmt(r.value)}</span>${r.status === "hot" ? '<span class="hot">急上昇</span>' : ""}</span>`; }).join("") : '<p class="empty">データを取得できませんでした。</p>';
-  drawHist();
-}
-const lsvg = $("liveFig").querySelector("svg"), ltip = $("ltip");
-function drawHist() {
-  const W = lsvg.clientWidth, H = lsvg.clientHeight; if (!W) return;
-  const pts = BHIST.slice();
-  const cur = bskyRows();
-  if (bskyLiveAt && cur.length) pts.push({t: bskyLiveAt.toISOString(), v: Object.fromEntries(cur.map(r => [r.term, r.value]))});
-  const top = cur.slice().sort((a, b) => b.value - a.value).filter(r => !sel || r.genre === sel).slice(0, 5);
-  const L = 46, R = 14, T = 14, B = 24;
-  if (pts.length < 2 || !top.length) { lsvg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">記録がたまると推移が表示されます</text>`; $("liveLg").innerHTML = ""; return; }
-  const ts = pts.map(p => Date.parse(p.t)), t0 = Math.min(...ts), t1 = Math.max(...ts);
-  const vals = top.flatMap(r => pts.map(p => p.v[r.term]).filter(v => v != null));
-  const vmax = Math.max(10, ...vals), step = Math.pow(10, Math.floor(Math.log10(vmax))) * (vmax / Math.pow(10, Math.floor(Math.log10(vmax))) > 5 ? 2 : 1), hi = Math.ceil(vmax / step) * step;
-  const x = t => L + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (W - L - R), y = v => T + (1 - v / hi) * (H - T - B);
-  let g = "";
-  for (let v = 0; v <= hi; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v >= 1000 ? (v / 1000) + "k" : v}</text>`;
-  const hm = t => new Date(t).toLocaleTimeString("ja-JP", {hour: "2-digit", minute: "2-digit"});
-  g += `<text x="${L}" y="${H - 6}">${hm(t0)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${hm(t1)}</text>`;
-  top.forEach((r, j) => {
-    const p = pts.map((q, i) => q.v[r.term] != null ? `${x(ts[i]).toFixed(1)},${y(q.v[r.term]).toFixed(1)}` : null).filter(Boolean);
-    if (p.length) g += `<polyline points="${p.join(" ")}" fill="none" stroke="${LINE5[j]}" stroke-width="2.2"/>` + (p.length === 1 ? `<circle cx="${p[0].split(",")[0]}" cy="${p[0].split(",")[1]}" r="3" fill="${LINE5[j]}"/>` : "");
-  });
-  g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="lhit"/>`;
-  lsvg.innerHTML = g;
-  $("liveLg").innerHTML = top.map((r, j) => `<span><i style="background:${LINE5[j]}"></i>${esc(r.term)}</span>`).join("");
-  lsvg.querySelector("#lhit").onmousemove = e => {
-    const rc = lsvg.getBoundingClientRect(), tt = t0 + (e.clientX - rc.left - L) / (W - L - R) * (t1 - t0);
-    let i = 0; ts.forEach((v, k) => { if (Math.abs(v - tt) < Math.abs(ts[i] - tt)) i = k; });
-    ltip.style.display = "block"; ltip.textContent = hm(ts[i]) + "　" + top.map(r => `${r.term}: ${pts[i].v[r.term] != null ? fmt(pts[i].v[r.term]) : "—"}`).join("／");
-    ltip.style.left = Math.max(0, Math.min(x(ts[i]) + 8, W - ltip.offsetWidth)) + "px"; ltip.style.top = "0px";
-  };
-  lsvg.querySelector("#lhit").onmouseleave = () => { ltip.style.display = "none"; };
-}
-const lro = new ResizeObserver(drawHist); lro.observe(lsvg);
-async function fetchBsky() {
-  if (document.hidden) return;
-  try {
-    const r = await fetch("https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends?limit=15");
-    if (!r.ok) return;
-    const j = await r.json();
-    const items = (j.trends || []).filter(t => t.displayName || t.topic).map((t, i) => ({
-      id: "bsky-" + (i + 1), src: "bsky", srcLabel: "Blueskyトレンド", rank: i + 1, term: t.displayName || t.topic,
-      value: +t.postCount || 0, valueLabel: fmt(+t.postCount || 0), genre: BCAT[(t.category || "").toLowerCase()] || "その他",
-      status: t.status || "", link: (t.link || "").startsWith("/") ? "https://bsky.app" + t.link : "https://bsky.app/"}));
-    if (!items.length) return;
-    DATA = DATA.filter(x => x.src !== "bsky").concat(items);
-    bskyLiveAt = new Date();
-    renderHead(); render(); renderBsky();
-  } catch (e) {}
-}
-setInterval(fetchBsky, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchBsky(); });
-
-renderHead(); render(); renderBsky(); fetchBsky();
+renderHead(); render(); renderX();
 }
 </script>
 </body>
