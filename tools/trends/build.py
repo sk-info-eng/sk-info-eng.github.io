@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""きょうのトレンド統計 (trends/index.html) をつくるスクリプト。
+
+GitHub Actions から3時間ごとに実行される。標準ライブラリのみ使用。
+- Google 急上昇ワード (Trends RSS, 日本・アメリカ)
+- Wikipedia 閲覧数ランキング (Wikimedia Analytics API, 日本語版・英語版, 前日分)
+- Wikipedia 日本語版の日別閲覧数 (過去30日)
+ジャンルは genre_overrides.json → Wikidata → ニュース見出しのキーワード の順で決める。
+どれかの取得に失敗したときは、前回の trends/data.json の内容をそのまま使う。
+"""
+import datetime as dt
+import json
+import re
+import sys
+import time
+import urllib.parse as up
+import urllib.request as ur
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+OUT_DIR = ROOT / "trends"
+UA = "trend-stats-bot/1.0 (+https://sk-info-eng.github.io/trends/)"
+JST = dt.timezone(dt.timedelta(hours=9))
+
+GENRES = ["エンタメ", "スポーツ", "政治・社会", "事件・事故", "経済・テック", "国際", "歴史・文化", "その他"]
+
+
+def get(url, tries=3):
+    for i in range(tries):
+        try:
+            req = ur.Request(url, headers={"User-Agent": UA, "Accept-Language": "ja,en;q=0.8"})
+            with ur.urlopen(req, timeout=30) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            if getattr(e, "code", None) == 404:
+                raise
+            print(f"  retry {i + 1}: {url} ({e})", file=sys.stderr)
+            time.sleep(2 + i * 3)
+    raise RuntimeError(f"failed: {url}")
+
+
+def get_json(url):
+    return json.loads(get(url))
+
+
+# ---------------------------------------------------------------- sources
+HT = "{https://trends.google.com/trending/rss}"
+
+
+def google_trends(geo):
+    root = ET.fromstring(get(f"https://trends.google.com/trending/rss?geo={geo}"))
+    items = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        traffic = (it.findtext(f"{HT}approx_traffic") or "").strip()
+        num = int(re.sub(r"[^0-9]", "", traffic) or 0)
+        news = [(n.findtext(f"{HT}news_item_title") or "") for n in it.findall(f"{HT}news_item")]
+        if title:
+            items.append({"term": title, "value": num, "valueLabel": traffic or "-", "news": news})
+    if not items:
+        raise RuntimeError(f"no items for {geo}")
+    return items
+
+
+SKIP = re.compile(
+    r"^(メインページ|Main_Page|特別:|Special:|Wikipedia:|ファイル:|File:|Portal:|Help:|ヘルプ:|Template:|"
+    r"Category:|カテゴリ:|プロジェクト:|ポータル:|User:|利用者:|Talk:|ノート:|ウィキペディア$|Wikipedia$|-$|Undefined$)"
+)
+
+
+def wiki_top(project, n=25):
+    today = dt.datetime.now(dt.timezone.utc).date()
+    for back in range(1, 5):
+        d = today - dt.timedelta(days=back)
+        url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{project}/all-access/{d:%Y/%m/%d}"
+        try:
+            j = get_json(url)
+        except Exception as e:  # noqa: BLE001
+            print(f"  {project} {d}: {e}", file=sys.stderr)
+            continue
+        arts = [a for a in j["items"][0]["articles"] if not SKIP.match(a["article"])][:n]
+        return d, [{"term": a["article"], "value": a["views"], "valueLabel": f'{a["views"]:,}', "news": []} for a in arts]
+    raise RuntimeError(f"no top data for {project}")
+
+
+def wiki_daily(project, days=30):
+    end = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
+    start = end - dt.timedelta(days=days - 1)
+    url = (f"https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/{project}/all-access/user/daily/"
+           f"{start:%Y%m%d}00/{end:%Y%m%d}00")
+    j = get_json(url)
+    out = [{"date": f'{i["timestamp"][:4]}-{i["timestamp"][4:6]}-{i["timestamp"][6:8]}', "views": i["views"]} for i in j["items"]]
+    if not out:
+        raise RuntimeError("no daily data")
+    return out
+
+
+# ---------------------------------------------------------------- genre
+Q = lambda *ids: set(ids)  # noqa: E731
+OCC = [
+    ("スポーツ", Q("Q2066131", "Q10871364", "Q937857", "Q3665646", "Q19204627", "Q378622", "Q11513337", "Q13141064",
+                 "Q10833314", "Q11774891", "Q14089670", "Q628099", "Q41583", "Q11338576", "Q13382519", "Q15117302",
+                 "Q12299841", "Q13474373", "Q6665249", "Q16004471", "Q18515558", "Q10843402", "Q13381863", "Q3014296")),
+    ("政治・社会", Q("Q82955", "Q372436", "Q193391", "Q47064", "Q189290", "Q1930187", "Q16533", "Q40348")),
+    ("エンタメ", Q("Q33999", "Q10800557", "Q10798782", "Q2259451", "Q177220", "Q639669", "Q36834", "Q488205", "Q753110",
+                "Q2405480", "Q4610556", "Q245068", "Q11481802", "Q947873", "Q1371925", "Q17125263", "Q3282637",
+                "Q2526255", "Q28389", "Q855091", "Q386854", "Q130857", "Q191633", "Q18581305", "Q3501317",
+                "Q15981151", "Q622807", "Q13235160", "Q3089940", "Q1191701")),
+    ("経済・テック", Q("Q43845", "Q131524", "Q484876", "Q557880", "Q188094", "Q205375", "Q82594", "Q5482740", "Q806798")),
+    ("歴史・文化", Q("Q36180", "Q6625963", "Q49757", "Q201788", "Q38142", "Q4964182", "Q1028181", "Q33231", "Q901",
+                  "Q1281618", "Q11063", "Q169470", "Q593644", "Q39631", "Q482980", "Q214917")),
+]
+KIND = [
+    ("事件・事故", Q("Q132821", "Q149086", "Q21480300", "Q2223653", "Q744913", "Q3839081", "Q8065", "Q7944", "Q168983",
+                  "Q83267", "Q1144661", "Q2252077", "Q750215", "Q15061650", "Q1078765", "Q18663566", "Q3001412",
+                  "Q2252088", "Q1194434")),
+    ("スポーツ", Q("Q476028", "Q13393265", "Q16510064", "Q27020041", "Q500834", "Q18536594", "Q4498974", "Q17156793",
+                 "Q1478437", "Q1344963", "Q46970", "Q4438121")),
+    ("エンタメ", Q("Q11424", "Q5398426", "Q21191270", "Q63952888", "Q1107", "Q8274", "Q482994", "Q7366", "Q134556",
+                "Q7889", "Q15416", "Q215380", "Q5741069", "Q2088357", "Q24856", "Q196600", "Q641066", "Q216337",
+                "Q202866", "Q1259759", "Q526877", "Q117467246", "Q21198342", "Q1667921", "Q4167410")),
+    ("政治・社会", Q("Q40231", "Q7278", "Q327333", "Q2659904", "Q11204", "Q1752346", "Q35798", "Q3624078", "Q20746389",
+                  "Q4164871", "Q7188")),
+    ("経済・テック", Q("Q4830453", "Q783794", "Q891723", "Q6881511", "Q13479982", "Q7397", "Q9135", "Q35127",
+                   "Q14296", "Q166142", "Q19967801", "Q1058914", "Q3220391", "Q22811662", "Q1331793")),
+    ("歴史・文化", Q("Q178561", "Q198", "Q188055", "Q645883", "Q571", "Q7725634", "Q3305213", "Q839954", "Q570116",
+                  "Q47461344", "Q1371849", "Q8432", "Q11032")),
+]
+KEYWORDS = [
+    ("事件・事故", r"火災|火事|事故|逮捕|容疑|殺害|殺人|死亡事故|地震|津波|台風|大雨|停電|墜落|爆発|行方不明|shooting|killed|crash|arrest|murder|wildfire|earthquake|tornado|hurricane"),
+    ("スポーツ", r"試合|選手|監督|野球|サッカー|リーグ|五輪|オリンピック|優勝|移籍|ドラフト|NFL|NBA|MLB|NHL|NCAA|UFC|\bvs\b|match|season|coach|player|championship|playoff|bowl|racing|\bcup\b"),
+    ("エンタメ", r"映画|ドラマ|俳優|女優|歌手|アイドル|番組|アニメ|ライブ|紅白|芸人|結婚|film|movie|series|album|song|singer|actor|actress|music|netflix|hulu|disney|award|globe|grammy|oscar|concert|tour"),
+    ("政治・社会", r"首相|議会|議員|選挙|政府|大臣|知事|国会|政策|委員会|自民|立憲|裁判|判決|senate|election|president|congress|governor|court|vote|democrat|republican"),
+    ("経済・テック", r"株価|株|円安|円高|為替|決算|AI|仮想通貨|ビットコイン|iPhone|アップル|stock|market|earnings|crypto|bitcoin|price|apple|google|tesla|nvidia|openai|binance"),
+    ("国際", r"ドイツ|アメリカ|米国|中国|韓国|ロシア|ウクライナ|イスラエル|北朝鮮|英国|イギリス|フランス|大統領|欧州|ガザ|台湾"),
+]
+
+
+def wd_entities(qids):
+    out = {}
+    qids = [q for q in dict.fromkeys(qids) if q]
+    for i in range(0, len(qids), 50):
+        ids = "|".join(qids[i:i + 50])
+        j = get_json(f"https://www.wikidata.org/w/api.php?action=wbgetentities&ids={ids}&props=claims&format=json")
+        out.update(j.get("entities", {}))
+    return out
+
+
+def claim_ids(ent, prop):
+    res = []
+    for c in ent.get("claims", {}).get(prop, []):
+        v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if isinstance(v, dict) and "id" in v:
+            res.append(v["id"])
+    return res
+
+
+def claim_year(ent, prop):
+    for c in ent.get("claims", {}).get(prop, []):
+        v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if isinstance(v, dict) and "time" in v:
+            m = re.match(r"([+-]\d+)-", v["time"])
+            if m:
+                return int(m.group(1))
+    return None
+
+
+def genre_from_entity(ent):
+    if not ent:
+        return None
+    kinds = set(claim_ids(ent, "P31"))
+    foreign = lambda: bool(set(claim_ids(ent, "P27") + claim_ids(ent, "P17")) - {"Q17"})  # noqa: E731
+    if "Q5" in kinds:  # 人物
+        died = claim_year(ent, "P570")
+        if died and died < 1950:
+            return "歴史・文化"
+        if claim_ids(ent, "P641"):
+            return "スポーツ"
+        occ = set(claim_ids(ent, "P106"))
+        for g, ids in OCC:
+            if occ & ids:
+                if g == "政治・社会" and foreign():
+                    return "国際"
+                return g
+        return None
+    for g, ids in KIND:
+        if kinds & ids:
+            if g == "政治・社会" and foreign():
+                return "国際"
+            return g
+    return None
+
+
+def genre_from_keywords(texts):
+    blob = " ".join(texts)
+    best, score = None, 0
+    for g, pat in KEYWORDS:
+        n = len(re.findall(pat, blob, flags=re.I))
+        if n > score:
+            best, score = g, n
+    return best
+
+
+def qids_for_titles(lang, titles):
+    res = {}
+    for i in range(0, len(titles), 40):
+        chunk = titles[i:i + 40]
+        q = up.urlencode({"action": "query", "prop": "pageprops", "ppprop": "wikibase_item", "redirects": 1,
+                          "format": "json", "titles": "|".join(t.replace("_", " ") for t in chunk)})
+        j = get_json(f"https://{lang}.wikipedia.org/w/api.php?{q}")
+        qy = j.get("query", {})
+        back = {}
+        for n in qy.get("normalized", []) + qy.get("redirects", []):
+            back[n["to"]] = back.get(n["from"], n["from"])
+        for p in qy.get("pages", {}).values():
+            title = p.get("title", "")
+            orig = back.get(title, title)
+            orig = back.get(orig, orig)
+            res[orig.replace(" ", "_")] = p.get("pageprops", {}).get("wikibase_item")
+            res[orig] = res[orig.replace(" ", "_")]
+    return res
+
+
+def qid_for_search(lang, term):
+    q = up.urlencode({"action": "query", "list": "search", "srsearch": term, "srlimit": 1, "format": "json"})
+    j = get_json(f"https://{lang}.wikipedia.org/w/api.php?{q}")
+    hits = j.get("query", {}).get("search", [])
+    if not hits:
+        return None
+    return qids_for_titles(lang, [hits[0]["title"]]).get(hits[0]["title"])
+
+
+def classify(sections):
+    overrides = json.loads((HERE / "genre_overrides.json").read_text(encoding="utf-8"))
+    need = {}  # (src, idx) -> qid
+    for src, sec in sections.items():
+        lang = "ja" if src in ("google_jp", "wiki_ja") else "en"
+        todo = [it for it in sec["items"] if it["term"].replace("_", " ") not in overrides]
+        try:
+            if src.startswith("wiki"):
+                m = qids_for_titles(lang, [it["term"] for it in todo])
+                for it in todo:
+                    it["_qid"] = m.get(it["term"])
+            else:
+                for it in todo:
+                    it["_qid"] = qid_for_search(lang, it["term"])
+                    time.sleep(0.2)
+        except Exception as e:  # noqa: BLE001
+            print(f"  qid lookup failed for {src}: {e}", file=sys.stderr)
+    allq = [it.get("_qid") for sec in sections.values() for it in sec["items"]]
+    try:
+        ents = wd_entities(allq)
+    except Exception as e:  # noqa: BLE001
+        print(f"  wikidata failed: {e}", file=sys.stderr)
+        ents = {}
+    for src, sec in sections.items():
+        for it in sec["items"]:
+            name = it["term"].replace("_", " ")
+            g = overrides.get(name)
+            if not g:
+                g = genre_from_entity(ents.get(it.get("_qid") or "", {}))
+            if not g:
+                g = genre_from_keywords([name] + it.get("news", []))
+            it["genre"] = g if g in GENRES else "その他"
+            it.pop("_qid", None)
+
+
+# ---------------------------------------------------------------- build
+LABELS = {"google_jp": "Google急上昇（日本）", "google_us": "Google急上昇（アメリカ）",
+          "wiki_ja": "Wikipedia日本語版 閲覧数", "wiki_en": "Wikipedia英語版 閲覧数"}
+
+
+def main():
+    prev = {}
+    pfile = OUT_DIR / "data.json"
+    if pfile.exists():
+        prev = json.loads(pfile.read_text(encoding="utf-8"))
+    psec = prev.get("sections", {})
+
+    sections, ok = {}, []
+    fetchers = {
+        "google_jp": lambda: (None, google_trends("JP")),
+        "google_us": lambda: (None, google_trends("US")),
+        "wiki_ja": lambda: wiki_top("ja.wikipedia"),
+        "wiki_en": lambda: wiki_top("en.wikipedia"),
+    }
+    for src, fn in fetchers.items():
+        try:
+            d, items = fn()
+            sections[src] = {"date": d.isoformat() if d else None, "items": items}
+            ok.append(src)
+        except Exception as e:  # noqa: BLE001
+            print(f"!! {src} failed: {e}", file=sys.stderr)
+            if src in psec:
+                sections[src] = psec[src]
+    if not ok:
+        print("all sources failed; keeping previous page", file=sys.stderr)
+        return 1
+    fresh = {k: v for k, v in sections.items() if k in ok}
+    classify(fresh)
+    for sec in fresh.values():  # ニュース見出しは分類にだけ使い、保存・公開しない
+        for it in sec["items"]:
+            it.pop("news", None)
+
+    try:
+        daily = wiki_daily("ja.wikipedia")
+    except Exception as e:  # noqa: BLE001
+        print(f"!! daily failed: {e}", file=sys.stderr)
+        daily = prev.get("daily", [])
+
+    now = dt.datetime.now(JST)
+    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily}
+    pfile.parent.mkdir(parents=True, exist_ok=True)
+
+    rows = []
+    for src in ("google_jp", "google_us", "wiki_ja", "wiki_en"):
+        sec = sections.get(src)
+        if not sec:
+            continue
+        for i, it in enumerate(sec["items"], 1):
+            term = it["term"]
+            if src.startswith("wiki"):
+                host = "ja" if src == "wiki_ja" else "en"
+                link = f"https://{host}.wikipedia.org/wiki/" + up.quote(term)
+            else:
+                link = "https://www.google.com/search?q=" + up.quote(term)
+            rows.append({"id": f"{src}-{i}", "src": src, "srcLabel": LABELS[src], "rank": i,
+                         "term": term.replace("_", " "), "value": it["value"], "valueLabel": it["valueLabel"],
+                         "genre": it.get("genre", "その他"), "link": link})
+
+    def note(src):
+        d = sections.get(src, {}).get("date")
+        if not d:
+            return "閲覧数"
+        y, m, dd = d.split("-")
+        return f"{int(m)}月{int(dd)}日の閲覧数"
+
+    meta = {"asof": now.strftime("%Y年%-m月%-d日 %H:%M（日本時間）"),
+            "wikiNote": {"ja": note("wiki_ja"), "en": note("wiki_en")}}
+    js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")  # noqa: E731
+    html = (HERE / "template.html").read_text(encoding="utf-8")
+    html = html.replace("__DATA__", js(rows)).replace("__DAILY__", js(daily)).replace("__META__", js(meta))
+
+    # ページ本文が変わらないときは更新時刻だけのコミットを作らない
+    old = prev.get("sections")
+    if old == sections and prev.get("daily") == daily and (OUT_DIR / "index.html").exists():
+        print("no data change")
+        return 0
+    pfile.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
+    print(f"built: {len(rows)} rows, sources ok={ok}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

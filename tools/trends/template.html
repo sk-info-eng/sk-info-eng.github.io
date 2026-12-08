@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>きょうのトレンド統計</title>
+<meta name="claude:search" content="日本とアメリカのGoogle急上昇ワードとWikipedia閲覧数ランキングを一枚にまとめた統計ページ。話題をエンタメ・スポーツ・政治などのジャンルに分類し、ジャンルで絞り込めます。新聞のランキング面のような白地の紙面で、色分けしたマス目とバーで見せます。">
+<meta name="description" content="Google急上昇ワードとWikipedia閲覧数から、いま話題のことばをジャンル別にまとめた統計ページ。3時間ごとに自動更新。">
+<meta name="google-adsense-account" content="ca-pub-5697674722051274">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://sk-info-eng.github.io/trends/">
+<meta property="og:title" content="きょうのトレンド統計">
+<meta property="og:description" content="いま話題のことばをジャンル別に。Google急上昇ワードとWikipedia閲覧数のまとめ（3時間ごとに自動更新）。">
+<meta property="og:url" content="https://sk-info-eng.github.io/trends/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a public statistics page, calm and exact like a newspaper's ranking page
+   IDEA the ranking page of a morning paper: every topic is one printed square, coloured by its section
+   PICTURE a tile wall of all 70 topics grouped by genre, which doubles as the genre filter
+   COLOUR white paper, black ink, one colour per genre, magenta for entertainment as the loudest
+   TYPE Zen Kaku Gothic New 900 for titles, 400/700 for text
+   LAYOUT laptop: title + tile wall full width, four ranking columns in a 2x2 grid, then the 30-day chart; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f1f1ee);--mute:light-dark(#5d5d5d,#a8a8a3);--line:light-dark(#dcdcd6,#34342f);--soft:light-dark(#f4f4f0,#1c1c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{border-bottom:3px solid var(--ink);padding:28px 0 18px}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px}
+h1{font-weight:900;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.asof{color:var(--mute);font-size:14px;white-space:nowrap}
+.lead{font-size:17px;margin:14px 0 0;max-width:62ch}
+.lead b{font-weight:900}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+h2{font-size:22px;font-weight:900;line-height:1.3;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chip span{font-variant-numeric:tabular-nums;opacity:.75}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.grp h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.grp h3 span{color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cells b{width:18px;height:18px;border-radius:3px;display:block}
+.grp.off{opacity:.18}
+.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%}
+.ad{border:1px dashed var(--line);background:var(--soft);color:var(--mute);font-size:13px;text-align:center;padding:26px 12px;margin:22px 0;min-height:90px;display:flex;align-items:center;justify-content:center}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.rank h2{display:flex;align-items:baseline;gap:10px;border-top:2px solid var(--ink);padding-top:10px;font-size:20px}
+.rank h2 small{font-size:13px;color:var(--mute);font-weight:400}
+.rank ol{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.rank li[hidden]{display:none}
+.no{font-weight:900;font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
+.t a{text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.t a:hover{text-decoration:underline}
+.t em{font-style:normal;font-size:12px;padding:1px 7px;border-radius:999px;color:#fff;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.v{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px;text-align:right}
+.m{grid-column:2/4;height:5px;background:var(--soft);border-radius:3px;overflow:hidden}
+.m i{display:block;height:100%}
+.empty{color:var(--mute);font-size:14px;padding:12px 0}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:13px;fill:var(--mute);font-family:inherit}
+.fig .lbl{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:4px 8px;font-size:13px;white-space:nowrap;display:none}
+footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
+footer h2{color:var(--ink);font-size:17px}
+footer li{margin:4px 0}
+@media(max-width:720px){.grid4{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.cells b{transition:opacity .25s}.grp{transition:opacity .25s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="mast"><h1>きょうのトレンド統計</h1><div class="asof" id="asof"></div></div>
+  <p class="lead" id="lead"></p>
+</div></header>
+<main class="wrap">
+  <section id="genres">
+    <h2>ジャンル別に見る</h2>
+    <p class="sub" id="wallNote">4つのランキングに入ったことばを、1語＝1マスで並べました。ジャンルを選ぶと下のランキングも絞り込まれます。</p>
+    <div class="chips" id="chips" role="group" aria-label="ジャンルで絞り込む"></div>
+    <div class="bar" id="share" role="img" aria-label="ジャンル別の割合"></div>
+    <div class="wall" id="wall"></div>
+  </section>
+    <section id="rankings">
+    <div class="grid4" id="grid4"></div>
+  </section>
+    <section id="daily">
+    <h2 id="dailyTitle"></h2>
+    <p class="sub">Wikipedia日本語版の1日あたりの閲覧数（人による閲覧のみ・過去30日）。大きなニュースがあった日は全体が押し上がります。</p>
+    <div class="fig" id="fig"><svg role="img" aria-label="Wikipedia日本語版の日別閲覧数の推移"></svg><div class="tip" id="tip"></div></div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <h2>データについて</h2>
+  <ul>
+    <li>Google急上昇ワード：Data source: <a href="https://trends.google.com/trending?geo=JP">Google Trends</a>（https://www.google.com/trends）。数字は「おおよその検索数」の下限（例：1000+）。</li>
+    <li>Wikipedia閲覧数：<a href="https://doc.wikimedia.org/analytics-api/">Wikimedia Analytics API</a>（CC0）。前日1日分の閲覧数。メインページ・検索ページなどは除いています。</li>
+    <li>ジャンルは当サイトが Wikidata の情報やニュースのキーワードをもとに自動で分類したもので、各サービスの公式な分類ではありません。まちがいを含むことがあります。</li>
+    <li>データは3時間ごとに自動で更新しています（Wikipediaは前日分が翌日に反映されます）。</li>
+    <li>Google と Wikipedia の数字は数え方が違うため、そのまま大小を比べることはできません。</li>
+  </ul>
+  <p><a href="../">ドパゲームズ トップ</a> ・ 運営：ふんいき相場編集部 ・ <a href="../neon-survivor/about.html">運営者情報</a> ・ <a href="../privacy.html">プライバシーポリシー</a> ・ お問い合わせ：info@funikisouba.com</p>
+</div></footer>
+<script>
+{
+const DATA = __DATA__;
+const DAILY = __DAILY__;
+const META = __META__;
+const GENRES = [["エンタメ","#d6127e"],["スポーツ","#12813f"],["政治・社会","#1f4fd1"],["事件・事故","#d62d20"],["経済・テック","#c98a00"],["国際","#0095a8"],["歴史・文化","#7a4b2a"],["その他","#8c8c8c"]];
+const COL = Object.fromEntries(GENRES);
+const SRC = [["google_jp","Google急上昇","日本・おおよその検索数"],["google_us","Google急上昇","アメリカ・おおよその検索数"],["wiki_ja","Wikipedia 日本語版",META.wikiNote.ja],["wiki_en","Wikipedia 英語版",META.wikiNote.en]];
+const fmt = n => n.toLocaleString("ja-JP");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sel = null;
+try { sel = localStorage.getItem("trendGenre") || null; } catch (e) {}
+const count = g => DATA.filter(r => r.genre === g).length;
+const used = GENRES.filter(([g]) => count(g) > 0);
+const ranked = [...used].sort((a, b) => count(b[0]) - count(a[0]));
+
+document.getElementById("asof").textContent = "更新：" + META.asof;
+const top = ranked[0][0], topN = count(top);
+const wn = document.getElementById("wallNote"); if (wn) wn.textContent = `4つのランキングに入った${DATA.length}語を、1語＝1マスで並べました。ジャンルを選ぶと下のランキングも絞り込まれます。`;
+document.getElementById("lead").innerHTML = `いま話題のことば${DATA.length}語のうち <b>${topN}語（${Math.round(topN / DATA.length * 100)}%）</b>が<b style="color:${COL[top]}">${esc(top)}</b>。${ranked.slice(1,3).map(([g]) => `${esc(g)}（${count(g)}語）`).join('、') ? '次いで' + ranked.slice(1,3).map(([g]) => `${esc(g)}（${count(g)}語）`).join('、') + 'です。' : ''}日本とアメリカのGoogle急上昇ワード、Wikipedia日本語版・英語版の閲覧数ランキングをまとめています。`;
+
+function render() {
+  try { sel ? localStorage.setItem("trendGenre", sel) : localStorage.removeItem("trendGenre"); } catch (e) {}
+  document.getElementById("chips").innerHTML =
+    `<button class="chip" aria-pressed="${!sel}" data-g="">すべて <span>${DATA.length}</span></button>` +
+    ranked.map(([g, c]) => `<button class="chip" aria-pressed="${sel === g}" data-g="${esc(g)}"><i style="background:${c}"></i>${esc(g)} <span>${count(g)}</span></button>`).join("");
+  document.getElementById("share").innerHTML = ranked.map(([g, c]) => `<i title="${esc(g)}" style="width:${count(g) / DATA.length * 100}%;background:${c};opacity:${!sel || sel === g ? 1 : .2}"></i>`).join("");
+  document.getElementById("wall").innerHTML = ranked.map(([g, c]) => {
+    const items = DATA.filter(r => r.genre === g);
+    return `<div class="grp${sel && sel !== g ? " off" : ""}"><h3>${esc(g)}<span>${items.length}語</span></h3><div class="cells">${items.map(r => `<b style="background:${c}" title="${esc(r.term)}（${esc(r.srcLabel)}）"></b>`).join("")}</div></div>`;
+  }).join("");
+  document.getElementById("grid4").innerHTML = SRC.map(([id, name, note]) => {
+    const rows = DATA.filter(r => r.src === id);
+    const max = Math.max(...rows.map(r => r.value));
+    const vis = rows.filter(r => !sel || r.genre === sel);
+    const isG = id.startsWith("google");
+    return `<div class="rank" id="${id}"><h2>${esc(name)}<small>${esc(note)}</small></h2><ol>${vis.map(r => `<li><span class="no">${r.rank}</span><span class="t"><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.term)}</a><em style="background:${COL[r.genre]}">${esc(r.genre)}</em></span><span class="v">${isG ? esc(r.valueLabel) + "件" : fmt(r.value) + "回"}</span><span class="m"><i style="width:${r.value / max * 100}%;background:${COL[r.genre]}"></i></span></li>`).join("")}</ol>${vis.length ? "" : `<p class="empty">このジャンルの話題は入っていません。</p>`}</div>`;
+  }).join("");
+}
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  sel = b.dataset.g || null; render();
+});
+render();
+
+const avg = DAILY.reduce((s, d) => s + d.views, 0) / DAILY.length;
+const peak = DAILY.reduce((a, b) => b.views > a.views ? b : a);
+const md = s => { const [, m, d] = s.split("-"); return `${+m}月${+d}日`; };
+document.getElementById("dailyTitle").textContent = `Wikipedia日本語版は${md(peak.date)}に1日${(peak.views / 1e6).toFixed(1)}百万回、平均の${(peak.views / avg).toFixed(1)}倍に`;
+const fig = document.getElementById("fig"), svg = fig.querySelector("svg"), tip = document.getElementById("tip");
+const draw = () => {
+  if (!DAILY.length) return;
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const L = 44, R = 16, T = 28, B = 28, n = DAILY.length;
+  const vs = DAILY.map(d => d.views), lo = Math.floor(Math.min(...vs) * 0.9 / 5e6) * 5e6, hi = Math.ceil(Math.max(...vs) * 1.05 / 5e6) * 5e6;
+  const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const pts = DAILY.map((d, i) => `${x(i).toFixed(1)},${y(d.views).toFixed(1)}`).join(" ");
+  let g = "";
+  for (let v = lo; v <= hi; v += 5e6) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v / 1e6}M</text>`;
+  const step = W < 520 ? 10 : 5;
+  DAILY.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === n - 1 ? "end" : i === 0 ? "start" : "middle"}">${md(d.date)}</text>`; });
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W - R}" y="${y(avg) - 6}" text-anchor="end">30日平均 ${(avg / 1e6).toFixed(1)}M</text>`;
+  g += `<polygon points="${L},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}" fill="#1f4fd1" opacity=".12"/><polyline points="${pts}" fill="none" stroke="#1f4fd1" stroke-width="2.5"/>`;
+  const pi = DAILY.indexOf(peak);
+  g += `<circle cx="${x(pi)}" cy="${y(peak.views)}" r="5" fill="#1f4fd1"/><text class="lbl" x="${x(pi) + 9}" y="${y(peak.views) + 4}">${md(peak.date)} ${(peak.views / 1e6).toFixed(1)}M</text>`;
+  g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = g;
+  svg.querySelector("#hit").onmousemove = e => {
+    const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - L) / (W - L - R) * (n - 1))));
+    tip.style.display = "block"; tip.textContent = `${md(DAILY[i].date)}：${fmt(DAILY[i].views)}回`;
+    tip.style.left = Math.min(x(i) + 8, W - tip.offsetWidth) + "px"; tip.style.top = (y(DAILY[i].views) - 34) + "px";
+  };
+  svg.querySelector("#hit").onmouseleave = () => { tip.style.display = "none"; };
+};
+const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+</script>
+</body>
+</html>
