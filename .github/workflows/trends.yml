@@ -1,0 +1,39 @@
+name: トレンド統計を更新
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # 3時間ごと（UTC）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trends-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build trends page
+        run: python tools/trends/build.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- trends; then
+            echo "no changes"; exit 0
+          fi
+          git config user.name "trends-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trends
+          git commit -m "トレンド統計を自動更新"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1

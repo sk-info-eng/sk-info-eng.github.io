@@ -1,0 +1,567 @@
+{
+ "updated": "2026-12-08T23:19+09:00",
+ "sections": {
+  "google_jp": {
+   "date": null,
+   "items": [
+    {
+     "term": "栗山巧",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "前田健太",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "fm802",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "ザクセンアンハルト州",
+     "value": 1000,
+     "valueLabel": "1000+",
+     "genre": "国際"
+    },
+    {
+     "term": "福岡県議会 蔵内",
+     "value": 1000,
+     "valueLabel": "1000+",
+     "genre": "政治・社会"
+    },
+    {
+     "term": "binance",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "経済・テック"
+    },
+    {
+     "term": "和田アキ子",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "駐車",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "その他"
+    },
+    {
+     "term": "札幌",
+     "value": 1000,
+     "valueLabel": "1000+",
+     "genre": "事件・事故"
+    },
+    {
+     "term": "公正取引委員会",
+     "value": 100,
+     "valueLabel": "100+",
+     "genre": "政治・社会"
+    }
+   ]
+  },
+  "google_us": {
+   "date": null,
+   "items": [
+    {
+     "term": "the hacker news",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "経済・テック"
+    },
+    {
+     "term": "chicago marathon",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "その他"
+    },
+    {
+     "term": "lake powell reservoir rise storms",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "経済・テック"
+    },
+    {
+     "term": "musician",
+     "value": 10000,
+     "valueLabel": "10000+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "nicky hilton",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "broc feeney",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "alan ritchson new hulu film 2026",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "vanessa kirby",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "stock market forecast 2027",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "経済・テック"
+    },
+    {
+     "term": "alexandria ocasio-cortez",
+     "value": 5000,
+     "valueLabel": "5000+",
+     "genre": "政治・社会"
+    }
+   ]
+  },
+  "wiki_ja": {
+   "date": "2026-12-07",
+   "items": [
+    {
+     "term": "滝川クリステル",
+     "value": 96053,
+     "valueLabel": "96,053",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "尾崎士郎",
+     "value": 37989,
+     "valueLabel": "37,989",
+     "genre": "歴史・文化"
+    },
+    {
+     "term": "VIVANT",
+     "value": 29856,
+     "valueLabel": "29,856",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "仲野太賀",
+     "value": 28416,
+     "valueLabel": "28,416",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "宇野千代",
+     "value": 26623,
+     "valueLabel": "26,623",
+     "genre": "歴史・文化"
+    },
+    {
+     "term": "宮澤エマ",
+     "value": 24861,
+     "valueLabel": "24,861",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "小泉進次郎",
+     "value": 24284,
+     "valueLabel": "24,284",
+     "genre": "政治・社会"
+    },
+    {
+     "term": "生見愛瑠",
+     "value": 24206,
+     "valueLabel": "24,206",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "北海道職員夫婦殺害事件",
+     "value": 23309,
+     "valueLabel": "23,309",
+     "genre": "事件・事故"
+    },
+    {
+     "term": "松坂桃李",
+     "value": 22328,
+     "valueLabel": "22,328",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "刄田綴色",
+     "value": 21171,
+     "valueLabel": "21,171",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "中野英雄",
+     "value": 20934,
+     "valueLabel": "20,934",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "外務省船橋分室",
+     "value": 20453,
+     "valueLabel": "20,453",
+     "genre": "その他"
+    },
+    {
+     "term": "豊臣秀長",
+     "value": 19998,
+     "valueLabel": "19,998",
+     "genre": "歴史・文化"
+    },
+    {
+     "term": "硤合憲三",
+     "value": 19983,
+     "valueLabel": "19,983",
+     "genre": "その他"
+    },
+    {
+     "term": "高橋文哉",
+     "value": 19692,
+     "valueLabel": "19,692",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "采野吉洋",
+     "value": 16098,
+     "valueLabel": "16,098",
+     "genre": "その他"
+    },
+    {
+     "term": "千野志麻",
+     "value": 15528,
+     "valueLabel": "15,528",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "山田哲人",
+     "value": 15379,
+     "valueLabel": "15,379",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "花岡すみれ",
+     "value": 15340,
+     "valueLabel": "15,340",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "芦田愛菜",
+     "value": 15072,
+     "valueLabel": "15,072",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "林裕太",
+     "value": 14994,
+     "valueLabel": "14,994",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "小田原征伐",
+     "value": 14114,
+     "valueLabel": "14,114",
+     "genre": "歴史・文化"
+    },
+    {
+     "term": "豊臣秀次",
+     "value": 13069,
+     "valueLabel": "13,069",
+     "genre": "歴史・文化"
+    },
+    {
+     "term": "中尾明慶",
+     "value": 12994,
+     "valueLabel": "12,994",
+     "genre": "エンタメ"
+    }
+   ]
+  },
+  "wiki_en": {
+   "date": "2026-12-07",
+   "items": [
+    {
+     "term": "Killing_of_Jacky_Jie_Cai_Liang",
+     "value": 164728,
+     "valueLabel": "164,728",
+     "genre": "事件・事故"
+    },
+    {
+     "term": "Eetha",
+     "value": 160269,
+     "valueLabel": "160,269",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Ramayana_(2026_film)",
+     "value": 146048,
+     "valueLabel": "146,048",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Deaths_in_2026",
+     "value": 144175,
+     "valueLabel": "144,175",
+     "genre": "その他"
+    },
+    {
+     "term": "Maatrubhumi:_May_War_Rest_in_Peace",
+     "value": 141419,
+     "valueLabel": "141,419",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Nidal_Hasan",
+     "value": 136427,
+     "valueLabel": "136,427",
+     "genre": "事件・事故"
+    },
+    {
+     "term": ".xxx",
+     "value": 135078,
+     "valueLabel": "135,078",
+     "genre": "その他"
+    },
+    {
+     "term": "Tommy_DeVito_(American_football)",
+     "value": 134079,
+     "valueLabel": "134,079",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "Kevin_Godley",
+     "value": 118389,
+     "valueLabel": "118,389",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "List_of_highest-grossing_Indian_films",
+     "value": 101499,
+     "valueLabel": "101,499",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Gadi_Eisenkot",
+     "value": 86775,
+     "valueLabel": "86,775",
+     "genre": "国際"
+    },
+    {
+     "term": "Michael_Caine",
+     "value": 85481,
+     "valueLabel": "85,481",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Avengers:_Doomsday",
+     "value": 85396,
+     "valueLabel": "85,396",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Marlyne_Barrett",
+     "value": 85371,
+     "valueLabel": "85,371",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Missionary_position",
+     "value": 81041,
+     "valueLabel": "81,041",
+     "genre": "その他"
+    },
+    {
+     "term": "Jontay_Porter",
+     "value": 79260,
+     "valueLabel": "79,260",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "Jeff_Bezos",
+     "value": 78734,
+     "valueLabel": "78,734",
+     "genre": "経済・テック"
+    },
+    {
+     "term": ".xyz",
+     "value": 78162,
+     "valueLabel": "78,162",
+     "genre": "その他"
+    },
+    {
+     "term": "Elizabeth_Holmes",
+     "value": 75137,
+     "valueLabel": "75,137",
+     "genre": "経済・テック"
+    },
+    {
+     "term": "Scene_(2026_film)",
+     "value": 74799,
+     "valueLabel": "74,799",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Leigh_Francis",
+     "value": 74094,
+     "valueLabel": "74,094",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Mason_Rudolph_(American_football)",
+     "value": 74058,
+     "valueLabel": "74,058",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "Amanda_Seyfried",
+     "value": 72785,
+     "valueLabel": "72,785",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "Warren_Buffett",
+     "value": 71400,
+     "valueLabel": "71,400",
+     "genre": "経済・テック"
+    },
+    {
+     "term": "Ansel_Adams",
+     "value": 70071,
+     "valueLabel": "70,071",
+     "genre": "歴史・文化"
+    }
+   ]
+  }
+ },
+ "daily": [
+  {
+   "date": "2026-11-08",
+   "views": 27679674
+  },
+  {
+   "date": "2026-11-09",
+   "views": 26487475
+  },
+  {
+   "date": "2026-11-10",
+   "views": 25263750
+  },
+  {
+   "date": "2026-11-11",
+   "views": 24475653
+  },
+  {
+   "date": "2026-11-12",
+   "views": 24588490
+  },
+  {
+   "date": "2026-11-13",
+   "views": 24840799
+  },
+  {
+   "date": "2026-11-14",
+   "views": 25640395
+  },
+  {
+   "date": "2026-11-15",
+   "views": 28273533
+  },
+  {
+   "date": "2026-11-16",
+   "views": 25752716
+  },
+  {
+   "date": "2026-11-17",
+   "views": 26532781
+  },
+  {
+   "date": "2026-11-18",
+   "views": 25086976
+  },
+  {
+   "date": "2026-11-19",
+   "views": 23842388
+  },
+  {
+   "date": "2026-11-20",
+   "views": 23918987
+  },
+  {
+   "date": "2026-11-21",
+   "views": 33443418
+  },
+  {
+   "date": "2026-11-22",
+   "views": 36118722
+  },
+  {
+   "date": "2026-11-23",
+   "views": 34440752
+  },
+  {
+   "date": "2026-11-24",
+   "views": 30706304
+  },
+  {
+   "date": "2026-11-25",
+   "views": 33189330
+  },
+  {
+   "date": "2026-11-26",
+   "views": 43047307
+  },
+  {
+   "date": "2026-11-27",
+   "views": 37069456
+  },
+  {
+   "date": "2026-11-28",
+   "views": 42347245
+  },
+  {
+   "date": "2026-11-29",
+   "views": 32616230
+  },
+  {
+   "date": "2026-11-30",
+   "views": 26643994
+  },
+  {
+   "date": "2026-12-01",
+   "views": 27512195
+  },
+  {
+   "date": "2026-12-02",
+   "views": 25994237
+  },
+  {
+   "date": "2026-12-03",
+   "views": 25137373
+  },
+  {
+   "date": "2026-12-04",
+   "views": 23972129
+  },
+  {
+   "date": "2026-12-05",
+   "views": 25020615
+  },
+  {
+   "date": "2026-12-06",
+   "views": 26958068
+  },
+  {
+   "date": "2026-12-07",
+   "views": 24594308
+  }
+ ]
+}
