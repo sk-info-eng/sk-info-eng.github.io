@@ -1,9 +1,27 @@
 {
- "updated": "2026-12-08T23:19+09:00",
+ "updated": "2026-12-08T23:24+09:00",
  "sections": {
   "google_jp": {
    "date": null,
    "items": [
+    {
+     "term": "名 村 辰 虎 に 翼",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "唐川侑己",
+     "value": 2000,
+     "valueLabel": "2000+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "諭旨解雇",
+     "value": 100,
+     "valueLabel": "100+",
+     "genre": "その他"
+    },
     {
      "term": "栗山巧",
      "value": 500,
@@ -41,28 +59,10 @@
      "genre": "経済・テック"
     },
     {
-     "term": "和田アキ子",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "エンタメ"
-    },
-    {
      "term": "駐車",
      "value": 500,
      "valueLabel": "500+",
      "genre": "その他"
-    },
-    {
-     "term": "札幌",
-     "value": 1000,
-     "valueLabel": "1000+",
-     "genre": "事件・事故"
-    },
-    {
-     "term": "公正取引委員会",
-     "value": 100,
-     "valueLabel": "100+",
-     "genre": "政治・社会"
     }
    ]
   },
@@ -70,19 +70,31 @@
    "date": null,
    "items": [
     {
-     "term": "the hacker news",
+     "term": "jon ossoff",
      "value": 200,
      "valueLabel": "200+",
-     "genre": "経済・テック"
+     "genre": "国際"
+    },
+    {
+     "term": "renaissance",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "lake powell reservoir rise storms",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "事件・事故"
     },
     {
      "term": "chicago marathon",
      "value": 200,
      "valueLabel": "200+",
-     "genre": "その他"
+     "genre": "スポーツ"
     },
     {
-     "term": "lake powell reservoir rise storms",
+     "term": "the hacker news",
      "value": 200,
      "valueLabel": "200+",
      "genre": "経済・テック"
@@ -116,18 +128,6 @@
      "value": 200,
      "valueLabel": "200+",
      "genre": "エンタメ"
-    },
-    {
-     "term": "stock market forecast 2027",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "経済・テック"
-    },
-    {
-     "term": "alexandria ocasio-cortez",
-     "value": 5000,
-     "valueLabel": "5000+",
-     "genre": "政治・社会"
     }
    ]
   },
