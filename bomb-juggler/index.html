@@ -32,19 +32,29 @@
   <div class="ov" id="ovS"><div>
     <h2>ボムジャグラー</h2>
     <ul>
-      <li>空から爆弾が落ちてきます。<b>タップ</b>すると上へ打ち上がります</li>
-      <li>導火線（まわりのリング）が尽きると爆発。<b>赤い線より上</b>で爆発すれば花火になって得点、<b style="color:#ff4f6a">線より下や地面</b>で爆発すると街に被害でライフ −1</li>
-      <li>爆発に巻き込まれた爆弾も連鎖して爆発。まとめて空で爆発させると <b>CHAIN</b> で得点が跳ね上がります。たくさん打ち上げた爆弾ほど高得点</li>
-      <li>6連鎖以上でライフ回復。ピンクのハートを打つとライフ +1</li>
-      <li>ウェーブが進むと、<b style="color:#ffd23f">大きい爆弾</b>・<b style="color:#9aa3c7">重い爆弾</b>・<b style="color:#ff4fd8">分裂する爆弾</b>・<b style="color:#ff4f6a">導火線が短い爆弾</b>が登場。ライフが0でゲームオーバー</li>
+      <li>空から爆弾が落ちてきます。<b>タップ</b>で上へ打ち上げ</li>
+      <li>導火線（まわりのリング）が尽きると爆発。<b>赤い線より上</b>なら花火になって得点、<b style="color:#ff4f6a">線より下や地面</b>だと街に被害でライフ −1。ライフ0でゲームオーバー</li>
+      <li>爆発に巻き込まれた爆弾も連鎖。空でまとめて爆発させると <b>CHAIN</b> で得点が跳ね上がり、6連鎖でライフ回復</li>
+      <li>5ウェーブごとに <b style="color:#ff4f6a">ボス</b>。爆弾をボスの近くで爆発させて倒そう。全4ワールド、その先はさらに強い周回へ</li>
+      <li>ウェーブをクリアするたびに<b>パーク</b>を1つ選んで強化。集めたコインで<b>永続強化</b>も買えます</li>
     </ul>
-    <button class="big" id="go" type="button">スタート</button>
-    <p class="bestS" id="bestS"></p>
+    <div class="row2"><button class="big" id="go" type="button">スタート</button><button class="sub" id="upB" type="button">強化ショップ</button></div>
+    <p class="bestS" id="startInfo"></p>
+  </div></div>
+  <div class="ov" id="ovP" hidden><div style="max-width:520px;width:100%">
+    <h2 class="sm" id="pkT">パークを1つ選ぼう</h2>
+    <div class="pk" id="pkL"></div>
+    <button class="sub" id="pkR" type="button">引き直す</button>
+  </div></div>
+  <div class="ov" id="ovU" hidden><div style="max-width:520px;width:100%">
+    <h2 class="sm">強化ショップ</h2><p class="bestS" id="coinU"></p>
+    <div class="upg" id="upL"></div>
+    <button class="big" id="upX" type="button">戻る</button>
   </div></div>
   <div class="ov" id="ovO" hidden><div>
-    <h2>GAME OVER</h2><p id="best"></p>
+    <h2>GAME OVER</h2><p id="best"></p><p class="bestS" id="earn"></p>
     <div class="stats" id="stats"></div>
-    <div class="row2"><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button></div>
+    <div class="row2"><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button><button class="sub" id="upB2" type="button">強化ショップ</button></div>
     <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
   </div></div>
 </div></div>
@@ -57,12 +67,24 @@
     <p>爆発に近い爆弾は連鎖して爆発し、少し離れた爆弾は爆風で上へ押し上げられます。導火線の残りが近い爆弾を空の同じあたりに集めると、大きな CHAIN を狙えます。6連鎖以上でライフが1つ回復します。</p>
     <h3>得点のしくみ</h3>
     <p>打ち上げた回数が多い爆弾ほど、高い位置で爆発するほど、連鎖が長いほど得点が上がります。ウェーブをクリアすると、残りライフに応じたボーナスも入ります。</p>
+    <h3>ボスとワールド</h3>
+    <p>5ウェーブ目はボス戦です。ボスは上空を動きながら爆弾を落としてきます。爆弾をボスの近くまで打ち上げて爆発させるとダメージ。3連鎖以上ならダメージ2倍です。ネオンの街・夕焼けの港・雪の山里・軌道ステーションの4ワールドをクリアすると、爆弾がさらに強くなった2周目が始まります。</p>
+    <h3>パークと永続強化</h3>
+    <p>ウェーブをクリアするたびに、爆風拡大・バリア・迎撃タレットなど13種類のパークから1つを選べます。空で爆発させるとコインがたまり、ゲームオーバー後に強化ショップで最大ライフや初期バリアなどの永続強化を買えます。遊ぶほど先へ進めるようになります。</p>
+    <h3>イベント</h3>
+    <p>ワールド2からは、流星群・ゴールドラッシュ・強風・濃霧のイベントが起きることがあります。</p>
     <h3>爆弾の種類</h3>
     <ul>
       <li><b>大きい爆弾</b>（黄）：爆発の範囲が広く高得点</li>
       <li><b>重い爆弾</b>（灰）：落ちるのが速く、1回では高く上がらない</li>
       <li><b>分裂する爆弾</b>（ピンク）：タップすると2つに分かれる</li>
       <li><b>短い爆弾</b>（赤）：導火線が短い。早めに上へ</li>
+      <li><b>パラシュート爆弾</b>（緑）：ゆっくり揺れながら落ちる。タップでパラシュートが外れる</li>
+      <li><b>装甲爆弾</b>（銀）：1回目のタップで殻が割れる。打ち上げはそのあと</li>
+      <li><b>磁石爆弾</b>（紫）：爆発すると周りの爆弾を引き寄せる。連鎖のチャンス</li>
+      <li><b>ゴースト爆弾</b>（白）：消えたり見えたりする</li>
+      <li><b>氷の爆弾</b>（水色）：周りの爆弾を凍らせてゆっくりにする</li>
+      <li><b>金の爆弾</b>：空で爆発させるとコインがたくさん</li>
       <li><b>ハート</b>：タップでライフ +1</li>
     </ul>
   </div>
