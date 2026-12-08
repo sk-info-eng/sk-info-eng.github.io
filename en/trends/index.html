@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trending Now: Today's Trend Stats</title>
+<meta name="description" content="What the US and the English-speaking web are talking about right now: Google Trends, top Wikipedia articles and Bluesky trends, sorted by topic and shown as charts. Updated every 15 minutes.">
+<meta name="google-adsense-account" content="ca-pub-5697674722051274">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://sk-info-eng.github.io/en/trends/">
+<link rel="alternate" hreflang="ja" href="https://sk-info-eng.github.io/trends/">
+<link rel="alternate" hreflang="en" href="https://sk-info-eng.github.io/en/trends/">
+<meta property="og:title" content="Today's Trend Stats">
+<meta property="og:description" content="Trending topics by category, from Google Trends, Wikipedia and Bluesky. Updated every 15 minutes.">
+<meta property="og:url" content="https://sk-info-eng.github.io/en/trends/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a statistics page where every number is a chart
+   IDEA a statistical chartbook: numbered figures, each with unit and source
+   PICTURE genre donut + composition by source, ranking bar charts, live line chart, 30-day line
+   COLOUR white, ink, navy for single series; genre colours for categories
+   TYPE Noto Sans JP 400/500/700, Roboto Mono for figures
+   LAYOUT laptop: header + 4-figure key indicators, figure 1 full width, tables 1-4 in two columns, table 5 and figure 2; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#1b1f24,#e8eaed);--mute:light-dark(#5f6670,#9aa1ab);--line:light-dark(#d5d9df,#2c323a);--rule:light-dark(#1b1f24,#c9ced6);--soft:light-dark(#f3f5f8,#1a1f25);--navy:light-dark(#0b3a6e,#7fb0e6);--navy2:light-dark(#c9d7e8,#2a3d55);--up:light-dark(#b23a32,#ef8a82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--navy)}
+.num{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar-top{background:var(--navy);color:#fff;font-size:13px}
+:root[data-theme=dark] .bar-top{color:#0b1420}
+.bar-top .wrap{display:flex;justify-content:space-between;gap:12px;padding-block:7px}
+.bar-top a{color:inherit;text-decoration:none}
+header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--mute);font-size:13px;margin:0}
+.meta b{color:var(--ink);font-weight:500}
+.lead{margin:14px 0 0;max-width:72ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpi{padding:16px 18px 16px 0;border-right:1px solid var(--line)}
+.kpi+.kpi{padding-left:18px}
+.kpi:last-child{border-right:0}
+.kpi dt{font-size:13px;color:var(--mute)}
+.kpi dd{margin:4px 0 0;font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+.kpi dd small{font-size:13px;color:var(--mute);font-family:"Noto Sans JP",sans-serif;margin-left:4px}
+.kpi .d{display:block;font-size:12px;color:var(--mute);margin-top:4px;font-family:"Noto Sans JP",sans-serif}
+section{padding:30px 0 8px}
+h2{font-size:17px;font-weight:700;margin:0 0 2px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 .no{color:var(--navy);font-weight:700;white-space:nowrap}
+.cap{color:var(--mute);font-size:13px;margin:0 0 12px}
+.src{color:var(--mute);font-size:12px;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{font-weight:500;font-size:12px;color:var(--mute);text-align:left;padding:6px 8px;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+th.r,td.r{text-align:right;white-space:nowrap}
+td.rk{width:2.6em;text-align:right;color:var(--mute)}
+td.term a{color:var(--ink);text-decoration:none}
+td.term a:hover{text-decoration:underline}
+td.term{overflow-wrap:anywhere}
+.g{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);white-space:nowrap}
+.g i{width:9px;height:9px;display:inline-block}
+td.bar{width:28%}
+.track{height:8px;background:var(--soft)}
+.track i{display:block;height:100%;background:var(--navy)}
+.new{font-size:11px;color:var(--up);font-weight:700;margin-left:6px;white-space:nowrap}
+.filter{display:flex;flex-wrap:wrap;gap:0;margin:0 0 14px;border:1px solid var(--line);width:max-content;max-width:100%}
+.filter button{font:inherit;font-size:13px;min-height:40px;padding:6px 12px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filter button:last-child{border-right:0}
+.filter button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.filter button:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+#comp tbody tr{cursor:pointer}
+#comp tbody tr:hover td{background:var(--soft)}
+#comp tbody tr.off{opacity:.35}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+.two>div{padding-bottom:22px}
+.livebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block;margin-right:6px}
+.dot.on{background:var(--up)}
+.btn{font:inherit;font-size:13px;min-height:40px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.empty{color:var(--mute);font-size:13px;padding:10px 0}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:12px;fill:var(--mute);font-family:"Roboto Mono",monospace}
+.fig .lbl{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);padding:3px 8px;font-size:12px;white-space:nowrap;display:none}
+footer{margin-top:34px;padding:22px 0 44px;border-top:2px solid var(--rule);font-size:13px;color:var(--mute)}
+footer h2{color:var(--ink);font-size:15px}
+footer ol{padding-left:1.4em;margin:6px 0 14px}
+footer li{margin:3px 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(3){padding-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}td.bar{width:22%}}
+@media(max-width:420px){td.bar{display:none}th.bar{display:none}}
+@media(prefers-reduced-motion:no-preference){.dot.on{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.3}}.track i{transition:width .4s}}
+.charts2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:start}
+.donut{position:relative;max-width:340px;margin:0 auto}
+.donut svg{width:100%;height:auto;display:block}
+.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donut .c b{font-size:clamp(26px,4vw,38px);font-family:"Roboto Mono",monospace}
+.donut .c span{font-size:13px;color:var(--mute)}
+.donut path{cursor:pointer;transition:opacity .2s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:13px}
+.legend button{font:inherit;font-size:13px;background:none;border:0;padding:6px 2px;min-height:36px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.legend button[aria-pressed=false].dim{opacity:.35}
+.legend i{width:11px;height:11px;display:inline-block}
+.stack{margin:6px 0 14px}
+.stack .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.stack .row{display:flex;height:26px;background:var(--soft)}
+.stack .row i{display:block;height:100%;border-right:1px solid var(--bg)}
+.hbar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:7px 10px;align-items:center;font-size:13.5px}
+.hbar .n{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .n a{color:var(--ink);text-decoration:none}
+.gd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.hot{font-size:11px;color:#d1392f;font-weight:700;margin-left:6px}
+.hbar .n a:hover{text-decoration:underline}
+.hbar .b{display:flex;align-items:center;gap:8px;min-width:0}
+.hbar .b i{display:block;height:18px;flex:none;min-width:2px}
+.hbar .b span{font-size:12.5px;white-space:nowrap;color:var(--mute)}
+.hbar .dim{opacity:.18}
+.chart{padding-bottom:28px}
+.fig.live{height:280px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:8px 0 0}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:14px;height:3px;display:inline-block}
+@media(max-width:760px){.charts2{grid-template-columns:minmax(0,1fr)}.hbar{grid-template-columns:minmax(0,1fr);gap:2px 0}.hbar .n{text-align:left;white-space:normal;margin-top:6px}}
+
+/* polish */
+:root{--bg:light-dark(#f5f6f8,#0e1116);--panel:light-dark(#ffffff,#161b22);--ink:light-dark(#0f172a,#e6e9ef);--mute:light-dark(#64748b,#8b95a5);--line:light-dark(#e7eaf0,#252c36);--rule:light-dark(#e7eaf0,#252c36);--soft:light-dark(#eef1f6,#1d232c);--navy:light-dark(#3b5bdb,#7c9cff)}
+body{font-family:Inter,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+.num,.fig text,.kpi dd{font-family:Inter,"Noto Sans JP",sans-serif;font-feature-settings:"tnum";font-weight:600}
+.topnav{padding-top:18px}
+.topnav .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{color:var(--mute);text-decoration:none;font-size:13px;font-weight:500}
+.navr{display:flex;align-items:center;gap:14px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.pdot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
+header{border:0;padding:18px 0 8px}
+h1{font-size:clamp(30px,4.4vw,44px);font-weight:700;letter-spacing:-.025em}
+.meta{font-size:13px}
+.lead{color:var(--mute);font-size:15px}
+.kpis{border:0;gap:12px;margin:16px 0 4px}
+.kpi,.kpi+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi:last-child,.kpi:nth-child(2){border-right:1px solid var(--line)}
+.kpi:nth-child(n+3){border-top:1px solid var(--line)}
+.kpi:nth-child(3){padding-left:20px}
+.kpi dt{font-size:12px;font-weight:500}
+.kpi dd{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em}
+main section,.two>.chart{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;margin:14px 0}
+#rankings{background:none;border:0;padding:0;margin:0}
+.two{gap:14px}
+.two>.chart{margin:0}
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+.h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.cap{font-size:12.5px;margin-bottom:16px}
+.hbar{gap:9px 12px;font-size:13.5px}
+.hbar .b i{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--navy),color-mix(in srgb,var(--navy) 70%,#22d3ee))!important}
+.hbar .b span{font-size:12.5px;color:var(--ink);font-weight:600}
+.gd{width:7px;height:7px}
+.stack .row{height:12px;border-radius:999px;overflow:hidden}
+.stack .lab{font-size:12.5px}
+.donut .c b{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.03em}
+.legend button{border-radius:999px;padding:5px 10px;background:var(--soft)}
+.legend button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.fig .lbl{font-weight:600}
+.hot{background:color-mix(in srgb,#ef4444 12%,transparent);color:#ef4444;border-radius:999px;padding:1px 7px;font-weight:600}
+footer{border-top:0;margin-top:10px;font-size:12.5px}
+footer h2{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.donut{max-width:230px}main section,.two>.chart{padding:18px 16px;border-radius:14px}.kpis{gap:8px}}
+</style>
+</head>
+<body>
+<nav class="topnav"><div class="wrap"><a href="../" class="brand">Dopa Games</a><span class="navr"><span class="pill"><i class="pdot"></i>Live</span><a href="../../trends/" class="brand" hreflang="ja" lang="ja">日本語</a></span></div></nav>
+<header><div class="wrap">
+  <h1>Today's Trend Stats</h1>
+  <p class="meta"><span>Updated <b id="asof">—</b></span><span>Refreshed <b>every ~15 min</b></span><span>Sources <b>Google Trends / Wikimedia / Bluesky</b></span></p>
+  <p class="lead" id="lead"></p>
+</div></header>
+<main class="wrap">
+  <dl class="kpis" aria-label="Key figures">
+    <div class="kpi"><dt>Topics tracked</dt><dd class="num" id="k1">—</dd><span class="d">Across all sources</span></div>
+    <div class="kpi"><dt>Top category</dt><dd id="k2" style="font-size:clamp(20px,2.2vw,26px)">—</dd><span class="d" id="k2d"></span></div>
+    <div class="kpi"><dt>#1 on Bluesky</dt><dd id="k3" style="font-size:clamp(17px,2vw,22px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</dd><span class="d" id="k3d"></span></div>
+    <div class="kpi"><dt>English Wikipedia views</dt><dd class="num" id="k4">—</dd><span class="d" id="k4d"></span></div>
+  </dl>
+
+  <section id="genres">
+    <h2>What people are talking about</h2>
+    <p class="cap">Tap a color to filter the whole page by category</p>
+    <div class="charts2">
+      <div><div class="donut" id="donut"></div><div class="legend" id="legend" role="group" aria-label="Filter by category"></div></div>
+      <div><h3 class="h3">By source</h3><div id="stacks"></div></div>
+    </div>
+  </section>
+
+  <section id="rankings">
+    <div class="two" id="grid4"></div>
+  </section>
+
+  <section id="live">
+    <h2>Bluesky trends</h2>
+    <p class="cap">Posts, refreshed every minute<span id="bskyAt"></span></p>
+    <div class="hbar" id="bskyBars"></div>
+    <div class="chart" style="margin-top:26px"><h3 class="h3">Top 5 over time</h3>
+    <div class="fig live" id="liveFig"><svg role="img" aria-label="Bluesky trend post counts over time"></svg><div class="tip" id="ltip"></div></div><div class="lg" id="liveLg"></div></div>
+  </section>
+
+  <section id="daily">
+    <h2><span id="dailyTitle">English Wikipedia daily views</span></h2>
+    <p class="cap" id="dailyNote"></p>
+    <div class="fig" id="fig"><svg role="img" aria-label="English Wikipedia daily views over time"></svg><div class="tip" id="tip"></div></div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <h2>Notes</h2>
+  <ol>
+    <li>Google trending searches: Data source: <a href="https://trends.google.com/trending?geo=US">Google Trends</a> (https://www.google.com/trends), United States. Values are the lower bound of Google's approximate search volume band (e.g. 1,000+).</li>
+    <li>Wikipedia views: <a href="https://doc.wikimedia.org/analytics-api/">Wikimedia Analytics API</a> (CC0), English Wikipedia, previous full day. The Main Page, search pages and similar are excluded. Each day appears the following day.</li>
+    <li>Bluesky trends: Bluesky public API (app.bsky.unspecced.getTrends). Post counts are as reported by Bluesky.</li>
+    <li>Categories are assigned by this site, not by the services themselves, and may contain mistakes.</li>
+    <li>Google, Wikipedia and Bluesky measure different things, so their numbers can't be compared with each other.</li>
+  </ol>
+  <p><a href="../">Dopa Games home</a> · Operated by Funiki Souba Editorial Team · <a href="../../neon-survivor/en/about.html">About us</a> · <a href="../../neon-survivor/en/privacy.html">Privacy policy</a> · <a href="mailto:info@funikisouba.com">Contact</a></p>
+</div></footer>
+<script>
+{
+let DATA = [{"id": "google_us-1", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 1, "term": "joe mixon", "value": 200, "valueLabel": "200+", "genre": "Sports", "link": "https://www.google.com/search?q=joe%20mixon"}, {"id": "google_us-2", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 2, "term": "tyrique stevenson", "value": 2000, "valueLabel": "2000+", "genre": "Sports", "link": "https://www.google.com/search?q=tyrique%20stevenson"}, {"id": "google_us-3", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 3, "term": "raphinha", "value": 1000, "valueLabel": "1000+", "genre": "Sports", "link": "https://www.google.com/search?q=raphinha"}, {"id": "google_us-4", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 4, "term": "roma", "value": 500, "valueLabel": "500+", "genre": "Sports", "link": "https://www.google.com/search?q=roma"}, {"id": "google_us-5", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 5, "term": "haaland", "value": 500, "valueLabel": "500+", "genre": "Sports", "link": "https://www.google.com/search?q=haaland"}, {"id": "google_us-6", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 6, "term": "championship", "value": 500, "valueLabel": "500+", "genre": "Sports", "link": "https://www.google.com/search?q=championship"}, {"id": "google_us-7", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 7, "term": "slavia praha", "value": 200, "valueLabel": "200+", "genre": "Sports", "link": "https://www.google.com/search?q=slavia%20praha"}, {"id": "google_us-8", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 8, "term": "championship standings", "value": 200, "valueLabel": "200+", "genre": "Sports", "link": "https://www.google.com/search?q=championship%20standings"}, {"id": "google_us-9", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 9, "term": "snps stock", "value": 200, "valueLabel": "200+", "genre": "Business & Tech", "link": "https://www.google.com/search?q=snps%20stock"}, {"id": "google_us-10", "src": "google_us", "srcLabel": "Google trending (US)", "rank": 10, "term": "mekhi becton", "value": 200, "valueLabel": "200+", "genre": "Sports", "link": "https://www.google.com/search?q=mekhi%20becton"}, {"id": "wiki_en-1", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 1, "term": "Killing of Jacky Jie Cai Liang", "value": 164728, "valueLabel": "164,728", "genre": "Crime & Accidents", "link": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang"}, {"id": "wiki_en-2", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 2, "term": "Eetha", "value": 160269, "valueLabel": "160,269", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Eetha"}, {"id": "wiki_en-3", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 3, "term": "Ramayana (2026 film)", "value": 146048, "valueLabel": "146,048", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Ramayana_%282026_film%29"}, {"id": "wiki_en-4", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 4, "term": "Deaths in 2026", "value": 144175, "valueLabel": "144,175", "genre": "Other", "link": "https://en.wikipedia.org/wiki/Deaths_in_2026"}, {"id": "wiki_en-5", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 5, "term": "Maatrubhumi: May War Rest in Peace", "value": 141419, "valueLabel": "141,419", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Maatrubhumi%3A_May_War_Rest_in_Peace"}, {"id": "wiki_en-6", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 6, "term": "Nidal Hasan", "value": 136427, "valueLabel": "136,427", "genre": "Crime & Accidents", "link": "https://en.wikipedia.org/wiki/Nidal_Hasan"}, {"id": "wiki_en-7", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 7, "term": ".xxx", "value": 135078, "valueLabel": "135,078", "genre": "Other", "link": "https://en.wikipedia.org/wiki/.xxx"}, {"id": "wiki_en-8", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 8, "term": "Tommy DeVito (American football)", "value": 134079, "valueLabel": "134,079", "genre": "Sports", "link": "https://en.wikipedia.org/wiki/Tommy_DeVito_%28American_football%29"}, {"id": "wiki_en-9", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 9, "term": "Kevin Godley", "value": 118389, "valueLabel": "118,389", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Kevin_Godley"}, {"id": "wiki_en-10", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 10, "term": "List of highest-grossing Indian films", "value": 101499, "valueLabel": "101,499", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/List_of_highest-grossing_Indian_films"}, {"id": "wiki_en-11", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 11, "term": "Gadi Eisenkot", "value": 86775, "valueLabel": "86,775", "genre": "World", "link": "https://en.wikipedia.org/wiki/Gadi_Eisenkot"}, {"id": "wiki_en-12", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 12, "term": "Michael Caine", "value": 85481, "valueLabel": "85,481", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Michael_Caine"}, {"id": "wiki_en-13", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 13, "term": "Avengers: Doomsday", "value": 85396, "valueLabel": "85,396", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday"}, {"id": "wiki_en-14", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 14, "term": "Marlyne Barrett", "value": 85371, "valueLabel": "85,371", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Marlyne_Barrett"}, {"id": "wiki_en-15", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 15, "term": "Missionary position", "value": 81041, "valueLabel": "81,041", "genre": "Other", "link": "https://en.wikipedia.org/wiki/Missionary_position"}, {"id": "wiki_en-16", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 16, "term": "Jontay Porter", "value": 79260, "valueLabel": "79,260", "genre": "Sports", "link": "https://en.wikipedia.org/wiki/Jontay_Porter"}, {"id": "wiki_en-17", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 17, "term": "Jeff Bezos", "value": 78734, "valueLabel": "78,734", "genre": "Business & Tech", "link": "https://en.wikipedia.org/wiki/Jeff_Bezos"}, {"id": "wiki_en-18", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 18, "term": ".xyz", "value": 78162, "valueLabel": "78,162", "genre": "Other", "link": "https://en.wikipedia.org/wiki/.xyz"}, {"id": "wiki_en-19", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 19, "term": "Elizabeth Holmes", "value": 75137, "valueLabel": "75,137", "genre": "Business & Tech", "link": "https://en.wikipedia.org/wiki/Elizabeth_Holmes"}, {"id": "wiki_en-20", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 20, "term": "Scene (2026 film)", "value": 74799, "valueLabel": "74,799", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Scene_%282026_film%29"}, {"id": "wiki_en-21", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 21, "term": "Leigh Francis", "value": 74094, "valueLabel": "74,094", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Leigh_Francis"}, {"id": "wiki_en-22", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 22, "term": "Mason Rudolph (American football)", "value": 74058, "valueLabel": "74,058", "genre": "Sports", "link": "https://en.wikipedia.org/wiki/Mason_Rudolph_%28American_football%29"}, {"id": "wiki_en-23", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 23, "term": "Amanda Seyfried", "value": 72785, "valueLabel": "72,785", "genre": "Entertainment", "link": "https://en.wikipedia.org/wiki/Amanda_Seyfried"}, {"id": "wiki_en-24", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 24, "term": "Warren Buffett", "value": 71400, "valueLabel": "71,400", "genre": "Business & Tech", "link": "https://en.wikipedia.org/wiki/Warren_Buffett"}, {"id": "wiki_en-25", "src": "wiki_en", "srcLabel": "English Wikipedia views", "rank": 25, "term": "Ansel Adams", "value": 70071, "valueLabel": "70,071", "genre": "History & Culture", "link": "https://en.wikipedia.org/wiki/Ansel_Adams"}, {"status": "trending", "startedAt": "2026-12-08T18:14:21.017218+00:00", "id": "bsky-1", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 1, "term": "Fetterman on AOC Senate run", "value": 677, "valueLabel": "677", "genre": "Politics", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0ef4c2005528"}, {"status": "trending", "startedAt": "2026-12-08T12:54:23.778187+00:00", "id": "bsky-2", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 2, "term": "Supreme Court weighs Arizona voter rules", "value": 210, "valueLabel": "210", "genre": "Politics", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/67dc8db93579"}, {"status": "cooling", "startedAt": "2026-12-08T16:14:27.693298+00:00", "id": "bsky-3", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 3, "term": "Frank Miller reportedly dies", "value": 3591, "valueLabel": "3,591", "genre": "Entertainment", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/fa9ae102286e"}, {"status": "cooling", "startedAt": "2026-12-08T02:24:21.045004+00:00", "id": "bsky-4", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 4, "term": "Universal's Harry Potter park ad", "value": 2851, "valueLabel": "2,851", "genre": "Entertainment", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/8137c7cde4bf"}, {"status": "cooling", "startedAt": "2026-12-08T15:24:19.490713+00:00", "id": "bsky-5", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 5, "term": "Twitch 2026 recap", "value": 942, "valueLabel": "942", "genre": "Entertainment", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/aa0f446b913b"}, {"status": "cooling", "startedAt": "2026-12-08T19:34:26.966011+00:00", "id": "bsky-6", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 6, "term": "Jim Cramer's on-air meltdown over Nvidia", "value": 365, "valueLabel": "365", "genre": "Business & Tech", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0353b5c4a13f"}, {"status": "cooling", "startedAt": "2026-12-08T15:54:21.991832+00:00", "id": "bsky-7", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 7, "term": "Official Lord of the Rings smart ring", "value": 992, "valueLabel": "992", "genre": "Other", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5f6bdc8f3296"}, {"status": "cooling", "startedAt": "2026-12-07T20:34:21.800866+00:00", "id": "bsky-8", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 8, "term": "NASA releases Roman telescope's first images", "value": 1683, "valueLabel": "1,683", "genre": "Other", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/68f936bf3589"}, {"status": "stale", "startedAt": "2026-12-05T18:34:18.348535+00:00", "id": "bsky-9", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 9, "term": "Anthropic's Claude AI", "value": 553, "valueLabel": "553", "genre": "Other", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/68a2e5ead3db"}, {"status": "stale", "startedAt": "2026-12-02T15:14:22.956394+00:00", "id": "bsky-10", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 10, "term": "Winter sunset photos", "value": 1299, "valueLabel": "1,299", "genre": "Entertainment", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/518ea0c5b83d"}, {"status": "trending", "startedAt": "2026-12-08T09:34:20.100192+00:00", "id": "bsky-11", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 11, "term": "Israel's treatment of Palestinians", "value": 330, "valueLabel": "330", "genre": "Politics", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5be02bdad3f4"}, {"status": "saturating", "startedAt": "2026-12-08T20:14:22.019336+00:00", "id": "bsky-12", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 12, "term": "NYPD adds 100 subway officers", "value": 116, "valueLabel": "116", "genre": "Politics", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/00ae197bfdbd"}, {"status": "cooling", "startedAt": "2026-12-08T19:34:26.966011+00:00", "id": "bsky-13", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 13, "term": "Steven Cheung leaves White House", "value": 762, "valueLabel": "762", "genre": "Politics", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/16855cf62142"}, {"status": "cooling", "startedAt": "2026-12-08T02:44:20.075615+00:00", "id": "bsky-14", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 14, "term": "Canada holds six federal byelections", "value": 1051, "valueLabel": "1,051", "genre": "Politics", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1c2554b11c65"}, {"status": "cooling", "startedAt": "2026-12-08T20:14:22.019336+00:00", "id": "bsky-15", "src": "bsky", "srcLabel": "Bluesky trends", "rank": 15, "term": "Home Alone family's wealth", "value": 135, "valueLabel": "135", "genre": "Entertainment", "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/fdcbf1ff403d"}];
+let DAILY = [{"date": "2026-11-08", "views": 196188839}, {"date": "2026-11-09", "views": 194138905}, {"date": "2026-11-10", "views": 190483175}, {"date": "2026-11-11", "views": 190490852}, {"date": "2026-11-12", "views": 191528291}, {"date": "2026-11-13", "views": 186143695}, {"date": "2026-11-14", "views": 188373895}, {"date": "2026-11-15", "views": 202123165}, {"date": "2026-11-16", "views": 197828708}, {"date": "2026-11-17", "views": 189772077}, {"date": "2026-11-18", "views": 183606474}, {"date": "2026-11-19", "views": 177234299}, {"date": "2026-11-20", "views": 171361321}, {"date": "2026-11-21", "views": 175997517}, {"date": "2026-11-22", "views": 186114656}, {"date": "2026-11-23", "views": 180603592}, {"date": "2026-11-24", "views": 174983511}, {"date": "2026-11-25", "views": 174393874}, {"date": "2026-11-26", "views": 172967620}, {"date": "2026-11-27", "views": 174300003}, {"date": "2026-11-28", "views": 185328639}, {"date": "2026-11-29", "views": 193127603}, {"date": "2026-11-30", "views": 184824357}, {"date": "2026-12-01", "views": 182710066}, {"date": "2026-12-02", "views": 185170615}, {"date": "2026-12-03", "views": 174816265}, {"date": "2026-12-04", "views": 179204191}, {"date": "2026-12-05", "views": 181310267}, {"date": "2026-12-06", "views": 192902384}, {"date": "2026-12-07", "views": 185406437}];
+let META = {"asof": "Dec 8, 2026, 5:01 PM ET", "wikiNote": "Views on Dec 7"};
+let BHIST = [{"t": "2026-12-09T00:06+09:00", "v": {"Avengers: Doomsday teaser": 188, "US-Israel war with Iran": 129, "Russia's record troop losses in Ukraine": 1629, "NASA releases Roman telescope's first images": 1456, "Sonic 4 trailer arrives tomorrow": 104, "Universal's Harry Potter park ad": 2277, "New York City's worst speeder identified": 101, "Bird photography": 7805, "AI-generated games flood storefronts": 1782, "\"Met my spouse the traditional way\" meme": 2112, "Ocasio-Cortez announces Senate run": 2337, "Canada holds six federal byelections": 691, "Saxony-Anhalt premier vote": 883, "Trump arch and TikTok funds": 2804, "Trump ties troop pullout to shutdown": 2094}}, {"t": "2026-12-09T05:40+09:00", "v": {"Steven Cheung leaves White House": 438, "Jim Cramer's on-air meltdown over Nvidia": 191, "Sonic 4 trailer arrives tomorrow": 327, "Russia's record troop losses in Ukraine": 1712, "Frank Miller reportedly dies": 3250, "Twitch 2026 recap": 761, "Official Lord of the Rings smart ring": 893, "Home Christmas tree decorating": 1771, "NASA releases Roman telescope's first images": 1637, "JCB machinery and Russia sanctions": 118, "Fetterman on AOC Senate run": 419, "Saxony-Anhalt premier vote": 1370, "Universal's Harry Potter park ad": 2799, "Nvidia lawyer questions Huang's judgment": 4273, "Shows to watch instead of HBO's Harry Potter": 501}}, {"t": "2026-12-09T06:41+09:00", "v": {"Fetterman on AOC Senate run": 601, "Twitch 2026 recap": 908, "Frank Miller reportedly dies": 3518, "Steven Cheung leaves White House": 712, "Jim Cramer's on-air meltdown over Nvidia": 328, "Official Lord of the Rings smart ring": 978, "Unhinged job advice prompt": 346, "NASA releases Roman telescope's first images": 1676, "Unseasonably warm December weather": 1380, "New York City's worst speeder identified": 296, "Trump ties troop pullout to shutdown": 3749, "Shows to watch instead of HBO's Harry Potter": 586, "Navy suicides during Iran war": 976, "Canada holds six federal byelections": 1043, "Nvidia lawyer questions Huang's judgment": 4340}}, {"t": "2026-12-09T07:01+09:00", "v": {"Fetterman on AOC Senate run": 677, "Supreme Court weighs Arizona voter rules": 210, "Frank Miller reportedly dies": 3591, "Universal's Harry Potter park ad": 2851, "Twitch 2026 recap": 942, "Jim Cramer's on-air meltdown over Nvidia": 365, "Official Lord of the Rings smart ring": 992, "NASA releases Roman telescope's first images": 1683, "Anthropic's Claude AI": 553, "Winter sunset photos": 1299, "Israel's treatment of Palestinians": 330, "NYPD adds 100 subway officers": 116, "Steven Cheung leaves White House": 762, "Canada holds six federal byelections": 1051, "Home Alone family's wealth": 135}}];
+const GENRES = [["Entertainment","#e05a8a"],["Sports","#3fb67d"],["Politics","#5b7cfa"],["Crime & Accidents","#f0715a"],["Business & Tech","#f2b53d"],["World","#38bdd8"],["History & Culture","#b08968"],["Other","#b6bdc8"]];
+const COL = Object.fromEntries(GENRES);
+const LINE = ["#0b3a6e","#d1392f","#2e8b57","#d99a1e","#8e44ad"];
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const md = s => { const [, m, d] = s.split("-"); return `${MON[m - 1]} ${+d}`; };
+const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+let sel = null, prevTerms = null;
+try { sel = localStorage.getItem("trendGenre") || null; } catch (e) {}
+const count = (g, rows = DATA) => rows.filter(r => r.genre === g).length;
+const rankedGenres = () => GENRES.filter(([g]) => count(g) > 0).sort((a, b) => count(b[0]) - count(a[0]));
+const SRCS = () => [
+  ["google_us", "", "Google trending searches", "Searches (approx.)", ""],
+  ["wiki_en", "", "Top Wikipedia articles", META.wikiNote, ""]];
+const SHORT = {google_us: "Google", wiki_en: "Wikipedia", bsky: "Bluesky"};
+
+function renderHead() {
+  const ranked = rankedGenres(); if (!ranked.length) return;
+  set("asof", META.asof);
+  const top = ranked[0][0], topN = count(top), pct = Math.round(topN / DATA.length * 100);
+  set("k1", fmt(DATA.length));
+  $("k2").innerHTML = `${esc(top)} <small class="num">${pct}%</small>`;
+  set("k2d", `${fmt(topN)} of ${fmt(DATA.length)} topics`);
+  if (DAILY.length > 1) {
+    const a = DAILY[DAILY.length - 1], b = DAILY[DAILY.length - 2], ch = (a.views / b.views - 1) * 100;
+    set("k4", (a.views / 1e6).toFixed(1) + "M");
+    set("k4d", `${md(a.date)} · ${ch >= 0 ? "+" : "−"}${Math.abs(ch).toFixed(1)}% vs. prior day`);
+  }
+  const rest = ranked.slice(1, 3).map(([g]) => `${g} (${count(g)})`).join(" and ");
+  set("lead", `${DATA.length} topics from US Google trending searches, the most-read English Wikipedia articles and Bluesky trends. The biggest category is ${top} with ${topN} topics (${pct}%)${rest ? ", followed by " + rest : ""}.`);
+}
+
+function donut() {
+  const ranked = rankedGenres(), tot = DATA.length; let a0 = -Math.PI / 2;
+  const R = 92, r = 58, cx = 100, cy = 100;
+  const arc = (a1, a2) => { const lg = a2 - a1 > Math.PI ? 1 : 0, p = (rr, a) => `${(cx + rr * Math.cos(a)).toFixed(2)},${(cy + rr * Math.sin(a)).toFixed(2)}`;
+    return `M${p(R, a1)}A${R},${R} 0 ${lg} 1 ${p(R, a2)}L${p(r, a2)}A${r},${r} 0 ${lg} 0 ${p(r, a1)}Z`; };
+  const segs = ranked.map(([g, c]) => { const a = count(g) / tot * Math.PI * 2, s = `<path d="${arc(a0, a0 + a - 0.004)}" fill="${c}" data-g="${esc(g)}" opacity="${!sel || sel === g ? 1 : .2}"><title>${esc(g)}: ${count(g)}</title></path>`; a0 += a; return s; }).join("");
+  const n = sel ? count(sel) : tot;
+  $("donut").innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Topics by category">${segs}</svg><div class="c"><b>${n}</b><span>${sel ? esc(sel) + " (" + (n / tot * 100).toFixed(1) + "%)" : "topics"}</span></div>`;
+  $("legend").innerHTML = `<button aria-pressed="${!sel}" data-g=""><i style="background:var(--ink)"></i>All</button>` +
+    ranked.map(([g, c]) => `<button aria-pressed="${sel === g}" class="${sel && sel !== g ? "dim" : ""}" data-g="${esc(g)}"><i style="background:${c}"></i>${esc(g)} <span class="num">${count(g)}</span></button>`).join("");
+  $("stacks").innerHTML = [...SRCS(), ["bsky"]].map(([id]) => {
+    const rows = DATA.filter(r => r.src === id); if (!rows.length) return "";
+    const segs = GENRES.filter(([g]) => count(g, rows)).map(([g, c]) => `<i title="${esc(g)}: ${count(g, rows)}" style="width:${count(g, rows) / rows.length * 100}%;background:${c};opacity:${!sel || sel === g ? 1 : .2}"></i>`).join("");
+    const top = GENRES.map(([g]) => [g, count(g, rows)]).sort((a, b) => b[1] - a[1])[0];
+    return `<div class="stack"><div class="lab"><span>${SHORT[id]}</span><span class="num" style="color:var(--mute)">${sel ? esc(sel) + " " + count(sel, rows) : esc(top[0]) + " " + Math.round(top[1] / rows.length * 100) + "%"} / ${rows.length} topics</span></div><div class="row">${segs}</div></div>`;
+  }).join("");
+}
+function render() {
+  try { sel ? localStorage.setItem("trendGenre", sel) : localStorage.removeItem("trendGenre"); } catch (e) {}
+  donut();
+  const fresh = new Set(prevTerms ? DATA.filter(r => r.src.startsWith("google") && !prevTerms.has(r.src + r.term)).map(r => r.id) : []);
+  $("grid4").innerHTML = SRCS().map(([id, no, name, unit, src]) => {
+    const rows = DATA.filter(r => r.src === id).slice(0, id.startsWith("wiki") ? 15 : 20).sort((a, b) => b.value - a.value || a.rank - b.rank);
+    const max = Math.max(1, ...rows.map(r => r.value));
+    const isG = id.startsWith("google");
+    return `<div class="chart" id="${id}"><h2>${esc(name)}</h2><p class="cap">${esc(unit)}</p><div class="hbar">${rows.map(r => {
+      const dim = sel && r.genre !== sel ? " dim" : "";
+      return `<span class="n${dim}"><i class="gd" style="background:${COL[r.genre]}"></i><a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.term)} (${esc(r.genre)})">${esc(r.term)}</a></span><span class="b${dim}"><i style="width:calc((100% - 5.5em) * ${(r.value / max).toFixed(4)});background:var(--navy)"></i><span class="num">${isG ? esc(r.valueLabel) : fmt(r.value)}${fresh.has(r.id) ? ' <b style="color:#d1392f">New</b>' : ""}</span></span>`;
+    }).join("")}</div></div>`;
+  }).join("");
+}
+const pick = g => { sel = g || null; render(); renderBsky(); };
+$("legend").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.g === sel ? null : b.dataset.g); });
+$("donut").addEventListener("click", e => { const p = e.target.closest("path"); if (p) pick(sel === p.dataset.g ? null : p.dataset.g); });
+
+const fig = $("fig"), svg = fig.querySelector("svg"), tip = $("tip");
+function draw() {
+  if (DAILY.length < 2) return;
+  const avg = DAILY.reduce((s, d) => s + d.views, 0) / DAILY.length;
+  const peak = DAILY.reduce((a, b) => b.views > a.views ? b : a);
+  set("dailyTitle", "English Wikipedia daily views"); set("dailyNote", `Last 30 days · peak ${(peak.views / 1e6).toFixed(1)}M on ${md(peak.date)} (${(peak.views / avg).toFixed(1)}× average)`);
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const L = 40, R = 14, T = 22, B = 26, n = DAILY.length;
+  const vs = DAILY.map(d => d.views), rg = Math.max(...vs) * 1.05 - Math.min(...vs) * 0.9, p10 = Math.pow(10, Math.floor(Math.log10(rg / 5))), st = [1, 2, 5, 10].map(k => k * p10).find(k => rg / k <= 6);
+  const lo = Math.floor(Math.min(...vs) * 0.9 / st) * st, hi = Math.ceil(Math.max(...vs) * 1.05 / st) * st;
+  const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const pts = DAILY.map((d, i) => `${x(i).toFixed(1)},${y(d.views).toFixed(1)}`).join(" ");
+  let g = "";
+  for (let v = lo; v <= hi; v += st) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v / 1e6}</text>`;
+  const step = W < 520 ? 10 : 5;
+  DAILY.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === n - 1 ? "end" : i === 0 ? "start" : "middle"}">${d.date.slice(5).replace("-", "/")}</text>`; });
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${W - R}" y="${y(avg) - 6}" text-anchor="end">avg ${(avg / 1e6).toFixed(1)}M</text>`;
+  g += `<polygon points="${L},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}" fill="var(--navy)" opacity=".1"/><polyline points="${pts}" fill="none" stroke="var(--navy)" stroke-width="2.5"/>`;
+  g += DAILY.map((d, i) => `<circle cx="${x(i)}" cy="${y(d.views)}" r="2.5" fill="var(--navy)"/>`).join("");
+  const pi = DAILY.indexOf(peak);
+  g += `<text class="lbl" x="${Math.min(x(pi) + 8, W - R - 40)}" y="${y(peak.views) - 6}">${(peak.views / 1e6).toFixed(1)}</text>`;
+  g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = g;
+  const hit = svg.querySelector("#hit");
+  hit.onmousemove = e => {
+    const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - L) / (W - L - R) * (n - 1))));
+    tip.style.display = "block"; tip.textContent = `${md(DAILY[i].date)}: ${fmt(DAILY[i].views)} views`;
+    tip.style.left = Math.max(0, Math.min(x(i) + 8, W - tip.offsetWidth)) + "px"; tip.style.top = (y(DAILY[i].views) - 32) + "px";
+  };
+  hit.onmouseleave = () => { tip.style.display = "none"; };
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+async function poll() {
+  if (document.hidden) return;
+  try {
+    const r = await fetch("live.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) return;
+    const j = await r.json();
+    if (!j.meta || j.meta.asof === META.asof) return;
+    prevTerms = new Set(DATA.filter(x => x.src.startsWith("google")).map(x => x.src + x.term));
+    DATA = j.rows; DAILY = j.daily; META = j.meta;
+    renderHead(); render(); draw(); if (j.bhist) BHIST = j.bhist; renderBsky();
+  } catch (e) {}
+}
+setInterval(poll, 120000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+
+/* Bluesky trends: refetched every minute in the page (falls back to embedded data) */
+const LINE5 = ["#5b7cfa","#f0715a","#3fb67d","#f2b53d","#a78bfa"];
+const BCAT = {entertainment: "Entertainment", "video-games": "Entertainment", culture: "Entertainment", sports: "Sports", politics: "Politics", news: "Politics", science: "Business & Tech", technology: "Business & Tech", tech: "Business & Tech", business: "Business & Tech"};
+let bskyLiveAt = null;
+const bskyRows = () => DATA.filter(r => r.src === "bsky");
+function renderBsky() {
+  const rows = bskyRows().slice().sort((a, b) => b.value - a.value);
+  const max = Math.max(1, ...rows.map(r => r.value));
+  if (rows.length) { set("k3", rows[0].term); set("k3d", `${fmt(rows[0].value)} posts · ${rows[0].genre}`); }
+  set("bskyAt", bskyLiveAt ? ` (as of ${bskyLiveAt.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})})` : "");
+  $("bskyBars").innerHTML = rows.length ? rows.map(r => { const dim = sel && r.genre !== sel ? " dim" : "";
+    return `<span class="n${dim}"><i class="gd" style="background:${COL[r.genre]}"></i><a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.term)} (${esc(r.genre)})">${esc(r.term)}</a></span><span class="b${dim}"><i style="width:calc((100% - 7em) * ${(r.value / max).toFixed(4)});background:var(--navy)"></i><span class="num">${fmt(r.value)}</span>${r.status === "hot" ? '<span class="hot">Hot</span>' : ""}</span>`; }).join("") : '<p class="empty">Couldn\'t load data.</p>';
+  drawHist();
+}
+const lsvg = $("liveFig").querySelector("svg"), ltip = $("ltip");
+function drawHist() {
+  const W = lsvg.clientWidth, H = lsvg.clientHeight; if (!W) return;
+  const pts = BHIST.slice();
+  const cur = bskyRows();
+  if (bskyLiveAt && cur.length) pts.push({t: bskyLiveAt.toISOString(), v: Object.fromEntries(cur.map(r => [r.term, r.value]))});
+  const top = cur.slice().sort((a, b) => b.value - a.value).filter(r => !sel || r.genre === sel).slice(0, 5);
+  const L = 46, R = 14, T = 14, B = 24;
+  if (pts.length < 2 || !top.length) { lsvg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">The chart appears once enough history is recorded</text>`; $("liveLg").innerHTML = ""; return; }
+  const ts = pts.map(p => Date.parse(p.t)), t0 = Math.min(...ts), t1 = Math.max(...ts);
+  const vals = top.flatMap(r => pts.map(p => p.v[r.term]).filter(v => v != null));
+  const vmax = Math.max(10, ...vals), step = Math.pow(10, Math.floor(Math.log10(vmax))) * (vmax / Math.pow(10, Math.floor(Math.log10(vmax))) > 5 ? 2 : 1), hi = Math.ceil(vmax / step) * step;
+  const x = t => L + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (W - L - R), y = v => T + (1 - v / hi) * (H - T - B);
+  let g = "";
+  for (let v = 0; v <= hi; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v >= 1000 ? (v / 1000) + "k" : v}</text>`;
+  const hm = t => new Date(t).toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"});
+  g += `<text x="${L}" y="${H - 6}">${hm(t0)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${hm(t1)}</text>`;
+  top.forEach((r, j) => {
+    const p = pts.map((q, i) => q.v[r.term] != null ? `${x(ts[i]).toFixed(1)},${y(q.v[r.term]).toFixed(1)}` : null).filter(Boolean);
+    if (p.length) g += `<polyline points="${p.join(" ")}" fill="none" stroke="${LINE5[j]}" stroke-width="2.2"/>` + (p.length === 1 ? `<circle cx="${p[0].split(",")[0]}" cy="${p[0].split(",")[1]}" r="3" fill="${LINE5[j]}"/>` : "");
+  });
+  g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="lhit"/>`;
+  lsvg.innerHTML = g;
+  $("liveLg").innerHTML = top.map((r, j) => `<span><i style="background:${LINE5[j]}"></i>${esc(r.term)}</span>`).join("");
+  lsvg.querySelector("#lhit").onmousemove = e => {
+    const rc = lsvg.getBoundingClientRect(), tt = t0 + (e.clientX - rc.left - L) / (W - L - R) * (t1 - t0);
+    let i = 0; ts.forEach((v, k) => { if (Math.abs(v - tt) < Math.abs(ts[i] - tt)) i = k; });
+    ltip.style.display = "block"; ltip.textContent = hm(ts[i]) + "  " + top.map(r => `${r.term}: ${pts[i].v[r.term] != null ? fmt(pts[i].v[r.term]) : "—"}`).join(" / ");
+    ltip.style.left = Math.max(0, Math.min(x(ts[i]) + 8, W - ltip.offsetWidth)) + "px"; ltip.style.top = "0px";
+  };
+  lsvg.querySelector("#lhit").onmouseleave = () => { ltip.style.display = "none"; };
+}
+const lro = new ResizeObserver(drawHist); lro.observe(lsvg);
+async function fetchBsky() {
+  if (document.hidden) return;
+  try {
+    const r = await fetch("https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends?limit=15");
+    if (!r.ok) return;
+    const j = await r.json();
+    const items = (j.trends || []).filter(t => t.displayName || t.topic).map((t, i) => ({
+      id: "bsky-" + (i + 1), src: "bsky", srcLabel: "Bluesky trends", rank: i + 1, term: t.displayName || t.topic,
+      value: +t.postCount || 0, valueLabel: fmt(+t.postCount || 0), genre: BCAT[(t.category || "").toLowerCase()] || "Other",
+      status: t.status || "", link: (t.link || "").startsWith("/") ? "https://bsky.app" + t.link : "https://bsky.app/"}));
+    if (!items.length) return;
+    DATA = DATA.filter(x => x.src !== "bsky").concat(items);
+    bskyLiveAt = new Date();
+    renderHead(); render(); renderBsky();
+  } catch (e) {}
+}
+setInterval(fetchBsky, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchBsky(); });
+
+renderHead(); render(); renderBsky(); fetchBsky();
+}
+</script>
+</body>
+</html>

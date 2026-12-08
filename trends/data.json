@@ -1,65 +1,65 @@
 {
- "updated": "2026-12-09T06:41+09:00",
+ "updated": "2026-12-09T07:01+09:00",
  "sections": {
   "google_jp": {
    "date": null,
    "items": [
     {
-     "term": "生田竜聖",
-     "value": 200,
-     "valueLabel": "200+",
+     "term": "weather",
+     "value": 2000,
+     "valueLabel": "2000+",
      "genre": "エンタメ"
     },
     {
-     "term": "clima",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "スポーツ"
-    },
-    {
-     "term": "barcelona đấu với man city",
-     "value": 100,
-     "valueLabel": "100+",
+     "term": "天気予報 大阪",
+     "value": 2000,
+     "valueLabel": "2000+",
      "genre": "その他"
     },
     {
-     "term": "富山天気",
-     "value": 100,
-     "valueLabel": "100+",
+     "term": "thời tiết",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "その他"
+    },
+    {
+     "term": "パスモ",
+     "value": 200,
+     "valueLabel": "200+",
      "genre": "経済・テック"
     },
     {
-     "term": "bayern vs slavia praha",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "スポーツ"
-    },
-    {
-     "term": "liga champions uefa",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "その他"
-    },
-    {
-     "term": "川崎 天気",
-     "value": 100,
-     "valueLabel": "100+",
+     "term": "ウマ 娘 メンテナンス",
+     "value": 500,
+     "valueLabel": "500+",
      "genre": "エンタメ"
     },
     {
-     "term": "川瀬晃",
+     "term": "マンチェスター・ユナイテッドfc",
      "value": 200,
      "valueLabel": "200+",
      "genre": "スポーツ"
     },
     {
-     "term": "住宅ローン",
+     "term": "警察",
      "value": 200,
      "valueLabel": "200+",
      "genre": "その他"
     },
     {
-     "term": "barcelona",
+     "term": "psg",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "날씨",
+     "value": 1000,
+     "valueLabel": "1000+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "天气",
      "value": 100,
      "valueLabel": "100+",
      "genre": "その他"
@@ -70,63 +70,63 @@
    "date": null,
    "items": [
     {
-     "term": "david ellison movie budget discipline",
-     "value": 500,
-     "valueLabel": "500+",
-     "genre": "エンタメ"
-    },
-    {
-     "term": "adeyemi",
+     "term": "joe mixon",
      "value": 200,
      "valueLabel": "200+",
      "genre": "スポーツ"
     },
     {
-     "term": "josh hokit",
-     "value": 500,
-     "valueLabel": "500+",
-     "genre": "スポーツ"
-    },
-    {
-     "term": "psg vs barcelona",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "スポーツ"
-    },
-    {
-     "term": "house gop temporary spending measure",
-     "value": 5000,
-     "valueLabel": "5000+",
-     "genre": "政治・社会"
-    },
-    {
-     "term": "aurora outlet mall",
-     "value": 1000,
-     "valueLabel": "1000+",
-     "genre": "その他"
-    },
-    {
-     "term": "lamine yamal",
+     "term": "tyrique stevenson",
      "value": 2000,
      "valueLabel": "2000+",
      "genre": "スポーツ"
     },
     {
-     "term": "elliot anderson",
+     "term": "raphinha",
+     "value": 1000,
+     "valueLabel": "1000+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "roma",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "haaland",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "championship",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "スポーツ"
+    },
+    {
+     "term": "slavia praha",
      "value": 200,
      "valueLabel": "200+",
      "genre": "スポーツ"
     },
     {
-     "term": "bayern munich",
-     "value": 10000,
-     "valueLabel": "10000+",
+     "term": "championship standings",
+     "value": 200,
+     "valueLabel": "200+",
      "genre": "スポーツ"
     },
     {
-     "term": "psg",
-     "value": 10000,
-     "valueLabel": "10000+",
+     "term": "snps stock",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "経済・テック"
+    },
+    {
+     "term": "mekhi becton",
+     "value": 200,
+     "valueLabel": "200+",
      "genre": "スポーツ"
     }
    ]
@@ -446,44 +446,53 @@
    "items": [
     {
      "term": "Fetterman on AOC Senate run",
-     "value": 601,
-     "valueLabel": "601",
+     "value": 677,
+     "valueLabel": "677",
      "genre": "政治・社会",
-     "status": "saturating",
+     "status": "trending",
      "startedAt": "2026-12-08T18:14:21.017218+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0ef4c2005528"
     },
     {
-     "term": "Twitch 2026 recap",
-     "value": 908,
-     "valueLabel": "908",
-     "genre": "エンタメ",
-     "status": "saturating",
-     "startedAt": "2026-12-08T15:24:19.490713+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/aa0f446b913b"
+     "term": "Supreme Court weighs Arizona voter rules",
+     "value": 210,
+     "valueLabel": "210",
+     "genre": "政治・社会",
+     "status": "trending",
+     "startedAt": "2026-12-08T12:54:23.778187+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/67dc8db93579"
     },
     {
      "term": "Frank Miller reportedly dies",
-     "value": 3518,
-     "valueLabel": "3,518",
+     "value": 3591,
+     "valueLabel": "3,591",
      "genre": "エンタメ",
      "status": "cooling",
      "startedAt": "2026-12-08T16:14:27.693298+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/fa9ae102286e"
     },
     {
-     "term": "Steven Cheung leaves White House",
-     "value": 712,
-     "valueLabel": "712",
-     "genre": "政治・社会",
+     "term": "Universal's Harry Potter park ad",
+     "value": 2851,
+     "valueLabel": "2,851",
+     "genre": "エンタメ",
      "status": "cooling",
-     "startedAt": "2026-12-08T19:34:26.966011+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/16855cf62142"
+     "startedAt": "2026-12-08T02:24:21.045004+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/8137c7cde4bf"
+    },
+    {
+     "term": "Twitch 2026 recap",
+     "value": 942,
+     "valueLabel": "942",
+     "genre": "エンタメ",
+     "status": "cooling",
+     "startedAt": "2026-12-08T15:24:19.490713+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/aa0f446b913b"
     },
     {
      "term": "Jim Cramer's on-air meltdown over Nvidia",
-     "value": 328,
-     "valueLabel": "328",
+     "value": 365,
+     "valueLabel": "365",
      "genre": "経済・テック",
      "status": "cooling",
      "startedAt": "2026-12-08T19:34:26.966011+00:00",
@@ -491,93 +500,84 @@
     },
     {
      "term": "Official Lord of the Rings smart ring",
-     "value": 978,
-     "valueLabel": "978",
+     "value": 992,
+     "valueLabel": "992",
      "genre": "その他",
      "status": "cooling",
      "startedAt": "2026-12-08T15:54:21.991832+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5f6bdc8f3296"
     },
     {
-     "term": "Unhinged job advice prompt",
-     "value": 346,
-     "valueLabel": "346",
-     "genre": "エンタメ",
-     "status": "cooling",
-     "startedAt": "2026-12-08T18:34:19.690512+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/6f729332437a"
-    },
-    {
      "term": "NASA releases Roman telescope's first images",
-     "value": 1676,
-     "valueLabel": "1,676",
+     "value": 1683,
+     "valueLabel": "1,683",
      "genre": "その他",
      "status": "cooling",
      "startedAt": "2026-12-07T20:34:21.800866+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/68f936bf3589"
     },
     {
-     "term": "Unseasonably warm December weather",
-     "value": 1380,
-     "valueLabel": "1,380",
+     "term": "Anthropic's Claude AI",
+     "value": 553,
+     "valueLabel": "553",
      "genre": "その他",
      "status": "stale",
-     "startedAt": "2026-12-05T19:24:27.241341+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/c9634d91195a"
+     "startedAt": "2026-12-05T18:34:18.348535+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/68a2e5ead3db"
     },
     {
-     "term": "New York City's worst speeder identified",
-     "value": 296,
-     "valueLabel": "296",
-     "genre": "その他",
-     "status": "stale",
-     "startedAt": "2026-12-08T13:24:18.752498+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/7202de091483"
-    },
-    {
-     "term": "Trump ties troop pullout to shutdown",
-     "value": 3749,
-     "valueLabel": "3,749",
-     "genre": "政治・社会",
-     "status": "cooling",
-     "startedAt": "2026-12-06T14:14:18.897313+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/c804516bb103"
-    },
-    {
-     "term": "Shows to watch instead of HBO's Harry Potter",
-     "value": 586,
-     "valueLabel": "586",
+     "term": "Winter sunset photos",
+     "value": 1299,
+     "valueLabel": "1,299",
      "genre": "エンタメ",
-     "status": "cooling",
-     "startedAt": "2026-12-08T14:24:19.725643+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e7ca8c43bc79"
+     "status": "stale",
+     "startedAt": "2026-12-02T15:14:22.956394+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/518ea0c5b83d"
     },
     {
-     "term": "Navy suicides during Iran war",
-     "value": 976,
-     "valueLabel": "976",
+     "term": "Israel's treatment of Palestinians",
+     "value": 330,
+     "valueLabel": "330",
+     "genre": "政治・社会",
+     "status": "trending",
+     "startedAt": "2026-12-08T09:34:20.100192+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5be02bdad3f4"
+    },
+    {
+     "term": "NYPD adds 100 subway officers",
+     "value": 116,
+     "valueLabel": "116",
+     "genre": "政治・社会",
+     "status": "saturating",
+     "startedAt": "2026-12-08T20:14:22.019336+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/00ae197bfdbd"
+    },
+    {
+     "term": "Steven Cheung leaves White House",
+     "value": 762,
+     "valueLabel": "762",
      "genre": "政治・社会",
      "status": "cooling",
-     "startedAt": "2026-12-07T19:44:30.104001+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/374cf3968949"
+     "startedAt": "2026-12-08T19:34:26.966011+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/16855cf62142"
     },
     {
      "term": "Canada holds six federal byelections",
-     "value": 1043,
-     "valueLabel": "1,043",
+     "value": 1051,
+     "valueLabel": "1,051",
      "genre": "政治・社会",
      "status": "cooling",
      "startedAt": "2026-12-08T02:44:20.075615+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1c2554b11c65"
     },
     {
-     "term": "Nvidia lawyer questions Huang's judgment",
-     "value": 4340,
-     "valueLabel": "4,340",
-     "genre": "政治・社会",
+     "term": "Home Alone family's wealth",
+     "value": 135,
+     "valueLabel": "135",
+     "genre": "エンタメ",
      "status": "cooling",
-     "startedAt": "2026-12-06T14:44:19.215432+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e9b70ebdfda8"
+     "startedAt": "2026-12-08T20:14:22.019336+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/fdcbf1ff403d"
     }
    ]
   }
@@ -704,6 +704,128 @@
    "views": 24594308
   }
  ],
+ "dailyEn": [
+  {
+   "date": "2026-11-08",
+   "views": 196188839
+  },
+  {
+   "date": "2026-11-09",
+   "views": 194138905
+  },
+  {
+   "date": "2026-11-10",
+   "views": 190483175
+  },
+  {
+   "date": "2026-11-11",
+   "views": 190490852
+  },
+  {
+   "date": "2026-11-12",
+   "views": 191528291
+  },
+  {
+   "date": "2026-11-13",
+   "views": 186143695
+  },
+  {
+   "date": "2026-11-14",
+   "views": 188373895
+  },
+  {
+   "date": "2026-11-15",
+   "views": 202123165
+  },
+  {
+   "date": "2026-11-16",
+   "views": 197828708
+  },
+  {
+   "date": "2026-11-17",
+   "views": 189772077
+  },
+  {
+   "date": "2026-11-18",
+   "views": 183606474
+  },
+  {
+   "date": "2026-11-19",
+   "views": 177234299
+  },
+  {
+   "date": "2026-11-20",
+   "views": 171361321
+  },
+  {
+   "date": "2026-11-21",
+   "views": 175997517
+  },
+  {
+   "date": "2026-11-22",
+   "views": 186114656
+  },
+  {
+   "date": "2026-11-23",
+   "views": 180603592
+  },
+  {
+   "date": "2026-11-24",
+   "views": 174983511
+  },
+  {
+   "date": "2026-11-25",
+   "views": 174393874
+  },
+  {
+   "date": "2026-11-26",
+   "views": 172967620
+  },
+  {
+   "date": "2026-11-27",
+   "views": 174300003
+  },
+  {
+   "date": "2026-11-28",
+   "views": 185328639
+  },
+  {
+   "date": "2026-11-29",
+   "views": 193127603
+  },
+  {
+   "date": "2026-11-30",
+   "views": 184824357
+  },
+  {
+   "date": "2026-12-01",
+   "views": 182710066
+  },
+  {
+   "date": "2026-12-02",
+   "views": 185170615
+  },
+  {
+   "date": "2026-12-03",
+   "views": 174816265
+  },
+  {
+   "date": "2026-12-04",
+   "views": 179204191
+  },
+  {
+   "date": "2026-12-05",
+   "views": 181310267
+  },
+  {
+   "date": "2026-12-06",
+   "views": 192902384
+  },
+  {
+   "date": "2026-12-07",
+   "views": 185406437
+  }
+ ],
  "bskyHist": [
   {
    "t": "2026-12-09T00:06+09:00",
@@ -763,6 +885,26 @@
     "Navy suicides during Iran war": 976,
     "Canada holds six federal byelections": 1043,
     "Nvidia lawyer questions Huang's judgment": 4340
+   }
+  },
+  {
+   "t": "2026-12-09T07:01+09:00",
+   "v": {
+    "Fetterman on AOC Senate run": 677,
+    "Supreme Court weighs Arizona voter rules": 210,
+    "Frank Miller reportedly dies": 3591,
+    "Universal's Harry Potter park ad": 2851,
+    "Twitch 2026 recap": 942,
+    "Jim Cramer's on-air meltdown over Nvidia": 365,
+    "Official Lord of the Rings smart ring": 992,
+    "NASA releases Roman telescope's first images": 1683,
+    "Anthropic's Claude AI": 553,
+    "Winter sunset photos": 1299,
+    "Israel's treatment of Palestinians": 330,
+    "NYPD adds 100 subway officers": 116,
+    "Steven Cheung leaves White House": 762,
+    "Canada holds six federal byelections": 1051,
+    "Home Alone family's wealth": 135
    }
   }
  ],
