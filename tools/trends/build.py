@@ -117,7 +117,7 @@ KIND = [
                   "Q83267", "Q1144661", "Q2252077", "Q750215", "Q15061650", "Q1078765", "Q18663566", "Q3001412",
                   "Q2252088", "Q1194434")),
     ("スポーツ", Q("Q476028", "Q13393265", "Q16510064", "Q27020041", "Q500834", "Q18536594", "Q4498974", "Q17156793",
-                 "Q1478437", "Q1344963", "Q46970", "Q4438121")),
+                 "Q1478437", "Q1344963", "Q46970", "Q4438121", "Q18608583", "Q40244", "Q2990593")),
     ("エンタメ", Q("Q11424", "Q5398426", "Q21191270", "Q63952888", "Q1107", "Q8274", "Q482994", "Q7366", "Q134556",
                 "Q7889", "Q15416", "Q215380", "Q5741069", "Q2088357", "Q24856", "Q196600", "Q641066", "Q216337",
                 "Q202866", "Q1259759", "Q526877", "Q117467246", "Q21198342", "Q1667921", "Q4167410")),
@@ -128,13 +128,18 @@ KIND = [
     ("歴史・文化", Q("Q178561", "Q198", "Q188055", "Q645883", "Q571", "Q7725634", "Q3305213", "Q839954", "Q570116",
                   "Q47461344", "Q1371849", "Q8432", "Q11032")),
 ]
-KEYWORDS = [
-    ("事件・事故", r"火災|火事|事故|逮捕|容疑|殺害|殺人|死亡事故|地震|津波|台風|大雨|停電|墜落|爆発|行方不明|shooting|killed|crash|arrest|murder|wildfire|earthquake|tornado|hurricane"),
-    ("スポーツ", r"試合|選手|監督|野球|サッカー|リーグ|五輪|オリンピック|優勝|移籍|ドラフト|NFL|NBA|MLB|NHL|NCAA|UFC|\bvs\b|match|season|coach|player|championship|playoff|bowl|racing|\bcup\b"),
-    ("エンタメ", r"映画|ドラマ|俳優|女優|歌手|アイドル|番組|アニメ|ライブ|紅白|芸人|結婚|film|movie|series|album|song|singer|actor|actress|music|netflix|hulu|disney|award|globe|grammy|oscar|concert|tour"),
-    ("政治・社会", r"首相|議会|議員|選挙|政府|大臣|知事|国会|政策|委員会|自民|立憲|裁判|判決|senate|election|president|congress|governor|court|vote|democrat|republican"),
-    ("経済・テック", r"株価|株|円安|円高|為替|決算|AI|仮想通貨|ビットコイン|iPhone|アップル|stock|market|earnings|crypto|bitcoin|price|apple|google|tesla|nvidia|openai|binance"),
-    ("国際", r"ドイツ|アメリカ|米国|中国|韓国|ロシア|ウクライナ|イスラエル|北朝鮮|英国|イギリス|フランス|大統領|欧州|ガザ|台湾"),
+KEYWORDS = [  # (ジャンル, 日本語のキーワード, 英語のキーワード（単語として一致）)
+    ("事件・事故", r"火災|火事|事故|逮捕|容疑|殺害|殺人|地震|津波|台風|大雨|大雪|寒波|洪水|停電|墜落|爆発|行方不明",
+     r"shooting|shot|killed|crash|arrested?|murder|wildfire|earthquake|tornado|hurricane|storms?|flood(?:ing)?|blizzard"),
+    ("スポーツ", r"試合|選手|監督|野球|サッカー|リーグ|五輪|オリンピック|優勝|移籍|ドラフト|マラソン|駅伝|大相撲",
+     r"NFL|NBA|MLB|NHL|NCAA|UFC|vs|match|season|coach|player|championship|playoffs?|bowl|racing|cup|marathon|game"),
+    ("エンタメ", r"映画|ドラマ|俳優|女優|歌手|アイドル|番組|アニメ|ライブ|紅白|芸人|結婚|主演",
+     r"film|movie|series|album|song|singer|actor|actress|music|musician|netflix|hulu|disney|awards?|globes?|grammys?|oscars?|concert|tour|trailer"),
+    ("政治・社会", r"首相|議会|議員|選挙|政府|大臣|知事|国会|政策|委員会|自民|立憲|裁判|判決",
+     r"senate|election|president|congress|governor|court|vote|democrats?|republicans?|trump"),
+    ("経済・テック", r"株価|株|円安|円高|為替|決算|仮想通貨|ビットコイン|iPhone|アップル|生成AI|ChatGPT",
+     r"AI|stocks?|market|earnings|crypto|bitcoin|apple|google|tesla|nvidia|openai|binance|iphone"),
+    ("国際", r"ドイツ|アメリカ|米国|中国|韓国|ロシア|ウクライナ|イスラエル|北朝鮮|英国|イギリス|フランス|大統領|欧州|ガザ|台湾", r""),
 ]
 
 
@@ -196,8 +201,10 @@ def genre_from_entity(ent):
 def genre_from_keywords(texts):
     blob = " ".join(texts)
     best, score = None, 0
-    for g, pat in KEYWORDS:
-        n = len(re.findall(pat, blob, flags=re.I))
+    for g, ja, en in KEYWORDS:
+        n = len(re.findall(ja, blob))
+        if en:
+            n += len(re.findall(rf"\b(?:{en})\b", blob, flags=re.I))
         if n > score:
             best, score = g, n
     return best

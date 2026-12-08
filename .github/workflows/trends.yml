@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: "17 */3 * * *"   # 3時間ごと（UTC）
   workflow_dispatch:
-  push:
-    branches: [add-trends]  # TEMP: test run
 
 permissions:
   contents: write
