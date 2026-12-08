@@ -18,12 +18,18 @@ import urllib.parse as up
 import urllib.request as ur
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT_DIR = ROOT / "trends"
+OUT_DIR_EN = ROOT / "en" / "trends"
+JA_SRCS = ("google_jp", "wiki_ja", "x_jp")
+EN_SRCS = ("google_us", "wiki_en", "bsky")
+MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 UA = "trend-stats-bot/1.0 (+https://sk-info-eng.github.io/trends/)"
 JST = dt.timezone(dt.timedelta(hours=9))
+US_ET = ZoneInfo("America/New_York")
 
 GENRES = ["エンタメ", "スポーツ", "政治・社会", "事件・事故", "経済・テック", "国際", "歴史・文化", "その他"]
 
@@ -327,6 +333,9 @@ def classify(sections):
 # ---------------------------------------------------------------- build
 LABELS = {"google_jp": "Google急上昇（日本）", "google_us": "Google急上昇（アメリカ）", "bsky": "Blueskyトレンド", "x_jp": "Xトレンド（日本）",
           "wiki_ja": "Wikipedia日本語版 閲覧数", "wiki_en": "Wikipedia英語版 閲覧数"}
+LABELS_EN = {"google_us": "Google trending (US)", "wiki_en": "English Wikipedia views", "bsky": "Bluesky trends"}
+GENRE_EN = {"エンタメ": "Entertainment", "スポーツ": "Sports", "政治・社会": "Politics", "事件・事故": "Crime & Accidents",
+            "経済・テック": "Business & Tech", "国際": "World", "歴史・文化": "History & Culture", "その他": "Other"}
 
 
 def main():
@@ -377,13 +386,18 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"!! daily failed: {e}", file=sys.stderr)
         daily = prev.get("daily", [])
+    try:
+        daily_en = wiki_daily("en.wikipedia")
+    except Exception as e:  # noqa: BLE001
+        print(f"!! daily_en failed: {e}", file=sys.stderr)
+        daily_en = prev.get("dailyEn", [])
 
     now = dt.datetime.now(JST)
     hist = prev.get("bskyHist", [])
     if "bsky" in ok:  # Bluesky トレンドの投稿数を24時間ぶん記録
         hist.append({"t": now.isoformat(timespec="minutes"), "v": {it["term"]: it["value"] for it in sections["bsky"]["items"]}})
         hist = hist[-100:]
-    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "bskyHist": hist,
+    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "dailyEn": daily_en, "bskyHist": hist,
             "xFetchedAt": now.isoformat(timespec="minutes") if "x_jp" in ok else prev.get("xFetchedAt")}
     pfile.parent.mkdir(parents=True, exist_ok=True)
 
@@ -406,29 +420,43 @@ def main():
                          "term": term.replace("_", " "), "value": it["value"], "valueLabel": it["valueLabel"],
                          "genre": it.get("genre", "その他"), "link": link})
 
-    def note(src):
+    def note(src, en=False):
         d = sections.get(src, {}).get("date")
         if not d:
-            return "閲覧数"
+            return "Views" if en else "閲覧数"
         y, m, dd = d.split("-")
-        return f"{int(m)}月{int(dd)}日の閲覧数"
+        return f"Views on {MON_EN[int(m) - 1]} {int(dd)}" if en else f"{int(m)}月{int(dd)}日の閲覧数"
 
-    xat = data.get("xFetchedAt")
-    meta = {"asof": now.strftime("%Y年%-m月%-d日 %H:%M（日本時間）"),
-            "xAt": dt.datetime.fromisoformat(xat).strftime("%-m月%-d日 %H:%M") if xat else None,
-            "wikiNote": {"ja": note("wiki_ja"), "en": note("wiki_en")}}
     js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")  # noqa: E731
+    pages = []
+    # 日本語版 /trends/ ：日本のデータだけ
+    xat = data.get("xFetchedAt")
+    ja_rows = [r for r in rows if r["src"] in JA_SRCS]
+    ja_meta = {"asof": now.strftime("%Y年%-m月%-d日 %H:%M（日本時間）"),
+               "xAt": dt.datetime.fromisoformat(xat).strftime("%-m月%-d日 %H:%M") if xat else None,
+               "wikiNote": {"ja": note("wiki_ja")}}
     html = (HERE / "template.html").read_text(encoding="utf-8")
-    html = html.replace("__DATA__", js(rows)).replace("__DAILY__", js(daily)).replace("__META__", js(meta)).replace("__BHIST__", js(hist))
+    html = html.replace("__DATA__", js(ja_rows)).replace("__DAILY__", js(daily)).replace("__META__", js(ja_meta))
+    pages.append((OUT_DIR, html, {"rows": ja_rows, "daily": daily, "meta": ja_meta}))
+    # 英語版 /en/trends/ ：アメリカ・英語圏のデータだけ。ジャンル名も英語にする
+    en_rows = [{**r, "genre": GENRE_EN.get(r["genre"], "Other"), "srcLabel": LABELS_EN[r["src"]]} for r in rows if r["src"] in EN_SRCS]
+    et = now.astimezone(US_ET)
+    en_meta = {"asof": f"{MON_EN[et.month - 1]} {et.day}, {et.year}, {et.strftime('%-I:%M %p')} ET", "wikiNote": note("wiki_en", True)}
+    html = (HERE / "template_en.html").read_text(encoding="utf-8")
+    html = html.replace("__DATA__", js(en_rows)).replace("__DAILY__", js(daily_en)).replace("__META__", js(en_meta)).replace("__BHIST__", js(hist))
+    pages.append((OUT_DIR_EN, html, {"rows": en_rows, "daily": daily_en, "meta": en_meta, "bhist": hist}))
 
     # ページ本文が変わらないときは更新時刻だけのコミットを作らない
     old = prev.get("sections")
-    if old == sections and prev.get("daily") == daily and "bsky" not in ok and (OUT_DIR / "live.json").exists():
+    if (old == sections and prev.get("daily") == daily and prev.get("dailyEn") == daily_en and "bsky" not in ok
+            and all((d / "live.json").exists() for d, _, _ in pages)):
         print("no data change")
         return 0
     pfile.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
-    (OUT_DIR / "live.json").write_text(json.dumps({"rows": rows, "daily": daily, "meta": meta, "bhist": hist}, ensure_ascii=False), encoding="utf-8")
+    for d, html, live in pages:
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(html, encoding="utf-8")
+        (d / "live.json").write_text(json.dumps(live, ensure_ascii=False), encoding="utf-8")
     print(f"built: {len(rows)} rows, sources ok={ok}")
     return 0
 
