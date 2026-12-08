@@ -5,6 +5,7 @@ GitHub Actions から約15分ごとに実行される。live.json はページ�
 - Google 急上昇ワード (Trends RSS, 日本・アメリカ)
 - Wikipedia 閲覧数ランキング (Wikimedia Analytics API, 日本語版・英語版, 前日分)
 - Wikipedia 日本語版の日別閲覧数 (過去30日)
+- Bluesky 公式のトレンド (app.bsky.unspecced.getTrends) と投稿数の推移
 ジャンルは genre_overrides.json → Wikidata → ニュース見出しのキーワード の順で決める。
 どれかの取得に失敗したときは、前回の trends/data.json の内容をそのまま使う。
 """
@@ -95,6 +96,29 @@ def wiki_daily(project, days=30):
     if not out:
         raise RuntimeError("no daily data")
     return out
+
+
+BSKY_GENRE = {"entertainment": "エンタメ", "video-games": "エンタメ", "culture": "エンタメ", "sports": "スポーツ",
+              "politics": "政治・社会", "news": "政治・社会", "science": "経済・テック", "technology": "経済・テック",
+              "tech": "経済・テック", "business": "経済・テック", "other": "その他"}
+
+
+def bsky_trends():
+    j = get_json("https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends?limit=15")
+    items = []
+    for tr in j.get("trends", []):
+        name = tr.get("displayName") or tr.get("topic") or ""
+        if not name:
+            continue
+        n = int(tr.get("postCount") or 0)
+        link = tr.get("link") or ""
+        items.append({"term": name, "value": n, "valueLabel": f"{n:,}", "news": [],
+                      "genre": BSKY_GENRE.get((tr.get("category") or "").lower(), "その他"),
+                      "status": tr.get("status") or "", "startedAt": tr.get("startedAt") or "",
+                      "link": ("https://bsky.app" + link) if link.startswith("/") else "https://bsky.app/"})
+    if not items:
+        raise RuntimeError("no bluesky trends")
+    return items
 
 
 # ---------------------------------------------------------------- genre
@@ -275,7 +299,7 @@ def classify(sections):
 
 
 # ---------------------------------------------------------------- build
-LABELS = {"google_jp": "Google急上昇（日本）", "google_us": "Google急上昇（アメリカ）",
+LABELS = {"google_jp": "Google急上昇（日本）", "google_us": "Google急上昇（アメリカ）", "bsky": "Blueskyトレンド",
           "wiki_ja": "Wikipedia日本語版 閲覧数", "wiki_en": "Wikipedia英語版 閲覧数"}
 
 
@@ -292,6 +316,7 @@ def main():
         "google_us": lambda: (None, google_trends("US")),
         "wiki_ja": lambda: wiki_top("ja.wikipedia"),
         "wiki_en": lambda: wiki_top("en.wikipedia"),
+        "bsky": lambda: (None, bsky_trends()),
     }
     for src, fn in fetchers.items():
         try:
@@ -305,9 +330,9 @@ def main():
     if not ok:
         print("all sources failed; keeping previous page", file=sys.stderr)
         return 1
-    fresh = {k: v for k, v in sections.items() if k in ok}
+    fresh = {k: v for k, v in sections.items() if k in ok and k != "bsky"}  # Bluesky は公式カテゴリを使う
     classify(fresh)
-    for sec in fresh.values():  # ニュース見出しは分類にだけ使い、保存・公開しない
+    for sec in sections.values():  # ニュース見出しは分類にだけ使い、保存・公開しない
         for it in sec["items"]:
             it.pop("news", None)
 
@@ -318,11 +343,15 @@ def main():
         daily = prev.get("daily", [])
 
     now = dt.datetime.now(JST)
-    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily}
+    hist = prev.get("bskyHist", [])
+    if "bsky" in ok:  # Bluesky トレンドの投稿数を24時間ぶん記録
+        hist.append({"t": now.isoformat(timespec="minutes"), "v": {it["term"]: it["value"] for it in sections["bsky"]["items"]}})
+        hist = hist[-100:]
+    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "bskyHist": hist}
     pfile.parent.mkdir(parents=True, exist_ok=True)
 
     rows = []
-    for src in ("google_jp", "google_us", "wiki_ja", "wiki_en"):
+    for src in ("google_jp", "google_us", "wiki_ja", "wiki_en", "bsky"):
         sec = sections.get(src)
         if not sec:
             continue
@@ -331,9 +360,12 @@ def main():
             if src.startswith("wiki"):
                 host = "ja" if src == "wiki_ja" else "en"
                 link = f"https://{host}.wikipedia.org/wiki/" + up.quote(term)
+            elif src == "bsky":
+                link = it.get("link", "https://bsky.app/")
             else:
                 link = "https://www.google.com/search?q=" + up.quote(term)
-            rows.append({"id": f"{src}-{i}", "src": src, "srcLabel": LABELS[src], "rank": i,
+            extra = {k: it[k] for k in ("status", "startedAt") if it.get(k)}
+            rows.append({**extra, "id": f"{src}-{i}", "src": src, "srcLabel": LABELS[src], "rank": i,
                          "term": term.replace("_", " "), "value": it["value"], "valueLabel": it["valueLabel"],
                          "genre": it.get("genre", "その他"), "link": link})
 
@@ -348,16 +380,16 @@ def main():
             "wikiNote": {"ja": note("wiki_ja"), "en": note("wiki_en")}}
     js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")  # noqa: E731
     html = (HERE / "template.html").read_text(encoding="utf-8")
-    html = html.replace("__DATA__", js(rows)).replace("__DAILY__", js(daily)).replace("__META__", js(meta))
+    html = html.replace("__DATA__", js(rows)).replace("__DAILY__", js(daily)).replace("__META__", js(meta)).replace("__BHIST__", js(hist))
 
     # ページ本文が変わらないときは更新時刻だけのコミットを作らない
     old = prev.get("sections")
-    if old == sections and prev.get("daily") == daily and (OUT_DIR / "live.json").exists():
+    if old == sections and prev.get("daily") == daily and "bsky" not in ok and (OUT_DIR / "live.json").exists():
         print("no data change")
         return 0
     pfile.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
-    (OUT_DIR / "live.json").write_text(json.dumps({"rows": rows, "daily": daily, "meta": meta}, ensure_ascii=False), encoding="utf-8")
+    (OUT_DIR / "live.json").write_text(json.dumps({"rows": rows, "daily": daily, "meta": meta, "bhist": hist}, ensure_ascii=False), encoding="utf-8")
     print(f"built: {len(rows)} rows, sources ok={ok}")
     return 0
 
