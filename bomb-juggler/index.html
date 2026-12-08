@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ボムジャグラー｜爆弾を打ち上げて花火にするゲーム</title>
+<meta name="description" content="落ちてくる爆弾をタップで空へ打ち上げ、空中で爆発させて花火の大連鎖を起こす無料のブラウザゲーム。街に落としたらライフが減り、3回でゲームオーバー。PCでもスマホでも遊べます。">
+<meta property="og:title" content="ボムジャグラー">
+<meta property="og:description" content="落ちてくる爆弾を打ち上げて、空で大連鎖。街に落としたらアウトの無料ブラウザゲーム">
+<meta property="og:type" content="website">
+<!-- ▼AdSense -->
+<meta name="google-adsense-account" content="ca-pub-5697674722051274">
+<script async data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
+<script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
+<!-- ▲AdSense -->
+<link rel="alternate" hreflang="ja" href="https://sk-info-eng.github.io/bomb-juggler/">
+<link rel="alternate" hreflang="en" href="https://sk-info-eng.github.io/bomb-juggler/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 広告①：ページ上部（横長）。data-ad-slot は AdSense で作った広告ユニットのIDに置き換え -->
+<div class="ad ad-top"><span class="lbl">広告</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="9999999991" data-ad-format="horizontal" data-full-width-responsive="true"></ins></div>
+<header class="top">
+  <div><h1>ボムジャグラー</h1><p>打ち上げろ。空で咲かせろ。街には落とすな。</p></div>
+  <div class="tb"><a class="lang" href="en/" hreflang="en" lang="en">English</a><button id="snd" type="button">音 ON</button><button id="pz" type="button">一時停止</button></div>
+</header>
+<main>
+<div class="stage"><div class="cab">
+  <canvas id="cv"></canvas>
+  <div class="ov" id="ovS"><div>
+    <h2>ボムジャグラー</h2>
+    <ul>
+      <li>空から爆弾が落ちてきます。<b>タップ</b>すると上へ打ち上がります</li>
+      <li>導火線（まわりのリング）が尽きると爆発。<b>赤い線より上</b>で爆発すれば花火になって得点、<b style="color:#ff4f6a">線より下や地面</b>で爆発すると街に被害でライフ −1</li>
+      <li>爆発に巻き込まれた爆弾も連鎖して爆発。まとめて空で爆発させると <b>CHAIN</b> で得点が跳ね上がります。たくさん打ち上げた爆弾ほど高得点</li>
+      <li>6連鎖以上でライフ回復。ピンクのハートを打つとライフ +1</li>
+      <li>ウェーブが進むと、<b style="color:#ffd23f">大きい爆弾</b>・<b style="color:#9aa3c7">重い爆弾</b>・<b style="color:#ff4fd8">分裂する爆弾</b>・<b style="color:#ff4f6a">導火線が短い爆弾</b>が登場。ライフが0でゲームオーバー</li>
+    </ul>
+    <button class="big" id="go" type="button">スタート</button>
+    <p class="bestS" id="bestS"></p>
+  </div></div>
+  <div class="ov" id="ovO" hidden><div>
+    <h2>GAME OVER</h2><p id="best"></p>
+    <div class="stats" id="stats"></div>
+    <div class="row2"><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button></div>
+    <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
+  </div></div>
+</div></div>
+<div class="hint"><span><b>PC</b> クリックで打ち上げ、Pで一時停止、Mで消音</span><span><b>スマホ</b> タップで打ち上げ</span></div>
+<section class="low">
+  <div>
+    <h2>遊び方とコツ</h2>
+    <p>ボムジャグラーは、落ちてくる爆弾をタップで打ち上げて、空中で爆発させるゲームです。爆弾が赤い線より下で爆発したり地面に落ちたりすると街に被害が出て、ライフが1つ減ります。ライフは3つ。ウェーブごとに爆弾が増え、だんだん忙しくなっていきます。</p>
+    <h3>まとめて空で爆発させる</h3>
+    <p>爆発に近い爆弾は連鎖して爆発し、少し離れた爆弾は爆風で上へ押し上げられます。導火線の残りが近い爆弾を空の同じあたりに集めると、大きな CHAIN を狙えます。6連鎖以上でライフが1つ回復します。</p>
+    <h3>得点のしくみ</h3>
+    <p>打ち上げた回数が多い爆弾ほど、高い位置で爆発するほど、連鎖が長いほど得点が上がります。ウェーブをクリアすると、残りライフに応じたボーナスも入ります。</p>
+    <h3>爆弾の種類</h3>
+    <ul>
+      <li><b>大きい爆弾</b>（黄）：爆発の範囲が広く高得点</li>
+      <li><b>重い爆弾</b>（灰）：落ちるのが速く、1回では高く上がらない</li>
+      <li><b>分裂する爆弾</b>（ピンク）：タップすると2つに分かれる</li>
+      <li><b>短い爆弾</b>（赤）：導火線が短い。早めに上へ</li>
+      <li><b>ハート</b>：タップでライフ +1</li>
+    </ul>
+  </div>
+  <!-- 広告②：遊び方の横（レクタングル） -->
+  <div class="ad ad-rect"><span class="lbl">広告</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="9999999992" data-ad-format="rectangle" data-full-width-responsive="true"></ins></div>
+</section>
+</main>
+<footer><span>© 2026 ボムジャグラー</span><a href="about.html">このサイトについて・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="../">ほかのゲームも遊ぶ</a><a href="en/" hreflang="en" lang="en">English</a></footer>
+<script>for(const _ of document.querySelectorAll('ins.adsbygoogle'))try{adsbygoogle.push({})}catch(e){}</script>
+<script src="game.js"></script>
+</body>
+</html>
