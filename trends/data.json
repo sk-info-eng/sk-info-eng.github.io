@@ -1,20 +1,56 @@
 {
- "updated": "2026-12-08T23:35+09:00",
+ "updated": "2026-12-08T23:56+09:00",
  "sections": {
   "google_jp": {
    "date": null,
    "items": [
     {
-     "term": "fns 歌謡 祭 2026 第 2 夜",
-     "value": 500,
-     "valueLabel": "500+",
+     "term": "木村柾哉",
+     "value": 2000,
+     "valueLabel": "2000+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "松井 珠理奈",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "廣瀬智美",
+     "value": 2000,
+     "valueLabel": "2000+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "cyberpunk 2077",
+     "value": 100,
+     "valueLabel": "100+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "エバース 佐々木 熱愛",
+     "value": 100,
+     "valueLabel": "100+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "三浦春馬",
+     "value": 100,
+     "valueLabel": "100+",
      "genre": "エンタメ"
     },
     {
      "term": "android 脆弱性",
-     "value": 200,
-     "valueLabel": "200+",
+     "value": 1000,
+     "valueLabel": "1000+",
      "genre": "その他"
+    },
+    {
+     "term": "fns 歌謡 祭 2026 第 2 夜",
+     "value": 1000,
+     "valueLabel": "1000+",
+     "genre": "エンタメ"
     },
     {
      "term": "入江あんな",
@@ -24,45 +60,9 @@
     },
     {
      "term": "名 村 辰 虎 に 翼",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "スポーツ"
-    },
-    {
-     "term": "唐川侑己",
-     "value": 2000,
-     "valueLabel": "2000+",
-     "genre": "スポーツ"
-    },
-    {
-     "term": "諭旨解雇",
-     "value": 100,
-     "valueLabel": "100+",
-     "genre": "その他"
-    },
-    {
-     "term": "栗山巧",
      "value": 500,
      "valueLabel": "500+",
      "genre": "スポーツ"
-    },
-    {
-     "term": "前田健太",
-     "value": 500,
-     "valueLabel": "500+",
-     "genre": "スポーツ"
-    },
-    {
-     "term": "fm802",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "エンタメ"
-    },
-    {
-     "term": "binance",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "経済・テック"
     }
    ]
   },
@@ -70,9 +70,21 @@
    "date": null,
    "items": [
     {
+     "term": "tom blyth",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "paul newman",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "スポーツ"
+    },
+    {
      "term": "catherine, princess of wales",
-     "value": 500,
-     "valueLabel": "500+",
+     "value": 1000,
+     "valueLabel": "1000+",
      "genre": "経済・テック"
     },
     {
@@ -89,15 +101,9 @@
     },
     {
      "term": "lake powell reservoir rise storms",
-     "value": 500,
-     "valueLabel": "500+",
+     "value": 1000,
+     "valueLabel": "1000+",
      "genre": "事件・事故"
-    },
-    {
-     "term": "chicago marathon",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "スポーツ"
     },
     {
      "term": "the hacker news",
@@ -107,8 +113,8 @@
     },
     {
      "term": "musician",
-     "value": 100000,
-     "valueLabel": "100000+",
+     "value": 10000,
+     "valueLabel": "10000+",
      "genre": "エンタメ"
     },
     {
@@ -119,15 +125,9 @@
     },
     {
      "term": "broc feeney",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "スポーツ"
-    },
-    {
-     "term": "alan ritchson new hulu film 2026",
      "value": 500,
      "valueLabel": "500+",
-     "genre": "エンタメ"
+     "genre": "スポーツ"
     }
    ]
   },
