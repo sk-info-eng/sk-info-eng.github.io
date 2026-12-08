@@ -17,6 +17,7 @@ import time
 import urllib.parse as up
 import urllib.request as ur
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -24,8 +25,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT_DIR = ROOT / "trends"
 OUT_DIR_EN = ROOT / "en" / "trends"
-JA_SRCS = ("google_jp", "wiki_ja", "x_jp")
+JA_SRCS = ("google_jp", "wiki_ja", "bsky", "x_jp")
 EN_SRCS = ("google_us", "wiki_en", "bsky")
+PREFS = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県",
+         "東京都", "神奈川県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県",
+         "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県",
+         "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
+# Google 急上昇の地域（日本語版は全国＋都道府県、英語版は英語圏の国）
+REGIONS_JA = [("JP", "全国")] + [(f"JP-{i:02d}", n) for i, n in enumerate(PREFS, 1)]
+REGIONS_EN = [("US", "United States"), ("GB", "United Kingdom"), ("CA", "Canada"), ("AU", "Australia"), ("IN", "India"),
+              ("IE", "Ireland"), ("NZ", "New Zealand"), ("SG", "Singapore"), ("PH", "Philippines"), ("ZA", "South Africa"),
+              ("NG", "Nigeria")]
 MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 UA = "trend-stats-bot/1.0 (+https://sk-info-eng.github.io/trends/)"
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -299,7 +309,7 @@ def classify(sections):
     overrides = json.loads((HERE / "genre_overrides.json").read_text(encoding="utf-8"))
     need = {}  # (src, idx) -> qid
     for src, sec in sections.items():
-        lang = "ja" if src in ("google_jp", "wiki_ja", "x_jp") else "en"
+        lang = "ja" if src in ("google_jp", "wiki_ja", "x_jp", "greg_ja") else "en"
         todo = [it for it in sec["items"] if it["term"].replace("_", " ") not in overrides]
         try:
             if src.startswith("wiki"):
@@ -377,6 +387,58 @@ def main():
         return 1
     fresh = {k: v for k, v in sections.items() if k in ok and k != "bsky"}  # Bluesky は公式カテゴリを使う
     classify(fresh)
+
+    # 地域別の Google 急上昇。ジャンルは同じ語の判定結果・キャッシュを使い、新しい語だけ判定する
+    today = dt.date.today().isoformat()
+    cache = {k: v for k, v in prev.get("genreCache", {}).items() if v[1] >= (dt.date.today() - dt.timedelta(days=14)).isoformat()}
+    for src, sec in fresh.items():
+        lang = "ja" if src in ("google_jp", "wiki_ja", "x_jp") else "en"
+        for it in sec["items"]:
+            cache[f"{lang}\t{it['term']}"] = [it.get("genre", "その他"), today]
+    pregions = prev.get("regions", {})
+    codes = [c for c, _ in REGIONS_JA + REGIONS_EN if c not in ("JP", "US")]
+
+    def fetch_region(code):
+        try:
+            return code, google_trends(code)
+        except Exception as e:  # noqa: BLE001
+            print(f"!! region {code} failed: {e}", file=sys.stderr)
+            return code, None
+    with ThreadPoolExecutor(8) as ex:
+        got = dict(ex.map(fetch_region, codes))
+    regions, todo = {}, {"greg_ja": {"items": []}, "greg_en": {"items": []}}
+    for code, items in got.items():
+        if items is None:
+            if code in pregions:
+                regions[code] = pregions[code]
+            continue
+        lang = "ja" if code.startswith("JP") else "en"
+        for it in items:
+            hit = cache.get(f"{lang}\t{it['term']}")
+            if hit:
+                it["genre"] = hit[0]
+            else:
+                todo[f"greg_{lang}"]["items"].append(it)
+        regions[code] = items
+    for k in list(todo):  # 同じ語が複数の地域に出たら1回だけ判定
+        seen = {}
+        for it in todo[k]["items"]:
+            seen.setdefault(it["term"], it)
+        todo[k]["items"] = list(seen.values())
+    if any(v["items"] for v in todo.values()):
+        classify({k: v for k, v in todo.items() if v["items"]})
+        for k, v in todo.items():
+            for it in v["items"]:
+                cache[f"{k[5:]}\t{it['term']}"] = [it["genre"], today]
+        for code, items in regions.items():
+            lang = "ja" if code.startswith("JP") else "en"
+            for it in items:
+                it.setdefault("genre", cache.get(f"{lang}\t{it['term']}", ["その他"])[0])
+    for items in regions.values():
+        for it in items:
+            it.pop("news", None)
+    if len(cache) > 4000:
+        cache = dict(sorted(cache.items(), key=lambda kv: kv[1][1])[-4000:])
     for sec in sections.values():  # ニュース見出しは分類にだけ使い、保存・公開しない
         for it in sec["items"]:
             it.pop("news", None)
@@ -397,16 +459,13 @@ def main():
     if "bsky" in ok:  # Bluesky トレンドの投稿数を24時間ぶん記録
         hist.append({"t": now.isoformat(timespec="minutes"), "v": {it["term"]: it["value"] for it in sections["bsky"]["items"]}})
         hist = hist[-100:]
-    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "dailyEn": daily_en, "bskyHist": hist,
+    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "dailyEn": daily_en, "bskyHist": hist, "regions": regions, "genreCache": cache,
             "xFetchedAt": now.isoformat(timespec="minutes") if "x_jp" in ok else prev.get("xFetchedAt")}
     pfile.parent.mkdir(parents=True, exist_ok=True)
 
-    rows = []
-    for src in ("google_jp", "google_us", "wiki_ja", "wiki_en", "bsky", "x_jp"):
-        sec = sections.get(src)
-        if not sec:
-            continue
-        for i, it in enumerate(sec["items"], 1):
+    def mkrows(src, items, tag=""):
+        out = []
+        for i, it in enumerate(items, 1):
             term = it["term"]
             if src.startswith("wiki"):
                 host = "ja" if src == "wiki_ja" else "en"
@@ -416,9 +475,26 @@ def main():
             else:
                 link = "https://www.google.com/search?q=" + up.quote(term)
             extra = {k: it[k] for k in ("status", "startedAt") if it.get(k)}
-            rows.append({**extra, "id": f"{src}-{i}", "src": src, "srcLabel": LABELS[src], "rank": i,
-                         "term": term.replace("_", " "), "value": it["value"], "valueLabel": it["valueLabel"],
-                         "genre": it.get("genre", "その他"), "link": link})
+            out.append({**extra, "id": f"{src}-{tag}{i}", "src": src, "srcLabel": LABELS[src], "rank": i,
+                        "term": term.replace("_", " "), "value": it["value"], "valueLabel": it["valueLabel"],
+                        "genre": it.get("genre", "その他"), "link": link})
+        return out
+
+    rows = []
+    for src in ("google_jp", "google_us", "wiki_ja", "wiki_en", "bsky", "x_jp"):
+        if sections.get(src):
+            rows += mkrows(src, sections[src]["items"])
+
+    def reg_rows(region_list, gsrc, en=False):
+        out = {}
+        for code, _ in region_list:
+            items = sections.get(gsrc, {}).get("items") if code in ("JP", "US") else regions.get(code)
+            if items:
+                rs = mkrows(gsrc, items, code + "-")
+                if en:
+                    rs = [{**r, "genre": GENRE_EN.get(r["genre"], "Other"), "srcLabel": LABELS_EN[gsrc]} for r in rs]
+                out[code] = rs
+        return out
 
     def note(src, en=False):
         d = sections.get(src, {}).get("date")
@@ -436,19 +512,23 @@ def main():
                "xAt": dt.datetime.fromisoformat(xat).strftime("%-m月%-d日 %H:%M") if xat else None,
                "wikiNote": {"ja": note("wiki_ja")}}
     html = (HERE / "template.html").read_text(encoding="utf-8")
-    html = html.replace("__DATA__", js(ja_rows)).replace("__DAILY__", js(daily)).replace("__META__", js(ja_meta))
-    pages.append((OUT_DIR, html, {"rows": ja_rows, "daily": daily, "meta": ja_meta}))
+    html = html.replace("__DATA__", js(ja_rows)).replace("__DAILY__", js(daily)).replace("__META__", js(ja_meta)).replace("__BHIST__", js(hist))
+    ja_reg = reg_rows(REGIONS_JA, "google_jp")
+    html = html.replace("__REG__", js(ja_reg)).replace("__REGN__", js(REGIONS_JA))
+    pages.append((OUT_DIR, html, {"rows": ja_rows, "daily": daily, "meta": ja_meta, "bhist": hist, "reg": ja_reg}))
     # 英語版 /en/trends/ ：アメリカ・英語圏のデータだけ。ジャンル名も英語にする
     en_rows = [{**r, "genre": GENRE_EN.get(r["genre"], "Other"), "srcLabel": LABELS_EN[r["src"]]} for r in rows if r["src"] in EN_SRCS]
     et = now.astimezone(US_ET)
     en_meta = {"asof": f"{MON_EN[et.month - 1]} {et.day}, {et.year}, {et.strftime('%-I:%M %p')} ET", "wikiNote": note("wiki_en", True)}
     html = (HERE / "template_en.html").read_text(encoding="utf-8")
     html = html.replace("__DATA__", js(en_rows)).replace("__DAILY__", js(daily_en)).replace("__META__", js(en_meta)).replace("__BHIST__", js(hist))
-    pages.append((OUT_DIR_EN, html, {"rows": en_rows, "daily": daily_en, "meta": en_meta, "bhist": hist}))
+    en_reg = reg_rows(REGIONS_EN, "google_us", True)
+    html = html.replace("__REG__", js(en_reg)).replace("__REGN__", js(REGIONS_EN))
+    pages.append((OUT_DIR_EN, html, {"rows": en_rows, "daily": daily_en, "meta": en_meta, "bhist": hist, "reg": en_reg}))
 
     # ページ本文が変わらないときは更新時刻だけのコミットを作らない
     old = prev.get("sections")
-    if (old == sections and prev.get("daily") == daily and prev.get("dailyEn") == daily_en and "bsky" not in ok
+    if (old == sections and prev.get("daily") == daily and prev.get("dailyEn") == daily_en and prev.get("regions") == regions and "bsky" not in ok
             and all((d / "live.json").exists() for d, _, _ in pages)):
         print("no data change")
         return 0
