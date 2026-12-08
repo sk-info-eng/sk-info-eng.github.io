@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://sk-info-eng.github.io/trends/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a statistics page where every number is a chart
    IDEA a statistical chartbook: numbered figures, each with unit and source
@@ -125,10 +125,52 @@ footer li{margin:3px 0}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .lg i{width:14px;height:3px;display:inline-block}
 @media(max-width:760px){.charts2{grid-template-columns:minmax(0,1fr)}.hbar{grid-template-columns:minmax(0,1fr);gap:2px 0}.hbar .n{text-align:left;white-space:normal;margin-top:6px}}
+
+/* polish */
+:root{--bg:light-dark(#f5f6f8,#0e1116);--panel:light-dark(#ffffff,#161b22);--ink:light-dark(#0f172a,#e6e9ef);--mute:light-dark(#64748b,#8b95a5);--line:light-dark(#e7eaf0,#252c36);--rule:light-dark(#e7eaf0,#252c36);--soft:light-dark(#eef1f6,#1d232c);--navy:light-dark(#3b5bdb,#7c9cff)}
+body{font-family:Inter,"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+.num,.fig text,.kpi dd{font-family:Inter,"Noto Sans JP",sans-serif;font-feature-settings:"tnum";font-weight:600}
+.topnav{padding-top:18px}
+.topnav .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{color:var(--mute);text-decoration:none;font-size:13px;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.pdot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
+header{border:0;padding:18px 0 8px}
+h1{font-size:clamp(30px,4.4vw,44px);font-weight:700;letter-spacing:-.025em}
+.meta{font-size:13px}
+.lead{color:var(--mute);font-size:15px}
+.kpis{border:0;gap:12px;margin:16px 0 4px}
+.kpi,.kpi+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi:last-child,.kpi:nth-child(2){border-right:1px solid var(--line)}
+.kpi:nth-child(n+3){border-top:1px solid var(--line)}
+.kpi:nth-child(3){padding-left:20px}
+.kpi dt{font-size:12px;font-weight:500}
+.kpi dd{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em}
+main section,.two>.chart{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;margin:14px 0}
+#rankings{background:none;border:0;padding:0;margin:0}
+.two{gap:14px}
+.two>.chart{margin:0}
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+.h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.cap{font-size:12.5px;margin-bottom:16px}
+.hbar{gap:9px 12px;font-size:13.5px}
+.hbar .b i{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--navy),color-mix(in srgb,var(--navy) 70%,#22d3ee))!important}
+.hbar .b span{font-size:12.5px;color:var(--ink);font-weight:600}
+.gd{width:7px;height:7px}
+.stack .row{height:12px;border-radius:999px;overflow:hidden}
+.stack .lab{font-size:12.5px}
+.donut .c b{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.03em}
+.legend button{border-radius:999px;padding:5px 10px;background:var(--soft)}
+.legend button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.fig .lbl{font-weight:600}
+.hot{background:color-mix(in srgb,#ef4444 12%,transparent);color:#ef4444;border-radius:999px;padding:1px 7px;font-weight:600}
+footer{border-top:0;margin-top:10px;font-size:12.5px}
+footer h2{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.donut{max-width:230px}main section,.two>.chart{padding:18px 16px;border-radius:14px}.kpis{gap:8px}}
 </style>
 </head>
 <body>
-<div class="bar-top"><div class="wrap"><a href="../">ドパゲームズ</a><span>統計データ</span></div></div>
+<nav class="topnav"><div class="wrap"><a href="../" class="brand">ドパゲームズ</a><span class="pill"><i class="pdot"></i>自動更新中</span></div></nav>
 <header><div class="wrap">
   <h1>きょうのトレンド統計</h1>
   <p class="meta"><span>更新 <b id="asof">—</b></span><span>更新頻度 <b>約15分ごと</b></span><span>出典 <b>Google Trends／Wikimedia／Bluesky／X</b></span></p>
@@ -136,18 +178,18 @@ footer li{margin:3px 0}
 </div></header>
 <main class="wrap">
   <dl class="kpis" aria-label="主要指標">
-    <div class="kpi"><dt>集計対象の語数</dt><dd class="num" id="k1">—</dd><span class="d">4つのランキングの合計</span></div>
+    <div class="kpi"><dt>集計対象の語数</dt><dd class="num" id="k1">—</dd><span class="d">すべてのデータ元の合計</span></div>
     <div class="kpi"><dt>最も多いジャンル</dt><dd id="k2">—</dd><span class="d" id="k2d"></span></div>
     <div class="kpi"><dt>Bluesky トレンド1位</dt><dd id="k3" style="font-size:clamp(17px,2vw,22px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</dd><span class="d" id="k3d"></span></div>
     <div class="kpi"><dt>Wikipedia日本語版 閲覧数</dt><dd class="num" id="k4">—</dd><span class="d" id="k4d"></span></div>
   </dl>
 
   <section id="genres">
-    <h2><span class="no">図1</span>話題のジャンル構成</h2>
-    <p class="cap">集計した語をジャンル別に数えたもの。色を押すと、このページのグラフをそのジャンルだけに絞り込みます。</p>
+    <h2>話題のジャンル</h2>
+    <p class="cap">色を押すと、ページ全体をそのジャンルに絞り込めます</p>
     <div class="charts2">
       <div><div class="donut" id="donut"></div><div class="legend" id="legend" role="group" aria-label="ジャンルで絞り込む"></div></div>
-      <div><h3 style="font-size:14px;margin:0 0 8px">データ元ごとの内訳（構成比）</h3><div id="stacks"></div></div>
+      <div><h3 class="h3">データ元ごとの内訳</h3><div id="stacks"></div></div>
     </div>
   </section>
 
@@ -156,26 +198,23 @@ footer li{margin:3px 0}
   </section>
 
   <section id="live">
-    <h2><span class="no">図6</span>Bluesky のトレンド</h2>
-    <p class="cap">Bluesky が発表しているトレンド（話題になっている出来事）と、それぞれの投稿数。1分ごとに最新に入れ替わります。<span id="bskyAt"></span></p>
+    <h2>Bluesky トレンド</h2>
+    <p class="cap">投稿数・1分ごとに更新<span id="bskyAt"></span></p>
     <div class="hbar" id="bskyBars"></div>
-    <div class="chart" style="margin-top:26px"><h3 style="font-size:14px;margin:0 0 4px">上位5トレンドの投稿数の推移</h3><p class="cap" style="margin-bottom:6px">約15分ごとの記録（最長24時間）</p>
+    <div class="chart" style="margin-top:26px"><h3 class="h3">上位5トレンドの推移</h3>
     <div class="fig live" id="liveFig"><svg role="img" aria-label="Blueskyトレンドの投稿数の推移"></svg><div class="tip" id="ltip"></div></div><div class="lg" id="liveLg"></div></div>
-    <p class="src">出典：Bluesky（app.bsky.unspecced.getTrends）。ジャンルは Bluesky のカテゴリをもとに分類。</p>
   </section>
 
   <section id="xsec" hidden>
-    <h2><span class="no">図7</span>X（旧Twitter）のトレンド（日本）</h2>
-    <p class="cap">X が発表している日本のトレンドと投稿数（投稿数が公開されていない語は棒なし）。<span id="xAt"></span></p>
+    <h2>X トレンド</h2>
+    <p class="cap">日本・投稿数<span id="xAt"></span></p>
     <div class="hbar" id="xBars"></div>
-    <p class="src">出典：X API（Trends by WOEID）・丸の色はジャンル（当サイトによる自動分類）</p>
   </section>
 
   <section id="daily">
-    <h2><span class="no">図8</span><span id="dailyTitle">Wikipedia日本語版の日別閲覧数</span></h2>
-    <p class="cap">1日あたりの閲覧数（人による閲覧のみ、過去30日）。単位：百万回。</p>
+    <h2><span id="dailyTitle">Wikipedia日本語版の日別閲覧数</span></h2>
+    <p class="cap" id="dailyNote"></p>
     <div class="fig" id="fig"><svg role="img" aria-label="Wikipedia日本語版の日別閲覧数の推移"></svg><div class="tip" id="tip"></div></div>
-    <p class="src">出典：Wikimedia Analytics API（CC0）</p>
   </section>
 </main>
 <footer><div class="wrap">
@@ -196,7 +235,7 @@ let DATA = __DATA__;
 let DAILY = __DAILY__;
 let META = __META__;
 let BHIST = __BHIST__;
-const GENRES = [["エンタメ","#c2417a"],["スポーツ","#2e8b57"],["政治・社会","#3366cc"],["事件・事故","#d1392f"],["経済・テック","#d99a1e"],["国際","#20a0b0"],["歴史・文化","#8a5a33"],["その他","#9aa0a8"]];
+const GENRES = [["エンタメ","#e05a8a"],["スポーツ","#3fb67d"],["政治・社会","#5b7cfa"],["事件・事故","#f0715a"],["経済・テック","#f2b53d"],["国際","#38bdd8"],["歴史・文化","#b08968"],["その他","#b6bdc8"]];
 const COL = Object.fromEntries(GENRES);
 const LINE = ["#0b3a6e","#d1392f","#2e8b57","#d99a1e","#8e44ad"];
 const $ = id => document.getElementById(id);
@@ -209,10 +248,10 @@ try { sel = localStorage.getItem("trendGenre") || null; } catch (e) {}
 const count = (g, rows = DATA) => rows.filter(r => r.genre === g).length;
 const rankedGenres = () => GENRES.filter(([g]) => count(g) > 0).sort((a, b) => count(b[0]) - count(a[0]));
 const SRCS = () => [
-  ["google_jp", "図2", "Google 急上昇ワード（日本）", "おおよその検索数（区分の下限）", "Data source: Google Trends"],
-  ["google_us", "図3", "Google 急上昇ワード（アメリカ）", "おおよその検索数（区分の下限）", "Data source: Google Trends"],
-  ["wiki_ja", "図4", "Wikipedia 日本語版 閲覧数上位", META.wikiNote.ja + "（回）", "出典：Wikimedia Analytics API"],
-  ["wiki_en", "図5", "Wikipedia 英語版 閲覧数上位", META.wikiNote.en + "（回）", "出典：Wikimedia Analytics API"]];
+  ["google_jp", "", "Google 急上昇 日本", "検索数（目安）", "Data source: Google Trends"],
+  ["google_us", "", "Google 急上昇 アメリカ", "検索数（目安）", "Data source: Google Trends"],
+  ["wiki_ja", "", "Wikipedia 日本語版", META.wikiNote.ja, "出典：Wikimedia Analytics API"],
+  ["wiki_en", "", "Wikipedia 英語版", META.wikiNote.en, "出典：Wikimedia Analytics API"]];
 const SHORT = {google_jp: "Google 日本", google_us: "Google 米国", wiki_ja: "Wikipedia 日本語", wiki_en: "Wikipedia 英語", bsky: "Bluesky", x_jp: "X 日本"};
 
 function renderHead() {
@@ -256,10 +295,10 @@ function render() {
     const rows = DATA.filter(r => r.src === id).slice(0, id.startsWith("wiki") ? 15 : 20).sort((a, b) => b.value - a.value || a.rank - b.rank);
     const max = Math.max(1, ...rows.map(r => r.value));
     const isG = id.startsWith("google");
-    return `<div class="chart" id="${id}"><h2><span class="no">${no}</span>${esc(name)}</h2><p class="cap">${esc(unit)}</p><div class="hbar">${rows.map(r => {
+    return `<div class="chart" id="${id}"><h2>${esc(name)}</h2><p class="cap">${esc(unit)}</p><div class="hbar">${rows.map(r => {
       const dim = sel && r.genre !== sel ? " dim" : "";
       return `<span class="n${dim}"><i class="gd" style="background:${COL[r.genre]}"></i><a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.term)}（${esc(r.genre)}）">${esc(r.term)}</a></span><span class="b${dim}"><i style="width:calc((100% - 5.5em) * ${(r.value / max).toFixed(4)});background:var(--navy)"></i><span class="num">${isG ? esc(r.valueLabel) : fmt(r.value)}${fresh.has(r.id) ? ' <b style="color:#d1392f">新</b>' : ""}</span></span>`;
-    }).join("")}</div><p class="src">${esc(src)}・丸の色はジャンル</p></div>`;
+    }).join("")}</div></div>`;
   }).join("");
 }
 const pick = g => { sel = g || null; render(); renderBsky(); };
@@ -271,7 +310,7 @@ function draw() {
   if (DAILY.length < 2) return;
   const avg = DAILY.reduce((s, d) => s + d.views, 0) / DAILY.length;
   const peak = DAILY.reduce((a, b) => b.views > a.views ? b : a);
-  set("dailyTitle", `Wikipedia日本語版の日別閲覧数：最多は${md(peak.date)}の${(peak.views / 1e6).toFixed(1)}百万回（30日平均の${(peak.views / avg).toFixed(2)}倍）`);
+  set("dailyTitle", "Wikipedia 日本語版の閲覧数"); set("dailyNote", `過去30日・最多は${md(peak.date)}の${(peak.views / 1e6).toFixed(1)}M（平均の${(peak.views / avg).toFixed(1)}倍）`);
   const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   const L = 40, R = 14, T = 22, B = 26, n = DAILY.length;
   const vs = DAILY.map(d => d.views), lo = Math.floor(Math.min(...vs) * 0.9 / 5e6) * 5e6, hi = Math.ceil(Math.max(...vs) * 1.05 / 5e6) * 5e6;
@@ -314,7 +353,7 @@ setInterval(poll, 120000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 
 /* Bluesky トレンド：ページ上で1分ごとに最新を取得（失敗したら埋め込みデータのまま） */
-const LINE5 = ["#0b3a6e","#d1392f","#2e8b57","#d99a1e","#8e44ad"];
+const LINE5 = ["#5b7cfa","#f0715a","#3fb67d","#f2b53d","#a78bfa"];
 const BCAT = {entertainment: "エンタメ", "video-games": "エンタメ", culture: "エンタメ", sports: "スポーツ", politics: "政治・社会", news: "政治・社会", science: "経済・テック", technology: "経済・テック", tech: "経済・テック", business: "経済・テック"};
 let bskyLiveAt = null;
 const bskyRows = () => DATA.filter(r => r.src === "bsky");
