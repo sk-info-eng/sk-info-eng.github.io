@@ -121,6 +121,32 @@ def bsky_trends():
     return items
 
 
+X_WOEID_JP = 23424856
+
+
+def x_trends():
+    """X（旧Twitter）のトレンド（日本）。X_BEARER_TOKEN が無ければ取らない。1回 $0.01 なので間隔を空ける。"""
+    import os
+    token = os.environ.get("X_BEARER_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("X_BEARER_TOKEN not set")
+    req = ur.Request(f"https://api.x.com/2/trends/by/woeid/{X_WOEID_JP}?max_trends=20&trend.fields=trend_name,tweet_count",
+                     headers={"Authorization": f"Bearer {token}", "User-Agent": UA})
+    with ur.urlopen(req, timeout=30) as r:
+        j = json.loads(r.read())
+    items = []
+    for tr in j.get("data", []):
+        name = (tr.get("trend_name") or "").strip()
+        if not name:
+            continue
+        n = int(tr.get("tweet_count") or 0)
+        items.append({"term": name, "value": n, "valueLabel": f"{n:,}" if n else "-", "news": [],
+                      "link": "https://x.com/search?q=" + up.quote(name)})
+    if not items:
+        raise RuntimeError("no X trends")
+    return items
+
+
 # ---------------------------------------------------------------- genre
 Q = lambda *ids: set(ids)  # noqa: E731
 OCC = [
@@ -267,7 +293,7 @@ def classify(sections):
     overrides = json.loads((HERE / "genre_overrides.json").read_text(encoding="utf-8"))
     need = {}  # (src, idx) -> qid
     for src, sec in sections.items():
-        lang = "ja" if src in ("google_jp", "wiki_ja") else "en"
+        lang = "ja" if src in ("google_jp", "wiki_ja", "x_jp") else "en"
         todo = [it for it in sec["items"] if it["term"].replace("_", " ") not in overrides]
         try:
             if src.startswith("wiki"):
@@ -276,7 +302,7 @@ def classify(sections):
                     it["_qid"] = m.get(it["term"])
             else:
                 for it in todo:
-                    it["_qid"] = qid_for_search(lang, it["term"])
+                    it["_qid"] = qid_for_search(lang, it["term"].lstrip("#＃"))
                     time.sleep(0.2)
         except Exception as e:  # noqa: BLE001
             print(f"  qid lookup failed for {src}: {e}", file=sys.stderr)
@@ -299,7 +325,7 @@ def classify(sections):
 
 
 # ---------------------------------------------------------------- build
-LABELS = {"google_jp": "Google急上昇（日本）", "google_us": "Google急上昇（アメリカ）", "bsky": "Blueskyトレンド",
+LABELS = {"google_jp": "Google急上昇（日本）", "google_us": "Google急上昇（アメリカ）", "bsky": "Blueskyトレンド", "x_jp": "Xトレンド（日本）",
           "wiki_ja": "Wikipedia日本語版 閲覧数", "wiki_en": "Wikipedia英語版 閲覧数"}
 
 
@@ -318,6 +344,16 @@ def main():
         "wiki_en": lambda: wiki_top("en.wikipedia"),
         "bsky": lambda: (None, bsky_trends()),
     }
+    # X は有料（1回 $0.01）なので、前回から X_INTERVAL_MIN 分（既定180分）たったときだけ取る
+    import os
+    x_every = int(os.environ.get("X_INTERVAL_MIN", "180") or 180)
+    x_last = prev.get("xFetchedAt")
+    x_due = bool(os.environ.get("X_BEARER_TOKEN")) and (
+        not x_last or (dt.datetime.now(JST) - dt.datetime.fromisoformat(x_last)).total_seconds() >= x_every * 60 - 120)
+    if x_due:
+        fetchers["x_jp"] = lambda: (None, x_trends())
+    elif "x_jp" in psec:
+        sections["x_jp"] = psec["x_jp"]
     for src, fn in fetchers.items():
         try:
             d, items = fn()
@@ -347,11 +383,12 @@ def main():
     if "bsky" in ok:  # Bluesky トレンドの投稿数を24時間ぶん記録
         hist.append({"t": now.isoformat(timespec="minutes"), "v": {it["term"]: it["value"] for it in sections["bsky"]["items"]}})
         hist = hist[-100:]
-    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "bskyHist": hist}
+    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "bskyHist": hist,
+            "xFetchedAt": now.isoformat(timespec="minutes") if "x_jp" in ok else prev.get("xFetchedAt")}
     pfile.parent.mkdir(parents=True, exist_ok=True)
 
     rows = []
-    for src in ("google_jp", "google_us", "wiki_ja", "wiki_en", "bsky"):
+    for src in ("google_jp", "google_us", "wiki_ja", "wiki_en", "bsky", "x_jp"):
         sec = sections.get(src)
         if not sec:
             continue
@@ -360,7 +397,7 @@ def main():
             if src.startswith("wiki"):
                 host = "ja" if src == "wiki_ja" else "en"
                 link = f"https://{host}.wikipedia.org/wiki/" + up.quote(term)
-            elif src == "bsky":
+            elif src in ("bsky", "x_jp"):
                 link = it.get("link", "https://bsky.app/")
             else:
                 link = "https://www.google.com/search?q=" + up.quote(term)
@@ -376,7 +413,9 @@ def main():
         y, m, dd = d.split("-")
         return f"{int(m)}月{int(dd)}日の閲覧数"
 
+    xat = data.get("xFetchedAt")
     meta = {"asof": now.strftime("%Y年%-m月%-d日 %H:%M（日本時間）"),
+            "xAt": dt.datetime.fromisoformat(xat).strftime("%-m月%-d日 %H:%M") if xat else None,
             "wikiNote": {"ja": note("wiki_ja"), "en": note("wiki_en")}}
     js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")  # noqa: E731
     html = (HERE / "template.html").read_text(encoding="utf-8")
