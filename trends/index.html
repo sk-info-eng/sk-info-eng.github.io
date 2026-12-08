@@ -14,206 +14,235 @@
 <meta property="og:url" content="https://sk-info-eng.github.io/trends/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a public statistics page, calm and exact like a newspaper's ranking page
-   IDEA the ranking page of a morning paper: every topic is one printed square, coloured by its section
-   PICTURE a tile wall of all 70 topics grouped by genre, which doubles as the genre filter
-   COLOUR white paper, black ink, one colour per genre, magenta for entertainment as the loudest
-   TYPE Zen Kaku Gothic New 900 for titles, 400/700 for text
-   LAYOUT laptop: title + tile wall full width, four ranking columns in a 2x2 grid, then the 30-day chart; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f1f1ee);--mute:light-dark(#5d5d5d,#a8a8a3);--line:light-dark(#dcdcd6,#34342f);--soft:light-dark(#f4f4f0,#1c1c1a)}
+/* VOICE work: a public statistics release, sober and exact like a government statistics bureau's tables
+   IDEA a statistical bulletin: numbered figures and tables, each with its unit, note and source line
+   PICTURE figure 1, the genre composition as a ruled table with proportional bars, doubling as the filter
+   COLOUR white, ink, one navy for data marks; genre only as small muted squares
+   TYPE Noto Sans JP 400/500/700, Roboto Mono for figures
+   LAYOUT laptop: header + 4-figure key indicators, figure 1 full width, tables 1-4 in two columns, table 5 and figure 2; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#1b1f24,#e8eaed);--mute:light-dark(#5f6670,#9aa1ab);--line:light-dark(#d5d9df,#2c323a);--rule:light-dark(#1b1f24,#c9ced6);--soft:light-dark(#f3f5f8,#1a1f25);--navy:light-dark(#0b3a6e,#7fb0e6);--navy2:light-dark(#c9d7e8,#2a3d55);--up:light-dark(#b23a32,#ef8a82)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header.top{border-bottom:3px solid var(--ink);padding:28px 0 18px}
-.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px}
-h1{font-weight:900;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.asof{color:var(--mute);font-size:14px;white-space:nowrap}
-.lead{font-size:17px;margin:14px 0 0;max-width:62ch}
-.lead b{font-weight:900}
-section{padding:28px 0;border-bottom:1px solid var(--line)}
-h2{font-size:22px;font-weight:900;line-height:1.3;margin:0 0 4px}
-.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.chip{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.chip:hover{border-color:var(--ink)}
-.chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.chip span{font-variant-numeric:tabular-nums;opacity:.75}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.grp h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
-.grp h3 span{color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
-.cells{display:flex;flex-wrap:wrap;gap:3px}
-.cells b{width:18px;height:18px;border-radius:3px;display:block}
-.grp.off{opacity:.18}
-.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:4px 0 18px}
-.bar i{display:block;height:100%}
-.ad{border:1px dashed var(--line);background:var(--soft);color:var(--mute);font-size:13px;text-align:center;padding:26px 12px;margin:22px 0;min-height:90px;display:flex;align-items:center;justify-content:center}
-.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
-.rank h2{display:flex;align-items:baseline;gap:10px;border-top:2px solid var(--ink);padding-top:10px;font-size:20px}
-.rank h2 small{font-size:13px;color:var(--mute);font-weight:400}
-.rank ol{list-style:none;margin:0;padding:0}
-.rank li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
-.rank li[hidden]{display:none}
-.no{font-weight:900;font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
-.t a{text-decoration:none;font-weight:700;overflow-wrap:anywhere}
-.t a:hover{text-decoration:underline}
-.t em{font-style:normal;font-size:12px;padding:1px 7px;border-radius:999px;color:#fff;margin-left:6px;white-space:nowrap;vertical-align:2px}
-.v{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px;text-align:right}
-.m{grid-column:2/4;height:5px;background:var(--soft);border-radius:3px;overflow:hidden}
-.m i{display:block;height:100%}
-.empty{color:var(--mute);font-size:14px;padding:12px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:var(--navy)}
+.num{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar-top{background:var(--navy);color:#fff;font-size:13px}
+:root[data-theme=dark] .bar-top{color:#0b1420}
+.bar-top .wrap{display:flex;justify-content:space-between;gap:12px;padding-block:7px}
+.bar-top a{color:inherit;text-decoration:none}
+header{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--mute);font-size:13px;margin:0}
+.meta b{color:var(--ink);font-weight:500}
+.lead{margin:14px 0 0;max-width:72ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpi{padding:16px 18px 16px 0;border-right:1px solid var(--line)}
+.kpi+.kpi{padding-left:18px}
+.kpi:last-child{border-right:0}
+.kpi dt{font-size:13px;color:var(--mute)}
+.kpi dd{margin:4px 0 0;font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+.kpi dd small{font-size:13px;color:var(--mute);font-family:"Noto Sans JP",sans-serif;margin-left:4px}
+.kpi .d{display:block;font-size:12px;color:var(--mute);margin-top:4px;font-family:"Noto Sans JP",sans-serif}
+section{padding:30px 0 8px}
+h2{font-size:17px;font-weight:700;margin:0 0 2px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 .no{color:var(--navy);font-weight:700;white-space:nowrap}
+.cap{color:var(--mute);font-size:13px;margin:0 0 12px}
+.src{color:var(--mute);font-size:12px;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{font-weight:500;font-size:12px;color:var(--mute);text-align:left;padding:6px 8px;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+th.r,td.r{text-align:right;white-space:nowrap}
+td.rk{width:2.6em;text-align:right;color:var(--mute)}
+td.term a{color:var(--ink);text-decoration:none}
+td.term a:hover{text-decoration:underline}
+td.term{overflow-wrap:anywhere}
+.g{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);white-space:nowrap}
+.g i{width:9px;height:9px;display:inline-block}
+td.bar{width:28%}
+.track{height:8px;background:var(--soft)}
+.track i{display:block;height:100%;background:var(--navy)}
+.new{font-size:11px;color:var(--up);font-weight:700;margin-left:6px;white-space:nowrap}
+.filter{display:flex;flex-wrap:wrap;gap:0;margin:0 0 14px;border:1px solid var(--line);width:max-content;max-width:100%}
+.filter button{font:inherit;font-size:13px;min-height:40px;padding:6px 12px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filter button:last-child{border-right:0}
+.filter button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.filter button:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+#comp tbody tr{cursor:pointer}
+#comp tbody tr:hover td{background:var(--soft)}
+#comp tbody tr.off{opacity:.35}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+.two>div{padding-bottom:22px}
+.livebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block;margin-right:6px}
+.dot.on{background:var(--up)}
+.btn{font:inherit;font-size:13px;min-height:40px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.empty{color:var(--mute);font-size:13px;padding:10px 0}
 .fig{position:relative;height:300px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font-size:13px;fill:var(--mute);font-family:inherit}
-.fig .lbl{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:4px 8px;font-size:13px;white-space:nowrap;display:none}
-footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
-footer h2{color:var(--ink);font-size:17px}
-footer li{margin:4px 0}
-@media(max-width:720px){.grid4{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:no-preference){.cells b{transition:opacity .25s}.grp{transition:opacity .25s}}
-.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
-.live-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);display:inline-block;margin-right:6px}
-.dot.on{background:#d62d20}
-.btn{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.kpi{font-variant-numeric:tabular-nums;font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1}
-.kpi small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
-.live ol{list-style:none;margin:0;padding:0}
-.live li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
-.live li .m{grid-column:1/3}
-.new{font-size:12px;color:#d62d20;font-weight:700;margin-left:6px}
-@media(max-width:720px){.live{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.dot.on{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.3}}}
+.fig text{font-size:12px;fill:var(--mute);font-family:"Roboto Mono",monospace}
+.fig .lbl{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);padding:3px 8px;font-size:12px;white-space:nowrap;display:none}
+footer{margin-top:34px;padding:22px 0 44px;border-top:2px solid var(--rule);font-size:13px;color:var(--mute)}
+footer h2{color:var(--ink);font-size:15px}
+footer ol{padding-left:1.4em;margin:6px 0 14px}
+footer li{margin:3px 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(3){padding-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}td.bar{width:22%}}
+@media(max-width:420px){td.bar{display:none}th.bar{display:none}}
+@media(prefers-reduced-motion:no-preference){.dot.on{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.3}}.track i{transition:width .4s}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="mast"><h1>きょうのトレンド統計</h1><div class="asof" id="asof"></div></div>
+<div class="bar-top"><div class="wrap"><a href="../">ドパゲームズ</a><span>統計データ</span></div></div>
+<header><div class="wrap">
+  <h1>きょうのトレンド統計</h1>
+  <p class="meta"><span>更新 <b id="asof">—</b></span><span>更新頻度 <b>約15分ごと</b></span><span>出典 <b>Google Trends／Wikimedia／Bluesky</b></span></p>
   <p class="lead" id="lead"></p>
 </div></header>
 <main class="wrap">
+  <dl class="kpis" aria-label="主要指標">
+    <div class="kpi"><dt>集計対象の語数</dt><dd class="num" id="k1">—</dd><span class="d">4つのランキングの合計</span></div>
+    <div class="kpi"><dt>最も多いジャンル</dt><dd id="k2">—</dd><span class="d" id="k2d"></span></div>
+    <div class="kpi"><dt>Bluesky 投稿数</dt><dd class="num" id="k3">—<small>件/分</small></dd><span class="d" id="k3d">ライブ集計の直近1分</span></div>
+    <div class="kpi"><dt>Wikipedia日本語版 閲覧数</dt><dd class="num" id="k4">—</dd><span class="d" id="k4d"></span></div>
+  </dl>
+
   <section id="genres">
-    <h2>ジャンル別に見る</h2>
-    <p class="sub" id="wallNote">4つのランキングに入ったことばを、1語＝1マスで並べました。ジャンルを選ぶと下のランキングも絞り込まれます。</p>
-    <div class="chips" id="chips" role="group" aria-label="ジャンルで絞り込む"></div>
-    <div class="bar" id="share" role="img" aria-label="ジャンル別の割合"></div>
-    <div class="wall" id="wall"></div>
+    <h2><span class="no">図1</span>ジャンル別の構成</h2>
+    <p class="cap">集計対象の語をジャンルに分け、語数と構成比を示したもの。行を選ぶと、以下の表をそのジャンルに絞り込みます。</p>
+    <div class="filter" id="chips" role="group" aria-label="ジャンルで絞り込む"></div>
+    <table id="comp"><thead><tr><th>ジャンル</th><th class="r">語数</th><th class="r">構成比</th><th class="bar"></th></tr></thead><tbody id="compBody"></tbody></table>
+    <p class="src">注：ジャンルは Wikidata の情報とニュース見出しの語句から自動で分類（一部は手作業で補正）。</p>
   </section>
-  <section id="live">
-    <h2>いま、Blueskyでどれだけ話題？</h2>
-    <p class="sub">上のGoogle急上昇ワードが、Blueskyの投稿にいくつ出てきたかをリアルタイムに数えています（直近10分）。このページを開いている間だけ動きます。</p>
-    <div class="live-head"><span><span class="dot" id="liveDot"></span><span id="liveState">停止中</span></span><button class="btn" id="liveBtn" type="button">ライブ集計を開始</button><span class="kpi" id="liveRate">—<small>件/分（Bluesky全体の投稿）</small></span></div>
-    <div class="live" id="liveLists"></div>
-  </section>
+
   <section id="rankings">
-    <div class="grid4" id="grid4"></div>
+    <div class="two" id="grid4"></div>
   </section>
-    <section id="daily">
-    <h2 id="dailyTitle"></h2>
-    <p class="sub">Wikipedia日本語版の1日あたりの閲覧数（人による閲覧のみ・過去30日）。大きなニュースがあった日は全体が押し上がります。</p>
+
+  <section id="live">
+    <h2><span class="no">表5</span>急上昇ワードの Bluesky での言及数（リアルタイム）</h2>
+    <p class="cap">表1・表2の語が、Bluesky の公開投稿に含まれた件数（直近10分）。このページを開いている間、ブラウザ上で集計します。</p>
+    <div class="livebar"><span><span class="dot" id="liveDot"></span><span id="liveState">停止中</span></span><button class="btn" id="liveBtn" type="button">ライブ集計を開始</button></div>
+    <div class="two" id="liveLists"></div>
+    <p class="src">出典：Bluesky Jetstream（公開投稿）。投稿の内容は保存・表示していません。</p>
+  </section>
+
+  <section id="daily">
+    <h2><span class="no">図2</span><span id="dailyTitle">Wikipedia日本語版の日別閲覧数</span></h2>
+    <p class="cap">1日あたりの閲覧数（人による閲覧のみ、過去30日）。単位：百万回。</p>
     <div class="fig" id="fig"><svg role="img" aria-label="Wikipedia日本語版の日別閲覧数の推移"></svg><div class="tip" id="tip"></div></div>
+    <p class="src">出典：Wikimedia Analytics API（CC0）</p>
   </section>
 </main>
 <footer><div class="wrap">
-  <h2>データについて</h2>
-  <ul>
-    <li>Google急上昇ワード：Data source: <a href="https://trends.google.com/trending?geo=JP">Google Trends</a>（https://www.google.com/trends）。数字は「おおよその検索数」の下限（例：1000+）。</li>
-    <li>Wikipedia閲覧数：<a href="https://doc.wikimedia.org/analytics-api/">Wikimedia Analytics API</a>（CC0）。前日1日分の閲覧数。メインページ・検索ページなどは除いています。</li>
-    <li>ジャンルは当サイトが Wikidata の情報やニュースのキーワードをもとに自動で分類したもので、各サービスの公式な分類ではありません。まちがいを含むことがあります。</li>
-    <li>ランキングは約15分ごとに自動で更新し、ページを開いたままでも新しいデータに入れ替わります（Wikipediaは前日分が翌日に反映されます）。</li>
-    <li>Blueskyの件数：<a href="https://github.com/bluesky-social/jetstream">Bluesky Jetstream</a> の公開投稿を、閲覧中のブラウザで数えたものです。投稿の中身は保存・表示していません。</li>
-    <li>Google と Wikipedia の数字は数え方が違うため、そのまま大小を比べることはできません。</li>
-  </ul>
+  <h2>利用上の注意</h2>
+  <ol>
+    <li>Google急上昇ワード：Data source: <a href="https://trends.google.com/trending?geo=JP">Google Trends</a>（https://www.google.com/trends）。数値は「おおよその検索数」の区分の下限（例：1,000+）。</li>
+    <li>Wikipedia閲覧数：<a href="https://doc.wikimedia.org/analytics-api/">Wikimedia Analytics API</a>（CC0）。前日1日分。メインページ・検索ページ等は除外。前日分は翌日に反映されます。</li>
+    <li>Blueskyの件数：<a href="https://github.com/bluesky-social/jetstream">Bluesky Jetstream</a> の公開投稿を閲覧者のブラウザで数えたもので、表示する人や時刻によって値が異なります。</li>
+    <li>ジャンルは当サイトによる分類で、各サービスの公式な分類ではありません。誤りを含む場合があります。</li>
+    <li>Google・Wikipedia・Bluesky の数値は定義が異なるため、相互に大小を比較することはできません。</li>
+  </ol>
   <p><a href="../">ドパゲームズ トップ</a> ・ 運営：ふんいき相場編集部 ・ <a href="../neon-survivor/about.html">運営者情報</a> ・ <a href="../privacy.html">プライバシーポリシー</a> ・ お問い合わせ：info@funikisouba.com</p>
 </div></footer>
 <script>
 {
-let DATA = [{"id": "google_jp-1", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 1, "term": "名 村 辰 虎 に 翼", "value": 200, "valueLabel": "200+", "genre": "スポーツ", "link": "https://www.google.com/search?q=%E5%90%8D%20%E6%9D%91%20%E8%BE%B0%20%E8%99%8E%20%E3%81%AB%20%E7%BF%BC"}, {"id": "google_jp-2", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 2, "term": "唐川侑己", "value": 2000, "valueLabel": "2000+", "genre": "スポーツ", "link": "https://www.google.com/search?q=%E5%94%90%E5%B7%9D%E4%BE%91%E5%B7%B1"}, {"id": "google_jp-3", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 3, "term": "諭旨解雇", "value": 100, "valueLabel": "100+", "genre": "その他", "link": "https://www.google.com/search?q=%E8%AB%AD%E6%97%A8%E8%A7%A3%E9%9B%87"}, {"id": "google_jp-4", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 4, "term": "栗山巧", "value": 500, "valueLabel": "500+", "genre": "スポーツ", "link": "https://www.google.com/search?q=%E6%A0%97%E5%B1%B1%E5%B7%A7"}, {"id": "google_jp-5", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 5, "term": "前田健太", "value": 500, "valueLabel": "500+", "genre": "スポーツ", "link": "https://www.google.com/search?q=%E5%89%8D%E7%94%B0%E5%81%A5%E5%A4%AA"}, {"id": "google_jp-6", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 6, "term": "fm802", "value": 200, "valueLabel": "200+", "genre": "エンタメ", "link": "https://www.google.com/search?q=fm802"}, {"id": "google_jp-7", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 7, "term": "ザクセンアンハルト州", "value": 1000, "valueLabel": "1000+", "genre": "国際", "link": "https://www.google.com/search?q=%E3%82%B6%E3%82%AF%E3%82%BB%E3%83%B3%E3%82%A2%E3%83%B3%E3%83%8F%E3%83%AB%E3%83%88%E5%B7%9E"}, {"id": "google_jp-8", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 8, "term": "福岡県議会 蔵内", "value": 1000, "valueLabel": "1000+", "genre": "政治・社会", "link": "https://www.google.com/search?q=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E8%AD%B0%E4%BC%9A%20%E8%94%B5%E5%86%85"}, {"id": "google_jp-9", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 9, "term": "binance", "value": 200, "valueLabel": "200+", "genre": "経済・テック", "link": "https://www.google.com/search?q=binance"}, {"id": "google_jp-10", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 10, "term": "駐車", "value": 500, "valueLabel": "500+", "genre": "その他", "link": "https://www.google.com/search?q=%E9%A7%90%E8%BB%8A"}, {"id": "google_us-1", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 1, "term": "jon ossoff", "value": 200, "valueLabel": "200+", "genre": "国際", "link": "https://www.google.com/search?q=jon%20ossoff"}, {"id": "google_us-2", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 2, "term": "renaissance", "value": 200, "valueLabel": "200+", "genre": "スポーツ", "link": "https://www.google.com/search?q=renaissance"}, {"id": "google_us-3", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 3, "term": "lake powell reservoir rise storms", "value": 200, "valueLabel": "200+", "genre": "事件・事故", "link": "https://www.google.com/search?q=lake%20powell%20reservoir%20rise%20storms"}, {"id": "google_us-4", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 4, "term": "chicago marathon", "value": 200, "valueLabel": "200+", "genre": "スポーツ", "link": "https://www.google.com/search?q=chicago%20marathon"}, {"id": "google_us-5", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 5, "term": "the hacker news", "value": 200, "valueLabel": "200+", "genre": "経済・テック", "link": "https://www.google.com/search?q=the%20hacker%20news"}, {"id": "google_us-6", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 6, "term": "musician", "value": 10000, "valueLabel": "10000+", "genre": "エンタメ", "link": "https://www.google.com/search?q=musician"}, {"id": "google_us-7", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 7, "term": "nicky hilton", "value": 200, "valueLabel": "200+", "genre": "エンタメ", "link": "https://www.google.com/search?q=nicky%20hilton"}, {"id": "google_us-8", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 8, "term": "broc feeney", "value": 200, "valueLabel": "200+", "genre": "スポーツ", "link": "https://www.google.com/search?q=broc%20feeney"}, {"id": "google_us-9", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 9, "term": "alan ritchson new hulu film 2026", "value": 500, "valueLabel": "500+", "genre": "エンタメ", "link": "https://www.google.com/search?q=alan%20ritchson%20new%20hulu%20film%202026"}, {"id": "google_us-10", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 10, "term": "vanessa kirby", "value": 200, "valueLabel": "200+", "genre": "エンタメ", "link": "https://www.google.com/search?q=vanessa%20kirby"}, {"id": "wiki_ja-1", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 1, "term": "滝川クリステル", "value": 96053, "valueLabel": "96,053", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E6%BB%9D%E5%B7%9D%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%86%E3%83%AB"}, {"id": "wiki_ja-2", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 2, "term": "尾崎士郎", "value": 37989, "valueLabel": "37,989", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E5%B0%BE%E5%B4%8E%E5%A3%AB%E9%83%8E"}, {"id": "wiki_ja-3", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 3, "term": "VIVANT", "value": 29856, "valueLabel": "29,856", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/VIVANT"}, {"id": "wiki_ja-4", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 4, "term": "仲野太賀", "value": 28416, "valueLabel": "28,416", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E4%BB%B2%E9%87%8E%E5%A4%AA%E8%B3%80"}, {"id": "wiki_ja-5", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 5, "term": "宇野千代", "value": 26623, "valueLabel": "26,623", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E5%AE%87%E9%87%8E%E5%8D%83%E4%BB%A3"}, {"id": "wiki_ja-6", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 6, "term": "宮澤エマ", "value": 24861, "valueLabel": "24,861", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E5%AE%AE%E6%BE%A4%E3%82%A8%E3%83%9E"}, {"id": "wiki_ja-7", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 7, "term": "小泉進次郎", "value": 24284, "valueLabel": "24,284", "genre": "政治・社会", "link": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E6%B3%89%E9%80%B2%E6%AC%A1%E9%83%8E"}, {"id": "wiki_ja-8", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 8, "term": "生見愛瑠", "value": 24206, "valueLabel": "24,206", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E7%94%9F%E8%A6%8B%E6%84%9B%E7%91%A0"}, {"id": "wiki_ja-9", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 9, "term": "北海道職員夫婦殺害事件", "value": 23309, "valueLabel": "23,309", "genre": "事件・事故", "link": "https://ja.wikipedia.org/wiki/%E5%8C%97%E6%B5%B7%E9%81%93%E8%81%B7%E5%93%A1%E5%A4%AB%E5%A9%A6%E6%AE%BA%E5%AE%B3%E4%BA%8B%E4%BB%B6"}, {"id": "wiki_ja-10", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 10, "term": "松坂桃李", "value": 22328, "valueLabel": "22,328", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E6%9D%BE%E5%9D%82%E6%A1%83%E6%9D%8E"}, {"id": "wiki_ja-11", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 11, "term": "刄田綴色", "value": 21171, "valueLabel": "21,171", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E5%88%84%E7%94%B0%E7%B6%B4%E8%89%B2"}, {"id": "wiki_ja-12", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 12, "term": "中野英雄", "value": 20934, "valueLabel": "20,934", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E9%87%8E%E8%8B%B1%E9%9B%84"}, {"id": "wiki_ja-13", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 13, "term": "外務省船橋分室", "value": 20453, "valueLabel": "20,453", "genre": "その他", "link": "https://ja.wikipedia.org/wiki/%E5%A4%96%E5%8B%99%E7%9C%81%E8%88%B9%E6%A9%8B%E5%88%86%E5%AE%A4"}, {"id": "wiki_ja-14", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 14, "term": "豊臣秀長", "value": 19998, "valueLabel": "19,998", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E8%87%A3%E7%A7%80%E9%95%B7"}, {"id": "wiki_ja-15", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 15, "term": "硤合憲三", "value": 19983, "valueLabel": "19,983", "genre": "その他", "link": "https://ja.wikipedia.org/wiki/%E7%A1%A4%E5%90%88%E6%86%B2%E4%B8%89"}, {"id": "wiki_ja-16", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 16, "term": "高橋文哉", "value": 19692, "valueLabel": "19,692", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E9%AB%98%E6%A9%8B%E6%96%87%E5%93%89"}, {"id": "wiki_ja-17", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 17, "term": "采野吉洋", "value": 16098, "valueLabel": "16,098", "genre": "その他", "link": "https://ja.wikipedia.org/wiki/%E9%87%87%E9%87%8E%E5%90%89%E6%B4%8B"}, {"id": "wiki_ja-18", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 18, "term": "千野志麻", "value": 15528, "valueLabel": "15,528", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E5%8D%83%E9%87%8E%E5%BF%97%E9%BA%BB"}, {"id": "wiki_ja-19", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 19, "term": "山田哲人", "value": 15379, "valueLabel": "15,379", "genre": "スポーツ", "link": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E7%94%B0%E5%93%B2%E4%BA%BA"}, {"id": "wiki_ja-20", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 20, "term": "花岡すみれ", "value": 15340, "valueLabel": "15,340", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E5%B2%A1%E3%81%99%E3%81%BF%E3%82%8C"}, {"id": "wiki_ja-21", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 21, "term": "芦田愛菜", "value": 15072, "valueLabel": "15,072", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E8%8A%A6%E7%94%B0%E6%84%9B%E8%8F%9C"}, {"id": "wiki_ja-22", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 22, "term": "林裕太", "value": 14994, "valueLabel": "14,994", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E6%9E%97%E8%A3%95%E5%A4%AA"}, {"id": "wiki_ja-23", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 23, "term": "小田原征伐", "value": 14114, "valueLabel": "14,114", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E7%94%B0%E5%8E%9F%E5%BE%81%E4%BC%90"}, {"id": "wiki_ja-24", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 24, "term": "豊臣秀次", "value": 13069, "valueLabel": "13,069", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E8%87%A3%E7%A7%80%E6%AC%A1"}, {"id": "wiki_ja-25", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 25, "term": "中尾明慶", "value": 12994, "valueLabel": "12,994", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%B0%BE%E6%98%8E%E6%85%B6"}, {"id": "wiki_en-1", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 1, "term": "Killing of Jacky Jie Cai Liang", "value": 164728, "valueLabel": "164,728", "genre": "事件・事故", "link": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang"}, {"id": "wiki_en-2", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 2, "term": "Eetha", "value": 160269, "valueLabel": "160,269", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Eetha"}, {"id": "wiki_en-3", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 3, "term": "Ramayana (2026 film)", "value": 146048, "valueLabel": "146,048", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Ramayana_%282026_film%29"}, {"id": "wiki_en-4", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 4, "term": "Deaths in 2026", "value": 144175, "valueLabel": "144,175", "genre": "その他", "link": "https://en.wikipedia.org/wiki/Deaths_in_2026"}, {"id": "wiki_en-5", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 5, "term": "Maatrubhumi: May War Rest in Peace", "value": 141419, "valueLabel": "141,419", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Maatrubhumi%3A_May_War_Rest_in_Peace"}, {"id": "wiki_en-6", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 6, "term": "Nidal Hasan", "value": 136427, "valueLabel": "136,427", "genre": "事件・事故", "link": "https://en.wikipedia.org/wiki/Nidal_Hasan"}, {"id": "wiki_en-7", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 7, "term": ".xxx", "value": 135078, "valueLabel": "135,078", "genre": "その他", "link": "https://en.wikipedia.org/wiki/.xxx"}, {"id": "wiki_en-8", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 8, "term": "Tommy DeVito (American football)", "value": 134079, "valueLabel": "134,079", "genre": "スポーツ", "link": "https://en.wikipedia.org/wiki/Tommy_DeVito_%28American_football%29"}, {"id": "wiki_en-9", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 9, "term": "Kevin Godley", "value": 118389, "valueLabel": "118,389", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Kevin_Godley"}, {"id": "wiki_en-10", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 10, "term": "List of highest-grossing Indian films", "value": 101499, "valueLabel": "101,499", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/List_of_highest-grossing_Indian_films"}, {"id": "wiki_en-11", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 11, "term": "Gadi Eisenkot", "value": 86775, "valueLabel": "86,775", "genre": "国際", "link": "https://en.wikipedia.org/wiki/Gadi_Eisenkot"}, {"id": "wiki_en-12", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 12, "term": "Michael Caine", "value": 85481, "valueLabel": "85,481", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Michael_Caine"}, {"id": "wiki_en-13", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 13, "term": "Avengers: Doomsday", "value": 85396, "valueLabel": "85,396", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday"}, {"id": "wiki_en-14", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 14, "term": "Marlyne Barrett", "value": 85371, "valueLabel": "85,371", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Marlyne_Barrett"}, {"id": "wiki_en-15", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 15, "term": "Missionary position", "value": 81041, "valueLabel": "81,041", "genre": "その他", "link": "https://en.wikipedia.org/wiki/Missionary_position"}, {"id": "wiki_en-16", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 16, "term": "Jontay Porter", "value": 79260, "valueLabel": "79,260", "genre": "スポーツ", "link": "https://en.wikipedia.org/wiki/Jontay_Porter"}, {"id": "wiki_en-17", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 17, "term": "Jeff Bezos", "value": 78734, "valueLabel": "78,734", "genre": "経済・テック", "link": "https://en.wikipedia.org/wiki/Jeff_Bezos"}, {"id": "wiki_en-18", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 18, "term": ".xyz", "value": 78162, "valueLabel": "78,162", "genre": "その他", "link": "https://en.wikipedia.org/wiki/.xyz"}, {"id": "wiki_en-19", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 19, "term": "Elizabeth Holmes", "value": 75137, "valueLabel": "75,137", "genre": "経済・テック", "link": "https://en.wikipedia.org/wiki/Elizabeth_Holmes"}, {"id": "wiki_en-20", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 20, "term": "Scene (2026 film)", "value": 74799, "valueLabel": "74,799", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Scene_%282026_film%29"}, {"id": "wiki_en-21", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 21, "term": "Leigh Francis", "value": 74094, "valueLabel": "74,094", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Leigh_Francis"}, {"id": "wiki_en-22", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 22, "term": "Mason Rudolph (American football)", "value": 74058, "valueLabel": "74,058", "genre": "スポーツ", "link": "https://en.wikipedia.org/wiki/Mason_Rudolph_%28American_football%29"}, {"id": "wiki_en-23", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 23, "term": "Amanda Seyfried", "value": 72785, "valueLabel": "72,785", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Amanda_Seyfried"}, {"id": "wiki_en-24", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 24, "term": "Warren Buffett", "value": 71400, "valueLabel": "71,400", "genre": "経済・テック", "link": "https://en.wikipedia.org/wiki/Warren_Buffett"}, {"id": "wiki_en-25", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 25, "term": "Ansel Adams", "value": 70071, "valueLabel": "70,071", "genre": "歴史・文化", "link": "https://en.wikipedia.org/wiki/Ansel_Adams"}];
+let DATA = [{"id": "google_jp-1", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 1, "term": "fns 歌謡 祭 2026 第 2 夜", "value": 500, "valueLabel": "500+", "genre": "エンタメ", "link": "https://www.google.com/search?q=fns%20%E6%AD%8C%E8%AC%A1%20%E7%A5%AD%202026%20%E7%AC%AC%202%20%E5%A4%9C"}, {"id": "google_jp-2", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 2, "term": "android 脆弱性", "value": 200, "valueLabel": "200+", "genre": "その他", "link": "https://www.google.com/search?q=android%20%E8%84%86%E5%BC%B1%E6%80%A7"}, {"id": "google_jp-3", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 3, "term": "入江あんな", "value": 100, "valueLabel": "100+", "genre": "エンタメ", "link": "https://www.google.com/search?q=%E5%85%A5%E6%B1%9F%E3%81%82%E3%82%93%E3%81%AA"}, {"id": "google_jp-4", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 4, "term": "名 村 辰 虎 に 翼", "value": 200, "valueLabel": "200+", "genre": "スポーツ", "link": "https://www.google.com/search?q=%E5%90%8D%20%E6%9D%91%20%E8%BE%B0%20%E8%99%8E%20%E3%81%AB%20%E7%BF%BC"}, {"id": "google_jp-5", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 5, "term": "唐川侑己", "value": 2000, "valueLabel": "2000+", "genre": "スポーツ", "link": "https://www.google.com/search?q=%E5%94%90%E5%B7%9D%E4%BE%91%E5%B7%B1"}, {"id": "google_jp-6", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 6, "term": "諭旨解雇", "value": 100, "valueLabel": "100+", "genre": "その他", "link": "https://www.google.com/search?q=%E8%AB%AD%E6%97%A8%E8%A7%A3%E9%9B%87"}, {"id": "google_jp-7", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 7, "term": "栗山巧", "value": 500, "valueLabel": "500+", "genre": "スポーツ", "link": "https://www.google.com/search?q=%E6%A0%97%E5%B1%B1%E5%B7%A7"}, {"id": "google_jp-8", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 8, "term": "前田健太", "value": 500, "valueLabel": "500+", "genre": "スポーツ", "link": "https://www.google.com/search?q=%E5%89%8D%E7%94%B0%E5%81%A5%E5%A4%AA"}, {"id": "google_jp-9", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 9, "term": "fm802", "value": 200, "valueLabel": "200+", "genre": "エンタメ", "link": "https://www.google.com/search?q=fm802"}, {"id": "google_jp-10", "src": "google_jp", "srcLabel": "Google急上昇（日本）", "rank": 10, "term": "binance", "value": 200, "valueLabel": "200+", "genre": "経済・テック", "link": "https://www.google.com/search?q=binance"}, {"id": "google_us-1", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 1, "term": "catherine, princess of wales", "value": 500, "valueLabel": "500+", "genre": "経済・テック", "link": "https://www.google.com/search?q=catherine%2C%20princess%20of%20wales"}, {"id": "google_us-2", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 2, "term": "jon ossoff", "value": 500, "valueLabel": "500+", "genre": "国際", "link": "https://www.google.com/search?q=jon%20ossoff"}, {"id": "google_us-3", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 3, "term": "renaissance", "value": 200, "valueLabel": "200+", "genre": "スポーツ", "link": "https://www.google.com/search?q=renaissance"}, {"id": "google_us-4", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 4, "term": "lake powell reservoir rise storms", "value": 500, "valueLabel": "500+", "genre": "事件・事故", "link": "https://www.google.com/search?q=lake%20powell%20reservoir%20rise%20storms"}, {"id": "google_us-5", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 5, "term": "chicago marathon", "value": 200, "valueLabel": "200+", "genre": "スポーツ", "link": "https://www.google.com/search?q=chicago%20marathon"}, {"id": "google_us-6", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 6, "term": "the hacker news", "value": 200, "valueLabel": "200+", "genre": "経済・テック", "link": "https://www.google.com/search?q=the%20hacker%20news"}, {"id": "google_us-7", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 7, "term": "musician", "value": 100000, "valueLabel": "100000+", "genre": "エンタメ", "link": "https://www.google.com/search?q=musician"}, {"id": "google_us-8", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 8, "term": "nicky hilton", "value": 200, "valueLabel": "200+", "genre": "エンタメ", "link": "https://www.google.com/search?q=nicky%20hilton"}, {"id": "google_us-9", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 9, "term": "broc feeney", "value": 200, "valueLabel": "200+", "genre": "スポーツ", "link": "https://www.google.com/search?q=broc%20feeney"}, {"id": "google_us-10", "src": "google_us", "srcLabel": "Google急上昇（アメリカ）", "rank": 10, "term": "alan ritchson new hulu film 2026", "value": 500, "valueLabel": "500+", "genre": "エンタメ", "link": "https://www.google.com/search?q=alan%20ritchson%20new%20hulu%20film%202026"}, {"id": "wiki_ja-1", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 1, "term": "滝川クリステル", "value": 96053, "valueLabel": "96,053", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E6%BB%9D%E5%B7%9D%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%86%E3%83%AB"}, {"id": "wiki_ja-2", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 2, "term": "尾崎士郎", "value": 37989, "valueLabel": "37,989", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E5%B0%BE%E5%B4%8E%E5%A3%AB%E9%83%8E"}, {"id": "wiki_ja-3", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 3, "term": "VIVANT", "value": 29856, "valueLabel": "29,856", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/VIVANT"}, {"id": "wiki_ja-4", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 4, "term": "仲野太賀", "value": 28416, "valueLabel": "28,416", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E4%BB%B2%E9%87%8E%E5%A4%AA%E8%B3%80"}, {"id": "wiki_ja-5", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 5, "term": "宇野千代", "value": 26623, "valueLabel": "26,623", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E5%AE%87%E9%87%8E%E5%8D%83%E4%BB%A3"}, {"id": "wiki_ja-6", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 6, "term": "宮澤エマ", "value": 24861, "valueLabel": "24,861", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E5%AE%AE%E6%BE%A4%E3%82%A8%E3%83%9E"}, {"id": "wiki_ja-7", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 7, "term": "小泉進次郎", "value": 24284, "valueLabel": "24,284", "genre": "政治・社会", "link": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E6%B3%89%E9%80%B2%E6%AC%A1%E9%83%8E"}, {"id": "wiki_ja-8", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 8, "term": "生見愛瑠", "value": 24206, "valueLabel": "24,206", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E7%94%9F%E8%A6%8B%E6%84%9B%E7%91%A0"}, {"id": "wiki_ja-9", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 9, "term": "北海道職員夫婦殺害事件", "value": 23309, "valueLabel": "23,309", "genre": "事件・事故", "link": "https://ja.wikipedia.org/wiki/%E5%8C%97%E6%B5%B7%E9%81%93%E8%81%B7%E5%93%A1%E5%A4%AB%E5%A9%A6%E6%AE%BA%E5%AE%B3%E4%BA%8B%E4%BB%B6"}, {"id": "wiki_ja-10", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 10, "term": "松坂桃李", "value": 22328, "valueLabel": "22,328", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E6%9D%BE%E5%9D%82%E6%A1%83%E6%9D%8E"}, {"id": "wiki_ja-11", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 11, "term": "刄田綴色", "value": 21171, "valueLabel": "21,171", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E5%88%84%E7%94%B0%E7%B6%B4%E8%89%B2"}, {"id": "wiki_ja-12", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 12, "term": "中野英雄", "value": 20934, "valueLabel": "20,934", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E9%87%8E%E8%8B%B1%E9%9B%84"}, {"id": "wiki_ja-13", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 13, "term": "外務省船橋分室", "value": 20453, "valueLabel": "20,453", "genre": "その他", "link": "https://ja.wikipedia.org/wiki/%E5%A4%96%E5%8B%99%E7%9C%81%E8%88%B9%E6%A9%8B%E5%88%86%E5%AE%A4"}, {"id": "wiki_ja-14", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 14, "term": "豊臣秀長", "value": 19998, "valueLabel": "19,998", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E8%87%A3%E7%A7%80%E9%95%B7"}, {"id": "wiki_ja-15", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 15, "term": "硤合憲三", "value": 19983, "valueLabel": "19,983", "genre": "その他", "link": "https://ja.wikipedia.org/wiki/%E7%A1%A4%E5%90%88%E6%86%B2%E4%B8%89"}, {"id": "wiki_ja-16", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 16, "term": "高橋文哉", "value": 19692, "valueLabel": "19,692", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E9%AB%98%E6%A9%8B%E6%96%87%E5%93%89"}, {"id": "wiki_ja-17", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 17, "term": "采野吉洋", "value": 16098, "valueLabel": "16,098", "genre": "その他", "link": "https://ja.wikipedia.org/wiki/%E9%87%87%E9%87%8E%E5%90%89%E6%B4%8B"}, {"id": "wiki_ja-18", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 18, "term": "千野志麻", "value": 15528, "valueLabel": "15,528", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E5%8D%83%E9%87%8E%E5%BF%97%E9%BA%BB"}, {"id": "wiki_ja-19", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 19, "term": "山田哲人", "value": 15379, "valueLabel": "15,379", "genre": "スポーツ", "link": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E7%94%B0%E5%93%B2%E4%BA%BA"}, {"id": "wiki_ja-20", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 20, "term": "花岡すみれ", "value": 15340, "valueLabel": "15,340", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E5%B2%A1%E3%81%99%E3%81%BF%E3%82%8C"}, {"id": "wiki_ja-21", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 21, "term": "芦田愛菜", "value": 15072, "valueLabel": "15,072", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E8%8A%A6%E7%94%B0%E6%84%9B%E8%8F%9C"}, {"id": "wiki_ja-22", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 22, "term": "林裕太", "value": 14994, "valueLabel": "14,994", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E6%9E%97%E8%A3%95%E5%A4%AA"}, {"id": "wiki_ja-23", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 23, "term": "小田原征伐", "value": 14114, "valueLabel": "14,114", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E7%94%B0%E5%8E%9F%E5%BE%81%E4%BC%90"}, {"id": "wiki_ja-24", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 24, "term": "豊臣秀次", "value": 13069, "valueLabel": "13,069", "genre": "歴史・文化", "link": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E8%87%A3%E7%A7%80%E6%AC%A1"}, {"id": "wiki_ja-25", "src": "wiki_ja", "srcLabel": "Wikipedia日本語版 閲覧数", "rank": 25, "term": "中尾明慶", "value": 12994, "valueLabel": "12,994", "genre": "エンタメ", "link": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%B0%BE%E6%98%8E%E6%85%B6"}, {"id": "wiki_en-1", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 1, "term": "Killing of Jacky Jie Cai Liang", "value": 164728, "valueLabel": "164,728", "genre": "事件・事故", "link": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang"}, {"id": "wiki_en-2", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 2, "term": "Eetha", "value": 160269, "valueLabel": "160,269", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Eetha"}, {"id": "wiki_en-3", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 3, "term": "Ramayana (2026 film)", "value": 146048, "valueLabel": "146,048", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Ramayana_%282026_film%29"}, {"id": "wiki_en-4", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 4, "term": "Deaths in 2026", "value": 144175, "valueLabel": "144,175", "genre": "その他", "link": "https://en.wikipedia.org/wiki/Deaths_in_2026"}, {"id": "wiki_en-5", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 5, "term": "Maatrubhumi: May War Rest in Peace", "value": 141419, "valueLabel": "141,419", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Maatrubhumi%3A_May_War_Rest_in_Peace"}, {"id": "wiki_en-6", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 6, "term": "Nidal Hasan", "value": 136427, "valueLabel": "136,427", "genre": "事件・事故", "link": "https://en.wikipedia.org/wiki/Nidal_Hasan"}, {"id": "wiki_en-7", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 7, "term": ".xxx", "value": 135078, "valueLabel": "135,078", "genre": "その他", "link": "https://en.wikipedia.org/wiki/.xxx"}, {"id": "wiki_en-8", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 8, "term": "Tommy DeVito (American football)", "value": 134079, "valueLabel": "134,079", "genre": "スポーツ", "link": "https://en.wikipedia.org/wiki/Tommy_DeVito_%28American_football%29"}, {"id": "wiki_en-9", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 9, "term": "Kevin Godley", "value": 118389, "valueLabel": "118,389", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Kevin_Godley"}, {"id": "wiki_en-10", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 10, "term": "List of highest-grossing Indian films", "value": 101499, "valueLabel": "101,499", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/List_of_highest-grossing_Indian_films"}, {"id": "wiki_en-11", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 11, "term": "Gadi Eisenkot", "value": 86775, "valueLabel": "86,775", "genre": "国際", "link": "https://en.wikipedia.org/wiki/Gadi_Eisenkot"}, {"id": "wiki_en-12", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 12, "term": "Michael Caine", "value": 85481, "valueLabel": "85,481", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Michael_Caine"}, {"id": "wiki_en-13", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 13, "term": "Avengers: Doomsday", "value": 85396, "valueLabel": "85,396", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday"}, {"id": "wiki_en-14", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 14, "term": "Marlyne Barrett", "value": 85371, "valueLabel": "85,371", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Marlyne_Barrett"}, {"id": "wiki_en-15", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 15, "term": "Missionary position", "value": 81041, "valueLabel": "81,041", "genre": "その他", "link": "https://en.wikipedia.org/wiki/Missionary_position"}, {"id": "wiki_en-16", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 16, "term": "Jontay Porter", "value": 79260, "valueLabel": "79,260", "genre": "スポーツ", "link": "https://en.wikipedia.org/wiki/Jontay_Porter"}, {"id": "wiki_en-17", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 17, "term": "Jeff Bezos", "value": 78734, "valueLabel": "78,734", "genre": "経済・テック", "link": "https://en.wikipedia.org/wiki/Jeff_Bezos"}, {"id": "wiki_en-18", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 18, "term": ".xyz", "value": 78162, "valueLabel": "78,162", "genre": "その他", "link": "https://en.wikipedia.org/wiki/.xyz"}, {"id": "wiki_en-19", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 19, "term": "Elizabeth Holmes", "value": 75137, "valueLabel": "75,137", "genre": "経済・テック", "link": "https://en.wikipedia.org/wiki/Elizabeth_Holmes"}, {"id": "wiki_en-20", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 20, "term": "Scene (2026 film)", "value": 74799, "valueLabel": "74,799", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Scene_%282026_film%29"}, {"id": "wiki_en-21", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 21, "term": "Leigh Francis", "value": 74094, "valueLabel": "74,094", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Leigh_Francis"}, {"id": "wiki_en-22", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 22, "term": "Mason Rudolph (American football)", "value": 74058, "valueLabel": "74,058", "genre": "スポーツ", "link": "https://en.wikipedia.org/wiki/Mason_Rudolph_%28American_football%29"}, {"id": "wiki_en-23", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 23, "term": "Amanda Seyfried", "value": 72785, "valueLabel": "72,785", "genre": "エンタメ", "link": "https://en.wikipedia.org/wiki/Amanda_Seyfried"}, {"id": "wiki_en-24", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 24, "term": "Warren Buffett", "value": 71400, "valueLabel": "71,400", "genre": "経済・テック", "link": "https://en.wikipedia.org/wiki/Warren_Buffett"}, {"id": "wiki_en-25", "src": "wiki_en", "srcLabel": "Wikipedia英語版 閲覧数", "rank": 25, "term": "Ansel Adams", "value": 70071, "valueLabel": "70,071", "genre": "歴史・文化", "link": "https://en.wikipedia.org/wiki/Ansel_Adams"}];
 let DAILY = [{"date": "2026-11-08", "views": 27679674}, {"date": "2026-11-09", "views": 26487475}, {"date": "2026-11-10", "views": 25263750}, {"date": "2026-11-11", "views": 24475653}, {"date": "2026-11-12", "views": 24588490}, {"date": "2026-11-13", "views": 24840799}, {"date": "2026-11-14", "views": 25640395}, {"date": "2026-11-15", "views": 28273533}, {"date": "2026-11-16", "views": 25752716}, {"date": "2026-11-17", "views": 26532781}, {"date": "2026-11-18", "views": 25086976}, {"date": "2026-11-19", "views": 23842388}, {"date": "2026-11-20", "views": 23918987}, {"date": "2026-11-21", "views": 33443418}, {"date": "2026-11-22", "views": 36118722}, {"date": "2026-11-23", "views": 34440752}, {"date": "2026-11-24", "views": 30706304}, {"date": "2026-11-25", "views": 33189330}, {"date": "2026-11-26", "views": 43047307}, {"date": "2026-11-27", "views": 37069456}, {"date": "2026-11-28", "views": 42347245}, {"date": "2026-11-29", "views": 32616230}, {"date": "2026-11-30", "views": 26643994}, {"date": "2026-12-01", "views": 27512195}, {"date": "2026-12-02", "views": 25994237}, {"date": "2026-12-03", "views": 25137373}, {"date": "2026-12-04", "views": 23972129}, {"date": "2026-12-05", "views": 25020615}, {"date": "2026-12-06", "views": 26958068}, {"date": "2026-12-07", "views": 24594308}];
-let META = {"asof": "2026年12月8日 23:29（日本時間）", "wikiNote": {"ja": "12月7日の閲覧数", "en": "12月7日の閲覧数"}};
-const GENRES = [["エンタメ","#d6127e"],["スポーツ","#12813f"],["政治・社会","#1f4fd1"],["事件・事故","#d62d20"],["経済・テック","#c98a00"],["国際","#0095a8"],["歴史・文化","#7a4b2a"],["その他","#8c8c8c"]];
+let META = {"asof": "2026年12月8日 23:35（日本時間）", "wikiNote": {"ja": "12月7日の閲覧数", "en": "12月7日の閲覧数"}};
+const GENRES = [["エンタメ","#a3466f"],["スポーツ","#2f7d4f"],["政治・社会","#2f5597"],["事件・事故","#b23a32"],["経済・テック","#a67c1a"],["国際","#2b8a99"],["歴史・文化","#7b5a3c"],["その他","#8a8f98"]];
 const COL = Object.fromEntries(GENRES);
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString("ja-JP");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md = s => { const [, m, d] = s.split("-"); return `${+m}月${+d}日`; };
+const tag = g => `<span class="g"><i style="background:${COL[g] || "#8a8f98"}"></i>${esc(g)}</span>`;
+const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
 let sel = null, prevTerms = null;
 try { sel = localStorage.getItem("trendGenre") || null; } catch (e) {}
 const count = g => DATA.filter(r => r.genre === g).length;
 const rankedGenres = () => GENRES.filter(([g]) => count(g) > 0).sort((a, b) => count(b[0]) - count(a[0]));
-const srcs = () => [["google_jp","Google急上昇","日本・おおよその検索数"],["google_us","Google急上昇","アメリカ・おおよその検索数"],["wiki_ja","Wikipedia 日本語版",META.wikiNote.ja],["wiki_en","Wikipedia 英語版",META.wikiNote.en]];
+const TABLES = () => [
+  ["google_jp", "表1", "Google 急上昇ワード（日本）", "検索数", "おおよその検索数の区分", "出典：Google Trends"],
+  ["google_us", "表2", "Google 急上昇ワード（アメリカ）", "検索数", "おおよその検索数の区分", "出典：Google Trends"],
+  ["wiki_ja", "表3", "Wikipedia 日本語版 閲覧数上位", "閲覧数", META.wikiNote.ja + "（回）", "出典：Wikimedia Analytics API"],
+  ["wiki_en", "表4", "Wikipedia 英語版 閲覧数上位", "閲覧数", META.wikiNote.en + "（回）", "出典：Wikimedia Analytics API"]];
 
 function renderHead() {
   const ranked = rankedGenres(); if (!ranked.length) return;
-  $("asof").textContent = "更新：" + META.asof;
-  const top = ranked[0][0], topN = count(top);
-  $("wallNote").textContent = `4つのランキングに入った${DATA.length}語を、1語＝1マスで並べました。ジャンルを選ぶと下のランキングも絞り込まれます。`;
-  const rest = ranked.slice(1, 3).map(([g]) => `${esc(g)}（${count(g)}語）`).join("、");
-  $("lead").innerHTML = `いま話題のことば${DATA.length}語のうち <b>${topN}語（${Math.round(topN / DATA.length * 100)}%）</b>が<b style="color:${COL[top]}">${esc(top)}</b>。${rest ? "次いで" + rest + "です。" : ""}日本とアメリカのGoogle急上昇ワード、Wikipedia日本語版・英語版の閲覧数ランキングをまとめています。`;
+  set("asof", META.asof);
+  const top = ranked[0][0], topN = count(top), pct = Math.round(topN / DATA.length * 100);
+  set("k1", fmt(DATA.length));
+  $("k2").innerHTML = `${esc(top)} <small class="num">${pct}%</small>`;
+  set("k2d", `${fmt(topN)}語／${fmt(DATA.length)}語`);
+  if (DAILY.length > 1) {
+    const a = DAILY[DAILY.length - 1], b = DAILY[DAILY.length - 2], ch = (a.views / b.views - 1) * 100;
+    set("k4", (a.views / 1e6).toFixed(1) + "M");
+    set("k4d", `${md(a.date)}・前日比 ${ch >= 0 ? "+" : "−"}${Math.abs(ch).toFixed(1)}%`);
+  }
+  const rest = ranked.slice(1, 3).map(([g]) => `${g}（${count(g)}語）`).join("、");
+  set("lead", `日本・アメリカの Google 急上昇ワードと Wikipedia 日本語版・英語版の閲覧数上位、計${DATA.length}語を集計しました。最も多いジャンルは${top}で${topN}語（${pct}%）${rest ? "、次いで" + rest : ""}です。`);
 }
 function render() {
   try { sel ? localStorage.setItem("trendGenre", sel) : localStorage.removeItem("trendGenre"); } catch (e) {}
   const ranked = rankedGenres();
   const fresh = new Set(prevTerms ? DATA.filter(r => r.src.startsWith("google") && !prevTerms.has(r.src + r.term)).map(r => r.id) : []);
-  $("chips").innerHTML = `<button class="chip" aria-pressed="${!sel}" data-g="">すべて <span>${DATA.length}</span></button>` +
-    ranked.map(([g, c]) => `<button class="chip" aria-pressed="${sel === g}" data-g="${esc(g)}"><i style="background:${c}"></i>${esc(g)} <span>${count(g)}</span></button>`).join("");
-  $("share").innerHTML = ranked.map(([g, c]) => `<i title="${esc(g)}" style="width:${count(g) / DATA.length * 100}%;background:${c};opacity:${!sel || sel === g ? 1 : .2}"></i>`).join("");
-  $("wall").innerHTML = ranked.map(([g, c]) => {
-    const items = DATA.filter(r => r.genre === g);
-    return `<div class="grp${sel && sel !== g ? " off" : ""}"><h3>${esc(g)}<span>${items.length}語</span></h3><div class="cells">${items.map(r => `<b style="background:${c}" title="${esc(r.term)}（${esc(r.srcLabel)}）"></b>`).join("")}</div></div>`;
-  }).join("");
-  $("grid4").innerHTML = srcs().map(([id, name, note]) => {
+  $("chips").innerHTML = `<button aria-pressed="${!sel}" data-g="">すべて</button>` + ranked.map(([g]) => `<button aria-pressed="${sel === g}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+  const maxG = Math.max(1, ...ranked.map(([g]) => count(g)));
+  $("compBody").innerHTML = ranked.map(([g]) => `<tr data-g="${esc(g)}" class="${sel && sel !== g ? "off" : ""}"><td>${tag(g)}</td><td class="r num">${count(g)}</td><td class="r num">${(count(g) / DATA.length * 100).toFixed(1)}%</td><td class="bar"><div class="track"><i style="width:${count(g) / maxG * 100}%"></i></div></td></tr>`).join("") +
+    `<tr><td><b>計</b></td><td class="r num"><b>${DATA.length}</b></td><td class="r num">100.0%</td><td class="bar"></td></tr>`;
+  $("grid4").innerHTML = TABLES().map(([id, no, name, vh, unit, src]) => {
     const rows = DATA.filter(r => r.src === id);
     const max = Math.max(1, ...rows.map(r => r.value));
     const vis = rows.filter(r => !sel || r.genre === sel);
     const isG = id.startsWith("google");
-    return `<div class="rank" id="${id}"><h2>${esc(name)}<small>${esc(note)}</small></h2><ol>${vis.map(r => `<li><span class="no">${r.rank}</span><span class="t"><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.term)}</a><em style="background:${COL[r.genre]}">${esc(r.genre)}</em>${fresh.has(r.id) ? '<span class="new">NEW</span>' : ""}</span><span class="v">${isG ? esc(r.valueLabel) + "件" : fmt(r.value) + "回"}</span><span class="m"><i style="width:${r.value / max * 100}%;background:${COL[r.genre]}"></i></span></li>`).join("")}</ol>${vis.length ? "" : `<p class="empty">このジャンルの話題は入っていません。</p>`}</div>`;
+    return `<div id="${id}"><h2><span class="no">${no}</span>${esc(name)}</h2><p class="cap">${esc(unit)}${sel ? `・${esc(sel)}のみ` : ""}</p>` +
+      (vis.length ? `<table><thead><tr><th class="r">順位</th><th>語</th><th>ジャンル</th><th class="r">${vh}</th><th class="bar"></th></tr></thead><tbody>${vis.map(r => `<tr><td class="rk num">${r.rank}</td><td class="term"><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.term)}</a>${fresh.has(r.id) ? '<span class="new">新規</span>' : ""}</td><td>${tag(r.genre)}</td><td class="r num">${isG ? esc(r.valueLabel) : fmt(r.value)}</td><td class="bar"><div class="track"><i style="width:${r.value / max * 100}%"></i></div></td></tr>`).join("")}</tbody></table>` : `<p class="empty">該当する語はありません。</p>`) +
+      `<p class="src">${esc(src)}</p></div>`;
   }).join("");
 }
-$("chips").addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  sel = b.dataset.g || null; render(); renderLive();
-});
+const pick = g => { sel = g || null; render(); renderLive(); };
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.g); });
+$("compBody").addEventListener("click", e => { const tr = e.target.closest("tr[data-g]"); if (tr) pick(sel === tr.dataset.g ? null : tr.dataset.g); });
 
 const fig = $("fig"), svg = fig.querySelector("svg"), tip = $("tip");
 function draw() {
-  if (!DAILY.length) return;
+  if (DAILY.length < 2) return;
   const avg = DAILY.reduce((s, d) => s + d.views, 0) / DAILY.length;
   const peak = DAILY.reduce((a, b) => b.views > a.views ? b : a);
-  $("dailyTitle").textContent = `Wikipedia日本語版は${md(peak.date)}に1日${(peak.views / 1e6).toFixed(1)}百万回、平均の${(peak.views / avg).toFixed(1)}倍に`;
+  set("dailyTitle", `Wikipedia日本語版の日別閲覧数：最多は${md(peak.date)}の${(peak.views / 1e6).toFixed(1)}百万回（30日平均の${(peak.views / avg).toFixed(2)}倍）`);
   const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-  const L = 44, R = 16, T = 28, B = 28, n = DAILY.length;
+  const L = 40, R = 14, T = 22, B = 26, n = DAILY.length;
   const vs = DAILY.map(d => d.views), lo = Math.floor(Math.min(...vs) * 0.9 / 5e6) * 5e6, hi = Math.ceil(Math.max(...vs) * 1.05 / 5e6) * 5e6;
   const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
   const pts = DAILY.map((d, i) => `${x(i).toFixed(1)},${y(d.views).toFixed(1)}`).join(" ");
   let g = "";
-  for (let v = lo; v <= hi; v += 5e6) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v / 1e6}M</text>`;
+  for (let v = lo; v <= hi; v += 5e6) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v / 1e6}</text>`;
   const step = W < 520 ? 10 : 5;
-  DAILY.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === n - 1 ? "end" : i === 0 ? "start" : "middle"}">${md(d.date)}</text>`; });
-  g += `<line x1="${L}" x2="${W - R}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W - R}" y="${y(avg) - 6}" text-anchor="end">30日平均 ${(avg / 1e6).toFixed(1)}M</text>`;
-  g += `<polygon points="${L},${y(lo)} ${pts} ${x(n - 1)},${y(lo)}" fill="#1f4fd1" opacity=".12"/><polyline points="${pts}" fill="none" stroke="#1f4fd1" stroke-width="2.5"/>`;
+  DAILY.forEach((d, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === n - 1 ? "end" : i === 0 ? "start" : "middle"}">${d.date.slice(5).replace("-", "/")}</text>`; });
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(lo)}" y2="${y(lo)}" stroke="var(--rule)"/>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${W - R}" y="${y(avg) - 6}" text-anchor="end">平均 ${(avg / 1e6).toFixed(1)}</text>`;
+  g += `<polyline points="${pts}" fill="none" stroke="var(--navy)" stroke-width="2"/>`;
+  g += DAILY.map((d, i) => `<circle cx="${x(i)}" cy="${y(d.views)}" r="2.2" fill="var(--navy)"/>`).join("");
   const pi = DAILY.indexOf(peak);
-  g += `<circle cx="${x(pi)}" cy="${y(peak.views)}" r="5" fill="#1f4fd1"/><text class="lbl" x="${x(pi) + 9}" y="${y(peak.views) + 4}">${md(peak.date)} ${(peak.views / 1e6).toFixed(1)}M</text>`;
+  g += `<text class="lbl" x="${Math.min(x(pi) + 8, W - R - 70)}" y="${y(peak.views) - 6}">${(peak.views / 1e6).toFixed(1)}</text>`;
   g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
   svg.innerHTML = g;
   const hit = svg.querySelector("#hit");
   hit.onmousemove = e => {
     const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - L) / (W - L - R) * (n - 1))));
     tip.style.display = "block"; tip.textContent = `${md(DAILY[i].date)}：${fmt(DAILY[i].views)}回`;
-    tip.style.left = Math.min(x(i) + 8, W - tip.offsetWidth) + "px"; tip.style.top = (y(DAILY[i].views) - 34) + "px";
+    tip.style.left = Math.max(0, Math.min(x(i) + 8, W - tip.offsetWidth)) + "px"; tip.style.top = (y(DAILY[i].views) - 32) + "px";
   };
   hit.onmouseleave = () => { tip.style.display = "none"; };
 }
 const ro = new ResizeObserver(draw); ro.observe(svg);
 
-/* --- 開いたままでも新しいデータに入れ替える（2分ごとに確認） --- */
+/* 開いたままでも新しいデータに入れ替える（2分ごと） */
 async function poll() {
   if (document.hidden) return;
   try {
@@ -229,11 +258,11 @@ async function poll() {
 setInterval(poll, 120000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 
-/* --- Bluesky ライブ集計（Jetstream） --- */
+/* Bluesky ライブ集計（Jetstream） */
 const WIN = 10 * 60 * 1000;
 let ws = null, wanted = false, hits = {}, posts = [], terms = [];
 function resetLiveTerms() {
-  terms = DATA.filter(r => r.src.startsWith("google")).map(r => ({id: r.id, src: r.src, term: r.term, genre: r.genre, key: r.term.toLowerCase()}));
+  terms = DATA.filter(r => r.src.startsWith("google")).map(r => ({src: r.src, term: r.term, genre: r.genre, key: r.term.toLowerCase()}));
   for (const t of terms) hits[t.key] = hits[t.key] || [];
   renderLive();
 }
@@ -243,25 +272,25 @@ function prune(now) {
 }
 function renderLive() {
   const now = Date.now(); prune(now);
-  $("liveRate").firstChild.textContent = ws && ws.readyState === 1 ? fmt(posts.length) : "—";
-  const lists = [["google_jp", "日本の急上昇ワード"], ["google_us", "アメリカの急上昇ワード"]];
+  const live = ws && ws.readyState === 1;
+  $("k3").firstChild.textContent = live ? fmt(posts.length) : "—";
   const all = terms.map(t => ({...t, n: (hits[t.key] || []).length}));
   const max = Math.max(1, ...all.map(t => t.n));
-  $("liveLists").innerHTML = lists.map(([src, name]) => {
+  $("liveLists").innerHTML = [["google_jp", "日本の急上昇ワード"], ["google_us", "アメリカの急上昇ワード"]].map(([src, name]) => {
     const rows = all.filter(t => t.src === src && (!sel || t.genre === sel)).sort((a, b) => b.n - a.n);
-    return `<div><h3>${name}</h3><ol>${rows.map(t => `<li><span class="t"><b>${esc(t.term)}</b><em style="background:${COL[t.genre]}">${esc(t.genre)}</em></span><span class="v">${ws ? fmt(t.n) + "件" : "—"}</span><span class="m"><i style="width:${t.n / max * 100}%;background:${COL[t.genre]}"></i></span></li>`).join("")}</ol>${rows.length ? "" : '<p class="empty">このジャンルの話題は入っていません。</p>'}</div>`;
+    return `<div>${rows.length ? `<table><thead><tr><th>${name}</th><th>ジャンル</th><th class="r">言及数</th><th class="bar"></th></tr></thead><tbody>${rows.map(t => `<tr><td class="term">${esc(t.term)}</td><td>${tag(t.genre)}</td><td class="r num">${ws ? fmt(t.n) : "—"}</td><td class="bar"><div class="track"><i style="width:${t.n / max * 100}%"></i></div></td></tr>`).join("")}</tbody></table>` : '<p class="empty">該当する語はありません。</p>'}</div>`;
   }).join("");
 }
 function setState(on, text) {
   $("liveDot").classList.toggle("on", on);
-  $("liveState").textContent = text;
-  $("liveBtn").textContent = wanted ? "ライブ集計を止める" : "ライブ集計を開始";
+  set("liveState", text);
+  set("liveBtn", wanted ? "ライブ集計を止める" : "ライブ集計を開始");
 }
 function connect() {
   if (ws || !wanted || document.hidden) return;
   try { ws = new WebSocket("wss://jetstream2.us-east.bsky.network/subscribe?wantedCollections=app.bsky.feed.post"); } catch (e) { ws = null; return; }
   setState(false, "接続中…");
-  ws.onopen = () => setState(true, "ライブ集計中");
+  ws.onopen = () => setState(true, "集計中");
   ws.onmessage = ev => {
     let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     const rec = m.commit && m.commit.operation === "create" && m.commit.record;
@@ -277,8 +306,8 @@ function stop() { if (ws) { const w = ws; ws = null; w.onclose = null; w.close()
 $("liveBtn").addEventListener("click", () => {
   wanted = !wanted;
   try { localStorage.setItem("trendLive", wanted ? "1" : "0"); } catch (e) {}
-  if (wanted) connect(); else { stop(); setState(false, "停止中"); }
-  setState(!!ws && ws.readyState === 1, wanted ? "接続中…" : "停止中");
+  if (wanted) connect(); else stop();
+  setState(false, wanted ? "接続中…" : "停止中");
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { stop(); if (wanted) setState(false, "一時停止中（タブが非表示）"); } else connect();
@@ -288,7 +317,7 @@ setInterval(renderLive, 2000);
 renderHead(); render(); resetLiveTerms();
 let saved = null; try { saved = localStorage.getItem("trendLive"); } catch (e) {}
 wanted = saved ? saved === "1" : matchMedia("(min-width: 900px)").matches;
-if (wanted) connect(); else setState(false, "停止中（スマホでは通信量を抑えるため手動で開始）");
+if (wanted) connect(); else setState(false, "停止中（スマートフォンでは通信量を抑えるため手動で開始）");
 }
 </script>
 </body>

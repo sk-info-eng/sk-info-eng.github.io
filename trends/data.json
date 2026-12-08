@@ -1,9 +1,27 @@
 {
- "updated": "2026-12-08T23:29+09:00",
+ "updated": "2026-12-08T23:35+09:00",
  "sections": {
   "google_jp": {
    "date": null,
    "items": [
+    {
+     "term": "fns 歌謡 祭 2026 第 2 夜",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "エンタメ"
+    },
+    {
+     "term": "android 脆弱性",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "その他"
+    },
+    {
+     "term": "入江あんな",
+     "value": 100,
+     "valueLabel": "100+",
+     "genre": "エンタメ"
+    },
     {
      "term": "名 村 辰 虎 に 翼",
      "value": 200,
@@ -41,28 +59,10 @@
      "genre": "エンタメ"
     },
     {
-     "term": "ザクセンアンハルト州",
-     "value": 1000,
-     "valueLabel": "1000+",
-     "genre": "国際"
-    },
-    {
-     "term": "福岡県議会 蔵内",
-     "value": 1000,
-     "valueLabel": "1000+",
-     "genre": "政治・社会"
-    },
-    {
      "term": "binance",
      "value": 200,
      "valueLabel": "200+",
      "genre": "経済・テック"
-    },
-    {
-     "term": "駐車",
-     "value": 500,
-     "valueLabel": "500+",
-     "genre": "その他"
     }
    ]
   },
@@ -70,9 +70,15 @@
    "date": null,
    "items": [
     {
+     "term": "catherine, princess of wales",
+     "value": 500,
+     "valueLabel": "500+",
+     "genre": "経済・テック"
+    },
+    {
      "term": "jon ossoff",
-     "value": 200,
-     "valueLabel": "200+",
+     "value": 500,
+     "valueLabel": "500+",
      "genre": "国際"
     },
     {
@@ -83,8 +89,8 @@
     },
     {
      "term": "lake powell reservoir rise storms",
-     "value": 200,
-     "valueLabel": "200+",
+     "value": 500,
+     "valueLabel": "500+",
      "genre": "事件・事故"
     },
     {
@@ -101,8 +107,8 @@
     },
     {
      "term": "musician",
-     "value": 10000,
-     "valueLabel": "10000+",
+     "value": 100000,
+     "valueLabel": "100000+",
      "genre": "エンタメ"
     },
     {
@@ -121,12 +127,6 @@
      "term": "alan ritchson new hulu film 2026",
      "value": 500,
      "valueLabel": "500+",
-     "genre": "エンタメ"
-    },
-    {
-     "term": "vanessa kirby",
-     "value": 200,
-     "valueLabel": "200+",
      "genre": "エンタメ"
     }
    ]
