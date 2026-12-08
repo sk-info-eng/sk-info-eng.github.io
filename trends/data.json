@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-08T23:56+09:00",
+ "updated": "2026-12-09T00:06+09:00",
  "sections": {
   "google_jp": {
    "date": null,
    "items": [
+    {
+     "term": "共同通信",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "その他"
+    },
     {
      "term": "木村柾哉",
      "value": 2000,
@@ -12,20 +18,14 @@
     },
     {
      "term": "松井 珠理奈",
-     "value": 200,
-     "valueLabel": "200+",
-     "genre": "エンタメ"
-    },
-    {
-     "term": "廣瀬智美",
-     "value": 2000,
-     "valueLabel": "2000+",
+     "value": 500,
+     "valueLabel": "500+",
      "genre": "エンタメ"
     },
     {
      "term": "cyberpunk 2077",
-     "value": 100,
-     "valueLabel": "100+",
+     "value": 200,
+     "valueLabel": "200+",
      "genre": "エンタメ"
     },
     {
@@ -71,8 +71,8 @@
    "items": [
     {
      "term": "tom blyth",
-     "value": 200,
-     "valueLabel": "200+",
+     "value": 500,
+     "valueLabel": "500+",
      "genre": "エンタメ"
     },
     {
@@ -106,10 +106,10 @@
      "genre": "事件・事故"
     },
     {
-     "term": "the hacker news",
+     "term": "new york senators",
      "value": 200,
      "valueLabel": "200+",
-     "genre": "経済・テック"
+     "genre": "その他"
     },
     {
      "term": "musician",
@@ -119,8 +119,8 @@
     },
     {
      "term": "nicky hilton",
-     "value": 200,
-     "valueLabel": "200+",
+     "value": 500,
+     "valueLabel": "500+",
      "genre": "エンタメ"
     },
     {
@@ -440,6 +440,146 @@
      "genre": "歴史・文化"
     }
    ]
+  },
+  "bsky": {
+   "date": null,
+   "items": [
+    {
+     "term": "Avengers: Doomsday teaser",
+     "value": 188,
+     "valueLabel": "188",
+     "genre": "エンタメ",
+     "status": "trending",
+     "startedAt": "2026-12-08T03:04:26.318369+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/7707f6e335ab"
+    },
+    {
+     "term": "US-Israel war with Iran",
+     "value": 129,
+     "valueLabel": "129",
+     "genre": "政治・社会",
+     "status": "trending",
+     "startedAt": "2026-12-07T19:24:30.274666+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/fa0e87639bc1"
+    },
+    {
+     "term": "Russia's record troop losses in Ukraine",
+     "value": 1629,
+     "valueLabel": "1,629",
+     "genre": "政治・社会",
+     "status": "trending",
+     "startedAt": "2026-12-05T17:54:19.436383+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0752e68b003c"
+    },
+    {
+     "term": "NASA releases Roman telescope's first images",
+     "value": 1456,
+     "valueLabel": "1,456",
+     "genre": "その他",
+     "status": "cooling",
+     "startedAt": "2026-12-07T20:34:21.800866+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/68f936bf3589"
+    },
+    {
+     "term": "Sonic 4 trailer arrives tomorrow",
+     "value": 104,
+     "valueLabel": "104",
+     "genre": "エンタメ",
+     "status": "cooling",
+     "startedAt": "2026-12-08T14:14:21.927853+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/84b4d457cb1f"
+    },
+    {
+     "term": "Universal's Harry Potter park ad",
+     "value": 2277,
+     "valueLabel": "2,277",
+     "genre": "エンタメ",
+     "status": "cooling",
+     "startedAt": "2026-12-08T02:24:21.045004+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/8137c7cde4bf"
+    },
+    {
+     "term": "New York City's worst speeder identified",
+     "value": 101,
+     "valueLabel": "101",
+     "genre": "その他",
+     "status": "cooling",
+     "startedAt": "2026-12-08T13:24:18.752498+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/7202de091483"
+    },
+    {
+     "term": "Bird photography",
+     "value": 7805,
+     "valueLabel": "7,805",
+     "genre": "エンタメ",
+     "status": "cooling",
+     "startedAt": "2026-11-11T16:34:21.254650+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e91b9e15d194"
+    },
+    {
+     "term": "AI-generated games flood storefronts",
+     "value": 1782,
+     "valueLabel": "1,782",
+     "genre": "その他",
+     "status": "stale",
+     "startedAt": "2026-12-04T16:14:47.738531+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/f84384b2cd5d"
+    },
+    {
+     "term": "\"Met my spouse the traditional way\" meme",
+     "value": 2112,
+     "valueLabel": "2,112",
+     "genre": "エンタメ",
+     "status": "stale",
+     "startedAt": "2026-12-07T02:24:19.957382+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/3a7cdf226e9f"
+    },
+    {
+     "term": "Ocasio-Cortez announces Senate run",
+     "value": 2337,
+     "valueLabel": "2,337",
+     "genre": "政治・社会",
+     "status": "cooling",
+     "startedAt": "2026-12-08T13:14:20.500309+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/533d1cc0d3d2"
+    },
+    {
+     "term": "Canada holds six federal byelections",
+     "value": 691,
+     "valueLabel": "691",
+     "genre": "政治・社会",
+     "status": "cooling",
+     "startedAt": "2026-12-08T02:44:20.075615+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1c2554b11c65"
+    },
+    {
+     "term": "Saxony-Anhalt premier vote",
+     "value": 883,
+     "valueLabel": "883",
+     "genre": "政治・社会",
+     "status": "cooling",
+     "startedAt": "2026-12-08T06:14:24.120936+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/519029d3a447"
+    },
+    {
+     "term": "Trump arch and TikTok funds",
+     "value": 2804,
+     "valueLabel": "2,804",
+     "genre": "政治・社会",
+     "status": "cooling",
+     "startedAt": "2026-12-06T23:24:26.585775+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/57dbc5d0fff3"
+    },
+    {
+     "term": "Trump ties troop pullout to shutdown",
+     "value": 2094,
+     "valueLabel": "2,094",
+     "genre": "政治・社会",
+     "status": "cooling",
+     "startedAt": "2026-12-07T18:34:25.941416+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e1f265b818d2"
+    }
+   ]
   }
  },
  "daily": [
@@ -562,6 +702,28 @@
   {
    "date": "2026-12-07",
    "views": 24594308
+  }
+ ],
+ "bskyHist": [
+  {
+   "t": "2026-12-09T00:06+09:00",
+   "v": {
+    "Avengers: Doomsday teaser": 188,
+    "US-Israel war with Iran": 129,
+    "Russia's record troop losses in Ukraine": 1629,
+    "NASA releases Roman telescope's first images": 1456,
+    "Sonic 4 trailer arrives tomorrow": 104,
+    "Universal's Harry Potter park ad": 2277,
+    "New York City's worst speeder identified": 101,
+    "Bird photography": 7805,
+    "AI-generated games flood storefronts": 1782,
+    "\"Met my spouse the traditional way\" meme": 2112,
+    "Ocasio-Cortez announces Senate run": 2337,
+    "Canada holds six federal byelections": 691,
+    "Saxony-Anhalt premier vote": 883,
+    "Trump arch and TikTok funds": 2804,
+    "Trump ties troop pullout to shutdown": 2094
+   }
   }
  ]
 }
