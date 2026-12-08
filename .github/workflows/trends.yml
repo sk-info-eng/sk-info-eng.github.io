@@ -2,7 +2,7 @@ name: トレンド統計を更新
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # 3時間ごと（UTC）
+    - cron: "*/15 * * * *"   # 15分ごと（GitHubの混雑で数分遅れることがあります）
   workflow_dispatch:
 
 permissions:
