@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドパ・ブラスト｜連鎖が止まらない爽快パズル</title>
+<meta name="description" content="同じ色をタップして一気に消す、連鎖爆発がクセになる無料のブラウザパズルゲーム。爆弾・ロケット・プリズムの大連鎖とフィーバーで脳汁全開。PCでもスマホでも遊べます。">
+<meta property="og:title" content="ドパ・ブラスト">
+<meta property="og:description" content="タップで消して、連鎖で爆発。爽快感が止まらない無料ブラウザパズル">
+<meta property="og:type" content="website">
+<!-- ▼AdSense -->
+<meta name="google-adsense-account" content="ca-pub-5697674722051274">
+<script async data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
+<script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
+<!-- ▲AdSense -->
+<link rel="alternate" hreflang="ja" href="https://sk-info-eng.github.io/dopa-blast/">
+<link rel="alternate" hreflang="en" href="https://sk-info-eng.github.io/dopa-blast/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 広告①：ページ上部（横長）。data-ad-slot は AdSense で作った広告ユニットのIDに置き換え -->
+<div class="ad ad-top"><span class="lbl">広告</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="5555555555" data-ad-format="horizontal" data-full-width-responsive="true"></ins></div>
+<header class="top">
+  <div><h1>ドパ・ブラスト</h1><p>タップで消して、連鎖で爆発。止まらない爽快パズル。</p></div>
+  <div class="tb"><a class="lang" href="en/" hreflang="en" lang="en">English</a><button id="snd" type="button">音 ON</button><button id="pz" type="button">一時停止</button></div>
+</header>
+<main>
+<div class="stage"><div class="cab">
+  <canvas id="cv"></canvas>
+  <div class="ov" id="ovS"><div>
+    <h2>ドパ・ブラスト</h2>
+    <ul>
+      <li>同じ色が<b>2つ以上</b>つながったところをタップすると、まとめて消えます</li>
+      <li>5個以上で <b style="color:#ffd23f">爆弾</b>、7個以上で <b style="color:#35e8ff">ロケット</b>、10個以上で <b style="color:#ff4fd8">プリズム</b> が生まれます。タップで発動、巻き込んだ特殊ブロックも連鎖爆発！</li>
+      <li>テンポよく消すと <b>COMBO</b> で得点アップ。たくさん消すほど残り時間が増えます</li>
+      <li>FEVER ゲージが満タンになると8秒間の <b style="color:#ff4fd8">FEVER</b>。時間が止まり、得点3倍、タップのたびに大爆発</li>
+      <li>1個だけのブロックをタップすると −1秒。時間切れでおしまい</li>
+    </ul>
+    <button class="big" id="go" type="button">スタート</button>
+    <p class="bestS" id="bestS"></p>
+  </div></div>
+  <div class="ov" id="ovO" hidden><div>
+    <h2>TIME UP</h2><p id="best"></p>
+    <div class="stats" id="stats"></div>
+    <div class="row2"><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button></div>
+    <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
+  </div></div>
+</div></div>
+<div class="hint"><span><b>PC</b> クリックで消す、Pで一時停止、Mで消音、スペースでスタート</span><span><b>スマホ</b> タップで消す</span></div>
+<section class="low">
+  <div>
+    <h2>遊び方とコツ</h2>
+    <p>ドパ・ブラストは、同じ色のブロックをタップしてまとめて消していく、時間制のパズルゲームです。大きなかたまりを消すほど得点も残り時間も増えるので、うまく育てれば何分でも続けられます。</p>
+    <h3>かたまりを育てる</h3>
+    <p>小さいかたまりを先に消すと、上からブロックが落ちてきて同じ色がつながります。大きなかたまりができてから消すと、特殊ブロックが生まれて一気に有利になります。</p>
+    <h3>特殊ブロック</h3>
+    <ul>
+      <li><b>爆弾</b>（5〜6個）：まわり2マスを吹き飛ばす</li>
+      <li><b>ロケット</b>（7〜9個）：縦と横の1列をまるごと消す</li>
+      <li><b>プリズム</b>（10個以上）：同じ色のブロックを画面から全部消す</li>
+    </ul>
+    <p>特殊ブロックの爆発に別の特殊ブロックを巻き込むと <b>CHAIN</b> になり、大量のブロックが連鎖して消えます。</p>
+    <h3>COMBO と FEVER</h3>
+    <p>2.4秒以内に次のかたまりを消すと COMBO が続き、1コンボごとに得点が25%ずつ上がります。消したブロックの数で FEVER ゲージがたまり、満タンになると8秒間のフィーバータイムに突入します。</p>
+    <h3>レベル</h3>
+    <p>150個消すごとにレベルが上がり、得点が増えるかわりに、消して増える時間が少しずつ短くなります。</p>
+  </div>
+  <!-- 広告②：遊び方の横（レクタングル） -->
+  <div class="ad ad-rect"><span class="lbl">広告</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="6666666666" data-ad-format="rectangle" data-full-width-responsive="true"></ins></div>
+</section>
+</main>
+<footer><span>© 2026 ドパ・ブラスト</span><a href="about.html">このサイトについて・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="../">ほかのゲームも遊ぶ</a><a href="en/" hreflang="en" lang="en">English</a></footer>
+<script>for(const _ of document.querySelectorAll('ins.adsbygoogle'))try{adsbygoogle.push({})}catch(e){}</script>
+<script src="game.js"></script>
+</body>
+</html>

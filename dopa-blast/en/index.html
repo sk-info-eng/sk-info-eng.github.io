@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dopa Blast | Chain-Reaction Puzzle Game</title>
+<meta name="description" content="Tap matching colors to blast them away and set off huge chain reactions. A free, endlessly replayable browser puzzle game with bombs, rockets, prisms and fever mode. Works on PC and mobile, no install needed.">
+<meta property="og:title" content="Dopa Blast">
+<meta property="og:description" content="Tap to blast, chain to explode. A free browser puzzle game you can't put down.">
+<meta property="og:type" content="website">
+<!-- ▼AdSense -->
+<meta name="google-adsense-account" content="ca-pub-5697674722051274">
+<script async data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
+<script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
+<!-- ▲AdSense -->
+<link rel="alternate" hreflang="ja" href="https://sk-info-eng.github.io/dopa-blast/">
+<link rel="alternate" hreflang="en" href="https://sk-info-eng.github.io/dopa-blast/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="ad ad-top"><span class="lbl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="5555555555" data-ad-format="horizontal" data-full-width-responsive="true"></ins></div>
+<header class="top">
+  <div><h1>Dopa Blast</h1><p>Tap to blast, chain to explode. A puzzle you can't put down.</p></div>
+  <div class="tb"><a class="lang" href="../" hreflang="ja" lang="ja">日本語</a><button id="snd" type="button">Sound ON</button><button id="pz" type="button">Pause</button></div>
+</header>
+<main>
+<div class="stage"><div class="cab">
+  <canvas id="cv"></canvas>
+  <div class="ov" id="ovS"><div>
+    <h2>Dopa Blast</h2>
+    <ul>
+      <li>Tap a group of <b>2 or more</b> connected blocks of the same color to clear them all at once</li>
+      <li>Clear 5+ to make a <b style="color:#ffd23f">Bomb</b>, 7+ for a <b style="color:#35e8ff">Rocket</b>, 10+ for a <b style="color:#ff4fd8">Prism</b>. Tap to fire them, and any special block caught in the blast goes off too!</li>
+      <li>Keep a quick rhythm for <b>COMBO</b> bonus points. Bigger clears add more time to the clock</li>
+      <li>Fill the FEVER gauge for 8 seconds of <b style="color:#ff4fd8">FEVER</b>: the clock stops, points are tripled, and every tap explodes</li>
+      <li>Tapping a lone block costs 1 second. The game ends when time runs out</li>
+    </ul>
+    <button class="big" id="go" type="button">Start</button>
+    <p class="bestS" id="bestS"></p>
+  </div></div>
+  <div class="ov" id="ovO" hidden><div>
+    <h2>TIME UP</h2><p id="best"></p>
+    <div class="stats" id="stats"></div>
+    <div class="row2"><button class="sub" id="cp" type="button">Copy score</button><button class="big" id="re" type="button">Play again</button></div>
+    <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
+  </div></div>
+</div></div>
+<div class="hint"><span><b>PC</b> Click to blast, P to pause, M to mute, Space to start</span><span><b>Mobile</b> Tap to blast</span></div>
+<section class="low">
+  <div>
+    <h2>How to play</h2>
+    <p>Dopa Blast is a timed puzzle game where you tap groups of same-colored blocks to clear them. The bigger the group, the more points and extra time you get, so a skilled player can keep a run going for minutes.</p>
+    <h3>Grow your groups</h3>
+    <p>Clear small groups first and new blocks fall in from above, joining colors together. Wait until a group is big before you blast it, and you will get a special block that turns the game in your favor.</p>
+    <h3>Special blocks</h3>
+    <ul>
+      <li><b>Bomb</b> (5 to 6 blocks): blasts everything within two spaces</li>
+      <li><b>Rocket</b> (7 to 9 blocks): clears its whole row and column</li>
+      <li><b>Prism</b> (10 or more): clears every block of its color on the board</li>
+    </ul>
+    <p>When one special block's blast catches another, you get a <b>CHAIN</b> and huge numbers of blocks clear in a cascade.</p>
+    <h3>COMBO and FEVER</h3>
+    <p>Clear another group within 2.4 seconds to keep your COMBO going. Each step of the combo adds 25% to your points. Every block you clear fills the FEVER gauge, and when it is full you enter 8 seconds of fever time.</p>
+    <h3>Levels</h3>
+    <p>You level up every 150 blocks. Points go up, but the time you gain from each clear gets a little shorter.</p>
+  </div>
+  <div class="ad ad-rect"><span class="lbl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5697674722051274" data-ad-slot="6666666666" data-ad-format="rectangle" data-full-width-responsive="true"></ins></div>
+</section>
+</main>
+<footer><span>© 2026 Dopa Blast</span><a href="about.html">About and contact</a><a href="privacy.html">Privacy policy</a><a href="../../en/">More games</a><a href="../" hreflang="ja" lang="ja">日本語</a></footer>
+<script>for(const _ of document.querySelectorAll('ins.adsbygoogle'))try{adsbygoogle.push({})}catch(e){}</script>
+<script src="../game.js"></script>
+</body>
+</html>
