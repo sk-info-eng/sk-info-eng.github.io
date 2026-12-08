@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """きょうのトレンド統計 (trends/index.html) をつくるスクリプト。
 
-GitHub Actions から3時間ごとに実行される。標準ライブラリのみ使用。
+GitHub Actions から約15分ごとに実行される。live.json はページが開いたまま再読み込みするためのもの。標準ライブラリのみ使用。
 - Google 急上昇ワード (Trends RSS, 日本・アメリカ)
 - Wikipedia 閲覧数ランキング (Wikimedia Analytics API, 日本語版・英語版, 前日分)
 - Wikipedia 日本語版の日別閲覧数 (過去30日)
@@ -352,11 +352,12 @@ def main():
 
     # ページ本文が変わらないときは更新時刻だけのコミットを作らない
     old = prev.get("sections")
-    if old == sections and prev.get("daily") == daily and (OUT_DIR / "index.html").exists():
+    if old == sections and prev.get("daily") == daily and (OUT_DIR / "live.json").exists():
         print("no data change")
         return 0
     pfile.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
+    (OUT_DIR / "live.json").write_text(json.dumps({"rows": rows, "daily": daily, "meta": meta}, ensure_ascii=False), encoding="utf-8")
     print(f"built: {len(rows)} rows, sources ok={ok}")
     return 0
 

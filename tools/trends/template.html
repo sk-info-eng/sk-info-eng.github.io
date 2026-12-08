@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>きょうのトレンド統計</title>
 <meta name="claude:search" content="日本とアメリカのGoogle急上昇ワードとWikipedia閲覧数ランキングを一枚にまとめた統計ページ。話題をエンタメ・スポーツ・政治などのジャンルに分類し、ジャンルで絞り込めます。新聞のランキング面のような白地の紙面で、色分けしたマス目とバーで見せます。">
-<meta name="description" content="Google急上昇ワードとWikipedia閲覧数から、いま話題のことばをジャンル別にまとめた統計ページ。3時間ごとに自動更新。">
+<meta name="description" content="Google急上昇ワードとWikipedia閲覧数から、いま話題のことばをジャンル別にまとめた統計ページ。15分ごとに自動更新。">
 <meta name="google-adsense-account" content="ca-pub-5697674722051274">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5697674722051274" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://sk-info-eng.github.io/trends/">
 <meta property="og:title" content="きょうのトレンド統計">
-<meta property="og:description" content="いま話題のことばをジャンル別に。Google急上昇ワードとWikipedia閲覧数のまとめ（3時間ごとに自動更新）。">
+<meta property="og:description" content="いま話題のことばをジャンル別に。Google急上昇ワードとWikipedia閲覧数のまとめ（約15分ごとに自動更新）。">
 <meta property="og:url" content="https://sk-info-eng.github.io/trends/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +77,20 @@ footer h2{color:var(--ink);font-size:17px}
 footer li{margin:4px 0}
 @media(max-width:720px){.grid4{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.cells b{transition:opacity .25s}.grp{transition:opacity .25s}}
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
+.live-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);display:inline-block;margin-right:6px}
+.dot.on{background:#d62d20}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.kpi{font-variant-numeric:tabular-nums;font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1}
+.kpi small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.live ol{list-style:none;margin:0;padding:0}
+.live li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.live li .m{grid-column:1/3}
+.new{font-size:12px;color:#d62d20;font-weight:700;margin-left:6px}
+@media(max-width:720px){.live{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.dot.on{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.3}}}
 </style>
 </head>
 <body>
@@ -92,7 +106,13 @@ footer li{margin:4px 0}
     <div class="bar" id="share" role="img" aria-label="ジャンル別の割合"></div>
     <div class="wall" id="wall"></div>
   </section>
-    <section id="rankings">
+  <section id="live">
+    <h2>いま、Blueskyでどれだけ話題？</h2>
+    <p class="sub">上のGoogle急上昇ワードが、Blueskyの投稿にいくつ出てきたかをリアルタイムに数えています（直近10分）。このページを開いている間だけ動きます。</p>
+    <div class="live-head"><span><span class="dot" id="liveDot"></span><span id="liveState">停止中</span></span><button class="btn" id="liveBtn" type="button">ライブ集計を開始</button><span class="kpi" id="liveRate">—<small>件/分（Bluesky全体の投稿）</small></span></div>
+    <div class="live" id="liveLists"></div>
+  </section>
+  <section id="rankings">
     <div class="grid4" id="grid4"></div>
   </section>
     <section id="daily">
@@ -107,63 +127,67 @@ footer li{margin:4px 0}
     <li>Google急上昇ワード：Data source: <a href="https://trends.google.com/trending?geo=JP">Google Trends</a>（https://www.google.com/trends）。数字は「おおよその検索数」の下限（例：1000+）。</li>
     <li>Wikipedia閲覧数：<a href="https://doc.wikimedia.org/analytics-api/">Wikimedia Analytics API</a>（CC0）。前日1日分の閲覧数。メインページ・検索ページなどは除いています。</li>
     <li>ジャンルは当サイトが Wikidata の情報やニュースのキーワードをもとに自動で分類したもので、各サービスの公式な分類ではありません。まちがいを含むことがあります。</li>
-    <li>データは3時間ごとに自動で更新しています（Wikipediaは前日分が翌日に反映されます）。</li>
+    <li>ランキングは約15分ごとに自動で更新し、ページを開いたままでも新しいデータに入れ替わります（Wikipediaは前日分が翌日に反映されます）。</li>
+    <li>Blueskyの件数：<a href="https://github.com/bluesky-social/jetstream">Bluesky Jetstream</a> の公開投稿を、閲覧中のブラウザで数えたものです。投稿の中身は保存・表示していません。</li>
     <li>Google と Wikipedia の数字は数え方が違うため、そのまま大小を比べることはできません。</li>
   </ul>
   <p><a href="../">ドパゲームズ トップ</a> ・ 運営：ふんいき相場編集部 ・ <a href="../neon-survivor/about.html">運営者情報</a> ・ <a href="../privacy.html">プライバシーポリシー</a> ・ お問い合わせ：info@funikisouba.com</p>
 </div></footer>
 <script>
 {
-const DATA = __DATA__;
-const DAILY = __DAILY__;
-const META = __META__;
+let DATA = __DATA__;
+let DAILY = __DAILY__;
+let META = __META__;
 const GENRES = [["エンタメ","#d6127e"],["スポーツ","#12813f"],["政治・社会","#1f4fd1"],["事件・事故","#d62d20"],["経済・テック","#c98a00"],["国際","#0095a8"],["歴史・文化","#7a4b2a"],["その他","#8c8c8c"]];
 const COL = Object.fromEntries(GENRES);
-const SRC = [["google_jp","Google急上昇","日本・おおよその検索数"],["google_us","Google急上昇","アメリカ・おおよその検索数"],["wiki_ja","Wikipedia 日本語版",META.wikiNote.ja],["wiki_en","Wikipedia 英語版",META.wikiNote.en]];
+const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString("ja-JP");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let sel = null;
+const md = s => { const [, m, d] = s.split("-"); return `${+m}月${+d}日`; };
+let sel = null, prevTerms = null;
 try { sel = localStorage.getItem("trendGenre") || null; } catch (e) {}
 const count = g => DATA.filter(r => r.genre === g).length;
-const used = GENRES.filter(([g]) => count(g) > 0);
-const ranked = [...used].sort((a, b) => count(b[0]) - count(a[0]));
+const rankedGenres = () => GENRES.filter(([g]) => count(g) > 0).sort((a, b) => count(b[0]) - count(a[0]));
+const srcs = () => [["google_jp","Google急上昇","日本・おおよその検索数"],["google_us","Google急上昇","アメリカ・おおよその検索数"],["wiki_ja","Wikipedia 日本語版",META.wikiNote.ja],["wiki_en","Wikipedia 英語版",META.wikiNote.en]];
 
-document.getElementById("asof").textContent = "更新：" + META.asof;
-const top = ranked[0][0], topN = count(top);
-const wn = document.getElementById("wallNote"); if (wn) wn.textContent = `4つのランキングに入った${DATA.length}語を、1語＝1マスで並べました。ジャンルを選ぶと下のランキングも絞り込まれます。`;
-document.getElementById("lead").innerHTML = `いま話題のことば${DATA.length}語のうち <b>${topN}語（${Math.round(topN / DATA.length * 100)}%）</b>が<b style="color:${COL[top]}">${esc(top)}</b>。${ranked.slice(1,3).map(([g]) => `${esc(g)}（${count(g)}語）`).join('、') ? '次いで' + ranked.slice(1,3).map(([g]) => `${esc(g)}（${count(g)}語）`).join('、') + 'です。' : ''}日本とアメリカのGoogle急上昇ワード、Wikipedia日本語版・英語版の閲覧数ランキングをまとめています。`;
-
+function renderHead() {
+  const ranked = rankedGenres(); if (!ranked.length) return;
+  $("asof").textContent = "更新：" + META.asof;
+  const top = ranked[0][0], topN = count(top);
+  $("wallNote").textContent = `4つのランキングに入った${DATA.length}語を、1語＝1マスで並べました。ジャンルを選ぶと下のランキングも絞り込まれます。`;
+  const rest = ranked.slice(1, 3).map(([g]) => `${esc(g)}（${count(g)}語）`).join("、");
+  $("lead").innerHTML = `いま話題のことば${DATA.length}語のうち <b>${topN}語（${Math.round(topN / DATA.length * 100)}%）</b>が<b style="color:${COL[top]}">${esc(top)}</b>。${rest ? "次いで" + rest + "です。" : ""}日本とアメリカのGoogle急上昇ワード、Wikipedia日本語版・英語版の閲覧数ランキングをまとめています。`;
+}
 function render() {
   try { sel ? localStorage.setItem("trendGenre", sel) : localStorage.removeItem("trendGenre"); } catch (e) {}
-  document.getElementById("chips").innerHTML =
-    `<button class="chip" aria-pressed="${!sel}" data-g="">すべて <span>${DATA.length}</span></button>` +
+  const ranked = rankedGenres();
+  const fresh = new Set(prevTerms ? DATA.filter(r => r.src.startsWith("google") && !prevTerms.has(r.src + r.term)).map(r => r.id) : []);
+  $("chips").innerHTML = `<button class="chip" aria-pressed="${!sel}" data-g="">すべて <span>${DATA.length}</span></button>` +
     ranked.map(([g, c]) => `<button class="chip" aria-pressed="${sel === g}" data-g="${esc(g)}"><i style="background:${c}"></i>${esc(g)} <span>${count(g)}</span></button>`).join("");
-  document.getElementById("share").innerHTML = ranked.map(([g, c]) => `<i title="${esc(g)}" style="width:${count(g) / DATA.length * 100}%;background:${c};opacity:${!sel || sel === g ? 1 : .2}"></i>`).join("");
-  document.getElementById("wall").innerHTML = ranked.map(([g, c]) => {
+  $("share").innerHTML = ranked.map(([g, c]) => `<i title="${esc(g)}" style="width:${count(g) / DATA.length * 100}%;background:${c};opacity:${!sel || sel === g ? 1 : .2}"></i>`).join("");
+  $("wall").innerHTML = ranked.map(([g, c]) => {
     const items = DATA.filter(r => r.genre === g);
     return `<div class="grp${sel && sel !== g ? " off" : ""}"><h3>${esc(g)}<span>${items.length}語</span></h3><div class="cells">${items.map(r => `<b style="background:${c}" title="${esc(r.term)}（${esc(r.srcLabel)}）"></b>`).join("")}</div></div>`;
   }).join("");
-  document.getElementById("grid4").innerHTML = SRC.map(([id, name, note]) => {
+  $("grid4").innerHTML = srcs().map(([id, name, note]) => {
     const rows = DATA.filter(r => r.src === id);
-    const max = Math.max(...rows.map(r => r.value));
+    const max = Math.max(1, ...rows.map(r => r.value));
     const vis = rows.filter(r => !sel || r.genre === sel);
     const isG = id.startsWith("google");
-    return `<div class="rank" id="${id}"><h2>${esc(name)}<small>${esc(note)}</small></h2><ol>${vis.map(r => `<li><span class="no">${r.rank}</span><span class="t"><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.term)}</a><em style="background:${COL[r.genre]}">${esc(r.genre)}</em></span><span class="v">${isG ? esc(r.valueLabel) + "件" : fmt(r.value) + "回"}</span><span class="m"><i style="width:${r.value / max * 100}%;background:${COL[r.genre]}"></i></span></li>`).join("")}</ol>${vis.length ? "" : `<p class="empty">このジャンルの話題は入っていません。</p>`}</div>`;
+    return `<div class="rank" id="${id}"><h2>${esc(name)}<small>${esc(note)}</small></h2><ol>${vis.map(r => `<li><span class="no">${r.rank}</span><span class="t"><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.term)}</a><em style="background:${COL[r.genre]}">${esc(r.genre)}</em>${fresh.has(r.id) ? '<span class="new">NEW</span>' : ""}</span><span class="v">${isG ? esc(r.valueLabel) + "件" : fmt(r.value) + "回"}</span><span class="m"><i style="width:${r.value / max * 100}%;background:${COL[r.genre]}"></i></span></li>`).join("")}</ol>${vis.length ? "" : `<p class="empty">このジャンルの話題は入っていません。</p>`}</div>`;
   }).join("");
 }
-document.getElementById("chips").addEventListener("click", e => {
+$("chips").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
-  sel = b.dataset.g || null; render();
+  sel = b.dataset.g || null; render(); renderLive();
 });
-render();
 
-const avg = DAILY.reduce((s, d) => s + d.views, 0) / DAILY.length;
-const peak = DAILY.reduce((a, b) => b.views > a.views ? b : a);
-const md = s => { const [, m, d] = s.split("-"); return `${+m}月${+d}日`; };
-document.getElementById("dailyTitle").textContent = `Wikipedia日本語版は${md(peak.date)}に1日${(peak.views / 1e6).toFixed(1)}百万回、平均の${(peak.views / avg).toFixed(1)}倍に`;
-const fig = document.getElementById("fig"), svg = fig.querySelector("svg"), tip = document.getElementById("tip");
-const draw = () => {
+const fig = $("fig"), svg = fig.querySelector("svg"), tip = $("tip");
+function draw() {
   if (!DAILY.length) return;
+  const avg = DAILY.reduce((s, d) => s + d.views, 0) / DAILY.length;
+  const peak = DAILY.reduce((a, b) => b.views > a.views ? b : a);
+  $("dailyTitle").textContent = `Wikipedia日本語版は${md(peak.date)}に1日${(peak.views / 1e6).toFixed(1)}百万回、平均の${(peak.views / avg).toFixed(1)}倍に`;
   const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   const L = 44, R = 16, T = 28, B = 28, n = DAILY.length;
   const vs = DAILY.map(d => d.views), lo = Math.floor(Math.min(...vs) * 0.9 / 5e6) * 5e6, hi = Math.ceil(Math.max(...vs) * 1.05 / 5e6) * 5e6;
@@ -179,14 +203,92 @@ const draw = () => {
   g += `<circle cx="${x(pi)}" cy="${y(peak.views)}" r="5" fill="#1f4fd1"/><text class="lbl" x="${x(pi) + 9}" y="${y(peak.views) + 4}">${md(peak.date)} ${(peak.views / 1e6).toFixed(1)}M</text>`;
   g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
   svg.innerHTML = g;
-  svg.querySelector("#hit").onmousemove = e => {
+  const hit = svg.querySelector("#hit");
+  hit.onmousemove = e => {
     const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - L) / (W - L - R) * (n - 1))));
     tip.style.display = "block"; tip.textContent = `${md(DAILY[i].date)}：${fmt(DAILY[i].views)}回`;
     tip.style.left = Math.min(x(i) + 8, W - tip.offsetWidth) + "px"; tip.style.top = (y(DAILY[i].views) - 34) + "px";
   };
-  svg.querySelector("#hit").onmouseleave = () => { tip.style.display = "none"; };
-};
+  hit.onmouseleave = () => { tip.style.display = "none"; };
+}
 const ro = new ResizeObserver(draw); ro.observe(svg);
+
+/* --- 開いたままでも新しいデータに入れ替える（2分ごとに確認） --- */
+async function poll() {
+  if (document.hidden) return;
+  try {
+    const r = await fetch("live.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) return;
+    const j = await r.json();
+    if (!j.meta || j.meta.asof === META.asof) return;
+    prevTerms = new Set(DATA.filter(x => x.src.startsWith("google")).map(x => x.src + x.term));
+    DATA = j.rows; DAILY = j.daily; META = j.meta;
+    renderHead(); render(); draw(); resetLiveTerms();
+  } catch (e) {}
+}
+setInterval(poll, 120000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+
+/* --- Bluesky ライブ集計（Jetstream） --- */
+const WIN = 10 * 60 * 1000;
+let ws = null, wanted = false, hits = {}, posts = [], terms = [];
+function resetLiveTerms() {
+  terms = DATA.filter(r => r.src.startsWith("google")).map(r => ({id: r.id, src: r.src, term: r.term, genre: r.genre, key: r.term.toLowerCase()}));
+  for (const t of terms) hits[t.key] = hits[t.key] || [];
+  renderLive();
+}
+function prune(now) {
+  while (posts.length && now - posts[0] > 60000) posts.shift();
+  for (const k in hits) { const a = hits[k]; while (a.length && now - a[0] > WIN) a.shift(); }
+}
+function renderLive() {
+  const now = Date.now(); prune(now);
+  $("liveRate").firstChild.textContent = ws && ws.readyState === 1 ? fmt(posts.length) : "—";
+  const lists = [["google_jp", "日本の急上昇ワード"], ["google_us", "アメリカの急上昇ワード"]];
+  const all = terms.map(t => ({...t, n: (hits[t.key] || []).length}));
+  const max = Math.max(1, ...all.map(t => t.n));
+  $("liveLists").innerHTML = lists.map(([src, name]) => {
+    const rows = all.filter(t => t.src === src && (!sel || t.genre === sel)).sort((a, b) => b.n - a.n);
+    return `<div><h3>${name}</h3><ol>${rows.map(t => `<li><span class="t"><b>${esc(t.term)}</b><em style="background:${COL[t.genre]}">${esc(t.genre)}</em></span><span class="v">${ws ? fmt(t.n) + "件" : "—"}</span><span class="m"><i style="width:${t.n / max * 100}%;background:${COL[t.genre]}"></i></span></li>`).join("")}</ol>${rows.length ? "" : '<p class="empty">このジャンルの話題は入っていません。</p>'}</div>`;
+  }).join("");
+}
+function setState(on, text) {
+  $("liveDot").classList.toggle("on", on);
+  $("liveState").textContent = text;
+  $("liveBtn").textContent = wanted ? "ライブ集計を止める" : "ライブ集計を開始";
+}
+function connect() {
+  if (ws || !wanted || document.hidden) return;
+  try { ws = new WebSocket("wss://jetstream2.us-east.bsky.network/subscribe?wantedCollections=app.bsky.feed.post"); } catch (e) { ws = null; return; }
+  setState(false, "接続中…");
+  ws.onopen = () => setState(true, "ライブ集計中");
+  ws.onmessage = ev => {
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    const rec = m.commit && m.commit.operation === "create" && m.commit.record;
+    if (!rec || typeof rec.text !== "string") return;
+    const now = Date.now(); posts.push(now);
+    const txt = rec.text.toLowerCase();
+    for (const t of terms) if (txt.includes(t.key)) (hits[t.key] = hits[t.key] || []).push(now);
+  };
+  ws.onclose = () => { ws = null; if (wanted && !document.hidden) { setState(false, "再接続中…"); setTimeout(connect, 3000); } else setState(false, wanted ? "一時停止中（タブが非表示）" : "停止中"); };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+function stop() { if (ws) { const w = ws; ws = null; w.onclose = null; w.close(); } }
+$("liveBtn").addEventListener("click", () => {
+  wanted = !wanted;
+  try { localStorage.setItem("trendLive", wanted ? "1" : "0"); } catch (e) {}
+  if (wanted) connect(); else { stop(); setState(false, "停止中"); }
+  setState(!!ws && ws.readyState === 1, wanted ? "接続中…" : "停止中");
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { stop(); if (wanted) setState(false, "一時停止中（タブが非表示）"); } else connect();
+});
+setInterval(renderLive, 2000);
+
+renderHead(); render(); resetLiveTerms();
+let saved = null; try { saved = localStorage.getItem("trendLive"); } catch (e) {}
+wanted = saved ? saved === "1" : matchMedia("(min-width: 900px)").matches;
+if (wanted) connect(); else setState(false, "停止中（スマホでは通信量を抑えるため手動で開始）");
 }
 </script>
 </body>
