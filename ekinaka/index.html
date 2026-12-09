@@ -47,6 +47,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 #labels{position:absolute;inset:0;pointer-events:none;z-index:1}
 .lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:12px;line-height:1.2;padding:4px 8px;border-radius:6px;background:var(--lb);color:var(--ink);border:1px solid var(--lbb);box-shadow:0 1px 0 #0006;pointer-events:auto;font-family:inherit}
 .lb.gate{background:var(--exit);color:#111;border-color:#ffe766;font-weight:700}
+.lb.evl{background:var(--ev);color:#fff;border-color:color-mix(in srgb,var(--ev) 60%,#fff);font-weight:700}
 .lb.wcl{background:#2f63b8;color:#fff;border-color:#4d82d6;font-weight:700}
 .lb.fl{display:none;background:none;border:0;box-shadow:none;font-size:14px;font-weight:700;pointer-events:none;color:var(--mut);transform:translate(-100%,-50%)}
 .lb.s,.lb.g{background:var(--route);color:#fff;border-color:color-mix(in srgb,var(--route) 55%,#fff);font-weight:700;z-index:2;font-size:12.5px;padding:4px 8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--route) 30%,transparent),0 2px 10px #0008}
@@ -178,7 +179,7 @@ label.f{display:block;font-size:13px;color:var(--mut)}
 .skins button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ctlb);background:var(--ctl);font-size:14px}
 .skins button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .ver{font-size:12px;color:var(--mut)}
-@media(max-width:860px){.lb{pointer-events:none}}
+@media(max-width:860px){.lb{pointer-events:none}body.bfm .lb.dim.evl{display:block}}
 </style>
 </head>
 <body>
@@ -265,7 +266,7 @@ const ALLOW={fast:'walk gate stairs esc elev',nostairs:'walk gate esc elev',bf:'
 
 const T={
 ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'1本指で移動・2本指で回転と拡大（PCは右ドラッグで回転）',from:'出発',to:'到着',mode:'ルートの条件',
- m:{fast:'いちばん早い',nostairs:'階段を使わない',bf:'エレベーターのみ'},play:'全体を見る',reset:'視点を戻す',gap:'フロアの間隔',swap:'入れ替え',
+ m:{fast:'いちばん早い',nostairs:'階段を使わない',bf:'車いす・ベビーカー'},play:'全体を見る',reset:'視点を戻す',gap:'フロアの間隔',swap:'入れ替え',
  g:{gate:'改札・出口',plat:'ホーム',fac:'施設'},sp:'出発',gp:'到着',nwc:'いちばん近いトイレ',
  k:{stairs:'階段',esc:'エスカレーター',elev:'エレベーター'},ic:{stairs:'階',esc:'エ',elev:'EV',gate:'改',walk:'歩',start:'発',end:'着'},
  leg:{route:'ルート',stairs:'階段',esc:'エスカレーター',elev:'エレベーター',gate:'改札・出口',shop:'店舗',wc:'トイレ'},
@@ -276,7 +277,7 @@ ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'1本指で移動・2本
  meta:(m,v)=>`歩く距離 約${m}m · 上下移動 ${v}回`,same:'出発と到着が同じです',none:'この条件では行けません',all:'ルート全体',pick:'どの駅を案内しますか？',pq:'駅名で探す（しんじゅく / Shinjuku）',chg:'駅を変える ▾',ready:'案内できます',soon:'準備中',soonMsg:n=>`${n}は構内データを準備中です。「案内できます」の駅を選んでください。`,nohit:'見つかりません',tapnext:'› を押すと1ステップずつ案内します',prev:'前へ',next:'次へ',loading:'構内データを読み込み中…',lerr:'データを読み込めませんでした',mid:'中間階',out:'地上（屋外）',
  sides:{R:'右に曲がって',L:'左に曲がって',r:'斜め右へ',l:'斜め左へ',U:'引き返して'},turn:(d,m)=>`${d}約${m}m`,lm:n=>`目印：${n}`},
 en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'One finger to move · two fingers to turn and zoom (right-drag to turn on a computer)',from:'From',to:'To',mode:'Route preference',
- m:{fast:'Fastest',nostairs:'No stairs',bf:'Elevators only'},play:'Whole route',reset:'Reset view',gap:'Floor spacing',swap:'Swap',
+ m:{fast:'Fastest',nostairs:'No stairs',bf:'Step-free'},play:'Whole route',reset:'Reset view',gap:'Floor spacing',swap:'Swap',
  g:{gate:'Gates & exits',plat:'Platforms',fac:'Facilities'},sp:'From',gp:'To',nwc:'Nearest restroom',
  k:{stairs:'stairs',esc:'escalator',elev:'elevator'},ic:{stairs:'ST',esc:'ES',elev:'EV',gate:'G',walk:'→',start:'A',end:'B'},
  leg:{route:'Route',stairs:'Stairs',esc:'Escalator',elev:'Elevator',gate:'Gates & exits',shop:'Shops',wc:'Restrooms'},
@@ -287,7 +288,7 @@ en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'One finger to move · two fing
  meta:(m,v)=>`Walking about ${m} m · ${v} level change${v===1?'':'s'}`,same:'Start and destination are the same',none:'No route with this preference',all:'Whole route',pick:'Which station do you need?',pq:'Search stations (e.g. Shinjuku)',chg:'Change station ▾',ready:'Available',soon:'Coming soon',soonMsg:n=>`${n} is not ready yet. Pick a station marked Available.`,nohit:'No matching station',tapnext:'Tap › to go step by step',prev:'Previous',next:'Next',loading:'Loading station data…',lerr:'Could not load station data',mid:'Mezzanine',out:'Street level',
  sides:{R:'Turn right, ',L:'Turn left, ',r:'Bear right, ',l:'Bear left, ',U:'Turn back, '},turn:(d,m)=>`${d}walk about ${m} m`,lm:n=>`Look for: ${n}`},
 zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'单指移动・双指旋转与缩放（电脑上右键拖动旋转）',from:'出发',to:'到达',mode:'路线条件',
- m:{fast:'最快',nostairs:'不走楼梯',bf:'仅电梯'},play:'查看全程',reset:'重置视角',gap:'楼层间距',swap:'交换',
+ m:{fast:'最快',nostairs:'不走楼梯',bf:'轮椅・婴儿车'},play:'查看全程',reset:'重置视角',gap:'楼层间距',swap:'交换',
  g:{gate:'检票口・出口',plat:'站台',fac:'设施'},sp:'出发',gp:'到达',nwc:'最近的洗手间',
  k:{stairs:'楼梯',esc:'自动扶梯',elev:'电梯'},ic:{stairs:'梯',esc:'扶',elev:'EV',gate:'检',walk:'→',start:'起',end:'终'},
  leg:{route:'路线',stairs:'楼梯',esc:'自动扶梯',elev:'电梯',gate:'检票口・出口',shop:'商店',wc:'洗手间'},
@@ -298,7 +299,7 @@ zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'单指移动・双指旋转与
  meta:(m,v)=>`步行约${m}米 · 上下楼${v}次`,same:'出发地和目的地相同',none:'此条件下无法到达',all:'全程',pick:'要导航哪个车站？',pq:'搜索车站（例：Shinjuku / 新宿）',chg:'切换车站 ▾',ready:'可导航',soon:'准备中',soonMsg:n=>`${n}的站内数据正在准备中。请选择标有“可导航”的车站。`,nohit:'未找到车站',tapnext:'按 › 逐步查看导航',prev:'上一步',next:'下一步',loading:'正在加载站内数据…',lerr:'无法加载数据',mid:'中间层',out:'地面（室外）',
  sides:{R:'右转，',L:'左转，',r:'向右前方，',l:'向左前方，',U:'掉头，'},turn:(d,m)=>`${d}步行约${m}米`,lm:n=>`标志：${n}`},
 ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동 · 두 손가락으로 회전·확대 (PC는 오른쪽 드래그로 회전)',from:'출발',to:'도착',mode:'경로 조건',
- m:{fast:'가장 빠른 길',nostairs:'계단 없이',bf:'엘리베이터만'},play:'전체 경로',reset:'시점 초기화',gap:'층 간격',swap:'바꾸기',
+ m:{fast:'가장 빠른 길',nostairs:'계단 없이',bf:'휠체어·유모차'},play:'전체 경로',reset:'시점 초기화',gap:'층 간격',swap:'바꾸기',
  g:{gate:'개찰구·출구',plat:'승강장',fac:'시설'},sp:'출발',gp:'도착',nwc:'가장 가까운 화장실',
  k:{stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터'},ic:{stairs:'계',esc:'에',elev:'EV',gate:'개',walk:'→',start:'출',end:'도'},
  leg:{route:'경로',stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터',gate:'개찰구·출구',shop:'상점',wc:'화장실'},
@@ -310,7 +311,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.09-8';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.09-10';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 document.documentElement.dataset.skin=S.skin;
@@ -321,13 +322,13 @@ let ST_ID=null,DEF=null,N={},E=[],ADJ={},AREA={};
 const flName=f=>DEF.fl(f);
 const nm=n=>n.nm?(n.nm[li()]??n.nm[1]):(AREA[n.a][li()]??AREA[n.a][1]);
 function cost(e){return e.t==='walk'?e.h/1.3:e.t==='gate'?8+e.h/1.3:e.t==='stairs'?e.d/0.5:e.t==='esc'?e.d/0.6+4:40+e.v}
-function finish(){ADJ={};for(const k in N)ADJ[k]=[];
+function finish(){ADJ={};for(const k in N)ADJ[k]=[];E.forEach(e=>{if(e.t==='elev'){N[e.a].ev=1;N[e.b].ev=1}});
   E.forEach(e=>{const A=N[e.a],B=N[e.b];e.h=e.h||Math.hypot(A.x-B.x,A.z-B.z);e.v=Math.abs(A.f-B.f)*H;e.d=Math.hypot(e.h,e.v);e.c=cost(e);ADJ[e.a].push(e);ADJ[e.b].push(e)})}
 function defMinato(){
   N={};MIN_ND.forEach(([id,f,x,z,a,nm,k])=>N[id]={id,f,x,z,a,nm:nm&&[...nm,...(MIN_I18N[id]||[])],k});E=[];const add=(a,b,t)=>E.push({a,b,t});
   MIN_CH.forEach(c=>{for(let i=0;i<c.length-1;i++)add(c[i],c[i+1],'walk')});MIN_EX.forEach(([a,b])=>add(a,b,'walk'));add('mg','mgi','gate');MIN_VT.forEach(([a,b,t])=>add(a,b,t));
   AREA={cc:['1階 コンコース','1F Concourse','1层 大厅','1층 콘코스'],sc:['1階 地下鉄改札内','1F Subway gate area','1层 地铁检票口内','1층 지하철 개찰구 안'],pa:['2階 1・2番線ホーム','2F Platform 1/2','2层 1・2号站台','2층 1・2번 승강장'],pb:['2階 3・4番線ホーム','2F Platform 3/4','2层 3・4号站台','2층 3・4번 승강장'],sp:['地下1階 地下鉄みなと線ホーム','B1 Minato Line platform','地下1层 地铁港线站台','지하 1층 미나토선 승강장']};
-  finish();
+  N.wc.wc=1;N.wc.wcAcc=true;finish();
   return {name:['みなと中央駅','Minato Central','港中央站','미나토추오역'],floors:[0,1,2],fl:f=>[['地下1階','B1','地下1层','지하 1층'],['1階','1F','1层','1층'],['2階','2F','2层','2층']][f][li()],def:['bM','sM'],
     dir:(dx,dz)=>dx<-8?'N':dx>8?'S':'',build:buildMinato,center:[0,1,2],legend:['route','stairs','esc','elev','gate'],attr:''};
 }
@@ -357,7 +358,7 @@ async function defReal(id){
   const C=REAL[id],D=await getData(C.file);
   N={};E=[];AREA={};
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
-  D.links.forEach(([a,b,d,t])=>E.push({a:'t'+a,b:'t'+b,t,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
+  D.links.forEach(([a,b,d,t,g])=>E.push({a:'t'+a,b:'t'+b,t,g:g||0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
   const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;return}if(seen.has(p.ja)||n.nm)return;seen.add(p.ja);
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate'});
   finish();
@@ -372,15 +373,16 @@ const isReal=()=>!!(DEF&&DEF.real);
 // ---------- routing ----------
 function route(s,g,m){
   const ok=ALLOW[m].split(' '),dist={[s]:0},prev={},done=new Set(),hp=[[0,s]];
-  const isGoal=g==='WC'?(k=>N[k].wc&&(m!=='bf'||N[k].wcAcc!==false)):(k=>k===g);let goal=null;
+  const isGoal=g==='WC'?(k=>N[k].wc&&(m!=='bf'||N[k].wcAcc!==false)):g==='WCA'?(k=>N[k].wc&&N[k].wcAcc):g==='EV'?(k=>N[k].ev):(k=>k===g);let goal=null;
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
-    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c;if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
+    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0);if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
   if(goal===null||goal===s)return null;const P=[goal],ES=[];let c=goal;while(c!==s){ES.unshift(prev[c].e);c=prev[c].u;P.unshift(c)}
   return {P,ES,cost:dist[goal]||0,goal};
 }
-const label=id=>id==='WC'?T[L].nwc:nm(N[id]);
+const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev})[id];const isSp=id=>!!SPN(id);
+const label=id=>isSp(id)?SPN(id):nm(N[id]);
 function steps(r){
   const t=T[L],TK=isReal(),P=r.P,out=[{ic:'start',t:t.start(label(S.from)),u:AREA[N[P[0]].a][li()],i:0}];let walk=0,vc=0,rs=null;
   const LMS=Object.values(N).filter(n=>n.nm||n.wc),rnd=m=>Math.max(5,m<50?Math.round(m/5)*5:Math.round(m/10)*10);
@@ -404,8 +406,8 @@ function steps(r){
     for(let q=legs.length-1;q>0;q--){const g=legs[q];if((g.turn==='r'||g.turn==='l')&&D[g.e]-D[g.s]<(TK?20:6)){legs[q-1].e=g.e;legs.splice(q,1)}}
     legs.forEach((g,q)=>{const m=rnd(D[g.e]-D[g.s]),last=q===legs.length-1,A=N[P[g.s]],B=N[P[g.e]];
       const tx=g.turn?t.turn(t.sides[g.turn],m):t.walk(t.dirs[DEF.dir(B.x-A.x,B.z-A.z)],m);
-      const lm=landmark(g.e,last?next:null);
-      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+(lm?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:g.turn||'S'})})};
+      const lm=landmark(g.e,last?next:null);let fg=0;for(let q=g.s;q<g.e;q++)fg|=r.ES[q].g||0;const warn=(fg&1?' · '+t.wstep:'')+(fg&2?' · '+t.wslope:'');
+      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+warn+(lm?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:g.turn||'S'})})};
   r.ES.forEach((e,i)=>{const A=N[P[i]],B=N[P[i+1]];
     if(e.t==='walk'){if(rs===null)rs=i;walk+=e.h;return}
     if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nm(A));out.push({ic:'gate',t:t.gate(nm(A)),u:AREA[B.a][li()],i});walk+=e.h;return}
@@ -413,18 +415,18 @@ function steps(r){
     if(rs!==null)walkRun(rs,i,t.k[e.t]);
     if(cont){lastS.j=i;lastS.f1=B.f}else out.push({ic:e.t,i,j:i,f0:A.f,f1:B.f});
   });
-  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,S.to==='WC'?t.nwc:nm(last));
+  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,isSp(S.to)?SPN(S.to):nm(last));
   out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],flName(s.f1),up)}
     s.u=flName(s.f1);s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
-  out.push({ic:'end',t:t.end(S.to==='WC'?t.nwc:nm(last)),u:AREA[last.a][li()],i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
+  out.push({ic:'end',t:t.end(isSp(S.to)?SPN(S.to):nm(last)),u:AREA[last.a][li()],i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
 }
 
 // ---------- extra strings ----------
 const T2={
-ja:{go:'案内を開始',skin:'デザイン',skins:{mapdark:'地図アプリ風（ダーク）',day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・出口・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
-en:{go:'Start',skin:'Design',skins:{mapdark:'Map app (dark)',day:'Map app',sign:'Station sign',night:'Night'},ver:v=>`Version ${v}`,exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, exits, facilities',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
-zh:{go:'开始导航',skin:'设计',skins:{mapdark:'地图应用风（深色）',day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・出口・设施',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
-ko:{go:'안내 시작',skin:'디자인',skins:{mapdark:'지도 앱 스타일 (다크)',day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·출구·시설 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
+ja:{go:'案内を開始',nwca:'いちばん近い多機能トイレ',nev:'いちばん近いエレベーター',gbf:'バリアフリー',wstep:'段差あり',wslope:'急な坂あり',skin:'デザイン',skins:{mapdark:'地図アプリ風（ダーク）',day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・出口・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
+en:{go:'Start',nwca:'Nearest accessible restroom',nev:'Nearest elevator',gbf:'Accessibility',wstep:'step on the way',wslope:'steep slope',skin:'Design',skins:{mapdark:'Map app (dark)',day:'Map app',sign:'Station sign',night:'Night'},ver:v=>`Version ${v}`,exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, exits, facilities',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
+zh:{go:'开始导航',nwca:'最近的无障碍洗手间',nev:'最近的电梯',gbf:'无障碍',wstep:'有台阶',wslope:'有陡坡',skin:'设计',skins:{mapdark:'地图应用风（深色）',day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・出口・设施',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
+ko:{go:'안내 시작',nwca:'가장 가까운 다목적 화장실',nev:'가장 가까운 엘리베이터',gbf:'배리어프리',wstep:'단차 있음',wslope:'급경사 있음',skin:'디자인',skins:{mapdark:'지도 앱 스타일 (다크)',day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·출구·시설 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
 LANGS.forEach(l=>Object.assign(T[l],T2[l]));
 
 // ---------- icons ----------
@@ -538,11 +540,11 @@ function setDraw(u){const e=u>=1?1:1-Math.pow(1-u,3);[TUBE,GLOW].forEach((m,i)=>
 const up3=new THREE.Vector3(0,1,0);
 function flowChevrons(dt){if(!CHEV.length)return;FLOW+=dt*7*RS;const lo=SK<0?0:U0*clen,hi=SK<0?clen:U1*clen,span=hi-lo,gap=5*RS,vis=(DRAW?Math.min(1,DRAW.t):1)*clen;
   CHEV.forEach((c,i)=>{const d=lo+((i*gap+FLOW)%Math.max(span,gap));if(i*gap>=span+gap||d>hi||d>vis){c.visible=false;return}c.visible=true;const u=d/clen;c.position.copy(at(u));c.quaternion.setFromUnitVectors(up3,dirAt(u))})}
-function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
+function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,FMIN=fl?Math.min(...[...fl].filter(f=>DEF.floors.includes(f))):0,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
   world.children.forEach(o=>{const u=o.userData;if(u.f===undefined||u.f===null)return;
     const vin=S2=>u.fl&&S2.has(u.fl[0])&&S2.has(u.fl[1]);
-    let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:0.07;
-    else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):1;
+    const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
+    else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):u.f>FMIN?0.4:1;
     o.traverse(m=>{if(!m.material)return;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;
       if(!(m.material instanceof THREE.LineBasicMaterial))m.material.depthWrite=a>0.5&&!(u.f==='vall'&&base<0.5)})})}
 let CUM=[0],CP=[];
@@ -554,8 +556,9 @@ function placeMarker(){if(!curve)return;const p=at(tt);marker.position.copy(p);h
 // ---------- labels ----------
 const LB=$('labels');let labs=[],fls=[];
 function makeLabels(){LB.innerHTML='';labs=[];fls=[];
-  for(const id in N){const n=N[id];if(!n.nm&&!n.wc)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':'')+(n.wc?' wcl':'');b.type='button';
-    b.addEventListener('click',()=>{const to=n.wc&&!n.nm?'WC':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
+  const evs=[];for(const id in N){const n=N[id];if(!n.ev||n.nm||n.wc)continue;if(evs.some(m=>m.f===n.f&&Math.hypot(m.x-n.x,m.z-n.z)<10))continue;evs.push(n);n.evl=1}
+  for(const id in N){const n=N[id];if(!n.nm&&!n.wc&&!n.evl)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':'')+(n.wc?' wcl':'')+(n.evl?' evl':'');b.type='button';
+    b.addEventListener('click',()=>{const to=n.wc&&!n.nm?(n.wcAcc?'WCA':'WC'):n.evl?'EV':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
   fls=DEF.floors.map(f=>{const d=document.createElement('div');d.className='lb fl';LB.appendChild(d);return {el:d,f}})}
 const v3=new THREE.Vector3();
 let LV=0,LKEY='';const bumpL=()=>{LV++;labs.forEach(o=>o.el._w=0);VC.forEach(o=>o.el._w=0)};
@@ -581,7 +584,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const PHONE=
 let ST=[],SK=-1,TOT='',U0=0,U1=1,FOC=null,LMK=null,FF=null,ACT=null;
 const shortFl=f=>ST_ID==='minato'?['B1','1F','2F'][f]:!Number.isInteger(f)?'M':f>0?`${f}F`:f<0?`B${-f}`:'GL';
 function kindOf(n){return n.wc&&!n.nm?'wc':n.k==='gate'?'gate':n.k==='plat'?'plat':'fac'}
-function placeRow(id,nmEl,flEl){const t=T[L];if(id==='WC'){$(nmEl).textContent=t.nwc;$(flEl).textContent=cur?flName(N[cur.goal].f):'';return}
+function placeRow(id,nmEl,flEl){const t=T[L];if(isSp(id)){$(nmEl).textContent=SPN(id);$(flEl).textContent=cur?flName(N[cur.goal].f):'';return}
   const n=N[id];$(nmEl).textContent=n?nm(n):'—';$(flEl).textContent=n?flName(n.f):''}
 function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(typeof bumpL==='function')bumpL();
   $('ph').textContent=t.pick;$('pbrand').textContent=t.brand;$('ptag').textContent=t.tag;$('pq').placeholder=t.pq;$('pq').setAttribute('aria-label',t.pq);$('chg').textContent=t.chg;if(!$('pick').hidden)plist();
@@ -596,24 +599,24 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
     $('attr').hidden=!DEF.attr;$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs;
-    labs.forEach(o=>{o.el.textContent=o.n.nm?nm(o.n):'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
+    labs.forEach(o=>{o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
     placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');rail()}}
 function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):new Set(),act=SK>=0&&cur?new Set(cur.P.slice(ST[SK].i,stepEnd(SK)+1).map(id=>N[id].f)):null;
   $('fls').innerHTML=[...DEF.floors].sort((a,b)=>b-a).map(f=>`<button data-f="${f}" class="${used.has(f)?'on':''} ${FF===f||(FF===null&&act&&act.has(f)&&act.size===1)?'cur':''}" aria-pressed="${FF===f}" title="${esc(flName(f))}">${shortFl(f)}</button>`).join('');
   $('fls').setAttribute('aria-label','Floors')}
-function update(){const t=T[L];save();FF=null;texts();if(!DEF)return;setTimeout(bumpL,0);
+function update(){const t=T[L];save();FF=null;document.body.classList.toggle('bfm',S.mode==='bf');texts();if(!DEF)return;setTimeout(bumpL,0);
   labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to;o.el.classList.toggle('dim',S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp:isG?t.gp:''});
   ST=[];const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
   if(S.from===S.to)return fail(t.same);
   cur=route(S.from,S.to,S.mode);if(!cur)return fail(t.none);
-  if(S.to==='WC')labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
+  if(isSp(S.to))labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
   const st=steps(cur);ST=st.out;const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
   $('strip').innerHTML=st.out.map(s=>`<span class="ic ${s.ic}">${icon(s)}</span>`).join('<span class="ar">›</span>');
   $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}</div></span></li>`).join('');
   placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');
   drawRoute();goStep(-1)}
-$('swap').addEventListener('click',()=>{if(S.to==='WC'&&cur)S.to=cur.goal;[S.from,S.to]=[S.to,S.from];update()});
+$('swap').addEventListener('click',()=>{if(isSp(S.to)&&cur)S.to=cur.goal;[S.from,S.to]=[S.to,S.from];update()});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;update()});
 ['skins','skins2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.skin)return;S.skin=b.dataset.k;S.skinV=2;TH=SKINS[S.skin];
   document.documentElement.dataset.skin=S.skin;hemi.color.set(TH.hemi[0]);hemi.groundColor.set(TH.hemi[1]);hemi.intensity=TH.hemi[2];sun.intensity=TH.sun;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}}update()}));
@@ -634,15 +637,16 @@ $('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(!x[5]){$('pmsg').textContent=T[L].soonMsg(stnName(x));return}$('pick').hidden=true;if(x[0]!==ST_ID)loadStation(x[0],true)});
 // place picker (start / destination)
 let PPW='to',PPG='all';
-function ppList(){const t=T[L],q=$('ppq').value.trim().toLowerCase(),cats=['all','gate','plat','fac'];
+function ppList(){const t=T[L],q=$('ppq').value.trim().toLowerCase(),cats=['all','bf','gate','plat','fac'];
   const items=[];for(const id in N){const n=N[id];if(n.nm)items.push({id,n,k:kindOf(n)})}
   const has=k=>items.some(x=>x.k===k);
-  $('ppg').innerHTML=cats.filter(c=>c==='all'||has(c)).map(c=>`<button data-g="${c}" aria-pressed="${PPG===c}">${c==='all'?t.all:t.g[c]}</button>`).join('');
-  let list=items.filter(x=>(PPG==='all'||x.k===PPG)&&(!q||x.n.nm.some(v=>String(v).toLowerCase().includes(q))));
+  const spAv={EV:Object.values(N).some(n=>n.ev),WCA:Object.values(N).some(n=>n.wc&&n.wcAcc),WC:Object.values(N).some(n=>n.wc)};
+  $('ppg').innerHTML=cats.filter(c=>c==='all'||(c==='bf'?PPW==='to'&&(spAv.EV||spAv.WCA):has(c))).map(c=>`<button data-g="${c}" aria-pressed="${PPG===c}">${c==='all'?t.all:c==='bf'?t.gbf:t.g[c]}</button>`).join('');
+  let list=PPG==='bf'?[]:items.filter(x=>(PPG==='all'||x.k===PPG)&&(!q||x.n.nm.some(v=>String(v).toLowerCase().includes(q))));
   list.sort((a,b)=>b.n.f-a.n.f||nm(a.n).localeCompare(nm(b.n),HTML_LANG[L]));
   const cur0=PPW==='from'?S.from:S.to;
-  let html='';if(PPW==='to'&&DEF.nearestWc&&(PPG==='all'||PPG==='fac')&&(!q||t.nwc.toLowerCase().includes(q)||'wc toilet トイレ'.includes(q)))
-    html+=`<li><button data-id="WC" class="${cur0==='WC'?'sel':''}"><span class="ic wc">${SV(ICP.wc)}</span><span><b>${esc(t.nwc)}</b><span class="fb">${esc(t.nwcSub)}</span></span><span></span></button></li>`;
+  let html='';if(PPW==='to'&&(PPG==='all'||PPG==='bf'||PPG==='fac'))[['EV','elev',ICP.elev],['WCA','wc',ICP.wc],['WC','wc',ICP.wc]].forEach(([id,cl,ic])=>{if(!spAv[id]||(PPG==='fac'&&id==='EV'))return;const nmS=SPN(id);if(q&&!nmS.toLowerCase().includes(q)&&!('wc toilet トイレ elevator エレベーター'.includes(q)))return;
+    html+=`<li><button data-id="${id}" class="${cur0===id?'sel':''}"><span class="ic ${cl}">${SV(ic)}</span><span><b>${esc(nmS)}</b><span class="fb">${esc(t.nwcSub)}</span></span><span></span></button></li>`});
   html+=list.map(x=>`<li><button data-id="${x.id}" class="${cur0===x.id?'sel':''}"><span class="ic ${x.k}">${SV(ICP[x.k]||ICP.fac)}</span><b>${esc(nm(x.n))}</b><span class="fb">${esc(flName(x.n.f))}</span></button></li>`).join('');
   $('ppl').innerHTML=html||`<li class="fb">${t.nohit}</li>`}
 function openPP(w){PPW=w;PPG='all';$('ppq').value='';$('ppt').textContent=w==='from'?T[L].pfrom:T[L].pto;$('ppq').placeholder=T[L].pq2;$('ppq').setAttribute('aria-label',T[L].pq2);$('pp').hidden=false;ppList();$('pp').scrollTop=0}
@@ -704,7 +708,7 @@ async function loadStation(id,fresh){
   try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
   ST_ID=id;S.stn=id;
   const xs=Object.values(N).map(n=>n.x),zs=Object.values(N).map(n=>n.z);DEF.bbox=[Math.min(...xs)-6,Math.min(...zs),Math.max(...xs),Math.max(...zs)];
-  if(fresh||!N[S.from]||!(N[S.to]||(S.to==='WC'&&DEF.nearestWc))){S.from=DEF.def[0];S.to=DEF.def[1]}
+  if(fresh||!N[S.from]||!(N[S.to]||isSp(S.to))){S.from=DEF.def[0];S.to=DEF.def[1]}
   makeLabels();cur=null;ST=[];SK=-1;build();home();update();let seen=0;try{seen=+localStorage.getItem('ekhint')||0;localStorage.setItem('ekhint',seen+1)}catch(e){}if(seen<2)toast(T[L].hint)}
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(curve)goStep(SK)});ro.observe(stage);
 let last=performance.now();
