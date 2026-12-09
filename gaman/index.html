@@ -95,6 +95,7 @@ button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
           <li>実はさわらずに待つほど大きく育ち、収穫ボーナスが倍々に増えます</li>
           <li>実をタップすると収穫。でも熟しすぎるとヒビが入り、腐って0点</li>
           <li>「今すぐ+10！」などの誘惑バブルが飛んできます。押すと小さくもらえるけど、実は半分に縮み、コンボも消えます</li>
+          <li><b>ヒビが入ってから腐る直前に収穫すると「ギリギリボーナス」</b>。腐る寸前ほど倍率が上がり、ジャストなら ×10！</li>
           <li>ヒビが入った実を救うには…誘惑に負けるのも手です</li>
           <li>10個の実で合計スコアを競います</li>
         </ul>
@@ -113,6 +114,8 @@ button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
           <div><b id="sRot">0</b>腐らせた実</div>
           <div><b id="sTempt">0</b>誘惑に負けた回数</div>
           <div><b id="sMax">-</b>最高の熟し具合</div>
+          <div><b id="sGiri">0</b>ギリギリ収穫</div>
+          <div><b id="sJust">0</b>JUST収穫</div>
         </div>
         <button id="againBtn">もう一度ガマンする</button>
       </div>
@@ -142,6 +145,7 @@ button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
   <ul>
     <li><b>コンボを育てる</b>：腐らせず、誘惑にも負けずに収穫を続けると、コンボ倍率が0.5ずつ上がります。</li>
     <li><b>ヒビを見逃さない</b>：実が「×　×」の顔になって震えだしたら危険信号。後半の実ほどヒビから腐るまでが短くなります。</li>
+    <li><b>ギリギリを極める</b>：ヒビが入ってからの収穫はボーナス付き。ギリ ×2、ギリギリ ×3、超ギリ ×5、腐る0.12秒前までなら JUST ×10。熟し具合とコンボにさらに掛け算されるので、ここが超高得点のカギです。</li>
     <li><b>ニセの震えもある</b>：大きく育つと、腐らないのに震えることがあります。慌てて収穫しすぎないように。</li>
   </ul>
   <p>自己ベストはこの端末（ブラウザ）に保存されます。ブラウザのデータを消すとリセットされます。</p>
@@ -187,11 +191,13 @@ const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 // ---- state ----
 let S;
-const newFruit=()=>{const i=S.idx;const burst=3.5+Math.random()**.85*22;S.age=0;S.burstAt=burst;S.warn=Math.max(.45,1-i*.05);S.fake=0;S.alive=true;S.pop=0;S.nextTempt=1+Math.random()*1.5};
-const reset=()=>{S={idx:0,score:0,shown:0,combo:1,harv:0,rot:0,tempt:0,maxTier:0,decoys:[],parts:[],texts:[],shake:0,flash:0,flashCol:'#fff',phase:'grow',wait:0,t:0};newFruit();updHud()};
+const newFruit=()=>{const i=S.idx;const burst=5+Math.random()**.9*20;S.age=0;S.burstAt=burst;S.warn=Math.max(.6,1.1-i*.05);S.fake=0;S.alive=true;S.pop=0;S.nextTempt=1.5+Math.random()*1.5};
+const reset=()=>{S={idx:0,score:0,shown:0,combo:1,harv:0,rot:0,tempt:0,maxTier:0,giri:0,just:0,bestGiri:0,decoys:[],parts:[],texts:[],shake:0,flash:0,flashCol:'#fff',phase:'grow',wait:0,t:0};newFruit();updHud()};
 const tierOf=a=>{let k=0;for(let i=0;i<TIERS.length;i++)if(a>=TIERS[i][0])k=i;return k};
-const valueNow=()=>Math.round(10*TIERS[tierOf(S.age)][2]*S.combo);
-const updHud=()=>{$('fruitNo').textContent=`${Math.min(S.idx+1,TOTAL)} / ${TOTAL} 個め`;$('combo').textContent=`コンボ ×${S.combo.toFixed(1)}`;const k=tierOf(S.age);bars.forEach((b,i)=>b.classList.toggle('on',S.phase==='grow'&&i<=k));$('tierName').textContent=S.phase==='grow'?TIERS[k][1]:'—';$('value').textContent=S.phase==='grow'?'+'+valueNow().toLocaleString():'+0'};
+const GIRI=[[0,'',1],[.001,'ギリ',2],[.5,'ギリギリ',3],[.8,'超ギリ',5]];
+const giriOf=()=>{if(S.phase!=='grow')return GIRI[0];const rem=S.burstAt-S.age;if(rem>S.warn)return GIRI[0];if(rem<.12)return [1,'JUST',10];const p=1-rem/S.warn;return GIRI.filter(g=>p>=g[0]).pop()};
+const valueNow=()=>Math.round(10*TIERS[tierOf(S.age)][2]*S.combo*giriOf()[2]);
+const updHud=()=>{$('fruitNo').textContent=`${Math.min(S.idx+1,TOTAL)} / ${TOTAL} 個め`;$('combo').textContent=`コンボ ×${S.combo.toFixed(1)}`;const k=tierOf(S.age);bars.forEach((b,i)=>b.classList.toggle('on',S.phase==='grow'&&i<=k));const gr=giriOf();$('tierName').textContent=S.phase==='grow'?TIERS[k][1]+(gr[2]>1?` ＋${gr[1]}×${gr[2]}`:''):'—';$('value').textContent=S.phase==='grow'?'+'+valueNow().toLocaleString():'+0'};
 
 // ---- geometry ----
 const fruitPos=()=>({x:W/2,y:H*.46,r:Math.min(W,H)*.07*(1+Math.min(S.age,26)*.085)});
@@ -201,27 +207,30 @@ const burstParts=(x,y,n,cols,spd=6,grav=.18)=>{n=Math.min(n,reduce?40:320);for(l
 const say=(x,y,txt,size=28,col='#fff')=>S.texts.push({x,y,txt,size,col,life:1});
 
 // ---- actions ----
-const harvest=()=>{const f=fruitPos(),k=tierOf(S.age),v=valueNow();S.score+=v;S.harv++;S.maxTier=Math.max(S.maxTier,k);S.combo=+(S.combo+.5).toFixed(1);
+const harvest=()=>{const f=fruitPos(),k=tierOf(S.age),v=valueNow(),gr=giriOf();if(gr[2]>1){S.giri++;S.bestGiri=Math.max(S.bestGiri,gr[2]);if(gr[2]===10)S.just++;giriFx(gr,f)}S.score+=v;S.harv++;S.maxTier=Math.max(S.maxTier,k);S.combo=+(S.combo+.5).toFixed(1);
   burstParts(f.x,f.y,30+k*k*12+v/20,['#ffcf3d','#ff4f8b','#ffe9a8','#ff9a4f','#46c98a','#fff'],5+k*1.6);
   S.shake=6+k*4;S.flash=.25+k*.08;S.flashCol='#ffe7a0';
   say(f.x,f.y-f.r-10,`+${v.toLocaleString()}`,34+k*5,'#ffcf3d');say(f.x,f.y+f.r+30,`${TIERS[k][1]}！ ×${TIERS[k][2]}`,22+k*2,'#ff8fb5');
   if(k>=5)say(W/2,H*.16,k>=7?'宇宙級ガマン!!!':k>=6?'神ガマン!!':'伝説のガマン!',36,'#fff');
   arp(2+k);tone(80,.4,'sine',.3,.5);buzz(k>=5?[30,40,60]:20);endFruit()};
+const giriFx=(gr,f)=>{const j=gr[2]===10;burstParts(f.x,f.y,j?260:60+gr[2]*20,j?['#fff','#ffcf3d','#ff4f8b','#8fe9ff','#c46bff']:['#fff','#ffcf3d'],j?14:8,.08);
+  say(W/2,H*.8,j?'JUST収穫!!!':`${gr[1]}収穫！`,j?54:40,j?'#fff':'#ffcf3d');say(W/2,H*.8+(j?48:40),`ギリギリボーナス ×${gr[2]}`,j?26:22,'#8fe9ff');
+  if(j){for(let i=0;i<6;i++)setTimeout(()=>{tone(1046*2**(i/6),.25,'square',.08);if(S.parts.length<900)burstParts(Math.random()*W,Math.random()*H*.6,40,['#fff','#ffcf3d','#ff4f8b'],7,.1)},120*i);buzz([40,30,40,30,120])}else tone(1318,.2,'triangle',.12,1.5)};
 const rot=()=>{const f=fruitPos();S.rot++;S.combo=1;burstParts(f.x,f.y,80,['#6b4a2e','#8a6a3f','#4a3a28','#9b8b5a'],5,.3);S.shake=10;S.flash=.3;S.flashCol='#5a3b1e';say(f.x,f.y,'腐った…',40,'#c9a66b');say(f.x,f.y+44,'欲ばりすぎ',20,'#c6a9d9');tone(200,.6,'sawtooth',.15,.2);buzz([80,40,80]);endFruit()};
 const endFruit=()=>{S.alive=false;S.phase='anim';S.wait=1.3;S.decoys.forEach(d=>{burstParts(d.x,d.y,8,['#ffffff88'],2,.05)});S.decoys=[];updHud()};
 const takeTempt=d=>{S.tempt++;S.score+=d.val;S.combo=1;S.age*=.5;burstParts(d.x,d.y,24,['#9ff','#fff','#f9f'],4,.1);say(d.x,d.y,`+${d.val}`,26,'#aef');say(W/2,H*.16,'誘惑に負けた…',24,'#c6a9d9');tone(880,.08,'square',.1,1.5);tone(330,.3,'sine',.12,.5);buzz(10);updHud()};
 
 // ---- input ----
 cv.addEventListener('pointerdown',e=>{if(S.phase!=='grow')return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  for(let i=S.decoys.length-1;i>=0;i--){const d=S.decoys[i];if(Math.hypot(x-d.x,y-d.y)<d.r+10){S.decoys.splice(i,1);takeTempt(d);return}}
-  const f=fruitPos();if(Math.hypot(x-f.x,y-f.y)<f.r*1.15+12)harvest()});
+  const f=fruitPos();if(Math.hypot(x-f.x,y-f.y)<f.r*1.05+8){harvest();return}
+  for(let i=S.decoys.length-1;i>=0;i--){const d=S.decoys[i],dx=d.x+Math.sin(d.ph)*12;if(Math.hypot(x-dx,y-d.y)<d.r+8){S.decoys.splice(i,1);takeTempt(d);return}}});
 
 // ---- loop ----
 let last=performance.now();
 const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;
   if(S.phase==='grow'){S.age+=dt;
     if(S.age>=S.burstAt)rot();
-    else{S.nextTempt-=dt;if(S.nextTempt<=0){const r=Math.min(W,H)*.075+8;S.decoys.push({x:r+Math.random()*(W-2*r),y:H+r,r,vy:-(40+Math.random()*50+S.idx*4),ph:Math.random()*6,label:TEMPTS[Math.random()*TEMPTS.length|0],val:10+(Math.random()*3|0)*5});S.nextTempt=Math.max(.6,1.8-S.idx*.08)+Math.random()*1.4}
+    else{S.nextTempt-=dt;if(S.nextTempt<=0){const r=Math.min(W,H)*.075+8;S.decoys.push({x:r+Math.random()*(W-2*r),y:H+r,r,vy:-(40+Math.random()*50+S.idx*4),ph:Math.random()*6,label:TEMPTS[Math.random()*TEMPTS.length|0],val:10+(Math.random()*3|0)*5});S.nextTempt=Math.max(1,2.2-S.idx*.12)+Math.random()*1.4}
       const pk=tierOf(S.age);if(pk>tierOf(S.age-dt)){tone(392*2**(pk/4),.25,'triangle',.12,1.5);say(W/2,H*.82,`${TIERS[pk][1]}  ×${TIERS[pk][2]}`,24,'#ffcf3d');S.flash=.12;S.flashCol='#ffcf3d'}
       if(S.age>8&&Math.random()<dt*.25)S.fake=.5}
     S.fake=Math.max(0,S.fake-dt);updHud()}
@@ -268,7 +277,7 @@ const draw=()=>{ctx.save();ctx.clearRect(0,0,W,H);
     if(k>=2&&!danger){ctx.fillStyle='#ff5f8655';ctx.beginPath();ctx.arc(x-ex*1.5,ey+r*.15,r*.1,0,7);ctx.arc(x+ex*1.5,ey+r*.15,r*.1,0,7);ctx.fill()}
     // cracks
     if(danger){const p=1-(S.burstAt-S.age)/S.warn;ctx.strokeStyle='#2a0a10';ctx.lineWidth=2.5;for(let i=0;i<5;i++){const a=i*1.3+.4;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95);ctx.lineTo(x+Math.cos(a+.2)*r*(.95-p*.5),y+Math.sin(a+.2)*r*(.95-p*.5));ctx.lineTo(x+Math.cos(a-.1)*r*(.95-p*.8),y+Math.sin(a-.1)*r*(.95-p*.8));ctx.stroke()}
-      ctx.fillStyle='#fff';ctx.font='800 20px "M PLUS Rounded 1c",sans-serif';ctx.textAlign='center';ctx.fillText('ヒビが！',x,y+r+34)}
+      ctx.fillStyle='#fff';ctx.font='800 20px "M PLUS Rounded 1c",sans-serif';ctx.textAlign='center';const gr=giriOf();ctx.fillStyle=gr[2]>=5?'#ffcf3d':'#fff';ctx.font=`${gr[2]>=5?28:22}px "Dela Gothic One",sans-serif`;ctx.fillText(gr[2]>1?`${gr[1]} ×${gr[2]}`:'ヒビが！',x,y+r+36)}
   }
   // decoys
   for(const d of S.decoys){const x=d.x+Math.sin(d.ph)*12;const g=ctx.createRadialGradient(x-d.r*.3,d.y-d.r*.3,2,x,d.y,d.r);g.addColorStop(0,'#ffffffee');g.addColorStop(.6,'#8fe9ffaa');g.addColorStop(1,'#d07bff99');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,d.y,d.r,0,7);ctx.fill();ctx.strokeStyle='#ffffffcc';ctx.lineWidth=2;ctx.stroke();
@@ -277,16 +286,16 @@ const draw=()=>{ctx.save();ctx.clearRect(0,0,W,H);
   // particles
   for(const p of S.parts){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.col;if(p.coin){ctx.beginPath();ctx.arc(p.x,p.y,p.sz*1.3,0,7);ctx.fill()}else ctx.fillRect(p.x,p.y,p.sz,p.sz)}
   ctx.globalAlpha=1;
-  for(const t of S.texts){ctx.globalAlpha=Math.min(1,t.life*1.5);ctx.font=`${t.size}px "Dela Gothic One",sans-serif`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#1b0f2e';const sz=1+Math.max(0,t.life-.85)*2;ctx.save();ctx.translate(t.x,t.y);ctx.scale(sz,sz);ctx.strokeText(t.txt,0,0);ctx.fillStyle=t.col;ctx.fillText(t.txt,0,0);ctx.restore()}
+  for(const t of S.texts){ctx.globalAlpha=Math.min(1,t.life*1.5);ctx.font=`${t.size}px "Dela Gothic One",sans-serif`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#1b0f2e';ctx.font=`${t.size}px "Dela Gothic One",sans-serif`;const sz=Math.min(1+Math.max(0,t.life-.85)*2,W*.9/ctx.measureText(t.txt).width);ctx.save();ctx.translate(t.x,t.y);ctx.scale(sz,sz);ctx.strokeText(t.txt,0,0);ctx.fillStyle=t.col;ctx.fillText(t.txt,0,0);ctx.restore()}
   ctx.globalAlpha=1;ctx.restore();
   if(S.flash>0){ctx.globalAlpha=Math.min(.6,S.flash);ctx.fillStyle=S.flashCol;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}};
 
 // ---- flow ----
-const RANKS=[[0,'誘惑まみれ'],[1500,'ちょいガマン'],[5000,'ガマン上手'],[15000,'ガマンの達人'],[40000,'ガマン仙人'],[100000,'悟りの果樹園']];
+const RANKS=[[0,'誘惑まみれ'],[1500,'ちょいガマン'],[5000,'ガマン上手'],[15000,'ガマンの達人'],[40000,'ガマン仙人'],[100000,'悟りの果樹園'],[300000,'ギリギリの求道者'],[1000000,'寸止めの神']];
 const finish=()=>{S.phase='end';const sc=S.score;const nb=sc>best;if(nb){best=sc;try{localStorage.setItem('gaman-best',best)}catch(e){}}
   $('final').textContent=sc.toLocaleString();$('rank').textContent=RANKS.filter(r=>sc>=r[0]).pop()[1];
   $('bestRes').textContent=nb?'自己ベスト更新！':`自己ベスト ${best.toLocaleString()}`;
-  $('sHarv').textContent=S.harv;$('sRot').textContent=S.rot;$('sTempt').textContent=S.tempt;$('sMax').textContent=S.harv?TIERS[S.maxTier][1]:'-';
+  $('sHarv').textContent=S.harv;$('sRot').textContent=S.rot;$('sTempt').textContent=S.tempt;$('sMax').textContent=S.harv?TIERS[S.maxTier][1]:'-';$('sGiri').textContent=S.giri;$('sJust').textContent=S.just;
   $('result').hidden=false;showBest();if(nb)arp(8);updHud()};
 const start=()=>{initAudio();$('title').hidden=true;$('result').hidden=true;reset();tone(523,.1,'square',.08);};
 $('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);
