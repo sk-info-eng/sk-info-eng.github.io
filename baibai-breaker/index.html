@@ -75,6 +75,11 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
 .rec{list-style:none;margin:10px 0 0;padding:0;text-align:left}.rec li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:0 8px;padding:6px 4px;border-bottom:1px solid #13244d}.rec li b{grid-row:span 2;color:var(--au)}.rec li span{color:#fff;font-weight:800}.rec li small{color:var(--mute);font-size:12px}.rec li.none{display:block;color:var(--mute)}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:12px 0 0;text-align:left}.achs div{padding:8px 10px;border-radius:10px;border:1px solid #23407a;background:#0d1d42;opacity:.55}.achs div.got{opacity:1;border-color:var(--au)}.achs b{display:block;color:#fff;font-size:14px}.achs small{color:var(--mute);font-size:12px}
 .ov h3{margin:16px 0 0;color:#fff;font-size:17px}
+.card{display:grid;gap:6px;align-content:start;text-align:left;padding:14px;border-radius:16px;border:2px solid #23407a;background:linear-gradient(160deg,#10224d,#0a1530);color:#fff;min-height:150px;position:relative;transition:transform .12s}
+.card:hover,.card:focus-visible{transform:translateY(-3px)}.card b{font-size:18px}.card small{color:#c9d6f5;font-size:13px;line-height:1.45}.card span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mute)}.card em{position:absolute;top:8px;right:10px;font-style:normal;color:var(--mute);font-size:12px}
+.card.r2{border-color:var(--cy);box-shadow:0 0 16px rgba(53,232,255,.25)}.card.r2 span{color:var(--cy)}.card.r3{border-color:var(--mg);box-shadow:0 0 22px rgba(255,79,216,.4);background:linear-gradient(160deg,#2a0f45,#0a1530)}.card.r3 span{color:var(--mg)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
+.fuse{color:var(--au)}
 </style>
 </head>
 <body>
@@ -90,6 +95,8 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
   <div class="ov" id="ovS"><div>
     <h2>倍々ブレイカー</h2>
     <ul>
+      <li class="fuse"><b>NEW</b> ゲージがたまったら<b>フュージョン</b>：全部の球を1つの巨大球に合体。巨大球がゲートを通ると中の数が倍々に増え、最後に<b>SUPERNOVA</b>で一気に解放（右下のボタン／F・Shift・右クリック。もう一度押すとその場で爆発）</li>
+      <li class="fuse"><b>NEW</b> ステージをクリアするたびに強化カードを3枚から1枚選び、自分だけの増殖ビルドを作れます</li>
       <li>ボールが <b style="color:var(--cy)">×2</b>・<b style="color:var(--mg)">×3</b>・<b style="color:var(--li)">+3</b> ゲートを通ると、その場で分裂</li>
       <li>金のブロックからはアイテム、黒い <b>B</b> ブロックは周りを巻き込んで爆発</li>
       <li>毎秒のヒット数が多いほどスコア倍率アップ。100HIT/sで <b style="color:var(--au)">MELTDOWN</b></li>
@@ -118,6 +125,10 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
     <h3>スキン</h3><div class="skins" id="skinL"></div>
     <button class="big" id="upX" type="button">戻る</button>
   </div></div>
+  <div class="ov" id="ovC" hidden><div style="max-width:640px;width:100%">
+    <h2>CARD</h2><p>強化カードを1枚選ぶ（1・2・3キーでも選べます）</p>
+    <div class="cards" id="cardL"></div><p class="hintp" id="cardNow"></p>
+  </div></div>
   <div class="ov" id="ovA" hidden><div style="max-width:560px;width:100%">
     <h2>記録・実績</h2>
     <h3>自分のベスト10</h3><ol class="rec" id="recL"></ol>
@@ -125,7 +136,7 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
     <button class="big" id="achX" type="button">戻る</button>
   </div></div>
 </div></div>
-<div class="hint"><span><b>PC</b> マウス／←→キーでパドル、クリック／スペースで発射、Pで一時停止</span><span><b>スマホ</b> 画面を左右になぞってパドル、タップで発射。スタート画面で「スライド」操作に切り替えると、小さな指の動きで大きく動かせます</span></div>
+<div class="hint"><span><b>PC</b> マウス／←→キーでパドル、クリック／スペースで発射、F・Shift・右クリックでフュージョン、Pで一時停止</span><span><b>スマホ</b> 画面を左右になぞってパドル、タップで発射、右下の丸いボタンでフュージョン。スタート画面で「スライド」操作に切り替えると、小さな指の動きで大きく動かせます</span></div>
 <section class="low">
   <div>
     <h2>遊び方とコツ</h2>
@@ -143,6 +154,9 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
       <li><b>LASER</b>：6秒間パドルの両端からビーム</li>
       <li><b>SHIELD</b>：10秒間画面の下にバリア</li>
     </ul>
+    <h3>フュージョンとカード</h3>
+    <p>球を増やすほどフュージョンゲージがたまります。フュージョンすると全部の球が1つの巨大球に合体し、ブロックも鋼鉄も貫き、敵の弾を吸い込んで数を増やします。巨大球を×2や×3ゲートに通すと中の数がそのまま倍々に（1回のフュージョンで各ゲート1回まで。全部のゲートを通すとさらに2倍）。床に落とすと4分の1が漏れるので、パドルで打ち返し続けましょう。最後のSUPERNOVAで数の分だけ球が四方に飛び散ります（上限600を超えた分はスコアに）。</p>
+    <p>ステージクリアごとに選ぶカードは、ゲートを強くするもの、壁やパドルで分裂させるもの、かすりで増えるものなど15種類。組み合わせ次第で毎回まったく違う増え方になります。</p>
     <h3>デイリーと実績</h3>
     <p>デイリーチャレンジは1日1回ルールが変わり、強化なし・全員同じステージで遊べます。実績を取るとメダルがもらえ、メダルで強化やスキンを買えます。ブラウザのメニューから「ホーム画面に追加」すると、アプリのように遊べます。</p>
     <h3>敵と弾幕</h3>
@@ -162,7 +176,10 @@ dailyInfo:(m,b)=>m+(b?`（今日のベスト ${b.toLocaleString()}）`:'（強�
 recLine:r=>`ステージ${r.st}・最大${r.b}球`,noRec:'まだ記録がありません',achCount:(n,t)=>`実績 ${n} / ${t}`,equip:'装備する',equipped:'装備中',
 SKIN:{neon:'ネオン',gold:'ゴールド',sakura:'サクラ',toxic:'ポイズン',void:'ヴォイド'},
 ACH:{b100:['100球','ボールを同時に100個'],b300:['300球','ボールを同時に300個'],b600:['画面いっぱい','ボールを上限の600個に'],melt:['メルトダウン','100HIT/sに到達'],st5:['ステージ5','ステージ5に到達'],st10:['ステージ10','ステージ10に到達'],st15:['ステージ15','ステージ15に到達'],
-core:['コア撃破','巨大コアを倒す'],en10:['掃除屋','敵を通算10体倒す'],grz50:['紙一重','1回のプレイでGRAZE50回'],nomiss:['ノーミス','ライフを減らさずにステージ5へ'],laser:['ビーム！','LASERを取る'],score1m:['ミリオン','スコア100万点'],daily:['日課','デイリーチャレンジを遊ぶ']},
+core:['コア撃破','巨大コアを倒す'],en10:['掃除屋','敵を通算10体倒す'],grz50:['紙一重','1回のプレイでGRAZE50回'],nomiss:['ノーミス','ライフを減らさずにステージ5へ'],laser:['ビーム！','LASERを取る'],score1m:['ミリオン','スコア100万点'],daily:['日課','デイリーチャレンジを遊ぶ'],fusion:['フュージョン','初めてフュージョンする'],mega1000:['千球の核','巨大球の数を1000以上にする'],cards5:['ビルダー','1回のプレイでカードを5種類集める'],allgates:['全ゲート制覇','1回のフュージョンで全部のゲートを通す']},
+rar:{1:'COMMON',2:'RARE',3:'EPIC'},build:'今のビルド：',
+CARDS:{g_up:['ゲート昇格','×2ゲートが×3に。Lv2で+3ゲートも×3に'],g_add:['増設ゲート','×2ゲートを1枚追加'],g_wide:['ワイドゲート','ゲートが25%広く、20%ゆっくり'],pad_split:['分裂パドル','打ち返すたびに12%で1球増える'],wall_split:['反射分裂','左右の壁で6%の確率で分裂'],brick_ball:['置き土産','壊したブロックから12%で球が出る'],chain_boom:['誘爆','壊れたブロックが30%で上下左右に1ダメージ'],
+graze_ball:['かすり増殖','GRAZEするたびに2球増える'],heavy:['重い球','球のダメージ+1'],fuse_fast:['融合炉','フュージョンが50%早くたまる'],nova:['極超新星','SUPERNOVAで出る球が1.5倍'],mega_long:['長寿命コア','巨大球が3秒長持ち'],magnet:['磁力','落ちてくる球がパドルに寄る'],slow:['重力制御','ブロックの降下が15%遅い'],heal:['修理','ライフを1回復']},
 TX:{"coin": "メダル", "have": "所持メダル {c}", "earn": "+{e} メダル獲得（所持 {c}）", "lv": "Lv", "max": "MAX", "buy": "強化", "hint": "メダルはプレイするたびに貯まります（到達ステージ・壊したブロック・最大ボール数）。強化はずっと残ります。", "names": {"balls": ["初期ボール", "各ステージを始めるときのボール数"], "paddle": ["パドル幅", "パドルの幅"], "gate": ["ゲート幅", "ゲートの幅"], "luck": ["金ブロック率", "アイテムが出る金ブロックの割合"], "armor": ["装甲", "弾に当たったときに動けない時間"], "slow": ["重力制御", "ブロックが下りてくる速さ"], "life": ["ライフ", "最初のライフ"], "itemd": ["アイテム持続", "WIDE・FIRE・LASER・SHIELDの時間"], "bossd": ["ボス特効", "BOSSブロックと巨大コアへのダメージ"]}, "ball": "球", "sec": "秒"}};</script>
 <script src="game.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>

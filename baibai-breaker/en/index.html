@@ -75,6 +75,11 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
 .rec{list-style:none;margin:10px 0 0;padding:0;text-align:left}.rec li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:0 8px;padding:6px 4px;border-bottom:1px solid #13244d}.rec li b{grid-row:span 2;color:var(--au)}.rec li span{color:#fff;font-weight:800}.rec li small{color:var(--mute);font-size:12px}.rec li.none{display:block;color:var(--mute)}
 .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:12px 0 0;text-align:left}.achs div{padding:8px 10px;border-radius:10px;border:1px solid #23407a;background:#0d1d42;opacity:.55}.achs div.got{opacity:1;border-color:var(--au)}.achs b{display:block;color:#fff;font-size:14px}.achs small{color:var(--mute);font-size:12px}
 .ov h3{margin:16px 0 0;color:#fff;font-size:17px}
+.card{display:grid;gap:6px;align-content:start;text-align:left;padding:14px;border-radius:16px;border:2px solid #23407a;background:linear-gradient(160deg,#10224d,#0a1530);color:#fff;min-height:150px;position:relative;transition:transform .12s}
+.card:hover,.card:focus-visible{transform:translateY(-3px)}.card b{font-size:18px}.card small{color:#c9d6f5;font-size:13px;line-height:1.45}.card span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mute)}.card em{position:absolute;top:8px;right:10px;font-style:normal;color:var(--mute);font-size:12px}
+.card.r2{border-color:var(--cy);box-shadow:0 0 16px rgba(53,232,255,.25)}.card.r2 span{color:var(--cy)}.card.r3{border-color:var(--mg);box-shadow:0 0 22px rgba(255,79,216,.4);background:linear-gradient(160deg,#2a0f45,#0a1530)}.card.r3 span{color:var(--mg)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
+.fuse{color:var(--au)}
 </style>
 </head>
 <body>
@@ -90,6 +95,8 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
   <div class="ov" id="ovS"><div>
     <h2>Baibai Breaker</h2>
     <ul>
+      <li class="fuse"><b>NEW</b> When the gauge is full, <b>FUSION</b> pulls every ball into one mega ball. Send it through gates to multiply the number inside, then release it all as a <b>SUPERNOVA</b> (bottom-right button, or F / Shift / right-click; press again to detonate on the spot)</li>
+      <li class="fuse"><b>NEW</b> After each stage, pick 1 of 3 cards and build your own way of multiplying</li>
       <li>Balls that pass through a <b style="color:var(--cy)">×2</b>, <b style="color:var(--mg)">×3</b> or <b style="color:var(--li)">+3</b> gate split on the spot</li>
       <li>Gold blocks drop items. Black <b>B</b> blocks explode and damage everything around them</li>
       <li>The more hits per second, the higher your score multiplier. Reach 100 hits/s for <b style="color:var(--au)">MELTDOWN</b></li>
@@ -118,6 +125,10 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
     <h3>Skins</h3><div class="skins" id="skinL"></div>
     <button class="big" id="upX" type="button">Back</button>
   </div></div>
+  <div class="ov" id="ovC" hidden><div style="max-width:640px;width:100%">
+    <h2>CARD</h2><p>Pick one card (keys 1, 2, 3 work too)</p>
+    <div class="cards" id="cardL"></div><p class="hintp" id="cardNow"></p>
+  </div></div>
   <div class="ov" id="ovA" hidden><div style="max-width:560px;width:100%">
     <h2>Records</h2>
     <h3>Your top 10</h3><ol class="rec" id="recL"></ol>
@@ -125,7 +136,7 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
     <button class="big" id="achX" type="button">Back</button>
   </div></div>
 </div></div>
-<div class="hint"><span><b>PC</b> Mouse or ←→ keys to move, click or Space to launch, P to pause</span><span><b>Phone</b> Swipe left and right to move, tap to launch. Switch to "slide" control on the start screen to move far with small finger movements</span></div>
+<div class="hint"><span><b>PC</b> Mouse or ←→ keys to move, click or Space to launch, F / Shift / right-click for Fusion, P to pause</span><span><b>Phone</b> Swipe left and right to move, tap to launch, round button at the bottom right for Fusion. Switch to "slide" control on the start screen to move far with small finger movements</span></div>
 <section class="low">
   <div>
     <h2>How to play</h2>
@@ -143,6 +154,9 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
       <li><b>LASER</b>: beams fire from both ends of the paddle for 6 seconds</li>
       <li><b>SHIELD</b>: a barrier along the bottom for 10 seconds</li>
     </ul>
+    <h3>Fusion and cards</h3>
+    <p>The more your balls multiply, the faster the Fusion gauge fills. Fusion merges every ball into one mega ball that smashes through blocks and even steel, and swallows enemy bullets to grow. Fly it through ×2 or ×3 gates and the number inside multiplies (each gate once per fusion; pass them all for a bonus ×2). If it hits the floor a quarter leaks out, so keep returning it with the paddle. The final SUPERNOVA scatters that many balls in every direction (anything above the 600 cap turns into score).</p>
+    <p>The cards you pick after each stage come in 15 kinds: stronger gates, splitting on walls or the paddle, growing from grazes and more. Each combination multiplies in a completely different way.</p>
     <h3>Daily challenge and achievements</h3>
     <p>The daily challenge changes one rule every day and everyone plays the same stages with no upgrades. Achievements pay medals, which buy upgrades and skins. Use "Add to Home Screen" in your browser to play it like an app.</p>
     <h3>Enemies and bullets</h3>
@@ -162,7 +176,10 @@ dailyInfo:(m,b)=>m+(b?` (today's best ${b.toLocaleString()})`:' (no upgrades, sa
 recLine:r=>`Stage ${r.st} · ${r.b} balls`,noRec:'No runs yet',achCount:(n,t)=>`Achievements ${n} / ${t}`,equip:'Equip',equipped:'Equipped',
 SKIN:{neon:'Neon',gold:'Gold',sakura:'Sakura',toxic:'Poison',void:'Void'},
 ACH:{b100:['100 balls','Have 100 balls at once'],b300:['300 balls','Have 300 balls at once'],b600:['Full screen','Reach the 600-ball cap'],melt:['Meltdown','Reach 100 hits/s'],st5:['Stage 5','Reach stage 5'],st10:['Stage 10','Reach stage 10'],st15:['Stage 15','Reach stage 15'],
-core:['Core breaker','Destroy a giant core'],en10:['Sweeper','Destroy 10 enemies in total'],grz50:['Close call','GRAZE 50 times in one run'],nomiss:['No miss','Reach stage 5 without losing a life'],laser:['Beam!','Pick up a LASER'],score1m:['Millionaire','Score 1,000,000'],daily:['Daily habit','Play the daily challenge']},
+core:['Core breaker','Destroy a giant core'],en10:['Sweeper','Destroy 10 enemies in total'],grz50:['Close call','GRAZE 50 times in one run'],nomiss:['No miss','Reach stage 5 without losing a life'],laser:['Beam!','Pick up a LASER'],score1m:['Millionaire','Score 1,000,000'],daily:['Daily habit','Play the daily challenge'],fusion:['Fusion','Fuse for the first time'],mega1000:['Core of a thousand','Grow the mega ball to 1,000'],cards5:['Builder','Collect 5 different cards in one run'],allgates:['Grand tour','Pass every gate with one mega ball']},
+rar:{1:'COMMON',2:'RARE',3:'EPIC'},build:'Current build: ',
+CARDS:{g_up:['Gate upgrade','×2 gates become ×3. Lv2: +3 gates too'],g_add:['Extra gate','Adds another ×2 gate'],g_wide:['Wide gates','Gates 25% wider and 20% slower'],pad_split:['Splitting paddle','Each return has a 12% chance to add a ball'],wall_split:['Wall split','6% chance to split on the side walls'],brick_ball:['Leftovers','Broken blocks drop a ball 12% of the time'],chain_boom:['Chain blast','Broken blocks hit their neighbours 30% of the time'],
+graze_ball:['Graze breeder','Every GRAZE adds 2 balls'],heavy:['Heavy balls','+1 ball damage'],fuse_fast:['Fusion reactor','Fusion charges 50% faster'],nova:['Hypernova','SUPERNOVA releases 1.5× the balls'],mega_long:['Long fuse','The mega ball lasts 3 s longer'],magnet:['Magnet','Falling balls drift toward the paddle'],slow:['Anchor','Blocks descend 15% slower'],heal:['Repair','Restore 1 life']},
 TX:{"coin": "medals", "have": "Medals: {c}", "earn": "+{e} medals (you have {c})", "lv": "Lv", "max": "MAX", "buy": "Buy", "hint": "You earn medals every run (stage reached, blocks broken, max balls). Upgrades are permanent.", "names": {"balls": ["Starting balls", "Balls at the start of each stage"], "paddle": ["Paddle width", "Width of your paddle"], "gate": ["Gate width", "Width of every gate"], "luck": ["Gold blocks", "Share of gold blocks that drop items"], "armor": ["Armor", "Freeze time when a bullet hits"], "slow": ["Gravity control", "How fast blocks creep down"], "life": ["Lives", "Lives at the start"], "itemd": ["Item time", "Duration of WIDE, FIRE, LASER and SHIELD"], "bossd": ["Boss buster", "Damage to BOSS blocks and the giant core"]}, "ball": " balls", "sec": "s"}};</script>
 <script src="../game.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))</script>
