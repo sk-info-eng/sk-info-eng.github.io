@@ -5,7 +5,8 @@ GitHub Actions から約15分ごとに実行される。live.json はページ�
 - Google 急上昇ワード (Trends RSS, 日本・アメリカ)
 - Wikipedia 閲覧数ランキング (Wikimedia Analytics API, 日本語版・英語版, 前日分)
 - Wikipedia 日本語版の日別閲覧数 (過去30日)
-- Bluesky 公式のトレンド (app.bsky.unspecced.getTrends) と投稿数の推移
+- Bluesky 公式のトレンド (app.bsky.unspecced.getTrends) と投稿数の推移（英語版。日本語版は取れないときの予備）
+- Bluesky の日本語の投稿から独自に集計した「伸びている言葉」（日本語版。bsky_ja.py）
 ジャンルは genre_overrides.json → Wikidata → ニュース見出しのキーワード の順で決める。
 どれかの取得に失敗したときは、前回の trends/data.json の内容をそのまま使う。
 """
@@ -309,7 +310,7 @@ def classify(sections):
     overrides = json.loads((HERE / "genre_overrides.json").read_text(encoding="utf-8"))
     need = {}  # (src, idx) -> qid
     for src, sec in sections.items():
-        lang = "ja" if src in ("google_jp", "wiki_ja", "x_jp", "greg_ja") else "en"
+        lang = "ja" if src in ("google_jp", "wiki_ja", "x_jp", "greg_ja", "bsky_ja") else "en"
         todo = [it for it in sec["items"] if it["term"].replace("_", " ") not in overrides]
         try:
             if src.startswith("wiki"):
@@ -382,6 +383,23 @@ def main():
     if not ok:
         print("all sources failed; keeping previous page", file=sys.stderr)
         return 1
+    # 日本語版の Bluesky：日本語の投稿から独自に集計する。取れないときは前回の結果（6時間以内）を使い、
+    # それも無ければページ側は公式（世界）のトレンドを表示する
+    bja_base = prev.get("bskyJaBase") or {}
+    try:
+        sys.path.insert(0, str(HERE))
+        import bsky_ja
+        items, bja_base, info = bsky_ja.trends(bja_base)
+        if len(items) < 5:
+            raise RuntimeError(f"only {len(items)} terms")
+        sections["bsky_ja"] = {"date": None, "items": items, "info": info, "at": dt.datetime.now(JST).isoformat(timespec="minutes")}
+        ok.append("bsky_ja")
+        print("bsky_ja:", info, [(it["term"], it["value"], it["authors"]) for it in items])
+    except Exception as e:  # noqa: BLE001
+        print(f"!! bsky_ja failed: {type(e).__name__}: {e}", file=sys.stderr)
+        old = psec.get("bsky_ja")
+        if old and (dt.datetime.now(JST) - dt.datetime.fromisoformat(old["at"])).total_seconds() < 6 * 3600:
+            sections["bsky_ja"] = old
     fresh = {k: v for k, v in sections.items() if k in ok and k != "bsky"}  # Bluesky は公式カテゴリを使う
     classify(fresh)
 
@@ -389,7 +407,7 @@ def main():
     today = dt.date.today().isoformat()
     cache = {k: v for k, v in prev.get("genreCache", {}).items() if v[1] >= (dt.date.today() - dt.timedelta(days=14)).isoformat()}
     for src, sec in fresh.items():
-        lang = "ja" if src in ("google_jp", "wiki_ja", "x_jp") else "en"
+        lang = "ja" if src in ("google_jp", "wiki_ja", "x_jp", "bsky_ja") else "en"
         for it in sec["items"]:
             cache[f"{lang}\t{it['term']}"] = [it.get("genre", "その他"), today]
     pregions = prev.get("regions", {})
@@ -456,7 +474,11 @@ def main():
     if "bsky" in ok:  # Bluesky トレンドの投稿数を24時間ぶん記録
         hist.append({"t": now.isoformat(timespec="minutes"), "v": {it["term"]: it["value"] for it in sections["bsky"]["items"]}})
         hist = hist[-100:]
-    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "dailyEn": daily_en, "bskyHist": hist, "regions": regions, "genreCache": cache,
+    hist_ja = prev.get("bskyHistJa", [])
+    if "bsky_ja" in ok:
+        hist_ja.append({"t": now.isoformat(timespec="minutes"), "v": {it["term"]: it["value"] for it in sections["bsky_ja"]["items"]}})
+        hist_ja = hist_ja[-100:]
+    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "dailyEn": daily_en, "bskyHist": hist, "bskyHistJa": hist_ja, "bskyJaBase": bja_base, "regions": regions, "genreCache": cache,
             "xFetchedAt": now.isoformat(timespec="minutes") if "x_jp" in ok else prev.get("xFetchedAt")}
     pfile.parent.mkdir(parents=True, exist_ok=True)
 
@@ -506,8 +528,9 @@ def main():
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")  # noqa: E731
 
     # Bluesky の推移は {t:[時刻], s:{語:[値…]}} に詰める（語を毎回くり返さない）。最近出ていない語は載せない
-    recent = {k for p in hist[-12:] for k in p["v"]}
-    bh = {"t": [p["t"] for p in hist], "s": {k: [p["v"].get(k) for p in hist] for k in sorted(recent)}}
+    def pack(h):
+        recent = {k for p in h[-12:] for k in p["v"]}
+        return {"t": [p["t"] for p in h], "s": {k: [p["v"].get(k) for p in h] for k in sorted(recent)}}
 
     i18n = json.loads((HERE / "i18n.json").read_text(encoding="utf-8"))
     template = (HERE / "template.html").read_text(encoding="utf-8")
@@ -527,6 +550,13 @@ def main():
     pages = []
     for lang, out_dir, srcs, region_list, dly, tr, meta, cfg in langs:
         lrows = [{**r, "genre": tr(r["genre"])} for r in rows if r["src"] in srcs]
+        bh, cfg["bskyLive"] = pack(hist), True
+        bja = sections.get("bsky_ja")
+        if lang == "ja" and bja:  # 日本語版は独自集計に差し替える（ページ側の毎分の再取得はしない）
+            lrows = [r for r in lrows if r["src"] != "bsky"] + mkrows("bsky", bja["items"])
+            bh, cfg["bskyLive"] = pack(hist_ja), False
+            meta["bskyCap"] = i18n[lang]["bsky_cap_local"].replace("{min}", str(bja["info"]["recentMin"]))
+            meta["bskyAt"] = dt.datetime.fromisoformat(bja["at"]).strftime("%H:%M")
         reg = reg_rows(region_list, cfg["gsrc"], lang == "en")
         cfg = {"lang": lang, **cfg, "genres": [tr(g) for g in GENRES], "bcat": {k: tr(v) for k, v in BSKY_GENRE.items()}}
         html = template

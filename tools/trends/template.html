@@ -191,7 +191,7 @@ footer li{margin:3px 0}
 
   <section id="live" class="card">
     <h2>{{bsky_h}}</h2>
-    <p class="cap">{{bsky_cap}}<span id="bskyAt"></span></p>
+    <p class="cap"><span id="bskyCap">{{bsky_cap}}</span><span id="bskyAt"></span></p>
     <ol class="hbar" id="bskyBars"></ol>
     <div style="margin-top:28px"><h3 class="h3">{{bsky_top5}}</h3>
     <div class="fig live" id="liveFig"><svg role="img" aria-label="{{bsky_aria}}"></svg><div class="tip"></div></div><div class="lg" id="liveLg"></div></div>
@@ -346,7 +346,8 @@ function renderX() {
 }
 function renderBsky() {
   const rows = byValue(of("bsky"));
-  set("bskyAt", bskyAt ? S.at(hm(bskyAt)) : "");
+  if (META.bskyCap) set("bskyCap", META.bskyCap);
+  set("bskyAt", bskyAt ? S.at(hm(bskyAt)) : META.bskyAt ? S.at(META.bskyAt) : "");
   $("bskyBars").innerHTML = rows.length ? bars(rows, r => fmt(r.value), r => r.status === "hot" ? `<span class="tag hot">${S.hot}</span>` : "") : `<li class="empty" style="display:block">${S.none}</li>`;
   drawHist();
 }
@@ -447,7 +448,7 @@ async function poll() {
 }
 let bsig = "";
 async function fetchBsky() {
-  if (document.hidden) return;
+  if (document.hidden || !CFG.bskyLive) return;  /* 日本語版の独自集計はビルド時だけ更新 */
   try {
     const r = await fetch("https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends?limit=15");
     if (!r.ok) return;
