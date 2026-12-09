@@ -26,6 +26,8 @@
  --hdr:#0b0c0e;--hdri:#f3f2ee;--hdrb:#000;--ctl:#1f2328;--ctlb:#343a42;--sheet:#16181c;--card:color-mix(in srgb,#1b1e22 92%,transparent);--glass:#0d0f11e0;--glassb:#ffffff1a;--lb:#22262b;--lbb:#3a4048;--stagebg:radial-gradient(120% 90% at 50% 38%,#262b32 0%,#16191d 55%,#0d0f11 100%);--dgate:#3a3320;--dgatei:#ffe27a;color-scheme:dark}
 :root[data-skin=day]{--bg:#f3f5f8;--panel:#ffffff;--ink:#1a1f26;--mut:#5a6472;--line:#e3e7ec;--route:#1a73e8;--wc:#3b78d8;
  --hdr:#ffffff;--hdri:#1a1f26;--hdrb:#e3e7ec;--ctl:#f1f3f6;--ctlb:#d8dde4;--sheet:#ffffff;--card:#fffffff2;--glass:#fffffff0;--glassb:#0000001a;--lb:#ffffff;--lbb:#cfd5dd;--stagebg:linear-gradient(#eef1f5,#e1e6ec);--dgate:#fff6cc;--dgatei:#6b5500;color-scheme:light}
+:root[data-skin=mapdark]{--bg:#16191e;--panel:#22262d;--ink:#e8eaed;--mut:#9aa0a6;--line:#30353d;--route:#5b9bff;--wc:#4a7fd6;
+ --hdr:#1c2026;--hdri:#e8eaed;--hdrb:#2b3038;--ctl:#2a2f37;--ctlb:#3a404a;--sheet:#1c2026;--card:#22262df5;--glass:#22262df0;--glassb:#ffffff14;--lb:#2a2f37;--lbb:#424954;--stagebg:linear-gradient(#1d2127,#14171b);--dgate:#3b3521;--dgatei:#f3d77a;color-scheme:dark}
 :root[data-skin=sign]{--bg:#f6f5f2;--panel:#ffffff;--ink:#111111;--mut:#555a60;--line:#dedad3;--route:#ff5a00;--wc:#2f5fb3;
  --hdr:#111111;--hdri:#ffffff;--hdrb:#111;--ctl:#ffffff;--ctlb:#cfcac1;--sheet:#ffffff;--card:#fffffff5;--glass:#fffffff0;--glassb:#00000022;--lb:#ffffff;--lbb:#bdb7ad;--stagebg:linear-gradient(#f1efea,#e4e1da);--dgate:#fff3b0;--dgatei:#5a4a00;color-scheme:light}
 
@@ -167,10 +169,11 @@ label.f{display:block;font-size:13px;color:var(--mut)}
 :root[data-skin=sign] .lb.gate{background:#ffd400;border-color:#111;color:#111}
 :root[data-skin=sign] .stn small{color:#ffd400}
 :root[data-skin=day] .nav,:root[data-skin=sign] .nav,:root[data-skin=day] .sheet,:root[data-skin=sign] .sheet{box-shadow:0 -4px 24px #0002}
-:root[data-skin=day] .go,:root[data-skin=sign] .go,:root[data-skin=day] .nbtn #next,:root[data-skin=sign] .nbtn #next{box-shadow:none}
+:root[data-skin=mapdark] .go,:root[data-skin=mapdark] .nbtn #next,:root[data-skin=day] .go,:root[data-skin=sign] .go,:root[data-skin=day] .nbtn #next,:root[data-skin=sign] .nbtn #next{box-shadow:none}
 :root[data-skin=day] .ic,:root[data-skin=sign] .ic{background:#6b7480}
 :root[data-skin=day] .ic.start,:root[data-skin=sign] .ic.start{background:var(--ink);color:var(--bg)}
 :root[data-skin=day] .dot.a,:root[data-skin=sign] .dot.a{background:var(--ink);color:var(--bg)}
+:root[data-skin=mapdark] .go,:root[data-skin=mapdark] .nbtn #next,:root[data-skin=mapdark] .dot:not(.a),:root[data-skin=mapdark] .lb.s,:root[data-skin=mapdark] .lb.g{color:#0b1a33}
 .skins{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
 .skins button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ctlb);background:var(--ctl);font-size:14px}
 .skins button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
@@ -190,7 +193,7 @@ label.f{display:block;font-size:13px;color:var(--mut)}
   <p id="ptag"></p>
   <input id="pq" type="search" autocomplete="off" aria-label="駅名で探す">
   <ul id="plist"></ul><p id="pmsg" aria-live="polite"></p>
-  <div class="skins" id="skins"><span id="lskin">デザイン</span><button data-k="day">地図アプリ風</button><button data-k="sign">駅サイン風</button><button data-k="night">夜景風</button></div>
+  <div class="skins" id="skins"><span id="lskin">デザイン</span><button data-k="day">地図アプリ風</button><button data-k="mapdark">地図アプリ風（ダーク）</button><button data-k="sign">駅サイン風</button><button data-k="night">夜景風</button></div>
   <p class="ver" id="ver"></p>
 </div></div>
 <div id="pp" class="full" hidden><div class="in">
@@ -227,7 +230,7 @@ label.f{display:block;font-size:13px;color:var(--mut)}
       <div><label class="f" for="gap" id="lgap">フロアの間隔</label><div class="rng"><input type="range" id="gap" min="1" max="3" step="0.1" value="1.8"></div></div>
       <div class="leg" id="leg"></div>
       <p class="attrs" id="attrs" hidden></p>
-      <div class="skins" id="skins2"><span id="lskin2">デザイン</span><button data-k="day">地図アプリ風</button><button data-k="sign">駅サイン風</button><button data-k="night">夜景風</button></div>
+      <div class="skins" id="skins2"><span id="lskin2">デザイン</span><button data-k="day">地図アプリ風</button><button data-k="mapdark">地図アプリ風（ダーク）</button><button data-k="sign">駅サイン風</button><button data-k="night">夜景風</button></div>
       <p class="ver" id="ver2"></p>
     </div>
   </section>
@@ -307,7 +310,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'day'};const VER='2026.12.09-5';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'day'};const VER='2026.12.09-6';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 document.documentElement.dataset.skin=S.skin;
 const save=()=>{try{localStorage.setItem('ekinaka3d',JSON.stringify({...S,lang:L}))}catch(e){}};
@@ -417,10 +420,10 @@ function steps(r){
 
 // ---------- extra strings ----------
 const T2={
-ja:{go:'案内を開始',skin:'デザイン',skins:{day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・出口・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
-en:{go:'Start',skin:'Design',skins:{day:'Map app',sign:'Station sign',night:'Night'},ver:v=>`Version ${v}`,exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, exits, facilities',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
-zh:{go:'开始导航',skin:'设计',skins:{day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・出口・设施',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
-ko:{go:'안내 시작',skin:'디자인',skins:{day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·출구·시설 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
+ja:{go:'案内を開始',skin:'デザイン',skins:{mapdark:'地図アプリ風（ダーク）',day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・出口・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
+en:{go:'Start',skin:'Design',skins:{mapdark:'Map app (dark)',day:'Map app',sign:'Station sign',night:'Night'},ver:v=>`Version ${v}`,exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, exits, facilities',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
+zh:{go:'开始导航',skin:'设计',skins:{mapdark:'地图应用风（深色）',day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・出口・设施',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
+ko:{go:'안내 시작',skin:'디자인',skins:{mapdark:'지도 앱 스타일 (다크)',day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·출구·시설 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
 LANGS.forEach(l=>Object.assign(T[l],T2[l]));
 
 // ---------- icons ----------
@@ -439,6 +442,7 @@ const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.s
 const SKINS={
  night:{walk:0x3d444e,shop:0x8a6440,stairs:0xf2862a,esc:0x1bb8a2,elev:0x3f82ea,wc:0x3f6fc0,other:0x555c66,line:0x9fb0c4,line2:0xd6dde6,lo:0.45,lo2:0.3,grid:[0x353c45,0x23272d],route:0xff2e88,start:0xffffff,hemi:[0xdfe8ff,0x1a1d22,0.8],sun:0.75},
  day:{walk:0xffffff,shop:0xe8cfa8,stairs:0xf6a35a,esc:0x45c2ad,elev:0x6fa2f0,wc:0x9cc0f2,other:0xe4e8ed,line:0x8c98a7,line2:0xa3adba,lo:0.6,lo2:0.45,grid:[0xc3cad3,0xd6dbe2],route:0x1a73e8,start:0x1a1f26,hemi:[0xffffff,0x9aa3ae,0.75],sun:0.4,light:true},
+ mapdark:{walk:0x3a414c,shop:0x5d5444,stairs:0xd98a45,esc:0x3aa595,elev:0x5b88d6,wc:0x4a6fae,other:0x464d58,line:0x6c7684,line2:0x7f8895,lo:0.6,lo2:0.4,grid:[0x2a2f37,0x22262d],route:0x5b9bff,start:0xe8eaed,hemi:[0xdfe6f0,0x1a1d22,0.85],sun:0.6},
  sign:{walk:0xf6f4f0,shop:0xcfc5b3,stairs:0xff9d1c,esc:0x2db3a0,elev:0x4b80e0,wc:0x8fb0e6,other:0xe7e3db,line:0x2a2a2a,line2:0x3a3a3a,lo:0.4,lo2:0.3,grid:[0xcbc6bc,0xdad6ce],route:0xff5a00,start:0x111111,hemi:[0xffffff,0xa49d90,0.75],sun:0.4,light:true}};
 let TH=SKINS[S.skin]||SKINS.night;
 const hemi=new THREE.HemisphereLight(...TH.hemi);scene.add(hemi);
