@@ -181,10 +181,10 @@ def analyze(recent, refs, base):
         exp = e * n
         cands.append((k, a, a / exp, (a - exp) / math.sqrt(exp + 1)))
     cands.sort(key=lambda c: -c[3])
-    print(f"  bsky_ja: posts={n} refs={[m for m, _ in ref_counts]} min_authors={min_a} candidates={len(cands)} top=" + ", ".join(f"{k}:{x}/{r:.1f}" for k, x, r, _ in cands[:40]))
-    picked = [c for c in cands if c[2] >= 2]
-    if len(picked) < 10:
-        picked += [c for c in cands if 1.4 <= c[2] < 2][:10 - len(picked)]
+    print(f"  bsky_ja: posts={n} refs={[m for m, _ in ref_counts]} min_authors={min_a} candidates={len(cands)} top=" + ", ".join(f"{k}:{x}/{r:.1f}" for k, x, r, _ in cands[:20]))
+    picked = [c for c in cands if c[2] >= 3]   # ふだんの3倍以上
+    if len(picked) < 8:                          # 少ない日は2倍以上まで広げる
+        picked += [c for c in cands if 2 <= c[2] < 3][:8 - len(picked)]
     items, keys = [], []
     for k, a, ratio, _ in picked:
         # 「紅白」と「紅白歌合戦」のように片方がもう片方を含むときは、先に出た（より伸びている）ほうだけ残す
