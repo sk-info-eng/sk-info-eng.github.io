@@ -98,7 +98,19 @@ def wiki_top(project, n=25):
             print(f"  {project} {d}: {e}", file=sys.stderr)
             continue
         arts = [a for a in j["items"][0]["articles"] if not SKIP.match(a["article"])][:n]
-        return d, [{"term": a["article"], "value": a["views"], "valueLabel": f'{a["views"]:,}', "news": []} for a in arts]
+        items = [{"term": a["article"], "value": a["views"], "valueLabel": f'{a["views"]:,}', "news": []} for a in arts]
+        try:  # 前の日の順位（上位1000件の中）と比べて、上がった・下がった・初登場を出す
+            pd = d - dt.timedelta(days=1)
+            pj = get_json(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{project}/all-access/{pd:%Y/%m/%d}")
+            prank = {a["article"]: i for i, a in enumerate((a for a in pj["items"][0]["articles"] if not SKIP.match(a["article"])), 1)}
+            for it in items:
+                if it["term"] in prank:
+                    it["prev"] = prank[it["term"]]
+                else:
+                    it["new"] = True
+        except Exception as e:  # noqa: BLE001
+            print(f"  {project} previous day: {e}", file=sys.stderr)
+        return d, items
     raise RuntimeError(f"no top data for {project}")
 
 
@@ -382,6 +394,18 @@ def main():
     if not ok:
         print("all sources failed; keeping previous page", file=sys.stderr)
         return 1
+    # Google 急上昇：その語を最初に見た時刻を覚えておき、3時間以内なら「NEW」を付ける
+    nowj = dt.datetime.now(JST)
+    pseen = prev.get("gSeen")
+    gseen = {}
+    for src in ("google_jp", "google_us"):
+        for it in sections.get(src, {}).get("items", []):
+            key = f"{src}\t{it['term']}"
+            first = (pseen or {}).get(key) or (nowj - dt.timedelta(days=1 if pseen is None else 0)).isoformat(timespec="minutes")
+            gseen[key] = first
+            it.pop("new", None)
+            if (nowj - dt.datetime.fromisoformat(first)).total_seconds() < 3 * 3600:
+                it["new"] = True
     fresh = {k: v for k, v in sections.items() if k in ok and k != "bsky"}  # Bluesky は公式カテゴリを使う
     classify(fresh)
 
@@ -457,6 +481,7 @@ def main():
         hist.append({"t": now.isoformat(timespec="minutes"), "v": {it["term"]: it["value"] for it in sections["bsky"]["items"]}})
         hist = hist[-100:]
     data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "dailyEn": daily_en, "bskyHist": hist, "regions": regions, "genreCache": cache,
+            "gSeen": gseen,
             "xFetchedAt": now.isoformat(timespec="minutes") if "x_jp" in ok else prev.get("xFetchedAt")}
     pfile.parent.mkdir(parents=True, exist_ok=True)
 
@@ -471,7 +496,7 @@ def main():
                 link = it.get("link", "https://bsky.app/")
             else:
                 link = "https://www.google.com/search?q=" + up.quote(term)
-            extra = {k: it[k] for k in ("status",) if it.get(k)}
+            extra = {k: it[k] for k in ("status", "prev", "new") if it.get(k)}
             if src in ("bsky", "x_jp"):  # Google・Wikipedia のリンクはページ側で語から作る（データを軽くする）
                 extra["link"] = link
             if src.startswith("google"):  # 「2000+」のような表記は Google だけが使う
@@ -517,11 +542,11 @@ def main():
     # 日本語版 /trends/ は日本のデータだけ、英語版 /en/trends/ はアメリカ・英語圏のデータだけ（ジャンル名も英語）
     langs = [
         ("ja", OUT_DIR, JA_SRCS, REGIONS_JA, daily, lambda g: g,
-         {"asof": now.strftime("%Y年%-m月%-d日 %H:%M（日本時間）"), "wikiNote": note("wiki_ja"),
+         {"asof": now.strftime("%Y年%-m月%-d日 %H:%M（日本時間）"), "ts": int(now.timestamp() * 1000), "wikiNote": note("wiki_ja"),
           "xAt": dt.datetime.fromisoformat(xat).strftime("%-m月%-d日 %H:%M") if xat else None},
          {"gsrc": "google_jp", "wsrc": "wiki_ja", "rdef": "JP", "regKey": "trendRegion", "k3": "google"}),
         ("en", OUT_DIR_EN, EN_SRCS, REGIONS_EN, daily_en, en,
-         {"asof": f"{MON_EN[et.month - 1]} {et.day}, {et.year}, {et.strftime('%-I:%M %p')} ET", "wikiNote": note("wiki_en", True)},
+         {"asof": f"{MON_EN[et.month - 1]} {et.day}, {et.year}, {et.strftime('%-I:%M %p')} ET", "ts": int(now.timestamp() * 1000), "wikiNote": note("wiki_en", True)},
          {"gsrc": "google_us", "wsrc": "wiki_en", "rdef": "US", "regKey": "trendRegionEn", "k3": "bsky"}),
     ]
     pages = []
@@ -535,6 +560,7 @@ def main():
         for k, v in (("__CFG__", cfg), ("__DATA__", lrows), ("__DAILY__", dly), ("__META__", meta), ("__BH__", bh),
                      ("__REGN__", [r for r in region_list if r[0] in reg])):
             html = html.replace(k, js(v))
+        html = html.replace("__ISO__", now.isoformat(timespec="seconds"))
         left = re.findall(r"\{\{\w+\}\}|__[A-Z]+__", html)
         if left:
             raise RuntimeError(f"template placeholders left in {lang}: {left}")
@@ -554,6 +580,8 @@ def main():
         (d / "live.json").write_text(dump({**live, "asof": live["meta"]["asof"]}), encoding="utf-8")
         (d / "regions.json").write_text(dump({"asof": live["meta"]["asof"], "reg": reg}), encoding="utf-8")
     print(f"built: {len(rows)} rows, sources ok={ok}")
+    for src in ("wiki_ja", "wiki_en"):  # 順位の上下が取れているかをログで確かめられるように
+        print(f"  {src} moves:", [(it["term"], it.get("prev"), it.get("new")) for it in sections.get(src, {}).get("items", [])[:6]])
     return 0
 
 
