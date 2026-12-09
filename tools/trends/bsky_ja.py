@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 RECENT_MIN = 60                 # 直近この分数の投稿を数える
 REF_AGO_MIN = (24 * 60, 12 * 60, 6 * 60)  # 比べる相手：きのうの同じ時間帯、半日前、6時間前
 REF_MIN = 40                    # 比べる相手として読む長さ（分）
-TOP_N = 15
+TOP_N = 10
 WARMUP_RUNS = 10    # 比べる相手が1つも読めないとき、base がこの回数たまっていれば base だけで判定する
 ALPHA = 0.15        # base（ふだんの出現率）の移動平均の重み
 BASE_MAX = 2500
@@ -171,7 +171,7 @@ def analyze(recent, refs, base):
         raise RuntimeError("no reference window and no baseline yet")
     floor = 1.5 / n
     ref_n = sum(m for m, _ in ref_counts)  # 比べる相手はまとめて1つの母集団として扱う
-    min_a = max(6, round(n * 0.00025))
+    min_a = max(10, round(n * 0.0003))
     cands = []
     for k, dids in who.items():
         a = len(dids)
@@ -182,9 +182,8 @@ def analyze(recent, refs, base):
         cands.append((k, a, a / exp, (a - exp) / math.sqrt(exp + 1)))
     cands.sort(key=lambda c: -c[3])
     print(f"  bsky_ja: posts={n} refs={[m for m, _ in ref_counts]} min_authors={min_a} candidates={len(cands)} top=" + ", ".join(f"{k}:{x}/{r:.1f}" for k, x, r, _ in cands[:20]))
-    picked = [c for c in cands if c[2] >= 3]   # ふだんの3倍以上
-    if len(picked) < 8:                          # 少ない日は2倍以上まで広げる
-        picked += [c for c in cands if 2 <= c[2] < 3][:8 - len(picked)]
+    # ふだんの3倍以上で、偶然では説明しにくい（z が大きい）ものだけ。数合わせの穴埋めはしない
+    picked = [c for c in cands if c[2] >= 3 and c[3] >= 4]
     items, keys = [], []
     for k, a, ratio, _ in picked:
         # 「紅白」と「紅白歌合戦」のように片方がもう片方を含むときは、先に出た（より伸びている）ほうだけ残す

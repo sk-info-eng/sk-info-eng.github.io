@@ -22,95 +22,103 @@
    COLOUR グラファイト地 #121417、白い文字、ルートの蛍光ピンク、出口サインの黄、路線色（階段橙・エスカ緑・EV青）
    TYPE Zen Kaku Gothic New 700/500
    LAYOUT スマホは全画面の模型と下から出るパネル。PCは左に模型・右にパネル */
-:root{color-scheme:dark;--bg:#121417;--panel:#1a1d21;--p2:#22262b;--ink:#f3f2ee;--mut:#b1b8c1;--line:#2c3138;--route:#ff2e88;--exit:#f5c400;--st:#f2862a;--es:#1bb8a2;--ev:#3f82ea;--wc:#3f6fc0}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#121417;--panel:#1a1d21;--ink:#f3f2ee;--mut:#b1b8c1;--line:#2c3138;--route:#ff2e88;--exit:#f5c400;--st:#f2862a;--es:#1bb8a2;--ev:#3f82ea;--wc:#3f6fc0;
+ --hdr:#0b0c0e;--hdri:#f3f2ee;--hdrb:#000;--ctl:#1f2328;--ctlb:#343a42;--sheet:#16181c;--card:color-mix(in srgb,#1b1e22 92%,transparent);--glass:#0d0f11e0;--glassb:#ffffff1a;--lb:#22262b;--lbb:#3a4048;--stagebg:radial-gradient(120% 90% at 50% 38%,#262b32 0%,#16191d 55%,#0d0f11 100%);--dgate:#3a3320;--dgatei:#ffe27a;color-scheme:dark}
+:root[data-skin=day]{--bg:#f3f5f8;--panel:#ffffff;--ink:#1a1f26;--mut:#5a6472;--line:#e3e7ec;--route:#1a73e8;--wc:#3b78d8;
+ --hdr:#ffffff;--hdri:#1a1f26;--hdrb:#e3e7ec;--ctl:#f1f3f6;--ctlb:#d8dde4;--sheet:#ffffff;--card:#fffffff2;--glass:#fffffff0;--glassb:#0000001a;--lb:#ffffff;--lbb:#cfd5dd;--stagebg:linear-gradient(#eef1f5,#e1e6ec);--dgate:#fff6cc;--dgatei:#6b5500;color-scheme:light}
+:root[data-skin=mapdark]{--bg:#16191e;--panel:#22262d;--ink:#e8eaed;--mut:#9aa0a6;--line:#30353d;--route:#5b9bff;--wc:#4a7fd6;
+ --hdr:#1c2026;--hdri:#e8eaed;--hdrb:#2b3038;--ctl:#2a2f37;--ctlb:#3a404a;--sheet:#1c2026;--card:#22262df5;--glass:#22262df0;--glassb:#ffffff14;--lb:#2a2f37;--lbb:#424954;--stagebg:linear-gradient(#1d2127,#14171b);--dgate:#3b3521;--dgatei:#f3d77a;color-scheme:dark}
+:root[data-skin=sign]{--bg:#f6f5f2;--panel:#ffffff;--ink:#111111;--mut:#555a60;--line:#dedad3;--route:#ff5a00;--wc:#2f5fb3;
+ --hdr:#111111;--hdri:#ffffff;--hdrb:#111;--ctl:#ffffff;--ctlb:#cfcac1;--sheet:#ffffff;--card:#fffffff5;--glass:#fffffff0;--glassb:#00000022;--lb:#ffffff;--lbb:#bdb7ad;--stagebg:linear-gradient(#f1efea,#e4e1da);--dgate:#fff3b0;--dgatei:#5a4a00;color-scheme:light}
+
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","PingFang SC","Noto Sans SC","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","PingFang SC","Noto Sans SC","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--route);outline-offset:2px}
-header{position:relative;z-index:20;display:flex;align-items:center;gap:12px;height:60px;padding:0 max(2vw,14px);padding-top:env(safe-area-inset-top);height:calc(60px + env(safe-area-inset-top));background:#0b0c0e;border-bottom:1px solid #000}
+header{position:relative;z-index:20;display:flex;align-items:center;gap:12px;height:52px;padding:0 max(2vw,14px);padding-top:env(safe-area-inset-top);height:calc(52px + env(safe-area-inset-top));background:var(--hdr);color:var(--hdri);border-bottom:1px solid var(--hdrb)}
 .stn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:2px 0;border:0;background:none;text-align:start}
-.stn h1{font-size:clamp(18px,5.2vw,23px);line-height:1.1;margin:0;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
-.stn small{font-size:13px;color:var(--exit);font-weight:700;white-space:nowrap}
-select.lsel{margin-left:auto;flex:none;width:auto;min-height:44px;font:inherit;font-size:14px;padding:0 8px;border-radius:10px;border:1px solid #343a42;background:#1f2328;color:var(--ink)}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100% - 60px - env(safe-area-inset-top))}
-.stage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 50% 38%,#262b32 0%,#16191d 55%,#0d0f11 100%)}
+.stn h1{font-size:18px;line-height:1.1;margin:0;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.stn small{font-size:12px;color:var(--route);font-weight:700;white-space:nowrap}
+select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;font-size:13px;padding:0 8px;border-radius:10px;border:1px solid var(--ctlb);background:var(--ctl);color:var(--ink)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100% - 52px - env(safe-area-inset-top))}
+.stage{position:relative;overflow:hidden;isolation:isolate;background:var(--stagebg)}
 .stage canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #labels{position:absolute;inset:0;pointer-events:none;z-index:1}
-.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;line-height:1.2;padding:4px 8px;border-radius:6px;background:#22262b;color:var(--ink);border:1px solid #3a4048;box-shadow:0 1px 0 #0006;pointer-events:auto;font-family:inherit}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:12px;line-height:1.2;padding:4px 8px;border-radius:6px;background:var(--lb);color:var(--ink);border:1px solid var(--lbb);box-shadow:0 1px 0 #0006;pointer-events:auto;font-family:inherit}
 .lb.gate{background:var(--exit);color:#111;border-color:#ffe766;font-weight:700}
+.lb.evl{background:var(--ev);color:#fff;border-color:color-mix(in srgb,var(--ev) 60%,#fff);font-weight:700}
 .lb.wcl{background:#2f63b8;color:#fff;border-color:#4d82d6;font-weight:700}
-.lb.fl{display:none;background:none;border:0;box-shadow:none;font-size:14px;font-weight:700;pointer-events:none;color:#c7ced6;transform:translate(-100%,-50%)}
-.lb.s,.lb.g{background:var(--route);color:#fff;border-color:#ff7ab5;font-weight:700;z-index:2;font-size:14px;padding:5px 10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--route) 30%,transparent),0 2px 10px #0008}
+.lb.fl{display:none;background:none;border:0;box-shadow:none;font-size:14px;font-weight:700;pointer-events:none;color:var(--mut);transform:translate(-100%,-50%)}
+.lb.s,.lb.g{background:var(--route);color:#fff;border-color:color-mix(in srgb,var(--route) 55%,#fff);font-weight:700;z-index:2;font-size:12.5px;padding:4px 8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--route) 30%,transparent),0 2px 10px #0008}
 .lb.s::before,.lb.g::before{content:attr(data-p) " ";opacity:.85}
-.lb.dim{opacity:.85;font-size:12px;padding:2px 6px;background:#1d2125;color:#b8c0c9}
-.lb.dim.gate{background:#3a3320;color:#ffe27a;border-color:#5c4f22}
+.lb.dim{opacity:.85;font-size:11px;padding:2px 6px;background:var(--lb);color:var(--mut)}
+.lb.dim.gate{background:var(--dgate);color:var(--dgatei);border-color:color-mix(in srgb,var(--dgatei) 30%,transparent)}
 .lb.dim.lm,.lb.lm{display:block;opacity:1;font-size:13px;padding:4px 8px;box-shadow:0 0 0 3px var(--route);z-index:2}
-.lb.vt{pointer-events:none;color:#fff;border:0;font-weight:700;font-size:14px;padding:5px 11px;border-radius:20px;transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 0 3px #0005,0 4px 14px #000a}
+.lb.vt{pointer-events:none;color:#fff;border:0;font-weight:700;font-size:12px;padding:4px 9px;border-radius:20px;transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 0 3px #0005,0 4px 14px #000a}
 .lb.vt.stairs{background:var(--st)}.lb.vt.esc{background:var(--es)}.lb.vt.elev{background:var(--ev)}
-.attr{position:absolute;left:10px;top:10px;font-size:12px;line-height:1.3;color:#a7afb9;background:#0d0f11cc;padding:3px 8px;border-radius:6px;pointer-events:none;max-width:calc(100% - 80px);z-index:4}
+.attr{position:absolute;left:10px;top:10px;font-size:11px;line-height:1.3;color:var(--mut);background:var(--glass);padding:3px 8px;border-radius:6px;pointer-events:none;max-width:calc(100% - 80px);z-index:4}
 .attr[hidden],.attrs[hidden]{display:none}
 /* floor rail */
 .rail{position:absolute;right:10px;top:10px;z-index:6;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.fls{display:flex;flex-direction:column;background:#0d0f11d9;border:1px solid #ffffff14;border-radius:12px;padding:4px;gap:2px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.fls button{position:relative;min-width:48px;min-height:36px;border:0;border-radius:8px;background:none;color:#8f98a3;font-size:14px;font-weight:700;padding:0 8px}
+.fls{display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--glassb);border-radius:12px;padding:4px;gap:2px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fls button{position:relative;min-width:44px;min-height:32px;border:0;border-radius:8px;background:none;color:var(--mut);font-size:12.5px;font-weight:700;padding:0 8px}
 .fls button.on{color:var(--ink)}
 .fls button.on::after{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--route)}
-.fls button.cur{background:var(--ink);color:#111}
+.fls button.cur{background:var(--ink);color:var(--bg)}
 .fls button.cur::after{background:var(--route)}
-.rb{width:48px;height:44px;border-radius:12px;border:1px solid #ffffff14;background:#0d0f11d9;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rb{width:44px;height:40px;border-radius:12px;border:1px solid var(--glassb);background:var(--glass);display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .rb svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.toast{position:absolute;left:10px;top:52px;z-index:7;background:#0d0f11f0;border:1px solid #ffffff1a;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.4;color:var(--ink);max-width:min(320px,calc(100% - 84px));pointer-events:none;transition:opacity .6s}
+.toast{position:absolute;left:10px;top:44px;z-index:7;background:var(--glass);border:1px solid var(--glassb);border-radius:12px;padding:7px 11px;font-size:12px;line-height:1.4;color:var(--ink);max-width:min(320px,calc(100% - 84px));pointer-events:none;transition:opacity .6s}
 .toast.off{opacity:0}
 /* sheet */
-.sheet{background:#16181c;border-left:1px solid #000;overflow-y:auto;padding:16px 18px 24px;display:flex;flex-direction:column;gap:14px}
+.sheet{background:var(--sheet);border-left:1px solid var(--line);overflow-y:auto;padding:16px 18px 24px;display:flex;flex-direction:column;gap:14px}
 .grab{display:none}
 .od{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:52px}
-.pl{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px;padding:6px 12px;border-radius:12px;border:1px solid #30353c;background:#1f2328;text-align:start}
-.pl small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
-.pl b{display:block;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pl .fb{font-size:13px;color:var(--mut);white-space:nowrap}
-.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--route)}
+.pl{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid var(--ctlb);background:var(--ctl);text-align:start}
+.pl small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
+.pl b{display:block;font-size:14.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .fb{font-size:12px;color:var(--mut);white-space:nowrap}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--route)}
 .dot.a{background:#fff;color:#111}
-.sw{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;border:1px solid #30353c;background:#1f2328;font-size:20px}
+.sw{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;border:1px solid var(--ctlb);background:var(--ctl);font-size:20px}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.chips button{min-height:44px;border-radius:22px;border:1px solid #343a42;background:#1f2328;font-size:14px;line-height:1.15;padding:2px 8px}
-.chips button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink);font-weight:700}
+.chips button{min-height:38px;border-radius:19px;border:1px solid var(--ctlb);background:var(--ctl);font-size:12.5px;line-height:1.15;padding:2px 8px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .go-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
-.sum b{display:block;font-size:34px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
-.sum span{display:block;color:var(--mut);font-size:13px}
+.sum b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.sum span{display:block;color:var(--mut);font-size:12px}
 .err{color:var(--route);font-weight:700}
-.go{min-height:52px;padding:0 22px;border-radius:26px;border:0;background:var(--route);color:#fff;font-size:17px;font-weight:700;box-shadow:0 0 22px color-mix(in srgb,var(--route) 50%,transparent);white-space:nowrap}
+.go{min-height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--route);color:#fff;font-size:15px;font-weight:700;box-shadow:0 0 22px color-mix(in srgb,var(--route) 50%,transparent);white-space:nowrap}
 .go:disabled{opacity:.35;box-shadow:none}
-.strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.strip .ic{width:28px;height:28px}.strip .ic svg{width:17px;height:17px}.strip .ar{color:#5d6570;font-size:12px}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.strip .ic{width:28px;height:28px}.strip .ic svg{width:17px;height:17px}.strip .ar{color:var(--mut);font-size:12px}
 .more{display:flex;flex-direction:column;gap:14px}
 h3.sub{font-size:13px;color:var(--mut);margin:0;font-weight:500}
-ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-ol.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
-ol.steps li:hover{background:#ffffff08}
+ol.steps{font-size:14px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ol.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+ol.steps li:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 ol.steps li.on{background:color-mix(in srgb,var(--route) 14%,transparent)}
-.ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;background:#4a5059}
-.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;background:#4a5059}
+.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ic.stairs{background:var(--st)}.ic.esc{background:var(--es)}.ic.elev{background:var(--ev)}.ic.gate{background:var(--exit);color:#111}.ic.start{background:#fff;color:#111}.ic.end{background:var(--route)}
-.steps .t{font-weight:700;line-height:1.35}.steps .u{font-size:13px;color:var(--mut)}
+.steps .t{font-weight:700;line-height:1.35}.steps .u{font-size:12px;color:var(--mut)}
 .rng{display:flex;align-items:center;gap:10px}.rng input{flex:1;accent-color:var(--route);min-height:44px}
 label.f{display:block;font-size:13px;color:var(--mut)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
 .leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 .attrs{font-size:13px;color:var(--mut);margin:0;line-height:1.5}.attrs a{color:inherit;overflow-wrap:anywhere}
 /* guidance card */
-.nav{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin-inline:auto;max-width:560px;z-index:8;background:color-mix(in srgb,#1b1e22 90%,transparent);border:1px solid #ffffff1a;border-radius:18px;padding:12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 34px #000b;display:flex;flex-direction:column;gap:10px;touch-action:pan-y}
+.nav{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin-inline:auto;max-width:480px;z-index:8;background:var(--card);border:1px solid var(--glassb);border-radius:16px;padding:10px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 34px #000b;display:flex;flex-direction:column;gap:10px;touch-action:pan-y}
 .nav[hidden]{display:none}
-.prog{display:flex;gap:3px}.prog i{flex:1;height:4px;border-radius:2px;background:#3a4048}.prog i.d{background:color-mix(in srgb,var(--route) 55%,#3a4048)}.prog i.c{background:var(--route)}
-.nrow{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;min-height:64px}
-.nrow .ic{width:60px;height:60px;border-radius:14px}.nrow .ic svg{width:36px;height:36px;stroke-width:2.4}
-.ntx small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
-.ntx b{display:block;font-size:20px;line-height:1.25;text-wrap:balance}
-.ntx [hidden]{display:none}.ntx .lmk{color:var(--ink);font-weight:700;font-size:14px;margin-top:2px}
+.prog{display:flex;gap:3px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--ctlb)}.prog i.d{background:color-mix(in srgb,var(--route) 55%,var(--ctlb))}.prog i.c{background:var(--route)}
+.nrow{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;min-height:50px}
+.nrow .ic{width:46px;height:46px;border-radius:12px}.nrow .ic svg{width:28px;height:28px;stroke-width:2.4}
+.ntx small{display:block;font-size:12px;color:var(--mut);line-height:1.3}
+.ntx b{display:block;font-size:17px;line-height:1.25;text-wrap:balance}
+.ntx [hidden]{display:none}.ntx .lmk{color:var(--ink);font-weight:700;font-size:13px;margin-top:2px}
 .ntx .lmk::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--route);margin-right:6px;vertical-align:1px}
 .nbtn{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.4fr);gap:8px}
-.nbtn button{min-height:50px;border-radius:14px;border:1px solid #3a4048;background:#262a30;font-size:16px;font-weight:700}
+.nbtn button{min-height:44px;border-radius:12px;border:1px solid var(--ctlb);background:var(--ctl);font-size:14.5px;font-weight:700}
 .nbtn #next{background:var(--route);border-color:var(--route);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--route) 45%,transparent)}
 .nbtn button:disabled{opacity:.35;box-shadow:none}
 .nbtn #exit{font-size:22px;font-weight:500}
@@ -120,42 +128,58 @@ label.f{display:block;font-size:13px;color:var(--mut)}
 .full .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mut);font-size:14px}
 .brand svg{width:34px;height:34px}
-#pick h2{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+#pick h2{font-size:clamp(22px,5.6vw,28px);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
 #ptag{margin:-6px 0 4px;color:var(--mut)}
-.full input{width:100%;min-height:52px;font:inherit;font-size:17px;padding:0 14px;border-radius:12px;border:1px solid #3a4048;background:#1b1e22;color:var(--ink)}
+.full input{width:100%;min-height:46px;font:inherit;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--ctlb);background:var(--panel);color:var(--ink)}
 #plist,#ppl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-#plist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:68px;padding:12px 16px;border-radius:14px;border:1px solid #30353c;background:#1b1e22;text-align:start}
-#plist button:hover,#ppl button:hover{border-color:#5a616b}
-#plist b{display:block;font-size:20px;line-height:1.25}#plist span.s{display:block;font-size:13px;color:var(--mut)}
+#plist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:58px;padding:10px 14px;border-radius:12px;border:1px solid var(--ctlb);background:var(--panel);text-align:start}
+#plist button:hover,#ppl button:hover{border-color:var(--mut)}
+#plist b{display:block;font-size:16.5px;line-height:1.25}#plist span.s{display:block;font-size:13px;color:var(--mut)}
 #plist .tag{font-size:13px;padding:4px 10px;border-radius:20px;background:var(--route);color:#fff;white-space:nowrap;font-weight:700}
-#plist .soon .tag{background:#2a2f35;color:#9ba3ad;font-weight:500}#plist .soon{opacity:.75}
+#plist .soon .tag{background:var(--ctlb);color:var(--mut);font-weight:500}#plist .soon{opacity:.75}
 #pmsg{font-size:14px;color:var(--mut);min-height:1.5em;margin:0}
 .pph{display:flex;align-items:center;gap:8px}
-.pph button{width:44px;height:44px;border-radius:12px;border:1px solid #30353c;background:#1f2328;font-size:24px;line-height:1}
-.pph h2{font-size:22px;margin:0}
+.pph button{width:44px;height:44px;border-radius:12px;border:1px solid var(--ctlb);background:var(--ctl);font-size:24px;line-height:1}
+.pph h2{font-size:18px;margin:0}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #343a42;background:#1f2328;font-size:14px}
-.tabs button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink);font-weight:700}
-#ppl button{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:8px 12px;border-radius:12px;border:1px solid #2a2f35;background:#1a1d21;text-align:start}
-#ppl b{display:block;font-size:16px;line-height:1.3}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ctlb);background:var(--ctl);font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+#ppl button{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:50px;padding:6px 12px;border-radius:12px;border:1px solid var(--ctlb);background:var(--panel);text-align:start}
+#ppl b{display:block;font-size:14.5px;line-height:1.3}
 #ppl .fb{font-size:13px;color:var(--mut);white-space:nowrap}
 #ppl .sel{border-color:var(--route)}
 #ppl .ic.wc{background:var(--wc)}#ppl .ic.plat{background:#5d6b7c}
 @media(max-width:860px){
   .app{display:block;position:relative}
   .stage{position:absolute;inset:0}
-  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;border-left:0;border-top:1px solid #ffffff14;border-radius:20px 20px 0 0;max-height:82%;padding:4px 14px calc(14px + env(safe-area-inset-bottom));gap:12px;box-shadow:0 -12px 34px #0009;background:color-mix(in srgb,#16181c 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overscroll-behavior:contain}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;border-left:0;border-top:1px solid var(--glassb);border-radius:20px 20px 0 0;max-height:82%;padding:4px 14px calc(14px + env(safe-area-inset-bottom));gap:12px;box-shadow:0 -12px 34px #0009;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overscroll-behavior:contain}
   .grab{display:flex;justify-content:center;align-items:center;gap:6px;min-height:30px;border:0;background:none;color:var(--mut);font-size:12px;flex:none;position:sticky;top:-4px;z-index:2;margin:0 -14px;background:inherit}
-  .grab i{width:40px;height:5px;border-radius:3px;background:#4a515a}
+  .grab i{width:40px;height:5px;border-radius:3px;background:var(--ctlb)}
   .sheet:not(.open) .more,.sheet:not(.open) #mode{display:none}
   .sheet.open .more{animation:up .25s ease-out}
   body.nav-on .sheet{display:none}
   .attr{max-width:calc(100% - 84px)}
   .lb.dim,.lb.fl{display:none}.lb{font-size:12px}.lb.vt{font-size:13px}
-  .pl{min-height:50px}.sum b{font-size:30px}
+  .pl{min-height:46px}.sum b{font-size:24px}
 }
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.sheet.open .more{animation:none}.toast{transition:none}}
+
+:root[data-skin=day] .lb,:root[data-skin=sign] .lb{box-shadow:0 1px 3px #0002}
+:root[data-skin=day] .lb.vt,:root[data-skin=sign] .lb.vt{box-shadow:0 2px 8px #0003}
+:root[data-skin=sign] .lb.gate{background:#ffd400;border-color:#111;color:#111}
+:root[data-skin=sign] .stn small{color:#ffd400}
+:root[data-skin=day] .nav,:root[data-skin=sign] .nav,:root[data-skin=day] .sheet,:root[data-skin=sign] .sheet{box-shadow:0 -4px 24px #0002}
+:root[data-skin=mapdark] .go,:root[data-skin=mapdark] .nbtn #next,:root[data-skin=day] .go,:root[data-skin=sign] .go,:root[data-skin=day] .nbtn #next,:root[data-skin=sign] .nbtn #next{box-shadow:none}
+:root[data-skin=day] .ic,:root[data-skin=sign] .ic{background:#6b7480}
+:root[data-skin=day] .ic.start,:root[data-skin=sign] .ic.start{background:var(--ink);color:var(--bg)}
+:root[data-skin=day] .dot.a,:root[data-skin=sign] .dot.a{background:var(--ink);color:var(--bg)}
+:root[data-skin=mapdark] .go,:root[data-skin=mapdark] .nbtn #next,:root[data-skin=mapdark] .dot:not(.a),:root[data-skin=mapdark] .lb.s,:root[data-skin=mapdark] .lb.g{color:#0b1a33}
+.skins{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.skins button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ctlb);background:var(--ctl);font-size:14px}
+.skins button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.ver{font-size:12px;color:var(--mut)}
+@media(max-width:860px){.lb{pointer-events:none}body.bfm .lb.dim.evl{display:block}}
 </style>
 </head>
 <body>
@@ -170,6 +194,8 @@ label.f{display:block;font-size:13px;color:var(--mut)}
   <p id="ptag"></p>
   <input id="pq" type="search" autocomplete="off" aria-label="駅名で探す">
   <ul id="plist"></ul><p id="pmsg" aria-live="polite"></p>
+  <div class="skins" id="skins" hidden><span id="lskin">デザイン</span><button data-k="day">地図アプリ風</button><button data-k="mapdark">地図アプリ風（ダーク）</button><button data-k="sign">駅サイン風</button><button data-k="night">夜景風</button></div>
+  <p class="ver" id="ver"></p>
 </div></div>
 <div id="pp" class="full" hidden><div class="in">
   <div class="pph"><button id="ppx" aria-label="戻る">‹</button><h2 id="ppt"></h2></div>
@@ -205,6 +231,8 @@ label.f{display:block;font-size:13px;color:var(--mut)}
       <div><label class="f" for="gap" id="lgap">フロアの間隔</label><div class="rng"><input type="range" id="gap" min="1" max="3" step="0.1" value="1.8"></div></div>
       <div class="leg" id="leg"></div>
       <p class="attrs" id="attrs" hidden></p>
+      <div class="skins" id="skins2"><span id="lskin2">デザイン</span><button data-k="day">地図アプリ風</button><button data-k="mapdark">地図アプリ風（ダーク）</button><button data-k="sign">駅サイン風</button><button data-k="night">夜景風</button></div>
+      <p class="ver" id="ver2"></p>
     </div>
   </section>
 </div>
@@ -237,8 +265,8 @@ const STN=[['minato','みなと中央駅','Minato Central','みなとちゅう�
 const ALLOW={fast:'walk gate stairs esc elev',nostairs:'walk gate esc elev',bf:'walk gate elev'};
 
 const T={
-ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'ドラッグで回転・ピンチ/ホイールで拡大・ラベルをタップで目的地に',from:'出発',to:'到着',mode:'ルートの条件',
- m:{fast:'いちばん早い',nostairs:'階段を使わない',bf:'エレベーターのみ'},play:'全体を見る',reset:'視点を戻す',gap:'フロアの間隔',swap:'入れ替え',
+ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'1本指で移動・2本指で回転と拡大（PCは右ドラッグで回転）',from:'出発',to:'到着',mode:'ルートの条件',
+ m:{fast:'いちばん早い',nostairs:'階段を使わない',bf:'車いす・ベビーカー'},play:'全体を見る',reset:'視点を戻す',gap:'フロアの間隔',swap:'入れ替え',
  g:{gate:'改札・出口',plat:'ホーム',fac:'施設'},sp:'出発',gp:'到着',nwc:'いちばん近いトイレ',
  k:{stairs:'階段',esc:'エスカレーター',elev:'エレベーター'},ic:{stairs:'階',esc:'エ',elev:'EV',gate:'改',walk:'歩',start:'発',end:'着'},
  leg:{route:'ルート',stairs:'階段',esc:'エスカレーター',elev:'エレベーター',gate:'改札・出口',shop:'店舗',wc:'トイレ'},
@@ -248,8 +276,8 @@ ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'ドラッグで回転�
  time:s=>s<60?`約${s}秒`:`約${Math.floor(s/60)}分${s%60?String(s%60).padStart(2,'0')+'秒':''}`,
  meta:(m,v)=>`歩く距離 約${m}m · 上下移動 ${v}回`,same:'出発と到着が同じです',none:'この条件では行けません',all:'ルート全体',pick:'どの駅を案内しますか？',pq:'駅名で探す（しんじゅく / Shinjuku）',chg:'駅を変える ▾',ready:'案内できます',soon:'準備中',soonMsg:n=>`${n}は構内データを準備中です。「案内できます」の駅を選んでください。`,nohit:'見つかりません',tapnext:'› を押すと1ステップずつ案内します',prev:'前へ',next:'次へ',loading:'構内データを読み込み中…',lerr:'データを読み込めませんでした',mid:'中間階',out:'地上（屋外）',
  sides:{R:'右に曲がって',L:'左に曲がって',r:'斜め右へ',l:'斜め左へ',U:'引き返して'},turn:(d,m)=>`${d}約${m}m`,lm:n=>`目印：${n}`},
-en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'Drag to rotate · pinch/scroll to zoom · tap a label to go there',from:'From',to:'To',mode:'Route preference',
- m:{fast:'Fastest',nostairs:'No stairs',bf:'Elevators only'},play:'Whole route',reset:'Reset view',gap:'Floor spacing',swap:'Swap',
+en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'One finger to move · two fingers to turn and zoom (right-drag to turn on a computer)',from:'From',to:'To',mode:'Route preference',
+ m:{fast:'Fastest',nostairs:'No stairs',bf:'Step-free'},play:'Whole route',reset:'Reset view',gap:'Floor spacing',swap:'Swap',
  g:{gate:'Gates & exits',plat:'Platforms',fac:'Facilities'},sp:'From',gp:'To',nwc:'Nearest restroom',
  k:{stairs:'stairs',esc:'escalator',elev:'elevator'},ic:{stairs:'ST',esc:'ES',elev:'EV',gate:'G',walk:'→',start:'A',end:'B'},
  leg:{route:'Route',stairs:'Stairs',esc:'Escalator',elev:'Elevator',gate:'Gates & exits',shop:'Shops',wc:'Restrooms'},
@@ -259,8 +287,8 @@ en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'Drag to rotate · pinch/scroll
  time:s=>s<60?`about ${s} s`:`about ${Math.floor(s/60)} min${s%60?' '+(s%60)+' s':''}`,
  meta:(m,v)=>`Walking about ${m} m · ${v} level change${v===1?'':'s'}`,same:'Start and destination are the same',none:'No route with this preference',all:'Whole route',pick:'Which station do you need?',pq:'Search stations (e.g. Shinjuku)',chg:'Change station ▾',ready:'Available',soon:'Coming soon',soonMsg:n=>`${n} is not ready yet. Pick a station marked Available.`,nohit:'No matching station',tapnext:'Tap › to go step by step',prev:'Previous',next:'Next',loading:'Loading station data…',lerr:'Could not load station data',mid:'Mezzanine',out:'Street level',
  sides:{R:'Turn right, ',L:'Turn left, ',r:'Bear right, ',l:'Bear left, ',U:'Turn back, '},turn:(d,m)=>`${d}walk about ${m} m`,lm:n=>`Look for: ${n}`},
-zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'拖动旋转・双指/滚轮缩放・点击标签设为目的地',from:'出发',to:'到达',mode:'路线条件',
- m:{fast:'最快',nostairs:'不走楼梯',bf:'仅电梯'},play:'查看全程',reset:'重置视角',gap:'楼层间距',swap:'交换',
+zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'单指移动・双指旋转与缩放（电脑上右键拖动旋转）',from:'出发',to:'到达',mode:'路线条件',
+ m:{fast:'最快',nostairs:'不走楼梯',bf:'轮椅・婴儿车'},play:'查看全程',reset:'重置视角',gap:'楼层间距',swap:'交换',
  g:{gate:'检票口・出口',plat:'站台',fac:'设施'},sp:'出发',gp:'到达',nwc:'最近的洗手间',
  k:{stairs:'楼梯',esc:'自动扶梯',elev:'电梯'},ic:{stairs:'梯',esc:'扶',elev:'EV',gate:'检',walk:'→',start:'起',end:'终'},
  leg:{route:'路线',stairs:'楼梯',esc:'自动扶梯',elev:'电梯',gate:'检票口・出口',shop:'商店',wc:'洗手间'},
@@ -270,8 +298,8 @@ zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'拖动旋转・双指/滚轮�
  time:s=>s<60?`约${s}秒`:`约${Math.floor(s/60)}分${s%60?(s%60)+'秒':''}`,
  meta:(m,v)=>`步行约${m}米 · 上下楼${v}次`,same:'出发地和目的地相同',none:'此条件下无法到达',all:'全程',pick:'要导航哪个车站？',pq:'搜索车站（例：Shinjuku / 新宿）',chg:'切换车站 ▾',ready:'可导航',soon:'准备中',soonMsg:n=>`${n}的站内数据正在准备中。请选择标有“可导航”的车站。`,nohit:'未找到车站',tapnext:'按 › 逐步查看导航',prev:'上一步',next:'下一步',loading:'正在加载站内数据…',lerr:'无法加载数据',mid:'中间层',out:'地面（室外）',
  sides:{R:'右转，',L:'左转，',r:'向右前方，',l:'向左前方，',U:'掉头，'},turn:(d,m)=>`${d}步行约${m}米`,lm:n=>`标志：${n}`},
-ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'드래그로 회전 · 핀치/휠로 확대 · 라벨을 누르면 목적지로',from:'출발',to:'도착',mode:'경로 조건',
- m:{fast:'가장 빠른 길',nostairs:'계단 없이',bf:'엘리베이터만'},play:'전체 경로',reset:'시점 초기화',gap:'층 간격',swap:'바꾸기',
+ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동 · 두 손가락으로 회전·확대 (PC는 오른쪽 드래그로 회전)',from:'출발',to:'도착',mode:'경로 조건',
+ m:{fast:'가장 빠른 길',nostairs:'계단 없이',bf:'휠체어·유모차'},play:'전체 경로',reset:'시점 초기화',gap:'층 간격',swap:'바꾸기',
  g:{gate:'개찰구·출구',plat:'승강장',fac:'시설'},sp:'출발',gp:'도착',nwc:'가장 가까운 화장실',
  k:{stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터'},ic:{stairs:'계',esc:'에',elev:'EV',gate:'개',walk:'→',start:'출',end:'도'},
  leg:{route:'경로',stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터',gate:'개찰구·출구',shop:'상점',wc:'화장실'},
@@ -283,8 +311,10 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'드래그로 회전 · 핀
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8};
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.09-10';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
+if(S.skinV!==2){S.skin='night';S.skinV=2}
+document.documentElement.dataset.skin=S.skin;
 const save=()=>{try{localStorage.setItem('ekinaka3d',JSON.stringify({...S,lang:L}))}catch(e){}};
 
 // ---------- station model (filled by loadStation) ----------
@@ -292,13 +322,13 @@ let ST_ID=null,DEF=null,N={},E=[],ADJ={},AREA={};
 const flName=f=>DEF.fl(f);
 const nm=n=>n.nm?(n.nm[li()]??n.nm[1]):(AREA[n.a][li()]??AREA[n.a][1]);
 function cost(e){return e.t==='walk'?e.h/1.3:e.t==='gate'?8+e.h/1.3:e.t==='stairs'?e.d/0.5:e.t==='esc'?e.d/0.6+4:40+e.v}
-function finish(){ADJ={};for(const k in N)ADJ[k]=[];
+function finish(){ADJ={};for(const k in N)ADJ[k]=[];E.forEach(e=>{if(e.t==='elev'){N[e.a].ev=1;N[e.b].ev=1}});
   E.forEach(e=>{const A=N[e.a],B=N[e.b];e.h=e.h||Math.hypot(A.x-B.x,A.z-B.z);e.v=Math.abs(A.f-B.f)*H;e.d=Math.hypot(e.h,e.v);e.c=cost(e);ADJ[e.a].push(e);ADJ[e.b].push(e)})}
 function defMinato(){
   N={};MIN_ND.forEach(([id,f,x,z,a,nm,k])=>N[id]={id,f,x,z,a,nm:nm&&[...nm,...(MIN_I18N[id]||[])],k});E=[];const add=(a,b,t)=>E.push({a,b,t});
   MIN_CH.forEach(c=>{for(let i=0;i<c.length-1;i++)add(c[i],c[i+1],'walk')});MIN_EX.forEach(([a,b])=>add(a,b,'walk'));add('mg','mgi','gate');MIN_VT.forEach(([a,b,t])=>add(a,b,t));
   AREA={cc:['1階 コンコース','1F Concourse','1层 大厅','1층 콘코스'],sc:['1階 地下鉄改札内','1F Subway gate area','1层 地铁检票口内','1층 지하철 개찰구 안'],pa:['2階 1・2番線ホーム','2F Platform 1/2','2层 1・2号站台','2층 1・2번 승강장'],pb:['2階 3・4番線ホーム','2F Platform 3/4','2层 3・4号站台','2층 3・4번 승강장'],sp:['地下1階 地下鉄みなと線ホーム','B1 Minato Line platform','地下1层 地铁港线站台','지하 1층 미나토선 승강장']};
-  finish();
+  N.wc.wc=1;N.wc.wcAcc=true;finish();
   return {name:['みなと中央駅','Minato Central','港中央站','미나토추오역'],floors:[0,1,2],fl:f=>[['地下1階','B1','地下1层','지하 1층'],['1階','1F','1层','1층'],['2階','2F','2层','2층']][f][li()],def:['bM','sM'],
     dir:(dx,dz)=>dx<-8?'N':dx>8?'S':'',build:buildMinato,center:[0,1,2],legend:['route','stairs','esc','elev','gate'],attr:''};
 }
@@ -328,7 +358,7 @@ async function defReal(id){
   const C=REAL[id],D=await getData(C.file);
   N={};E=[];AREA={};
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
-  D.links.forEach(([a,b,d,t])=>E.push({a:'t'+a,b:'t'+b,t,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
+  D.links.forEach(([a,b,d,t,g])=>E.push({a:'t'+a,b:'t'+b,t,g:g||0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
   const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;return}if(seen.has(p.ja)||n.nm)return;seen.add(p.ja);
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate'});
   finish();
@@ -343,15 +373,16 @@ const isReal=()=>!!(DEF&&DEF.real);
 // ---------- routing ----------
 function route(s,g,m){
   const ok=ALLOW[m].split(' '),dist={[s]:0},prev={},done=new Set(),hp=[[0,s]];
-  const isGoal=g==='WC'?(k=>N[k].wc&&(m!=='bf'||N[k].wcAcc!==false)):(k=>k===g);let goal=null;
+  const isGoal=g==='WC'?(k=>N[k].wc&&(m!=='bf'||N[k].wcAcc!==false)):g==='WCA'?(k=>N[k].wc&&N[k].wcAcc):g==='EV'?(k=>N[k].ev):(k=>k===g);let goal=null;
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
-    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c;if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
+    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0);if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
   if(goal===null||goal===s)return null;const P=[goal],ES=[];let c=goal;while(c!==s){ES.unshift(prev[c].e);c=prev[c].u;P.unshift(c)}
   return {P,ES,cost:dist[goal]||0,goal};
 }
-const label=id=>id==='WC'?T[L].nwc:nm(N[id]);
+const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev})[id];const isSp=id=>!!SPN(id);
+const label=id=>isSp(id)?SPN(id):nm(N[id]);
 function steps(r){
   const t=T[L],TK=isReal(),P=r.P,out=[{ic:'start',t:t.start(label(S.from)),u:AREA[N[P[0]].a][li()],i:0}];let walk=0,vc=0,rs=null;
   const LMS=Object.values(N).filter(n=>n.nm||n.wc),rnd=m=>Math.max(5,m<50?Math.round(m/5)*5:Math.round(m/10)*10);
@@ -375,8 +406,8 @@ function steps(r){
     for(let q=legs.length-1;q>0;q--){const g=legs[q];if((g.turn==='r'||g.turn==='l')&&D[g.e]-D[g.s]<(TK?20:6)){legs[q-1].e=g.e;legs.splice(q,1)}}
     legs.forEach((g,q)=>{const m=rnd(D[g.e]-D[g.s]),last=q===legs.length-1,A=N[P[g.s]],B=N[P[g.e]];
       const tx=g.turn?t.turn(t.sides[g.turn],m):t.walk(t.dirs[DEF.dir(B.x-A.x,B.z-A.z)],m);
-      const lm=landmark(g.e,last?next:null);
-      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+(lm?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:g.turn||'S'})})};
+      const lm=landmark(g.e,last?next:null);let fg=0;for(let q=g.s;q<g.e;q++)fg|=r.ES[q].g||0;const warn=(fg&1?' · '+t.wstep:'')+(fg&2?' · '+t.wslope:'');
+      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+warn+(lm?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:g.turn||'S'})})};
   r.ES.forEach((e,i)=>{const A=N[P[i]],B=N[P[i+1]];
     if(e.t==='walk'){if(rs===null)rs=i;walk+=e.h;return}
     if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nm(A));out.push({ic:'gate',t:t.gate(nm(A)),u:AREA[B.a][li()],i});walk+=e.h;return}
@@ -384,18 +415,18 @@ function steps(r){
     if(rs!==null)walkRun(rs,i,t.k[e.t]);
     if(cont){lastS.j=i;lastS.f1=B.f}else out.push({ic:e.t,i,j:i,f0:A.f,f1:B.f});
   });
-  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,S.to==='WC'?t.nwc:nm(last));
+  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,isSp(S.to)?SPN(S.to):nm(last));
   out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],flName(s.f1),up)}
     s.u=flName(s.f1);s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
-  out.push({ic:'end',t:t.end(S.to==='WC'?t.nwc:nm(last)),u:AREA[last.a][li()],i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
+  out.push({ic:'end',t:t.end(isSp(S.to)?SPN(S.to):nm(last)),u:AREA[last.a][li()],i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
 }
 
 // ---------- extra strings ----------
 const T2={
-ja:{go:'案内を開始',exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・出口・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
-en:{go:'Start',exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, exits, facilities',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
-zh:{go:'开始导航',exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・出口・设施',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
-ko:{go:'안내 시작',exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·출구·시설 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
+ja:{go:'案内を開始',nwca:'いちばん近い多機能トイレ',nev:'いちばん近いエレベーター',gbf:'バリアフリー',wstep:'段差あり',wslope:'急な坂あり',skin:'デザイン',skins:{mapdark:'地図アプリ風（ダーク）',day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・出口・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
+en:{go:'Start',nwca:'Nearest accessible restroom',nev:'Nearest elevator',gbf:'Accessibility',wstep:'step on the way',wslope:'steep slope',skin:'Design',skins:{mapdark:'Map app (dark)',day:'Map app',sign:'Station sign',night:'Night'},ver:v=>`Version ${v}`,exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, exits, facilities',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
+zh:{go:'开始导航',nwca:'最近的无障碍洗手间',nev:'最近的电梯',gbf:'无障碍',wstep:'有台阶',wslope:'有陡坡',skin:'设计',skins:{mapdark:'地图应用风（深色）',day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・出口・设施',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
+ko:{go:'안내 시작',nwca:'가장 가까운 다목적 화장실',nev:'가장 가까운 엘리베이터',gbf:'배리어프리',wstep:'단차 있음',wslope:'급경사 있음',skin:'디자인',skins:{mapdark:'지도 앱 스타일 (다크)',day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·출구·시설 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
 LANGS.forEach(l=>Object.assign(T[l],T2[l]));
 
 // ---------- icons ----------
@@ -410,12 +441,20 @@ const icon=s=>{if(s.ic==='walk')return SV(ICP[s.tn||'S']);if(s.ic==='stairs'||s.
 // ---------- 3D ----------
 const stage=$('stage'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(R.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.5,6000);
-const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=12;ctl.maxDistance=1600;
-scene.add(new THREE.HemisphereLight(0xdfe8ff,0x1a1d22,0.8));
-const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(-60,140,90);scene.add(sun);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.screenSpacePanning=false;ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};ctl.panSpeed=1.2;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=12;ctl.maxDistance=1600;
+const SKINS={
+ night:{walk:0x3d444e,shop:0x8a6440,stairs:0xf2862a,esc:0x1bb8a2,elev:0x3f82ea,wc:0x3f6fc0,other:0x555c66,line:0x9fb0c4,line2:0xd6dde6,lo:0.45,lo2:0.3,grid:[0x353c45,0x23272d],route:0xff2e88,start:0xffffff,hemi:[0xdfe8ff,0x1a1d22,0.8],sun:0.75},
+ day:{walk:0xffffff,shop:0xe8cfa8,stairs:0xf6a35a,esc:0x45c2ad,elev:0x6fa2f0,wc:0x9cc0f2,other:0xe4e8ed,line:0x8c98a7,line2:0xa3adba,lo:0.6,lo2:0.45,grid:[0xc3cad3,0xd6dbe2],route:0x1a73e8,start:0x1a1f26,hemi:[0xffffff,0x9aa3ae,0.75],sun:0.4,light:true},
+ mapdark:{walk:0x3a414c,shop:0x5d5444,stairs:0xd98a45,esc:0x3aa595,elev:0x5b88d6,wc:0x4a6fae,other:0x464d58,line:0x6c7684,line2:0x7f8895,lo:0.6,lo2:0.4,grid:[0x2a2f37,0x22262d],route:0x5b9bff,start:0xe8eaed,hemi:[0xdfe6f0,0x1a1d22,0.85],sun:0.6},
+ sign:{walk:0xf6f4f0,shop:0xcfc5b3,stairs:0xff9d1c,esc:0x2db3a0,elev:0x4b80e0,wc:0x8fb0e6,other:0xe7e3db,line:0x2a2a2a,line2:0x3a3a3a,lo:0.4,lo2:0.3,grid:[0xcbc6bc,0xdad6ce],route:0xff5a00,start:0x111111,hemi:[0xffffff,0xa49d90,0.75],sun:0.4,light:true}};
+let TH=SKINS[S.skin]||SKINS.night;
+const hemi=new THREE.HemisphereLight(...TH.hemi);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,TH.sun);sun.position.set(-60,140,90);scene.add(sun);
 const fill=new THREE.DirectionalLight(0x9fb4ff,0.25);fill.position.set(80,40,-60);scene.add(fill);
 const world=new THREE.Group();scene.add(world);let routeG=new THREE.Group();scene.add(routeG);
-const M=(c,o=1,extra={})=>new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,...extra});
+const hsl={};
+// light skins: lift the greys of the model so it reads like a paper map
+const M=(c,o=1,extra={})=>{const col=new THREE.Color(c);if(TH.light){col.getHSL(hsl);if(hsl.s<0.25)col.setHSL(hsl.h,hsl.s*0.5,0.7+hsl.l*0.3)}return new THREE.MeshLambertMaterial({color:col,transparent:o<1,opacity:o,...extra})};
 const Y=f=>f*H*S.gap;
 let CF=null;
 const box=(w,h,d,x,y,z,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.userData={f:CF,o:m.opacity};world.add(b);return b};
@@ -441,7 +480,6 @@ function buildMinato(){
     if(t==='stairs')for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.28,len/n*0.8),M(col));s.position.z=-len/2+(i+0.5)*len/n;g.add(s)}
     else{const s=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.3,len),M(col));g.add(s);[-1.05,1.05].forEach(x=>{const r=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.9,len),M(0x0d6e64));r.position.set(x,0.45,0);g.add(r)})}});
 }
-const TCOL={walk:0x3d444e,shop:0x8a6440,stairs:0xf2862a,esc:0x1bb8a2,elev:0x3f82ea,wc:0x3f6fc0,other:0x555c66};
 const THK={walk:0.8,shop:3.2,other:1.6,wc:2.6,elev:3.2,stairs:0.5,esc:0.5};
 function mergeGeos(list){const pos=[],nor=[];list.forEach(g=>{const n=g.index?g.toNonIndexed():g;pos.push(...n.attributes.position.array);nor.push(...n.attributes.normal.array)});
   const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return bg}
@@ -453,10 +491,10 @@ function buildTokyo(D){
     groups[key].forEach(s=>{const sh=new THREE.Shape();for(let i=0;i<s.p.length;i+=2){const x=s.p[i],z=s.p[i+1];i?sh.lineTo(x,-z):sh.moveTo(x,-z);lines.push(x,0,z,s.p[(i+2)%s.p.length],0,s.p[(i+3)%s.p.length])}shapes.push(sh)});
     let g;try{g=new THREE.ExtrudeGeometry(shapes,{depth:h,bevelEnabled:false,curveSegments:1})}catch(e){g=new THREE.ShapeGeometry(shapes)}
     const op=c==='walk'?0.96:c==='shop'||c==='other'?0.9:0.95;
-    const mesh=new THREE.Mesh(g,M(TCOL[c]||TCOL.other,op));mesh.material.transparent=true;
+    const mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:TH[c]||TH.other,transparent:true,opacity:op}));mesh.material.transparent=true;
     mesh.rotation.x=-Math.PI/2;mesh.position.y=Y(f)+(c==='walk'?-h:0.01);mesh.userData={f,o:op};mesh.renderOrder=c==='walk'?0:1;world.add(mesh);
     const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lines,3));
-    const lo=c==='walk'?0.45:0.3,ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:c==='walk'?0x9fb0c4:0xd6dde6,transparent:true,opacity:lo}));
+    const lo=c==='walk'?TH.lo:TH.lo2,ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:c==='walk'?TH.line:TH.line2,transparent:true,opacity:lo}));
     ln.position.y=Y(f)+(c==='walk'?0.03:h+0.03);ln.userData={f,o:lo};world.add(ln)}
   // stairs and escalators as sloped ramps, elevators as glass shafts
   const VG={},o3=new THREE.Object3D();
@@ -464,10 +502,10 @@ function buildTokyo(D){
     if(e.t==='elev'){const h=Math.abs(pb.y-pa.y);g=new THREE.BoxGeometry(2.6,h,2.6);g.translate(pa.x,(pa.y+pb.y)/2,pa.z)}
     else{const len=pa.distanceTo(pb);g=new THREE.BoxGeometry(e.t==='stairs'?2.6:2,0.4,len);o3.position.copy(pa).add(pb).multiplyScalar(0.5);o3.lookAt(pb);o3.updateMatrix();g.applyMatrix4(o3.matrix)}
     const key=e.t+'|'+Math.min(A.f,B.f)+'|'+Math.max(A.f,B.f);(VG[key]=VG[key]||[]).push(g)});
-  for(const key in VG){const [k,f0,f1]=key.split('|'),op=k==='elev'?0.3:0.9,m=new THREE.Mesh(mergeGeos(VG[key]),M(TCOL[k],op,{depthWrite:k!=='elev'}));m.material.transparent=true;m.userData={f:'vall',fl:[+f0,+f1],o:op};world.add(m)}
+  for(const key in VG){const [k,f0,f1]=key.split('|'),op=k==='elev'?0.3:0.9,m=new THREE.Mesh(mergeGeos(VG[key]),new THREE.MeshLambertMaterial({color:TH[k],transparent:true,opacity:op,depthWrite:k!=='elev'}));m.material.transparent=true;m.userData={f:'vall',fl:[+f0,+f1],o:op};world.add(m)}
 }
 function build(){world.clear();DEF.build();
-  const b=DEF.bbox,sz=Math.ceil(Math.max(b[2]-b[0],b[3]-b[1])*1.4/10)*10,g=new THREE.GridHelper(sz,Math.round(sz/(isReal()?20:4)),0x353c45,0x23272d);
+  const b=DEF.bbox,sz=Math.ceil(Math.max(b[2]-b[0],b[3]-b[1])*1.4/10)*10,g=new THREE.GridHelper(sz,Math.round(sz/(isReal()?20:4)),TH.grid[0],TH.grid[1]);
   g.material.transparent=true;g.material.opacity=0.5;g.material.depthWrite=false;g.position.set((b[0]+b[2])/2,Y(Math.min(...DEF.floors))-(isReal()?4:2.5),(b[1]+b[3])/2);world.add(g);
     drawRoute()}
 const VC=[];let TUBE=null,GLOW=null,SEG=null,curve=null,clen=1,tt=0,marker=null,halo=null,cur=null,CHEV=[],PINS=[],DRAW=null,FLOW=0;
@@ -484,13 +522,13 @@ function drawRoute(){
   curve=path;CUM=[0];for(let i=1;i<pts.length;i++)CUM.push(CUM[i-1]+pts[i].distanceTo(pts[i-1]));CP=pts;clen=CUM[CUM.length-1]||1;
   RS=isReal()?Math.min(2.4,Math.max(1.2,Math.hypot(DEF.bbox[2]-DEF.bbox[0],DEF.bbox[3]-DEF.bbox[1])/420)):1;
   const dt=!isReal(),segs=Math.min(4000,Math.max(40,pts.length*12));
-  TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,segs,0.55*RS,8,false),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,depthTest:dt}));TUBE.renderOrder=5;
-  GLOW=new THREE.Mesh(new THREE.TubeGeometry(path,segs,1.3*RS,8,false),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,opacity:0.18,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:dt}));GLOW.renderOrder=4;
+  TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,segs,0.55*RS,8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:dt}));TUBE.renderOrder=5;
+  GLOW=new THREE.Mesh(new THREE.TubeGeometry(path,segs,1.3*RS,8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,opacity:TH.light?0.16:0.18,blending:TH.light?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false,depthTest:dt}));GLOW.renderOrder=4;
   routeG.add(TUBE,GLOW);SEG=null;
   DRAW={t:reduce?1:0,n:[TUBE.geometry.index.count,GLOW.geometry.index.count]};setDraw(DRAW.t);
-  pin(pts[0],0xffffff,0xffffff);pin(pts[pts.length-1],0xff2e88,0xff2e88);
+  pin(pts[0],TH.start,TH.start);pin(pts[pts.length-1],TH.route,TH.route);
   marker=new THREE.Mesh(new THREE.SphereGeometry(1.1*RS,20,14),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:false}));marker.renderOrder=9;
-  halo=new THREE.Mesh(new THREE.SphereGeometry(2*RS,20,14),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,opacity:0.35,depthTest:false}));halo.renderOrder=8;routeG.add(marker,halo);marker.visible=halo.visible=false;
+  halo=new THREE.Mesh(new THREE.SphereGeometry(2*RS,20,14),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,opacity:0.35,depthTest:false}));halo.renderOrder=8;routeG.add(marker,halo);marker.visible=halo.visible=false;
   const cg=new THREE.ConeGeometry(0.62*RS,1.5*RS,12),cm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:dt});
   const n=Math.min(260,Math.floor(clen/(5*RS)));for(let i=0;i<n;i++){const c=new THREE.Mesh(cg,cm);c.renderOrder=6;routeG.add(c);CHEV.push(c)}
   const t=T[L];
@@ -502,11 +540,11 @@ function setDraw(u){const e=u>=1?1:1-Math.pow(1-u,3);[TUBE,GLOW].forEach((m,i)=>
 const up3=new THREE.Vector3(0,1,0);
 function flowChevrons(dt){if(!CHEV.length)return;FLOW+=dt*7*RS;const lo=SK<0?0:U0*clen,hi=SK<0?clen:U1*clen,span=hi-lo,gap=5*RS,vis=(DRAW?Math.min(1,DRAW.t):1)*clen;
   CHEV.forEach((c,i)=>{const d=lo+((i*gap+FLOW)%Math.max(span,gap));if(i*gap>=span+gap||d>hi||d>vis){c.visible=false;return}c.visible=true;const u=d/clen;c.position.copy(at(u));c.quaternion.setFromUnitVectors(up3,dirAt(u))})}
-function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
+function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,FMIN=fl?Math.min(...[...fl].filter(f=>DEF.floors.includes(f))):0,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
   world.children.forEach(o=>{const u=o.userData;if(u.f===undefined||u.f===null)return;
     const vin=S2=>u.fl&&S2.has(u.fl[0])&&S2.has(u.fl[1]);
-    let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:0.07;
-    else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):1;
+    const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
+    else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):u.f>FMIN?0.4:1;
     o.traverse(m=>{if(!m.material)return;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;
       if(!(m.material instanceof THREE.LineBasicMaterial))m.material.depthWrite=a>0.5&&!(u.f==='vall'&&base<0.5)})})}
 let CUM=[0],CP=[];
@@ -518,11 +556,14 @@ function placeMarker(){if(!curve)return;const p=at(tt);marker.position.copy(p);h
 // ---------- labels ----------
 const LB=$('labels');let labs=[],fls=[];
 function makeLabels(){LB.innerHTML='';labs=[];fls=[];
-  for(const id in N){const n=N[id];if(!n.nm&&!n.wc)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':'')+(n.wc?' wcl':'');b.type='button';
-    b.addEventListener('click',()=>{const to=n.wc&&!n.nm?'WC':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
+  const evs=[];for(const id in N){const n=N[id];if(!n.ev||n.nm||n.wc)continue;if(evs.some(m=>m.f===n.f&&Math.hypot(m.x-n.x,m.z-n.z)<10))continue;evs.push(n);n.evl=1}
+  for(const id in N){const n=N[id];if(!n.nm&&!n.wc&&!n.evl)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':'')+(n.wc?' wcl':'')+(n.evl?' evl':'');b.type='button';
+    b.addEventListener('click',()=>{const to=n.wc&&!n.nm?(n.wcAcc?'WCA':'WC'):n.evl?'EV':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
   fls=DEF.floors.map(f=>{const d=document.createElement('div');d.className='lb fl';LB.appendChild(d);return {el:d,f}})}
 const v3=new THREE.Vector3();
+let LV=0,LKEY='';const bumpL=()=>{LV++;labs.forEach(o=>o.el._w=0);VC.forEach(o=>o.el._w=0)};
 function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isReal()?4:3.2;
+  const key=LV+'|'+w+'|'+h+'|'+cam.matrixWorld.elements.map(v=>v.toFixed(3)).join(',')+'|'+cam.projectionMatrix.elements[9].toFixed(4);if(key===LKEY)return;LKEY=key;
   labs.forEach(o=>{const isE=o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal);v3.set(o.n.x,Y(o.n.f)+(isE?6.5*RS:o.n.k==='gate'?2:lift),o.n.z+(ST_ID==='minato'&&o.n.f===1&&o.n.k!=='gate'&&o.n.k!=='plat'&&!isE?2:0)).project(cam);
     const vis=v3.z<1&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1&&(FF!==null?(o.n.f===FF||isE):!ACT||ACT.has(o.n.f)||o.id===LMK);o.el.style.display=vis?'':'none';
     o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
@@ -530,22 +571,22 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
   const isEnd=o=>o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal)||o.id===LMK;
   const pri=[...labs.filter(isEnd).map(o=>o.el),...VC.map(o=>o.el)],rest=labs.filter(o=>!isEnd(o)).map(o=>o.el).sort((a,b)=>b.classList.contains('gate')-a.classList.contains('gate'));
   const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+3&&b.y<a.y+a.h+3;
-  const rect=el=>{const W=el.offsetWidth,Hh=el.offsetHeight,x=parseFloat(el.style.left)-W/2,y=parseFloat(el.style.top)-(el.classList.contains('vt')?Hh/2:Hh);return {x,y,w:W,h:Hh}};
-  const clampX=el=>{const W=el.offsetWidth,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-64,x))+'px'};[...pri,...rest].forEach(el=>{if(el.style.display!=='none')clampX(el)});
-  pri.forEach(el=>{if(el.style.display==='none'||getComputedStyle(el).display==='none')return;let r=rect(el),n=0;
+  const meas=el=>{if(!el._w){const d=el.style.display;el.style.display='';el._w=el.offsetWidth||1;el._h=el.offsetHeight;el._hid=getComputedStyle(el).display==='none';el.style.display=d}};const rect=el=>{meas(el);const W=el._w,Hh=el._h,x=parseFloat(el.style.left)-W/2,y=parseFloat(el.style.top)-(el.classList.contains('vt')?Hh/2:Hh);return {x,y,w:W,h:Hh}};
+  const clampX=el=>{meas(el);const W=el._w,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-64,x))+'px'};[...pri,...rest].forEach(el=>{if(el.style.display!=='none')clampX(el)});
+  pri.forEach(el=>{if(el.style.display==='none')return;meas(el);if(el._hid)return;let r=rect(el),n=0;
     while(n<6&&placed.some(p=>ov(r,p))){const p=placed.find(p=>ov(r,p));const dy=(p.y-r.h-4)-r.y;r.y+=dy;el.style.top=(parseFloat(el.style.top)+dy)+'px';n++}placed.push(r)});
   rest.forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&placed.some(p=>ov(r,p)))el.style.display='none';else placed.push(r)});
   const bx=DEF.bbox||[-46,0];fls.forEach(o=>{v3.set(bx[0],Y(o.f),ST_ID==='minato'&&o.f===0?10:0).project(cam);o.el.style.display=FF===null||FF===o.f?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'})}
 
 // ---------- UI ----------
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const PHONE=matchMedia('(max-width:860px)');
 let ST=[],SK=-1,TOT='',U0=0,U1=1,FOC=null,LMK=null,FF=null,ACT=null;
 const shortFl=f=>ST_ID==='minato'?['B1','1F','2F'][f]:!Number.isInteger(f)?'M':f>0?`${f}F`:f<0?`B${-f}`:'GL';
 function kindOf(n){return n.wc&&!n.nm?'wc':n.k==='gate'?'gate':n.k==='plat'?'plat':'fac'}
-function placeRow(id,nmEl,flEl){const t=T[L];if(id==='WC'){$(nmEl).textContent=t.nwc;$(flEl).textContent=cur?flName(N[cur.goal].f):'';return}
+function placeRow(id,nmEl,flEl){const t=T[L];if(isSp(id)){$(nmEl).textContent=SPN(id);$(flEl).textContent=cur?flName(N[cur.goal].f):'';return}
   const n=N[id];$(nmEl).textContent=n?nm(n):'—';$(flEl).textContent=n?flName(n.f):''}
-function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];
+function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(typeof bumpL==='function')bumpL();
   $('ph').textContent=t.pick;$('pbrand').textContent=t.brand;$('ptag').textContent=t.tag;$('pq').placeholder=t.pq;$('pq').setAttribute('aria-label',t.pq);$('chg').textContent=t.chg;if(!$('pick').hidden)plist();
   $('ttl').textContent=t.ttl(DEF?(DEF.name[li()]??DEF.name[1]):'');$('lfrom').textContent=t.from;$('lto').textContent=t.to;
   $('lgap').textContent=t.gap;$('go').textContent=t.go;$('swap').setAttribute('aria-label',t.swap);$('home').setAttribute('aria-label',t.over);$('home').title=t.over;
@@ -553,34 +594,38 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];
   $('grab').setAttribute('aria-label',$('sheet').classList.contains('open')?t.less:t.more);
   document.querySelectorAll('#mode button').forEach(b=>{b.textContent=t.m[b.dataset.m];b.setAttribute('aria-pressed',b.dataset.m===S.mode)});
   $('lsel').value=L;$('psel').value=L;
+  ['skins','skins2'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>{b.textContent=t.skins[b.dataset.k];b.setAttribute('aria-pressed',b.dataset.k===S.skin)}));
+  $('lskin').textContent=t.skin;$('lskin2').textContent=t.skin;$('ver').textContent=t.ver(VER);$('ver2').textContent=t.ver(VER);
   const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
     $('attr').hidden=!DEF.attr;$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs;
-    labs.forEach(o=>{o.el.textContent=o.n.nm?nm(o.n):'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
+    labs.forEach(o=>{o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
     placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');rail()}}
 function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):new Set(),act=SK>=0&&cur?new Set(cur.P.slice(ST[SK].i,stepEnd(SK)+1).map(id=>N[id].f)):null;
   $('fls').innerHTML=[...DEF.floors].sort((a,b)=>b-a).map(f=>`<button data-f="${f}" class="${used.has(f)?'on':''} ${FF===f||(FF===null&&act&&act.has(f)&&act.size===1)?'cur':''}" aria-pressed="${FF===f}" title="${esc(flName(f))}">${shortFl(f)}</button>`).join('');
   $('fls').setAttribute('aria-label','Floors')}
-function update(){const t=T[L];save();FF=null;texts();if(!DEF)return;
+function update(){const t=T[L];save();FF=null;document.body.classList.toggle('bfm',S.mode==='bf');texts();if(!DEF)return;setTimeout(bumpL,0);
   labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to;o.el.classList.toggle('dim',S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp:isG?t.gp:''});
   ST=[];const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
   if(S.from===S.to)return fail(t.same);
   cur=route(S.from,S.to,S.mode);if(!cur)return fail(t.none);
-  if(S.to==='WC')labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
+  if(isSp(S.to))labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
   const st=steps(cur);ST=st.out;const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
   $('strip').innerHTML=st.out.map(s=>`<span class="ic ${s.ic}">${icon(s)}</span>`).join('<span class="ar">›</span>');
   $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}</div></span></li>`).join('');
   placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');
   drawRoute();goStep(-1)}
-$('swap').addEventListener('click',()=>{if(S.to==='WC'&&cur)S.to=cur.goal;[S.from,S.to]=[S.to,S.from];update()});
+$('swap').addEventListener('click',()=>{if(isSp(S.to)&&cur)S.to=cur.goal;[S.from,S.to]=[S.to,S.from];update()});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;update()});
+['skins','skins2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.skin)return;S.skin=b.dataset.k;S.skinV=2;TH=SKINS[S.skin];
+  document.documentElement.dataset.skin=S.skin;hemi.color.set(TH.hemi[0]);hemi.groundColor.set(TH.hemi[1]);hemi.intensity=TH.hemi[2];sun.intensity=TH.sun;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}}update()}));
 ['lsel','psel'].forEach(id=>$(id).addEventListener('change',e=>{L=e.target.value;update();if(!$('pp').hidden)ppList()}));
 $('gap').value=S.gap;$('gap').addEventListener('input',()=>{S.gap=+$('gap').value;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}goStep(SK)}save()});
 // sheet open/close (tap or drag the handle)
 const sheet=$('sheet');let sy=null;
 const setOpen=o=>{sheet.classList.toggle('open',o);$('grab').setAttribute('aria-expanded',o);$('grab').setAttribute('aria-label',o?T[L].less:T[L].more);if(!o)sheet.scrollTop=0};
-$('grab').addEventListener('click',()=>setOpen(!sheet.classList.contains('open')));
+$('grab').addEventListener('click',()=>setOpen(!sheet.classList.contains('open')));$('sum').addEventListener('click',()=>setOpen(true));
 sheet.addEventListener('pointerdown',e=>{if(e.target.closest('.grab')||(sheet.scrollTop<=0&&!e.target.closest('button,input,select,a,li')))sy=e.clientY});
 addEventListener('pointerup',e=>{if(sy===null)return;const dy=e.clientY-sy;sy=null;if(dy<-30)setOpen(true);else if(dy>30)setOpen(false)});
 // station picker
@@ -592,15 +637,16 @@ $('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(!x[5]){$('pmsg').textContent=T[L].soonMsg(stnName(x));return}$('pick').hidden=true;if(x[0]!==ST_ID)loadStation(x[0],true)});
 // place picker (start / destination)
 let PPW='to',PPG='all';
-function ppList(){const t=T[L],q=$('ppq').value.trim().toLowerCase(),cats=['all','gate','plat','fac'];
+function ppList(){const t=T[L],q=$('ppq').value.trim().toLowerCase(),cats=['all','bf','gate','plat','fac'];
   const items=[];for(const id in N){const n=N[id];if(n.nm)items.push({id,n,k:kindOf(n)})}
   const has=k=>items.some(x=>x.k===k);
-  $('ppg').innerHTML=cats.filter(c=>c==='all'||has(c)).map(c=>`<button data-g="${c}" aria-pressed="${PPG===c}">${c==='all'?t.all:t.g[c]}</button>`).join('');
-  let list=items.filter(x=>(PPG==='all'||x.k===PPG)&&(!q||x.n.nm.some(v=>String(v).toLowerCase().includes(q))));
+  const spAv={EV:Object.values(N).some(n=>n.ev),WCA:Object.values(N).some(n=>n.wc&&n.wcAcc),WC:Object.values(N).some(n=>n.wc)};
+  $('ppg').innerHTML=cats.filter(c=>c==='all'||(c==='bf'?PPW==='to'&&(spAv.EV||spAv.WCA):has(c))).map(c=>`<button data-g="${c}" aria-pressed="${PPG===c}">${c==='all'?t.all:c==='bf'?t.gbf:t.g[c]}</button>`).join('');
+  let list=PPG==='bf'?[]:items.filter(x=>(PPG==='all'||x.k===PPG)&&(!q||x.n.nm.some(v=>String(v).toLowerCase().includes(q))));
   list.sort((a,b)=>b.n.f-a.n.f||nm(a.n).localeCompare(nm(b.n),HTML_LANG[L]));
   const cur0=PPW==='from'?S.from:S.to;
-  let html='';if(PPW==='to'&&DEF.nearestWc&&(PPG==='all'||PPG==='fac')&&(!q||t.nwc.toLowerCase().includes(q)||'wc toilet トイレ'.includes(q)))
-    html+=`<li><button data-id="WC" class="${cur0==='WC'?'sel':''}"><span class="ic wc">${SV(ICP.wc)}</span><span><b>${esc(t.nwc)}</b><span class="fb">${esc(t.nwcSub)}</span></span><span></span></button></li>`;
+  let html='';if(PPW==='to'&&(PPG==='all'||PPG==='bf'||PPG==='fac'))[['EV','elev',ICP.elev],['WCA','wc',ICP.wc],['WC','wc',ICP.wc]].forEach(([id,cl,ic])=>{if(!spAv[id]||(PPG==='fac'&&id==='EV'))return;const nmS=SPN(id);if(q&&!nmS.toLowerCase().includes(q)&&!('wc toilet トイレ elevator エレベーター'.includes(q)))return;
+    html+=`<li><button data-id="${id}" class="${cur0===id?'sel':''}"><span class="ic ${cl}">${SV(ic)}</span><span><b>${esc(nmS)}</b><span class="fb">${esc(t.nwcSub)}</span></span><span></span></button></li>`});
   html+=list.map(x=>`<li><button data-id="${x.id}" class="${cur0===x.id?'sel':''}"><span class="ic ${x.k}">${SV(ICP[x.k]||ICP.fac)}</span><b>${esc(nm(x.n))}</b><span class="fb">${esc(flName(x.n.f))}</span></button></li>`).join('');
   $('ppl').innerHTML=html||`<li class="fb">${t.nohit}</li>`}
 function openPP(w){PPW=w;PPG='all';$('ppq').value='';$('ppt').textContent=w==='from'?T[L].pfrom:T[L].pto;$('ppq').placeholder=T[L].pq2;$('ppq').setAttribute('aria-label',T[L].pq2);$('pp').hidden=false;ppList();$('pp').scrollTop=0}
@@ -612,7 +658,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pp').hidden)$('pp').h
   if(!$('pp').hidden||!$('pick').hidden||e.target.closest('input,select'))return;if(SK>=0&&e.key==='ArrowRight')goStep(Math.min(ST.length-1,SK+1));if(SK>=0&&e.key==='ArrowLeft')goStep(Math.max(0,SK-1))});
 // floors rail
 $('fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DEF)return;const f=+b.dataset.f;
-  if(FF===f){FF=null;goStep(SK);return}FF=f;dim(new Set([f]));
+  bumpL();if(FF===f){FF=null;goStep(SK);return}FF=f;dim(new Set([f]));
   const idx=cur?cur.P.map((id,i)=>N[id].f===f?i:-1).filter(i=>i>=0):[];
   if(idx.length)frame(idx[0],idx[idx.length-1],RS>1?40*RS:36,null);
   else{const ns=Object.values(N).filter(n=>n.f===f).map(n=>P3(n));if(ns.length){const bb=new THREE.Box3().setFromPoints(ns);FOC={t:bb.getCenter(new THREE.Vector3()),d:Math.max(60,bb.getSize(new THREE.Vector3()).length()*1.1)/Math.min(1,cam.aspect*1.3),dir:null}}}
@@ -633,17 +679,17 @@ function navCard(){const t=T[L],on=SK>=0&&ST.length>0;$('nav').hidden=!on;docume
   $('nl').hidden=!s.lm;if(s.lm)$('nl').textContent=t.lm(s.lm.name);
   $('prev').disabled=SK<=0;$('next').textContent=last?t.exit:t.next+' ›'}
 function viewDir(){return (cam.aspect<0.9?new THREE.Vector3(0.5,0.75,0.75):new THREE.Vector3(0.45,0.62,0.75)).normalize()}
-function frame(a,b,minD,dir,extra=[]){const pts=[...CP.slice(a,b+1),...extra];if(!pts.length)return;const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
+function frame(a,b,minD,dir,extra=[],k=1.3){const pts=[...CP.slice(a,b+1),...extra];if(!pts.length)return;const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
   // keep the route clear of the bottom panel on phones: aim a little below the centre
-  const ph=stage.clientWidth<=860?(SK<0?sheet.offsetHeight:$('nav').offsetHeight)/stage.clientHeight:0;
-  FOC={t:c,d:Math.max(minD,sz*1.3)/Math.min(1,cam.aspect*1.25)*(1+ph*0.9),dir,sh:ph}}
+  const ph=(SK<0?(PHONE.matches?sheet.offsetHeight:0):$('nav').offsetHeight)/stage.clientHeight;
+  FOC={t:c,d:Math.max(minD,sz*k)/Math.min(1,cam.aspect*1.25)*(1+ph*0.9),dir,sh:ph}}
 function stepEnd(k){const s=ST[k];if(s.ic==='start'||s.ic==='end')return s.i;if(s.e!==undefined)return s.e;if(s.j!==undefined)return s.j+1;return ST[k+1]?ST[k+1].i:s.i}
-function goStep(k){SK=k;FF=null;navCard();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();if(!curve)return;
+function goStep(k){SK=k;FF=null;navCard();bumpL();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();if(!curve)return;
   if(SEG){routeG.remove(SEG);SEG=null}TUBE.material.opacity=k<0?1:0.35;GLOW.visible=k<0;marker.visible=halo.visible=k>=0;
   if(k>=0){const a=ST[k].i,b=stepEnd(k);if(b>a){const sp=new THREE.CurvePath();for(let j=a;j<b;j++)sp.add(new THREE.LineCurve3(CP[j],CP[j+1]));
-    SEG=new THREE.Mesh(new THREE.TubeGeometry(sp,Math.min(2000,(b-a)*16),0.62*RS,10,false),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,depthTest:!isReal()}));SEG.renderOrder=7;routeG.add(SEG)}}
+    SEG=new THREE.Mesh(new THREE.TubeGeometry(sp,Math.min(2000,(b-a)*16),0.62*RS,10,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:!isReal()}));SEG.renderOrder=7;routeG.add(SEG)}}
   LMK=k>=0&&ST[k].lm?ST[k].lm.id:null;labs.forEach(o=>o.el.classList.toggle('lm',o.id===LMK));
-  if(k<0){ACT=null;PINS.forEach(p=>p.visible=true);dim();U0=0;U1=1;tt=0;frame(0,CP.length-1,55,viewDir());return}
+  if(k<0){ACT=null;PINS.forEach(p=>p.visible=true);dim();U0=0;U1=1;tt=0;frame(0,CP.length-1,55,viewDir(),[],1.05);return}
   const a=ST[k].i,b=stepEnd(k);U0=CUM[a]/clen;U1=CUM[b]/clen;tt=U0;placeMarker();
   const fs=new Set(cur.P.slice(a,b+1).map(id=>N[id].f)),vert=ST[k].f0!==undefined&&ST[k].f0!==ST[k].f1;ACT=fs;
   // going between floors: fade the floor you leave from when it sits above, so the floor below shows through
@@ -662,7 +708,7 @@ async function loadStation(id,fresh){
   try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
   ST_ID=id;S.stn=id;
   const xs=Object.values(N).map(n=>n.x),zs=Object.values(N).map(n=>n.z);DEF.bbox=[Math.min(...xs)-6,Math.min(...zs),Math.max(...xs),Math.max(...zs)];
-  if(fresh||!N[S.from]||!(N[S.to]||(S.to==='WC'&&DEF.nearestWc))){S.from=DEF.def[0];S.to=DEF.def[1]}
+  if(fresh||!N[S.from]||!(N[S.to]||isSp(S.to))){S.from=DEF.def[0];S.to=DEF.def[1]}
   makeLabels();cur=null;ST=[];SK=-1;build();home();update();let seen=0;try{seen=+localStorage.getItem('ekhint')||0;localStorage.setItem('ekhint',seen+1)}catch(e){}if(seen<2)toast(T[L].hint)}
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(curve)goStep(SK)});ro.observe(stage);
 let last=performance.now();
@@ -677,7 +723,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(halo&&halo.visible)halo.scale.setScalar(1+0.15*Math.sin(now/250));
   ctl.update();
   // shift the picture up so the route sits above the bottom panel on phones
-  const sh=stage.clientWidth<=860?(SK<0?sheet.offsetHeight:($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight):0;cam.setViewOffset(stage.clientWidth,stage.clientHeight,0,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
+  const sh=(SK<0?(PHONE.matches?sheet.offsetHeight:0):($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight);cam.setViewOffset(stage.clientWidth,stage.clientHeight,0,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'minato',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
