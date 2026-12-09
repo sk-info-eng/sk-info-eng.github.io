@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install websockets (Bluesky の日本語トレンド集計用。失敗しても続行)
+        run: pip install --quiet "websockets>=13" || true
       - name: Build trends page
         run: python tools/trends/build.py
         env:
@@ -29,6 +31,7 @@ jobs:
           # X は1回 $0.01。取りに行く間隔（分）。Variables に X_INTERVAL_MIN を置けば変えられる
           X_INTERVAL_MIN: ${{ vars.X_INTERVAL_MIN || '180' }}
       - name: Commit if changed
+        if: github.ref == 'refs/heads/main'   # ほかのブランチで手動実行したときは、ビルドの確認だけ
         run: |
           if [ -z "$(git status --porcelain -- trends en/trends)" ]; then
             echo "no changes"; exit 0
