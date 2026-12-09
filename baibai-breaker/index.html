@@ -80,6 +80,9 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
 .card.r2{border-color:var(--cy);box-shadow:0 0 16px rgba(53,232,255,.25)}.card.r2 span{color:var(--cy)}.card.r3{border-color:var(--mg);box-shadow:0 0 22px rgba(255,79,216,.4);background:linear-gradient(160deg,#2a0f45,#0a1530)}.card.r3 span{color:var(--mg)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
 .fuse{color:var(--au)}
+.card{animation:cardIn .42s cubic-bezier(.2,1.4,.4,1) both}@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.85)}}
+.card i{font-style:normal;font-size:30px;line-height:1}.card.r3{animation-name:cardIn,epic}@keyframes epic{50%{box-shadow:0 0 34px rgba(255,79,216,.7)}}.card.r3{animation-duration:.42s,1.6s;animation-iteration-count:1,infinite}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
 <body>
@@ -177,7 +180,7 @@ recLine:r=>`ステージ${r.st}・最大${r.b}球`,noRec:'まだ記録があり�
 SKIN:{neon:'ネオン',gold:'ゴールド',sakura:'サクラ',toxic:'ポイズン',void:'ヴォイド'},
 ACH:{b100:['100球','ボールを同時に100個'],b300:['300球','ボールを同時に300個'],b600:['画面いっぱい','ボールを上限の600個に'],melt:['メルトダウン','100HIT/sに到達'],st5:['ステージ5','ステージ5に到達'],st10:['ステージ10','ステージ10に到達'],st15:['ステージ15','ステージ15に到達'],
 core:['コア撃破','巨大コアを倒す'],en10:['掃除屋','敵を通算10体倒す'],grz50:['紙一重','1回のプレイでGRAZE50回'],nomiss:['ノーミス','ライフを減らさずにステージ5へ'],laser:['ビーム！','LASERを取る'],score1m:['ミリオン','スコア100万点'],daily:['日課','デイリーチャレンジを遊ぶ'],fusion:['フュージョン','初めてフュージョンする'],mega1000:['千球の核','巨大球の数を1000以上にする'],cards5:['ビルダー','1回のプレイでカードを5種類集める'],allgates:['全ゲート制覇','1回のフュージョンで全部のゲートを通す']},
-rar:{1:'COMMON',2:'RARE',3:'EPIC'},build:'今のビルド：',
+tFuse:'押してFUSION!',tGate:'巨大球をゲートに通せ！',tGate2:'中の数が倍々に。もう一度押すとその場で爆発',rar:{1:'COMMON',2:'RARE',3:'EPIC'},build:'今のビルド：',
 CARDS:{g_up:['ゲート昇格','×2ゲートが×3に。Lv2で+3ゲートも×3に'],g_add:['増設ゲート','×2ゲートを1枚追加'],g_wide:['ワイドゲート','ゲートが25%広く、20%ゆっくり'],pad_split:['分裂パドル','打ち返すたびに12%で1球増える'],wall_split:['反射分裂','左右の壁で6%の確率で分裂'],brick_ball:['置き土産','壊したブロックから12%で球が出る'],chain_boom:['誘爆','壊れたブロックが30%で上下左右に1ダメージ'],
 graze_ball:['かすり増殖','GRAZEするたびに2球増える'],heavy:['重い球','球のダメージ+1'],fuse_fast:['融合炉','フュージョンが50%早くたまる'],nova:['極超新星','SUPERNOVAで出る球が1.5倍'],mega_long:['長寿命コア','巨大球が3秒長持ち'],magnet:['磁力','落ちてくる球がパドルに寄る'],slow:['重力制御','ブロックの降下が15%遅い'],heal:['修理','ライフを1回復']},
 TX:{"coin": "メダル", "have": "所持メダル {c}", "earn": "+{e} メダル獲得（所持 {c}）", "lv": "Lv", "max": "MAX", "buy": "強化", "hint": "メダルはプレイするたびに貯まります（到達ステージ・壊したブロック・最大ボール数）。強化はずっと残ります。", "names": {"balls": ["初期ボール", "各ステージを始めるときのボール数"], "paddle": ["パドル幅", "パドルの幅"], "gate": ["ゲート幅", "ゲートの幅"], "luck": ["金ブロック率", "アイテムが出る金ブロックの割合"], "armor": ["装甲", "弾に当たったときに動けない時間"], "slow": ["重力制御", "ブロックが下りてくる速さ"], "life": ["ライフ", "最初のライフ"], "itemd": ["アイテム持続", "WIDE・FIRE・LASER・SHIELDの時間"], "bossd": ["ボス特効", "BOSSブロックと巨大コアへのダメージ"]}, "ball": "球", "sec": "秒"}};</script>
