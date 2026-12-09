@@ -36,10 +36,16 @@
       <li>導火線（まわりのリング）が尽きると爆発。<b>赤い線より上</b>なら花火になって得点、<b style="color:#ff4f6a">線より下や地面</b>だと街に被害でライフ −1。ライフ0でゲームオーバー</li>
       <li>爆発に巻き込まれた爆弾も連鎖。空でまとめて爆発させると <b>CHAIN</b> で得点が跳ね上がり、6連鎖でライフ回復</li>
       <li>5ウェーブごとに <b style="color:#ff4f6a">ボス</b>。爆弾をボスの近くで爆発させて倒そう。全4ワールド、その先はさらに強い周回へ</li>
-      <li>ウェーブをクリアするたびに<b>パーク</b>を1つ選んで強化。集めたコインで<b>永続強化</b>も買えます</li>
+      <li>空で爆発させるとゲージがたまり、左下の <b>OD</b> をタップで<b style="color:#ff4fd8">必殺技</b>。キャラクターごとに必殺技が違います</li>
+      <li>街に被害を出さずに続けると<b>連続ボーナス</b>で得点が最大5倍。巨大な<b style="color:#ffd23f">キング爆弾</b>は何度も打ち上げて空で爆発させよう</li>
+      <li>タップした指をそのまま<b style="color:#35e8ff">はじく</b>と爆弾を投げられる。他の爆弾に当てると即爆発。<b style="color:#ff2a4a">ドクロ爆弾</b>は触るとミス、<b>カラス</b>は爆弾を盗むのでタップで撃退</li>
+      <li>ウェーブをクリアするたびに<b>パーク</b>を1つ選んで強化。コインで<b>永続強化</b>やキャラクターを解放できます</li>
     </ul>
+    <div class="mds" id="mdL"></div>
+    <div class="chs" id="chL"></div>
     <div class="row2"><button class="big" id="go" type="button">スタート</button><button class="sub" id="upB" type="button">強化ショップ</button></div>
     <p class="bestS" id="startInfo"></p>
+    <div class="ms" id="msL"></div>
   </div></div>
   <div class="ov" id="ovP" hidden><div style="max-width:520px;width:100%">
     <h2 class="sm" id="pkT">パークを1つ選ぼう</h2>
@@ -49,16 +55,18 @@
   <div class="ov" id="ovU" hidden><div style="max-width:520px;width:100%">
     <h2 class="sm">強化ショップ</h2><p class="bestS" id="coinU"></p>
     <div class="upg" id="upL"></div>
+    <h3 class="skt" id="skT"></h3><div class="mds sk" id="skL"></div>
     <button class="big" id="upX" type="button">戻る</button>
   </div></div>
   <div class="ov" id="ovO" hidden><div>
     <h2>GAME OVER</h2><p id="best"></p><p class="bestS" id="earn"></p>
     <div class="stats" id="stats"></div>
+    <div class="ms" id="msO"></div>
     <div class="row2"><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button><button class="sub" id="upB2" type="button">強化ショップ</button></div>
     <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
   </div></div>
 </div></div>
-<div class="hint"><span><b>PC</b> クリックで打ち上げ、Pで一時停止、Mで消音</span><span><b>スマホ</b> タップで打ち上げ</span></div>
+<div class="hint"><span><b>PC</b> クリックで打ち上げ、スペースで必殺技、Pで一時停止、Mで消音</span><span><b>スマホ</b> タップで打ち上げ</span></div>
 <section class="low">
   <div>
     <h2>遊び方とコツ</h2>
