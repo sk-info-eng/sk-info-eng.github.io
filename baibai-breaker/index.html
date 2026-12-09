@@ -98,16 +98,11 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
   <div class="ov" id="ovS"><div>
     <h2>倍々ブレイカー</h2>
     <ul>
-      <li class="fuse"><b>NEW</b> ゲージがたまったら<b>フュージョン</b>：全部の球を1つの巨大球に合体。巨大球がゲートを通ると中の数が倍々に増え、最後に<b>SUPERNOVA</b>で一気に解放（右下のボタン／F・Shift・右クリック。もう一度押すとその場で爆発）</li>
-      <li class="fuse"><b>NEW</b> ステージをクリアするたびに強化カードを3枚から1枚選び、自分だけの増殖ビルドを作れます</li>
-      <li>ボールが <b style="color:var(--cy)">×2</b>・<b style="color:var(--mg)">×3</b>・<b style="color:var(--li)">+3</b> ゲートを通ると、その場で分裂</li>
-      <li>金のブロックからはアイテム、黒い <b>B</b> ブロックは周りを巻き込んで爆発</li>
-      <li>毎秒のヒット数が多いほどスコア倍率アップ。100HIT/sで <b style="color:var(--au)">MELTDOWN</b></li>
-      <li>ブロックは少しずつ下りてきます。<b style="color:#ff4f4f">赤い線</b>に届くか、ボールを全部落とすとライフが1減ります（ライフ3）</li>
-      <li>ステージ3からは硬い <b style="color:#c77dff">BOSS</b> ブロックが登場。時間がたつほどボールも速くなります</li>
-      <li>ステージ2から敵が出現し、<b style="color:#ff4fd8">弾幕</b>を撃ってきます。パドルに当たると少しのあいだ動けません。ボールで倒すと弾が全部消えてボーナス＋15球</li>
-      <li>ステージ4から壊せない<b style="color:#cfd8ff">鋼鉄ブロック</b>、ステージ5から<b style="color:var(--cy)">ワープ</b>の輪が登場。<b style="color:#ff4f4f">5ステージごとに巨大コア</b>とのボス戦</li>
-      <li>パドルを止めたままにすると<b style="color:#ff4f4f">MOVE!</b>が出て縮み、やがて消えます。動かし続けよう</li>
+      <li>ボールが <b style="color:var(--cy)">×2</b>・<b style="color:var(--mg)">×3</b>・<b style="color:var(--li)">+3</b> ゲートを通ると、その場で分裂して倍々に増える</li>
+      <li class="fuse">ゲージがたまったら<b>フュージョン</b>。全部の球を巨大球に合体させ、ゲートを通して中の数を倍々にしてから<b>SUPERNOVA</b>で解放</li>
+      <li class="fuse">ステージをクリアするたびに<b>強化カード</b>を3枚から1枚。毎回ちがう増え方になる</li>
+      <li>ブロックが<b style="color:#ff4f4f">赤い線</b>に届くか、ボールを全部落とすとライフが減る。パドルは止めると消えるので動かし続けよう</li>
+      <li>敵の弾幕、鋼鉄ブロック、ワープ、5ステージごとの巨大コアなどは<a href="#how">下の遊び方</a>へ</li>
     </ul>
     <div class="row2"><button class="big" id="go" type="button">スタート</button><button class="big gold" id="dailyB" type="button">デイリー</button></div>
     <p class="daily" id="dailyI"></p>
@@ -117,7 +112,7 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
   </div></div>
   <div class="ov" id="ovO" hidden><div>
     <h2>GAME OVER</h2><p id="best"></p><p class="coins" id="earn"></p>
-    <div class="stats" id="stats"></div>
+    <div class="stats" id="stats"></div><p class="hintp" id="build"></p>
     <div class="row2"><button class="sub" id="cp" type="button">スコアをコピー</button><button class="big" id="re" type="button">もう一回</button><button class="sub" id="upB2" type="button">強化・スキン</button><button class="sub" id="achB2" type="button">記録・実績</button></div>
     <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
   </div></div>
@@ -142,7 +137,7 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
 <div class="hint"><span><b>PC</b> マウス／←→キーでパドル、クリック／スペースで発射、F・Shift・右クリックでフュージョン、Pで一時停止</span><span><b>スマホ</b> 画面を左右になぞってパドル、タップで発射、右下の丸いボタンでフュージョン。スタート画面で「スライド」操作に切り替えると、小さな指の動きで大きく動かせます</span></div>
 <section class="low">
   <div>
-    <h2>遊び方とコツ</h2>
+    <h2 id="how">遊び方とコツ</h2>
     <p>倍々ブレイカーは、ボールがゲートをくぐるたびに分裂して増えていくブロック崩しです。最初は3球でも、ゲートをうまく通せば数百球が画面を埋め尽くします。</p>
     <h3>ゲートを狙う</h3>
     <p>ゲートは左右に動いています。パドルの端で打ち返すと角度がつくので、ゲートの位置に合わせて打ち分けましょう。×3ゲートはステージ3から、小さくて速い×5ゲートはステージ7から登場します。</p>
@@ -156,6 +151,14 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
       <li><b>+10</b>：パドルから10球発射</li>
       <li><b>LASER</b>：6秒間パドルの両端からビーム</li>
       <li><b>SHIELD</b>：10秒間画面の下にバリア</li>
+    </ul>
+    <h3>ステージの仕掛け</h3>
+    <ul>
+      <li>金のブロックからはアイテム、黒い <b>B</b> ブロックは周りを巻き込んで爆発</li>
+      <li>毎秒のヒット数が多いほどスコア倍率アップ。100HIT/sで MELTDOWN</li>
+      <li>ステージ3から硬い BOSS ブロック、4から壊せない鋼鉄ブロック（巨大球なら壊せる）、5からワープの輪</li>
+      <li>5ステージごとに巨大コアとのボス戦。コアを倒すとステージクリア</li>
+      <li>パドルを止めたままにすると MOVE! が出て縮み、やがて消えます</li>
     </ul>
     <h3>フュージョンとカード</h3>
     <p>球を増やすほどフュージョンゲージがたまります。フュージョンすると全部の球が1つの巨大球に合体し、ブロックも鋼鉄も貫き、敵の弾を吸い込んで数を増やします。巨大球を×2や×3ゲートに通すと中の数がそのまま倍々に（1回のフュージョンで各ゲート1回まで。全部のゲートを通すとさらに2倍）。床に落とすと4分の1が漏れるので、パドルで打ち返し続けましょう。最後のSUPERNOVAで数の分だけ球が四方に飛び散ります（上限600を超えた分はスコアに）。</p>
@@ -172,8 +175,8 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
 <footer><span>© 2026 倍々ブレイカー</span><a href="about.html">このサイトについて・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a><a href="../neon-survivor/">ネオン・サバイバーも遊ぶ</a><a href="en/" hreflang="en" lang="en">English</a></footer>
 <script>for(const _ of document.querySelectorAll('ins.adsbygoogle'))try{adsbygoogle.push({})}catch(e){}</script>
 <script>window.BBL={pause:'一時停止',resume:'再開',sndOn:'音 ON',sndOff:'音 OFF',bgmOn:'BGM ON',bgmOff:'BGM OFF',vibOn:'振動 ON',vibOff:'振動 OFF',ctlAbs:'操作：指に追従',ctlRel:'操作：スライド',
-newBest:'ベスト更新！',best:'ベスト',st_score:'スコア',st_stage:'ステージ',st_maxB:'最大ボール数',st_maxR:'最大HIT/s',st_best:'ベスト',ballsHud:' 球',launch:'タップ／スペースで発射',colon:'：',
-share:r=>`倍々ブレイカーで ${r.score.toLocaleString()}点！ ステージ${r.st}／最大${r.maxB}球／${r.maxR}HIT/s`,copied:'コピーしました',copyManual:'下の文を選んでコピーしてください',
+newBest:'ベスト更新！',best:'ベスト',st_score:'スコア',st_stage:'ステージ',st_maxB:'最大ボール数',st_maxR:'最大HIT/s',st_fus:'フュージョン回数',st_mega:'最大の巨大球',st_best:'ベスト',ballsHud:' 球',launch:'タップ／スペースで発射',colon:'：',
+share:r=>`倍々ブレイカーで ${r.score.toLocaleString()}点！ ステージ${r.st}／最大${r.maxB}球${r.mm?'／巨大球'+r.mm.toLocaleString():''} ${r.bd}`,copied:'コピーしました',copyManual:'下の文を選んでコピーしてください',
 MOD:{gates:'今日のルール：ゲートが広い',fast:'今日のルール：ボールが速い',gold:'今日のルール：金ブロックが多い',many:'今日のルール：最初から10球',steel:'今日のルール：鋼鉄ブロックだらけ'},
 dailyInfo:(m,b)=>m+(b?`（今日のベスト ${b.toLocaleString()}）`:'（強化なしで全員同じステージ）'),
 recLine:r=>`ステージ${r.st}・最大${r.b}球`,noRec:'まだ記録がありません',achCount:(n,t)=>`実績 ${n} / ${t}`,equip:'装備する',equipped:'装備中',

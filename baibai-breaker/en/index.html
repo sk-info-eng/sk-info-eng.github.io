@@ -98,16 +98,11 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
   <div class="ov" id="ovS"><div>
     <h2>Baibai Breaker</h2>
     <ul>
-      <li class="fuse"><b>NEW</b> When the gauge is full, <b>FUSION</b> pulls every ball into one mega ball. Send it through gates to multiply the number inside, then release it all as a <b>SUPERNOVA</b> (bottom-right button, or F / Shift / right-click; press again to detonate on the spot)</li>
-      <li class="fuse"><b>NEW</b> After each stage, pick 1 of 3 cards and build your own way of multiplying</li>
-      <li>Balls that pass through a <b style="color:var(--cy)">×2</b>, <b style="color:var(--mg)">×3</b> or <b style="color:var(--li)">+3</b> gate split on the spot</li>
-      <li>Gold blocks drop items. Black <b>B</b> blocks explode and damage everything around them</li>
-      <li>The more hits per second, the higher your score multiplier. Reach 100 hits/s for <b style="color:var(--au)">MELTDOWN</b></li>
-      <li>Blocks slowly creep down. If they reach the <b style="color:#ff4f4f">red line</b>, or you lose every ball, you lose a life (3 lives)</li>
-      <li>Tough <b style="color:#c77dff">BOSS</b> blocks appear from stage 3, and balls speed up over time</li>
-      <li>From stage 2, enemies fire <b style="color:#ff4fd8">bullet patterns</b>. A hit freezes your paddle for a moment. Destroy an enemy with a ball to clear all bullets and get +15 balls</li>
-      <li>Unbreakable <b style="color:#cfd8ff">steel blocks</b> from stage 4, <b style="color:var(--cy)">warp rings</b> from stage 5, and a <b style="color:#ff4f4f">giant core boss every 5 stages</b></li>
-      <li>Leave the paddle still and <b style="color:#ff4f4f">MOVE!</b> appears: it shrinks and then vanishes. Keep it moving</li>
+      <li>Balls that pass a <b style="color:var(--cy)">×2</b>, <b style="color:var(--mg)">×3</b> or <b style="color:var(--li)">+3</b> gate split on the spot and keep multiplying</li>
+      <li class="fuse">When the gauge is full, <b>FUSION</b> merges every ball into one mega ball. Fly it through gates to multiply the number inside, then release it as a <b>SUPERNOVA</b></li>
+      <li class="fuse">After each stage pick 1 of 3 <b>cards</b>. Every run multiplies differently</li>
+      <li>You lose a life when blocks reach the <b style="color:#ff4f4f">red line</b> or every ball falls. A paddle left still vanishes, so keep moving</li>
+      <li>Bullets, steel blocks, warps and the giant core every 5 stages are explained <a href="#how">below</a></li>
     </ul>
     <div class="row2"><button class="big" id="go" type="button">Start</button><button class="big gold" id="dailyB" type="button">Daily</button></div>
     <p class="daily" id="dailyI"></p>
@@ -117,7 +112,7 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
   </div></div>
   <div class="ov" id="ovO" hidden><div>
     <h2>GAME OVER</h2><p id="best"></p><p class="coins" id="earn"></p>
-    <div class="stats" id="stats"></div>
+    <div class="stats" id="stats"></div><p class="hintp" id="build"></p>
     <div class="row2"><button class="sub" id="cp" type="button">Copy score</button><button class="big" id="re" type="button">Play again</button><button class="sub" id="upB2" type="button">Upgrades & skins</button><button class="sub" id="achB2" type="button">Records</button></div>
     <p id="cpm" aria-live="polite"></p><textarea id="cpt" rows="2" hidden readonly></textarea>
   </div></div>
@@ -142,7 +137,7 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
 <div class="hint"><span><b>PC</b> Mouse or ←→ keys to move, click or Space to launch, F / Shift / right-click for Fusion, P to pause</span><span><b>Phone</b> Swipe left and right to move, tap to launch, round button at the bottom right for Fusion. Switch to "slide" control on the start screen to move far with small finger movements</span></div>
 <section class="low">
   <div>
-    <h2>How to play</h2>
+    <h2 id="how">How to play</h2>
     <p>Baibai Breaker is a brick breaker where every ball that flies through a gate splits into more. You start with three balls, but thread them through the gates and hundreds will soon fill the screen.</p>
     <h3>Aim for the gates</h3>
     <p>Gates slide left and right. Hitting a ball with the edge of the paddle sends it off at an angle, so steer your shots toward the gates. The ×3 gate appears from stage 3, and the small, fast ×5 gate from stage 7.</p>
@@ -156,6 +151,14 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
       <li><b>+10</b>: launches 10 balls from the paddle</li>
       <li><b>LASER</b>: beams fire from both ends of the paddle for 6 seconds</li>
       <li><b>SHIELD</b>: a barrier along the bottom for 10 seconds</li>
+    </ul>
+    <h3>Stage features</h3>
+    <ul>
+      <li>Gold blocks drop items; black <b>B</b> blocks explode and take their neighbours with them</li>
+      <li>More hits per second raise the score multiplier. 100 hits/s triggers MELTDOWN</li>
+      <li>Tough BOSS blocks from stage 3, unbreakable steel from stage 4 (the mega ball breaks it), warp rings from stage 5</li>
+      <li>A giant core boss every 5 stages. Destroy the core to clear the stage</li>
+      <li>Leave the paddle still and MOVE! appears: it shrinks and then vanishes</li>
     </ul>
     <h3>Fusion and cards</h3>
     <p>The more your balls multiply, the faster the Fusion gauge fills. Fusion merges every ball into one mega ball that smashes through blocks and even steel, and swallows enemy bullets to grow. Fly it through ×2 or ×3 gates and the number inside multiplies (each gate once per fusion; pass them all for a bonus ×2). If it hits the floor a quarter leaks out, so keep returning it with the paddle. The final SUPERNOVA scatters that many balls in every direction (anything above the 600 cap turns into score).</p>
@@ -172,8 +175,8 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
 <footer><span>© 2026 Baibai Breaker</span><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy policy</a><a href="../" hreflang="ja" lang="ja">日本語版</a></footer>
 <script>for(const _ of document.querySelectorAll('ins.adsbygoogle'))try{adsbygoogle.push({})}catch(e){}</script>
 <script>window.BBL={pause:'Pause',resume:'Resume',sndOn:'Sound ON',sndOff:'Sound OFF',bgmOn:'Music ON',bgmOff:'Music OFF',vibOn:'Vibration ON',vibOff:'Vibration OFF',ctlAbs:'Control: follow finger',ctlRel:'Control: slide',
-newBest:'New best!',best:'Best',st_score:'Score',st_stage:'Stage',st_maxB:'Max balls',st_maxR:'Max hits/s',st_best:'Best',ballsHud:' balls',launch:'Tap or press Space to launch',colon:': ',
-share:r=>`I scored ${r.score.toLocaleString()} in Baibai Breaker! Stage ${r.st} / ${r.maxB} balls / ${r.maxR} hits/s`,copied:'Copied!',copyManual:'Select the text below and copy it',
+newBest:'New best!',best:'Best',st_score:'Score',st_stage:'Stage',st_maxB:'Max balls',st_maxR:'Max hits/s',st_fus:'Fusions',st_mega:'Biggest mega ball',st_best:'Best',ballsHud:' balls',launch:'Tap or press Space to launch',colon:': ',
+share:r=>`I scored ${r.score.toLocaleString()} in Baibai Breaker! Stage ${r.st} / ${r.maxB} balls${r.mm?' / mega ball '+r.mm.toLocaleString():''} ${r.bd}`,copied:'Copied!',copyManual:'Select the text below and copy it',
 MOD:{gates:"Today's rule: wide gates",fast:"Today's rule: fast balls",gold:"Today's rule: lots of gold blocks",many:"Today's rule: start with 10 balls",steel:"Today's rule: steel everywhere"},
 dailyInfo:(m,b)=>m+(b?` (today's best ${b.toLocaleString()})`:' (no upgrades, same stages for everyone)'),
 recLine:r=>`Stage ${r.st} · ${r.b} balls`,noRec:'No runs yet',achCount:(n,t)=>`Achievements ${n} / ${t}`,equip:'Equip',equipped:'Equipped',
