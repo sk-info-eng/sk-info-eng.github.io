@@ -503,7 +503,6 @@ def main():
         hist_ja.append({"t": now.isoformat(timespec="minutes"), "v": {it["term"]: it["value"] for it in sections["bsky_ja"]["items"]}})
         hist_ja = hist_ja[-100:]
     data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "dailyEn": daily_en, "bskyHist": hist, "bskyHistJa": hist_ja, "bskyJaBase": bja_base, "regions": regions, "genreCache": cache,
-    data = {"updated": now.isoformat(timespec="minutes"), "sections": sections, "daily": daily, "dailyEn": daily_en, "bskyHist": hist, "regions": regions, "genreCache": cache,
             "gSeen": gseen,
             "xFetchedAt": now.isoformat(timespec="minutes") if "x_jp" in ok else prev.get("xFetchedAt")}
     pfile.parent.mkdir(parents=True, exist_ok=True)
