@@ -182,8 +182,8 @@ def analyze(recent, refs, base):
         cands.append((k, a, a / exp, (a - exp) / math.sqrt(exp + 1)))
     cands.sort(key=lambda c: -c[3])
     print(f"  bsky_ja: posts={n} refs={[m for m, _ in ref_counts]} min_authors={min_a} candidates={len(cands)} top=" + ", ".join(f"{k}:{x}/{r:.1f}" for k, x, r, _ in cands[:20]))
-    # ふだんの3倍以上で、偶然では説明しにくい（z が大きい）ものだけ。数合わせの穴埋めはしない
-    picked = [c for c in cands if c[2] >= 3 and c[3] >= 4]
+    # ふだんの4倍以上で、偶然では説明しにくい（z が大きい）ものだけ。数合わせの穴埋めはしない
+    picked = [c for c in cands if c[2] >= 4 and c[3] >= 4]
     items, keys = [], []
     for k, a, ratio, _ in picked:
         # 「紅白」と「紅白歌合戦」のように片方がもう片方を含むときは、先に出た（より伸びている）ほうだけ残す
