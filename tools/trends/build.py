@@ -394,7 +394,7 @@ def main():
             raise RuntimeError(f"only {len(items)} terms")
         sections["bsky_ja"] = {"date": None, "items": items, "info": info, "at": dt.datetime.now(JST).isoformat(timespec="minutes")}
         ok.append("bsky_ja")
-        print("bsky_ja:", info, [(it["term"], it["value"], it["authors"]) for it in items])
+        print("bsky_ja:", info, [(it["term"], it["value"], it["ratio"]) for it in items])
     except Exception as e:  # noqa: BLE001
         print(f"!! bsky_ja failed: {type(e).__name__}: {e}", file=sys.stderr)
         old = psec.get("bsky_ja")

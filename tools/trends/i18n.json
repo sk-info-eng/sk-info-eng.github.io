@@ -34,9 +34,9 @@
   "daily_h": "Wikipedia 日本語版の閲覧数",
   "daily_aria": "Wikipedia日本語版の日別閲覧数の推移",
   "notes_h": "利用上の注意",
-  "notes": "<li>Google急上昇ワード：Data source: <a href=\"https://trends.google.com/trending?geo=JP\">Google Trends</a>（https://www.google.com/trends）。全国のほか、都道府県ごとに切り替えられます。数値は「おおよその検索数」の区分の下限（例：1,000+）。</li><li>Wikipedia閲覧数：<a href=\"https://doc.wikimedia.org/analytics-api/\">Wikimedia Analytics API</a>（CC0）。前日1日分。メインページ・検索ページ等は除外。前日分は翌日に反映されます。</li><li>Xトレンド：X API（Trends by WOEID、日本）。約3時間ごとに取得。</li><li>Blueskyトレンド：Bluesky の公開ストリーム（Jetstream）から日本語の投稿を集計し、ふだんより多く使われている言葉を当サイトが独自に抽出したものです（Bluesky 公式のトレンドではありません）。数値はその言葉を投稿した人数を1時間あたりに換算した目安です。集計できないときは Bluesky 全体（世界）の公式トレンド（app.bsky.unspecced.getTrends）を表示します。</li><li>ジャンルは当サイトによる分類で、各サービスの公式な分類ではありません。誤りを含む場合があります。</li><li>Google・Wikipedia・Bluesky・X の数値は定義が異なるため、相互に大小を比較することはできません。</li>",
+  "notes": "<li>Google急上昇ワード：Data source: <a href=\"https://trends.google.com/trending?geo=JP\">Google Trends</a>（https://www.google.com/trends）。全国のほか、都道府県ごとに切り替えられます。数値は「おおよその検索数」の区分の下限（例：1,000+）。</li><li>Wikipedia閲覧数：<a href=\"https://doc.wikimedia.org/analytics-api/\">Wikimedia Analytics API</a>（CC0）。前日1日分。メインページ・検索ページ等は除外。前日分は翌日に反映されます。</li><li>Xトレンド：X API（Trends by WOEID、日本）。約3時間ごとに取得。</li><li>Blueskyトレンド：Bluesky の公開ストリーム（Jetstream）から日本語の投稿を集計し、ふだんより多く使われている言葉を当サイトが独自に抽出したものです（Bluesky 公式のトレンドではありません）。きのうの同じ時間帯などと比べて増えている言葉を選び、数値は直近約1時間にその言葉を投稿した人数です。集計できないときは Bluesky 全体（世界）の公式トレンド（app.bsky.unspecced.getTrends）を表示します。</li><li>ジャンルは当サイトによる分類で、各サービスの公式な分類ではありません。誤りを含む場合があります。</li><li>Google・Wikipedia・Bluesky・X の数値は定義が異なるため、相互に大小を比較することはできません。</li>",
   "foot": "<a href=\"../\">ドパゲームズ トップ</a> ・ 運営：ふんいき相場編集部 ・ <a href=\"../neon-survivor/about.html\">運営者情報</a> ・ <a href=\"../privacy.html\">プライバシーポリシー</a> ・ お問い合わせ：info@funikisouba.com",
-  "bsky_cap_local": "日本語の投稿でいま伸びている言葉・1時間あたりの投稿者数（直近{min}分から換算）"
+  "bsky_cap_local": "日本語の投稿でふだんより伸びている言葉・直近{min}分に投稿した人数"
  },
  "en": {
   "lang": "en",

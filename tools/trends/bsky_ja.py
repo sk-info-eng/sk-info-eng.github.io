@@ -1,11 +1,11 @@
 """Bluesky の日本語の投稿から「いま伸びている言葉」を独自に集計する。
 
 Bluesky 公式のトレンド (getTrends) は国・言語で分かれていないため、公開ストリーム Jetstream を
-直近 WINDOW_MIN 分ぶんさかのぼって読み、日本語の投稿だけを数える。
+さかのぼって読み、日本語の投稿だけを数える。
 - 数えるのは「その言葉を書いた人数」（同じ人の連投や bot で膨らまないように）
 - 言葉は ハッシュタグ／漢字・カタカナの連なり／英数字の単語（ひらがなだけの語は捨てる）
-- 直近 1/3 の時間帯の出現率を、ふだんの出現率（前回までの移動平均 base と、同じ窓の前 2/3）と比べ、
-  ふだんより多い順に並べる
+- 直近1時間の出現率を、きのうの同じ時間帯・半日前・6時間前、および前回までの移動平均と比べ、
+  ふだんより多い順に並べる（いつも多い語や、毎日その時間に多い語は上がってこない）
 - 返信、成人向けラベルつきの投稿は数えない
 websockets パッケージが必要（無い・つながらないときは例外を投げ、呼び出し側が公式トレンドに戻す）。
 """
@@ -18,10 +18,11 @@ import unicodedata
 import urllib.parse as up
 from collections import Counter, defaultdict
 
-WINDOW_MIN = 45     # さかのぼる長さ（分）
-BUDGET_SEC = 80     # 読み取りに使う最大の秒数
+RECENT_MIN = 60                 # 直近この分数の投稿を数える
+REF_AGO_MIN = (24 * 60, 12 * 60, 6 * 60)  # 比べる相手：きのうの同じ時間帯、半日前、6時間前
+REF_MIN = 30                    # 比べる相手として読む長さ（分）
 TOP_N = 15
-WARMUP_RUNS = 10    # base がこの回数たまるまでは、同じ窓の前半との比較も併用する
+WARMUP_RUNS = 10    # 比べる相手が1つも読めないとき、base がこの回数たまっていれば base だけで判定する
 ALPHA = 0.15        # base（ふだんの出現率）の移動平均の重み
 BASE_MAX = 2500
 Q = "collections=app.bsky.feed.post&kinds=commit&cursor={cur}"
@@ -111,16 +112,18 @@ def tags_of(rec):
     return tags
 
 
-def collect(window_min=WINDOW_MIN, budget=BUDGET_SEC):
-    """Jetstream を window_min 分前から読み、日本語の投稿を [(時刻, 投稿者, 本文, タグ)] で返す。"""
+def collect(ago_min, dur_min, budget):
+    """Jetstream を ago_min 分前から dur_min 分ぶん読み、日本語の投稿を [(時刻, 投稿者, 本文, タグ)] で返す。"""
     from websockets.sync.client import connect
     err = None
     for url, sub in ENDPOINTS:
         t0 = time.time()
+        start = t0 - ago_min * 60
+        end = min(start + dur_min * 60, t0 - 3)
         posts, first, last, seen = [], None, None, 0
         try:
             kw = {"subprotocols": sub} if sub else {}
-            with connect(url.format(cur=int((t0 - window_min * 60) * 1e6)), open_timeout=20, max_size=2 ** 22, **kw) as ws:
+            with connect(url.format(cur=int(start * 1e6)), open_timeout=20, max_size=2 ** 22, **kw) as ws:
                 while time.time() - t0 < budget:
                     p = parse(ws.recv(timeout=15))
                     if not p:
@@ -128,88 +131,92 @@ def collect(window_min=WINDOW_MIN, budget=BUDGET_SEC):
                     t, did, rec = p
                     seen += 1
                     first, last = first or t, t
+                    if t >= end:
+                        break
                     if wanted(rec):
                         posts.append((t, did, rec.get("text") or "", tags_of(rec)))
-                    if t >= t0 - 3:  # 現在に追いついた
-                        break
         except Exception as e:  # noqa: BLE001
             err = e
             print(f"  jetstream {url.split('/')[2]}: {type(e).__name__}: {e}")
-        if len(posts) >= 300:
-            print(f"  jetstream {url.split('/')[2]}: {seen} posts read, {len(posts)} japanese, {(last - first) / 60:.1f} min in {time.time() - t0:.0f}s")
+        # カーソルが効かず「いま」から流れてきた場合（過去を読みたいのに新しい時刻が来た）は使わない
+        if len(posts) >= 300 and first <= start + 120:
+            print(f"  jetstream {url.split('/')[2]} -{ago_min}min: {seen} posts read, {len(posts)} japanese, {(last - first) / 60:.1f} min in {time.time() - t0:.0f}s")
             return posts, first, last
-        err = err or RuntimeError(f"only {len(posts)} japanese posts ({seen} read)")
-    raise RuntimeError(f"jetstream failed: {err}")
+        err = err or RuntimeError(f"only {len(posts)} japanese posts ({seen} read), first event {((first or t0) - start) / 60:.0f} min after cursor")
+    raise RuntimeError(f"jetstream -{ago_min}min failed: {err}")
 
 
-def analyze(posts, first, last, base):
-    """集計して (上位の言葉, 新しい base, 情報) を返す。base = {"runs": 回数, "share": {語: 出現率×1e6}}"""
-    span = last - first
-    split = first + span * 2 / 3 if span >= 600 else first
-    new, old, surf, seen = defaultdict(set), Counter(), defaultdict(Counter), set()
-    n_new = n_old = 0
-    for t, did, text, tags in posts:
-        ts = terms_of(text, tags)
-        if t >= split:
-            n_new += 1
-            for k, s in ts.items():
-                new[k].add(did)
-                surf[k][s] += 1
-        else:
-            n_old += 1
-            for k in ts:
-                if (did, k) not in seen:
-                    seen.add((did, k))
-                    old[k] += 1
-    if n_new < 100:
-        raise RuntimeError(f"too few recent posts: {n_new}")
+def count(posts):
+    """語ごとの「書いた人」の集合と表記を数える。"""
+    who, surf = defaultdict(set), defaultdict(Counter)
+    for _, did, text, tags in posts:
+        for k, s in terms_of(text, tags).items():
+            who[k].add(did)
+            surf[k][s] += 1
+    return who, surf
+
+
+def analyze(recent, refs, base):
+    """集計して (上位の言葉, 新しい base, 情報) を返す。
+    recent = 直近の投稿、refs = 比べる相手（きのうの同じ時間帯など）の投稿のリスト、
+    base = {"runs": 回数, "share": {語: 出現率×1e6}}（前回までの移動平均）"""
+    posts, first, last = recent
+    n = len(posts)
+    if n < 500:
+        raise RuntimeError(f"too few recent posts: {n}")
+    who, surf = count(posts)
+    ref_counts = [(len(p), {k: len(v) for k, v in count(p)[0].items()}) for p, _, _ in refs]
     runs, share = int(base.get("runs", 0)), base.get("share", {})
-    floor = 1.5 / n_new
-    min_a = max(5, round(n_new * 0.0008))
+    if not ref_counts and runs < WARMUP_RUNS:
+        raise RuntimeError("no reference window and no baseline yet")
+    floor = 1.5 / n
+    min_a = max(8, round(n * 0.0004))
     cands = []
-    for k, dids in new.items():
+    for k, dids in who.items():
         a = len(dids)
         if a < min_a:
             continue
-        e = max(share.get(k, 0) / 1e6, floor)
-        if runs < WARMUP_RUNS and n_old >= 100:
-            e = max(e, (old[k] + 0.5) / (n_old + 1))
-        exp = e * n_new
+        e = max([share.get(k, 0) / 1e6, floor] + [(c.get(k, 0) + 0.5) / (m + 1) for m, c in ref_counts])
+        exp = e * n
         cands.append((k, a, a / exp, (a - exp) / math.sqrt(exp + 1)))
     cands.sort(key=lambda c: -c[3])
-    print(f"  bsky_ja: new={n_new} old={n_old} min_authors={min_a} candidates={len(cands)} top=" + ", ".join(f"{k}:{x}/{r:.1f}" for k, x, r, _ in cands[:25]))
-    picked = [c for c in cands if c[2] >= 1.8]
+    print(f"  bsky_ja: posts={n} refs={[m for m, _ in ref_counts]} min_authors={min_a} candidates={len(cands)} top=" + ", ".join(f"{k}:{x}/{r:.1f}" for k, x, r, _ in cands[:40]))
+    picked = [c for c in cands if c[2] >= 2]
     if len(picked) < 10:
-        picked += [c for c in cands if 1.2 <= c[2] < 1.8][:10 - len(picked)]
+        picked += [c for c in cands if 1.4 <= c[2] < 2][:10 - len(picked)]
     items, keys = [], []
     for k, a, ratio, _ in picked:
         # 「紅白」と「紅白歌合戦」のように片方がもう片方を含むときは、先に出た（より伸びている）ほうだけ残す
         if any((k in o or o in k) and not (k.isascii() and o.isascii() and k != o) for o in keys):
             continue
         # ほぼ同じ人たちが一緒に書いている語（「地震」と「震度」など）も、上のほうだけ残す
-        if any(len(new[k] & new[o]) >= 0.7 * len(new[k]) for o in keys):
+        if any(len(who[k] & who[o]) >= 0.6 * min(len(who[k]), len(who[o])) for o in keys):
             continue
         keys.append(k)
         name = surf[k].most_common(1)[0][0]
-        per_hour = round(a * 3600 / max(60.0, last - split))
         link = ("https://bsky.app/hashtag/" + up.quote(name[1:])) if name.startswith("#") else "https://bsky.app/search?q=" + up.quote(name)
-        items.append({"term": name, "value": per_hour, "valueLabel": f"{per_hour:,}", "news": [], "link": link,
-                      "status": "hot" if ratio >= 4 else "", "authors": a})
+        items.append({"term": name, "value": a, "valueLabel": f"{a:,}", "news": [], "link": link,
+                      "status": "hot" if ratio >= 5 else "", "ratio": round(ratio, 1)})
         if len(items) >= TOP_N:
             break
-    # ふだんの出現率を更新（新しい語は低いところから始め、だんだん実際の値に近づく）
-    n_all = n_new + n_old
-    now = {k: (len(new.get(k, ())) + old.get(k, 0)) / n_all for k in set(new) | set(old)}
+    # ふだんの出現率（移動平均）を更新
+    now = {k: len(v) / n for k, v in who.items() if len(v) >= 3}
     nshare = {}
-    for k in set(share) | {k for k, v in now.items() if v * n_all >= 3}:
+    for k in set(share) | set(now):
         v = (1 - ALPHA) * share.get(k, 0) + ALPHA * now.get(k, 0) * 1e6
         if v >= 3:
             nshare[k] = round(v)
     nshare = dict(sorted(nshare.items(), key=lambda kv: -kv[1])[:BASE_MAX])
-    info = {"posts": n_all, "recentMin": round((last - split) / 60), "spanMin": round(span / 60), "runs": runs + 1}
+    info = {"posts": n, "recentMin": round((last - first) / 60), "refs": len(ref_counts), "runs": runs + 1}
     return items, {"runs": runs + 1, "share": nshare}, info
 
 
 def trends(base):
-    posts, first, last = collect()
-    return analyze(posts, first, last, base or {})
+    recent = collect(RECENT_MIN, RECENT_MIN, 70)
+    refs = []
+    for ago in REF_AGO_MIN:  # きのうの同じ時間帯・半日前。読めなかった分は無しで続ける
+        try:
+            refs.append(collect(ago, REF_MIN, 35))
+        except Exception as e:  # noqa: BLE001
+            print(f"  {e}")
+    return analyze(recent, refs, base or {})
