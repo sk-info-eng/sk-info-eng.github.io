@@ -165,7 +165,7 @@ def analyze(posts, first, last, base):
         raise RuntimeError(f"too few recent posts: {n_new}")
     runs, share = int(base.get("runs", 0)), base.get("share", {})
     floor = 1.5 / n_new
-    min_a = max(5, round(n_new * 0.002))
+    min_a = max(5, round(n_new * 0.0008))
     cands = []
     for k, dids in new.items():
         a = len(dids)
@@ -177,6 +177,7 @@ def analyze(posts, first, last, base):
         exp = e * n_new
         cands.append((k, a, a / exp, (a - exp) / math.sqrt(exp + 1)))
     cands.sort(key=lambda c: -c[3])
+    print(f"  bsky_ja: new={n_new} old={n_old} min_authors={min_a} candidates={len(cands)} top=" + ", ".join(f"{k}:{x}/{r:.1f}" for k, x, r, _ in cands[:25]))
     picked = [c for c in cands if c[2] >= 1.8]
     if len(picked) < 10:
         picked += [c for c in cands if 1.2 <= c[2] < 1.8][:10 - len(picked)]
