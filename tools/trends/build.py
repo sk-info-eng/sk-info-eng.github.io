@@ -341,9 +341,6 @@ def classify(sections):
 
 
 # ---------------------------------------------------------------- build
-LABELS = {"google_jp": "Google急上昇（日本）", "google_us": "Google急上昇（アメリカ）", "bsky": "Blueskyトレンド", "x_jp": "Xトレンド（日本）",
-          "wiki_ja": "Wikipedia日本語版 閲覧数", "wiki_en": "Wikipedia英語版 閲覧数"}
-LABELS_EN = {"google_us": "Google trending (US)", "wiki_en": "English Wikipedia views", "bsky": "Bluesky trends"}
 GENRE_EN = {"エンタメ": "Entertainment", "スポーツ": "Sports", "政治・社会": "Politics", "事件・事故": "Crime & Accidents",
             "経済・テック": "Business & Tech", "国際": "World", "歴史・文化": "History & Culture", "その他": "Other"}
 
@@ -463,7 +460,7 @@ def main():
             "xFetchedAt": now.isoformat(timespec="minutes") if "x_jp" in ok else prev.get("xFetchedAt")}
     pfile.parent.mkdir(parents=True, exist_ok=True)
 
-    def mkrows(src, items, tag=""):
+    def mkrows(src, items):
         out = []
         for i, it in enumerate(items, 1):
             term = it["term"]
@@ -474,10 +471,13 @@ def main():
                 link = it.get("link", "https://bsky.app/")
             else:
                 link = "https://www.google.com/search?q=" + up.quote(term)
-            extra = {k: it[k] for k in ("status", "startedAt") if it.get(k)}
-            out.append({**extra, "id": f"{src}-{tag}{i}", "src": src, "srcLabel": LABELS[src], "rank": i,
-                        "term": term.replace("_", " "), "value": it["value"], "valueLabel": it["valueLabel"],
-                        "genre": it.get("genre", "その他"), "link": link})
+            extra = {k: it[k] for k in ("status",) if it.get(k)}
+            if src in ("bsky", "x_jp"):  # Google・Wikipedia のリンクはページ側で語から作る（データを軽くする）
+                extra["link"] = link
+            if src.startswith("google"):  # 「2000+」のような表記は Google だけが使う
+                extra["valueLabel"] = it["valueLabel"]
+            out.append({**extra, "src": src, "rank": i, "term": term.replace("_", " "), "value": it["value"],
+                        "genre": it.get("genre", "その他")})
         return out
 
     rows = []
@@ -490,9 +490,9 @@ def main():
         for code, _ in region_list:
             items = sections.get(gsrc, {}).get("items") if code in ("JP", "US") else regions.get(code)
             if items:
-                rs = mkrows(gsrc, items, code + "-")
+                rs = mkrows(gsrc, items)
                 if en:
-                    rs = [{**r, "genre": GENRE_EN.get(r["genre"], "Other"), "srcLabel": LABELS_EN[gsrc]} for r in rs]
+                    rs = [{**r, "genre": GENRE_EN.get(r["genre"], "Other")} for r in rs]
                 out[code] = rs
         return out
 
@@ -503,40 +503,56 @@ def main():
         y, m, dd = d.split("-")
         return f"Views on {MON_EN[int(m) - 1]} {int(dd)}" if en else f"{int(m)}月{int(dd)}日の閲覧数"
 
-    js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")  # noqa: E731
-    pages = []
-    # 日本語版 /trends/ ：日本のデータだけ
+    js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")  # noqa: E731
+
+    # Bluesky の推移は {t:[時刻], s:{語:[値…]}} に詰める（語を毎回くり返さない）。最近出ていない語は載せない
+    recent = {k for p in hist[-12:] for k in p["v"]}
+    bh = {"t": [p["t"] for p in hist], "s": {k: [p["v"].get(k) for p in hist] for k in sorted(recent)}}
+
+    i18n = json.loads((HERE / "i18n.json").read_text(encoding="utf-8"))
+    template = (HERE / "template.html").read_text(encoding="utf-8")
     xat = data.get("xFetchedAt")
-    ja_rows = [r for r in rows if r["src"] in JA_SRCS]
-    ja_meta = {"asof": now.strftime("%Y年%-m月%-d日 %H:%M（日本時間）"),
-               "xAt": dt.datetime.fromisoformat(xat).strftime("%-m月%-d日 %H:%M") if xat else None,
-               "wikiNote": {"ja": note("wiki_ja")}}
-    html = (HERE / "template.html").read_text(encoding="utf-8")
-    html = html.replace("__DATA__", js(ja_rows)).replace("__DAILY__", js(daily)).replace("__META__", js(ja_meta)).replace("__BHIST__", js(hist))
-    ja_reg = reg_rows(REGIONS_JA, "google_jp")
-    html = html.replace("__REG__", js(ja_reg)).replace("__REGN__", js(REGIONS_JA))
-    pages.append((OUT_DIR, html, {"rows": ja_rows, "daily": daily, "meta": ja_meta, "bhist": hist, "reg": ja_reg}))
-    # 英語版 /en/trends/ ：アメリカ・英語圏のデータだけ。ジャンル名も英語にする
-    en_rows = [{**r, "genre": GENRE_EN.get(r["genre"], "Other"), "srcLabel": LABELS_EN[r["src"]]} for r in rows if r["src"] in EN_SRCS]
     et = now.astimezone(US_ET)
-    en_meta = {"asof": f"{MON_EN[et.month - 1]} {et.day}, {et.year}, {et.strftime('%-I:%M %p')} ET", "wikiNote": note("wiki_en", True)}
-    html = (HERE / "template_en.html").read_text(encoding="utf-8")
-    html = html.replace("__DATA__", js(en_rows)).replace("__DAILY__", js(daily_en)).replace("__META__", js(en_meta)).replace("__BHIST__", js(hist))
-    en_reg = reg_rows(REGIONS_EN, "google_us", True)
-    html = html.replace("__REG__", js(en_reg)).replace("__REGN__", js(REGIONS_EN))
-    pages.append((OUT_DIR_EN, html, {"rows": en_rows, "daily": daily_en, "meta": en_meta, "bhist": hist, "reg": en_reg}))
+    en = lambda g: GENRE_EN.get(g, "Other")  # noqa: E731
+    # 日本語版 /trends/ は日本のデータだけ、英語版 /en/trends/ はアメリカ・英語圏のデータだけ（ジャンル名も英語）
+    langs = [
+        ("ja", OUT_DIR, JA_SRCS, REGIONS_JA, daily, lambda g: g,
+         {"asof": now.strftime("%Y年%-m月%-d日 %H:%M（日本時間）"), "wikiNote": note("wiki_ja"),
+          "xAt": dt.datetime.fromisoformat(xat).strftime("%-m月%-d日 %H:%M") if xat else None},
+         {"gsrc": "google_jp", "wsrc": "wiki_ja", "rdef": "JP", "regKey": "trendRegion", "k3": "google"}),
+        ("en", OUT_DIR_EN, EN_SRCS, REGIONS_EN, daily_en, en,
+         {"asof": f"{MON_EN[et.month - 1]} {et.day}, {et.year}, {et.strftime('%-I:%M %p')} ET", "wikiNote": note("wiki_en", True)},
+         {"gsrc": "google_us", "wsrc": "wiki_en", "rdef": "US", "regKey": "trendRegionEn", "k3": "bsky"}),
+    ]
+    pages = []
+    for lang, out_dir, srcs, region_list, dly, tr, meta, cfg in langs:
+        lrows = [{**r, "genre": tr(r["genre"])} for r in rows if r["src"] in srcs]
+        reg = reg_rows(region_list, cfg["gsrc"], lang == "en")
+        cfg = {"lang": lang, **cfg, "genres": [tr(g) for g in GENRES], "bcat": {k: tr(v) for k, v in BSKY_GENRE.items()}}
+        html = template
+        for k, v in i18n[lang].items():
+            html = html.replace("{{" + k + "}}", v)
+        for k, v in (("__CFG__", cfg), ("__DATA__", lrows), ("__DAILY__", dly), ("__META__", meta), ("__BH__", bh),
+                     ("__REGN__", [r for r in region_list if r[0] in reg])):
+            html = html.replace(k, js(v))
+        left = re.findall(r"\{\{\w+\}\}|__[A-Z]+__", html)
+        if left:
+            raise RuntimeError(f"template placeholders left in {lang}: {left}")
+        pages.append((out_dir, html, {"rows": lrows, "daily": dly, "meta": meta, "bh": bh}, reg))
 
     # ページ本文が変わらないときは更新時刻だけのコミットを作らない
     old = prev.get("sections")
     if (old == sections and prev.get("daily") == daily and prev.get("dailyEn") == daily_en and prev.get("regions") == regions and "bsky" not in ok
-            and all((d / "live.json").exists() for d, _, _ in pages)):
+            and all((d / "regions.json").exists() for d, *_ in pages)):
         print("no data change")
         return 0
     pfile.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    for d, html, live in pages:
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))  # noqa: E731
+    for d, html, live, reg in pages:
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(html, encoding="utf-8")
-        (d / "live.json").write_text(json.dumps(live, ensure_ascii=False), encoding="utf-8")
+        (d / "live.json").write_text(dump({**live, "asof": live["meta"]["asof"]}), encoding="utf-8")
+        (d / "regions.json").write_text(dump({"asof": live["meta"]["asof"], "reg": reg}), encoding="utf-8")
     print(f"built: {len(rows)} rows, sources ok={ok}")
     return 0
 

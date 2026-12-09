@@ -30,7 +30,7 @@ jobs:
           X_INTERVAL_MIN: ${{ vars.X_INTERVAL_MIN || '180' }}
       - name: Commit if changed
         run: |
-          if git diff --quiet -- trends en/trends && [ -z "$(git ls-files --others --exclude-standard -- en/trends)" ]; then
+          if [ -z "$(git status --porcelain -- trends en/trends)" ]; then
             echo "no changes"; exit 0
           fi
           git config user.name "trends-bot"
