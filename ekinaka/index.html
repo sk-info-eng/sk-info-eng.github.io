@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,162 +12,201 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>駅構内3Dナビ 試作</title>
-<meta name="claude:search" content="架空の駅『みなと中央駅』と、国土交通省の屋内地図オープンデータから作った東京駅・新宿駅・新横浜駅の改札・コンコース階を立体模型で表示し、出発地と目的地を選ぶと階段・エスカレーター・エレベーターを含む最短ルートを3D上の線と手順リストで案内する試作。エレベーターのみ・階段なしの条件切り替え、日本語と英語の表示切り替えができ、下部のカードで1ステップずつ案内を送れる。最初に駅を選ぶ画面があり、東京駅では最寄りのトイレも案内できる。屋内ナビ、駅構内マップ、乗り換え案内のプロトタイプ。曲がり角ごとの案内（右に曲がって約40mなど）と近くの改札・トイレを目印として表示し、日本語・英語・中国語（簡体）・韓国語に対応。">
+<meta name="claude:search" content="駅を選び、出発地と目的地を一覧から選ぶと、駅構内の道順を立体模型の上に光るルートで示すスマホ向けの案内アプリ。床・店・階段・エスカレーターが立体で並ぶ暗い構内模型を矢印が流れ、下のパネルから案内を始めると「左に曲がって約140m」のような大きな矢印カードで1ステップずつ進める。架空のみなと中央駅と、国土交通省の屋内地図オープンデータから作った東京駅・新宿駅・新横浜駅を収録。日英中韓の4言語、階段なし・エレベーターのみの条件、フロア切り替えに対応。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE 駅の案内サインのように、短く・はっきり・迷わせない
-   IDEA 夜の駅で光る案内サインと、ガラス板を重ねた構内模型
-   PICTURE 画面の大半を占める3D模型。暗いグラファイトの中に各階が線画で浮き、光るルートが走る
+   IDEA 夜の駅で光る案内サインと、厚みのある床を重ねた構内模型
+   PICTURE 全画面の3D模型。床・店・階段が立体で並び、光るルートの上を矢印が流れて進む向きを示す
    COLOUR グラファイト地 #121417、白い文字、ルートの蛍光ピンク、出口サインの黄、路線色（階段橙・エスカ緑・EV青）
    TYPE Zen Kaku Gothic New 700/500
-   LAYOUT PCは左に模型・右に案内パネル。スマホは模型→カード→パネルの縦積み */
-:root{color-scheme:dark;--bg:#121417;--panel:#1a1d21;--ink:#f3f2ee;--mut:#b1b8c1;--line:#2c3138;--route:#ff2e88;--exit:#f5c400;--st:#e8781e;--es:#16a394;--ev:#2f6fd6}
+   LAYOUT スマホは全画面の模型と下から出るパネル。PCは左に模型・右にパネル */
+:root{color-scheme:dark;--bg:#121417;--panel:#1a1d21;--p2:#22262b;--ink:#f3f2ee;--mut:#b1b8c1;--line:#2c3138;--route:#ff2e88;--exit:#f5c400;--st:#f2862a;--es:#1bb8a2;--ev:#3f82ea;--wc:#3f6fc0}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","PingFang SC","Noto Sans SC","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(2vw,16px);border-bottom:1px solid var(--line)}
-header h1{font-size:22px;line-height:1.1;margin:0;font-weight:700}
-header .note{color:var(--mut);font-size:13px}
-.lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang{flex:none}.lang button{white-space:nowrap;min-height:40px;padding:0 14px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-select.lsel{margin-left:auto;flex:none;width:auto;min-height:44px;font-size:14px;padding:0 8px;background:var(--panel)}
-.lb.dim.lm,.lb.lm{display:block;opacity:1;font-size:13px;padding:4px 8px;box-shadow:0 0 0 3px var(--route);z-index:2}
-.ct small.lmk{color:var(--ink);font-weight:700}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100vh - 70px);min-height:560px}
-.stage{position:relative;overflow:hidden;isolation:isolate}
-.stage canvas{position:absolute;z-index:0;transform:translateZ(0);inset:0;width:100%;height:100%;display:block;touch-action:none}
-#labels{position:absolute;inset:0;pointer-events:none}
-.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;line-height:1.2;padding:4px 8px;border-radius:5px;background:var(--panel);color:var(--ink);border:1px solid var(--line);pointer-events:auto;cursor:pointer;font-family:inherit}
-.lb.gate{background:var(--exit);color:#111;border-color:#c99f00;font-weight:700}
-.lb.fl{background:none;border:0;font-size:15px;font-weight:700;pointer-events:none;color:var(--mut);transform:translate(-100%,-50%)}
-.lb.s,.lb.g{background:var(--route);color:#fff;border-color:var(--route);font-weight:700;z-index:2}
-.lb.s::before{content:attr(data-p) " ";opacity:.85}.lb.g::before{content:attr(data-p) " ";opacity:.85}
-.lb.dim{opacity:.85;font-size:12px;padding:2px 6px}.lb.dim:hover{opacity:1}
-.lb.vt{pointer-events:none;color:#fff;border:0;font-weight:700;font-size:14px;padding:5px 10px;border-radius:20px;transform:translate(-50%,-50%);z-index:3;box-shadow:0 2px 8px #0004}
-.lb.vt.stairs{background:var(--st)}.lb.vt.esc{background:var(--es)}.lb.vt.elev{background:var(--ev)}
-.strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:100%}.strip .ic{width:30px;height:30px;font-size:12px}.strip .ar{color:var(--mut);font-size:13px}
-.stn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:start}
-.stn small{font-size:13px;color:var(--route);font-weight:700;white-space:nowrap}
-#pick{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:max(24px,4vh) max(5vw,16px) 40px}
-#pick[hidden]{display:none}
-#pick .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-#pick h2{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0;text-wrap:balance}
-#pick input{width:100%;min-height:52px;font:inherit;font-size:18px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-#plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-#plist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:64px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
-#plist b{display:block;font-size:19px;line-height:1.25}#plist span.s{display:block;font-size:13px;color:var(--mut)}
-#plist .tag{font-size:13px;padding:3px 9px;border-radius:20px;background:var(--route);color:#fff;white-space:nowrap}
-#plist .soon .tag{background:var(--line);color:var(--mut)}#plist .soon{opacity:.8}
-#pmsg{font-size:14px;color:var(--mut);min-height:1.5em;margin:0}
-.attr{position:absolute;right:10px;top:10px;font-size:13px;line-height:1.3;color:var(--mut);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none;max-width:60%;text-align:right;z-index:4}
-.attr[hidden],.attrs[hidden]{display:none}
-.attrs{font-size:13px;color:var(--mut);margin:0;line-height:1.5}.attrs a{color:inherit;overflow-wrap:anywhere}
-.lb.wcl{background:#7fa7d8;color:#fff;border-color:#5f87b8;font-weight:700}
-.hint{position:absolute;left:12px;top:10px;font-size:13px;color:var(--mut);pointer-events:none}
-aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:18px 18px 28px;display:flex;flex-direction:column;gap:16px}
-label.f{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
-select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.od{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:end}
-.od .sw{grid-row:1/3;grid-column:2;align-self:center;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{min-height:44px;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.2;cursor:pointer;padding:4px}
-.seg button:first-child{border-left:0}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","PingFang SC","Noto Sans SC","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--route);outline-offset:2px}
-.sum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
-.sum b{font-size:40px;line-height:1.05;white-space:nowrap}
-.sum span{color:var(--mut);font-size:14px}
+header{position:relative;z-index:20;display:flex;align-items:center;gap:12px;height:60px;padding:0 max(2vw,14px);padding-top:env(safe-area-inset-top);height:calc(60px + env(safe-area-inset-top));background:#0b0c0e;border-bottom:1px solid #000}
+.stn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:2px 0;border:0;background:none;text-align:start}
+.stn h1{font-size:clamp(18px,5.2vw,23px);line-height:1.1;margin:0;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.stn small{font-size:13px;color:var(--exit);font-weight:700;white-space:nowrap}
+select.lsel{margin-left:auto;flex:none;width:auto;min-height:44px;font:inherit;font-size:14px;padding:0 8px;border-radius:10px;border:1px solid #343a42;background:#1f2328;color:var(--ink)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100% - 60px - env(safe-area-inset-top))}
+.stage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 50% 38%,#262b32 0%,#16191d 55%,#0d0f11 100%)}
+.stage canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;z-index:1}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;line-height:1.2;padding:4px 8px;border-radius:6px;background:#22262b;color:var(--ink);border:1px solid #3a4048;box-shadow:0 1px 0 #0006;pointer-events:auto;font-family:inherit}
+.lb.gate{background:var(--exit);color:#111;border-color:#ffe766;font-weight:700}
+.lb.wcl{background:#2f63b8;color:#fff;border-color:#4d82d6;font-weight:700}
+.lb.fl{display:none;background:none;border:0;box-shadow:none;font-size:14px;font-weight:700;pointer-events:none;color:#c7ced6;transform:translate(-100%,-50%)}
+.lb.s,.lb.g{background:var(--route);color:#fff;border-color:#ff7ab5;font-weight:700;z-index:2;font-size:14px;padding:5px 10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--route) 30%,transparent),0 2px 10px #0008}
+.lb.s::before,.lb.g::before{content:attr(data-p) " ";opacity:.85}
+.lb.dim{opacity:.85;font-size:12px;padding:2px 6px;background:#1d2125;color:#b8c0c9}
+.lb.dim.gate{background:#3a3320;color:#ffe27a;border-color:#5c4f22}
+.lb.dim.lm,.lb.lm{display:block;opacity:1;font-size:13px;padding:4px 8px;box-shadow:0 0 0 3px var(--route);z-index:2}
+.lb.vt{pointer-events:none;color:#fff;border:0;font-weight:700;font-size:14px;padding:5px 11px;border-radius:20px;transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 0 3px #0005,0 4px 14px #000a}
+.lb.vt.stairs{background:var(--st)}.lb.vt.esc{background:var(--es)}.lb.vt.elev{background:var(--ev)}
+.attr{position:absolute;left:10px;top:10px;font-size:12px;line-height:1.3;color:#a7afb9;background:#0d0f11cc;padding:3px 8px;border-radius:6px;pointer-events:none;max-width:calc(100% - 80px);z-index:4}
+.attr[hidden],.attrs[hidden]{display:none}
+/* floor rail */
+.rail{position:absolute;right:10px;top:10px;z-index:6;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.fls{display:flex;flex-direction:column;background:#0d0f11d9;border:1px solid #ffffff14;border-radius:12px;padding:4px;gap:2px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fls button{position:relative;min-width:48px;min-height:36px;border:0;border-radius:8px;background:none;color:#8f98a3;font-size:14px;font-weight:700;padding:0 8px}
+.fls button.on{color:var(--ink)}
+.fls button.on::after{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--route)}
+.fls button.cur{background:var(--ink);color:#111}
+.fls button.cur::after{background:var(--route)}
+.rb{width:48px;height:44px;border-radius:12px;border:1px solid #ffffff14;background:#0d0f11d9;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rb svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:absolute;left:10px;top:52px;z-index:7;background:#0d0f11f0;border:1px solid #ffffff1a;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.4;color:var(--ink);max-width:min(320px,calc(100% - 84px));pointer-events:none;transition:opacity .6s}
+.toast.off{opacity:0}
+/* sheet */
+.sheet{background:#16181c;border-left:1px solid #000;overflow-y:auto;padding:16px 18px 24px;display:flex;flex-direction:column;gap:14px}
+.grab{display:none}
+.od{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:52px}
+.pl{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px;padding:6px 12px;border-radius:12px;border:1px solid #30353c;background:#1f2328;text-align:start}
+.pl small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.pl b{display:block;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .fb{font-size:13px;color:var(--mut);white-space:nowrap}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--route)}
+.dot.a{background:#fff;color:#111}
+.sw{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;border:1px solid #30353c;background:#1f2328;font-size:20px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chips button{min-height:44px;border-radius:22px;border:1px solid #343a42;background:#1f2328;font-size:14px;line-height:1.15;padding:2px 8px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink);font-weight:700}
+.go-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.sum b{display:block;font-size:34px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.sum span{display:block;color:var(--mut);font-size:13px}
+.err{color:var(--route);font-weight:700}
+.go{min-height:52px;padding:0 22px;border-radius:26px;border:0;background:var(--route);color:#fff;font-size:17px;font-weight:700;box-shadow:0 0 22px color-mix(in srgb,var(--route) 50%,transparent);white-space:nowrap}
+.go:disabled{opacity:.35;box-shadow:none}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.strip .ic{width:28px;height:28px}.strip .ic svg{width:17px;height:17px}.strip .ar{color:#5d6570;font-size:12px}
+.more{display:flex;flex-direction:column;gap:14px}
+h3.sub{font-size:13px;color:var(--mut);margin:0;font-weight:500}
 ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-ol.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+ol.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+ol.steps li:hover{background:#ffffff08}
 ol.steps li.on{background:color-mix(in srgb,var(--route) 14%,transparent)}
-.ic{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;background:#6b717a}
-.ic.stairs{background:var(--st)}.ic.esc{background:var(--es)}.ic.elev{background:var(--ev)}.ic.gate{background:var(--exit);color:#111}.ic.start,.ic.end{background:var(--route)}
+.ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;background:#4a5059}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic.stairs{background:var(--st)}.ic.esc{background:var(--es)}.ic.elev{background:var(--ev)}.ic.gate{background:var(--exit);color:#111}.ic.start{background:#fff;color:#111}.ic.end{background:var(--route)}
 .steps .t{font-weight:700;line-height:1.35}.steps .u{font-size:13px;color:var(--mut)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .rng{display:flex;align-items:center;gap:10px}.rng input{flex:1;accent-color:var(--route);min-height:44px}
+label.f{display:block;font-size:13px;color:var(--mut)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
 .leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
-.err{color:var(--route);font-weight:700}
-.card{position:absolute;left:10px;right:10px;bottom:10px;margin-inline:auto;max-width:540px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 4px 18px #0003;z-index:5}
-.card .nav{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
-.card #next{background:var(--route);border-color:var(--route);color:#fff}
-.card .nav:disabled{opacity:.35;cursor:default}
-.ct{display:flex;align-items:center;gap:10px;min-height:48px}.ct .ic{flex:none}
-.ct b{display:block;font-size:16px;line-height:1.3}.ct small{display:block;font-size:13px;color:var(--mut)}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:70vh;height:70svh;min-height:420px}aside{border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:600px){header{padding:8px 12px;gap:8px;flex-wrap:nowrap}header h1{font-size:17px}.stn{flex-direction:column;align-items:flex-start;gap:2px;padding:4px 0}header .note{display:none}.lang button{min-height:36px;padding:0 10px;font-size:13px}.sum b{font-size:34px}.lb.dim,.lb.fl,.hint{display:none}.lb{font-size:12px}.lb.vt{font-size:13px}}
-
-/* signage finish */
-header{background:#0b0c0e;border-bottom:1px solid #000;gap:14px}
-header h1{font-size:clamp(19px,5.4vw,24px);white-space:nowrap;letter-spacing:-.01em}
-.stn small{color:var(--exit)}
-select.lsel{background:#1f2328;border-color:#343a42;color:var(--ink)}
-.stage{background:radial-gradient(120% 90% at 50% 38%,#262b32 0%,#16191d 55%,#0d0f11 100%)}
-.hint{color:#a9b1bb}
-.lb{background:#22262b;color:var(--ink);border-color:#3a4048;box-shadow:0 1px 0 #0006}
-.lb.gate{background:var(--exit);color:#111;border-color:#ffe766}
-.lb.wcl{background:#2f63b8;border-color:#4d82d6}
-.lb.s,.lb.g{background:var(--route);border-color:#ff7ab5;box-shadow:0 0 0 3px color-mix(in srgb,var(--route) 30%,transparent),0 2px 10px #0008}
-.lb.fl{color:#c7ced6;font-size:14px;letter-spacing:.02em}
-.lb.dim{background:#1d2125;color:#b8c0c9}
-.lb.dim.gate{background:#3a3320;color:#ffe27a;border-color:#5c4f22}
-.lb.vt{box-shadow:0 0 0 3px #0005,0 4px 14px #000a}
-.card{background:color-mix(in srgb,#1b1e22 86%,transparent);border-color:#ffffff1a;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px #000a}
-.card .nav{background:#262a30;border-color:#3a4048;color:var(--ink)}
-.card #next{box-shadow:0 0 18px color-mix(in srgb,var(--route) 55%,transparent)}
-.ct b{font-size:17px}
-.attr{background:#0d0f11cc;color:#a7afb9}
-aside{background:#16181c;border-left-color:#000}
-select,.btn,.seg button,.od .sw{background:#1f2328;border-color:#343a42}
-.seg button[aria-pressed=true]{background:var(--ink);color:#111}
-.sum b{letter-spacing:-.02em}
-.ic{background:#4a5059}
-#plist button{background:#1b1e22;border-color:#30353c}
-#plist button:hover{border-color:#5a616b}
-#plist .soon .tag{background:#2a2f35;color:#9ba3ad}
-#pick input{background:#1b1e22;border-color:#3a4048}
-#pick h2{letter-spacing:-.02em}
+.attrs{font-size:13px;color:var(--mut);margin:0;line-height:1.5}.attrs a{color:inherit;overflow-wrap:anywhere}
+/* guidance card */
+.nav{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin-inline:auto;max-width:560px;z-index:8;background:color-mix(in srgb,#1b1e22 90%,transparent);border:1px solid #ffffff1a;border-radius:18px;padding:12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 34px #000b;display:flex;flex-direction:column;gap:10px;touch-action:pan-y}
+.nav[hidden]{display:none}
+.prog{display:flex;gap:3px}.prog i{flex:1;height:4px;border-radius:2px;background:#3a4048}.prog i.d{background:color-mix(in srgb,var(--route) 55%,#3a4048)}.prog i.c{background:var(--route)}
+.nrow{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;min-height:64px}
+.nrow .ic{width:60px;height:60px;border-radius:14px}.nrow .ic svg{width:36px;height:36px;stroke-width:2.4}
+.ntx small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.ntx b{display:block;font-size:20px;line-height:1.25;text-wrap:balance}
+.ntx [hidden]{display:none}.ntx .lmk{color:var(--ink);font-weight:700;font-size:14px;margin-top:2px}
+.ntx .lmk::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--route);margin-right:6px;vertical-align:1px}
+.nbtn{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.4fr);gap:8px}
+.nbtn button{min-height:50px;border-radius:14px;border:1px solid #3a4048;background:#262a30;font-size:16px;font-weight:700}
+.nbtn #next{background:var(--route);border-color:var(--route);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--route) 45%,transparent)}
+.nbtn button:disabled{opacity:.35;box-shadow:none}
+.nbtn #exit{font-size:22px;font-weight:500}
+/* pickers */
+.full{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:calc(max(20px,3vh) + env(safe-area-inset-top)) max(5vw,16px) 40px}
+.full[hidden]{display:none}
+.full .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mut);font-size:14px}
+.brand svg{width:34px;height:34px}
+#pick h2{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+#ptag{margin:-6px 0 4px;color:var(--mut)}
+.full input{width:100%;min-height:52px;font:inherit;font-size:17px;padding:0 14px;border-radius:12px;border:1px solid #3a4048;background:#1b1e22;color:var(--ink)}
+#plist,#ppl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#plist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:68px;padding:12px 16px;border-radius:14px;border:1px solid #30353c;background:#1b1e22;text-align:start}
+#plist button:hover,#ppl button:hover{border-color:#5a616b}
+#plist b{display:block;font-size:20px;line-height:1.25}#plist span.s{display:block;font-size:13px;color:var(--mut)}
+#plist .tag{font-size:13px;padding:4px 10px;border-radius:20px;background:var(--route);color:#fff;white-space:nowrap;font-weight:700}
+#plist .soon .tag{background:#2a2f35;color:#9ba3ad;font-weight:500}#plist .soon{opacity:.75}
+#pmsg{font-size:14px;color:var(--mut);min-height:1.5em;margin:0}
+.pph{display:flex;align-items:center;gap:8px}
+.pph button{width:44px;height:44px;border-radius:12px;border:1px solid #30353c;background:#1f2328;font-size:24px;line-height:1}
+.pph h2{font-size:22px;margin:0}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #343a42;background:#1f2328;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink);font-weight:700}
+#ppl button{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:8px 12px;border-radius:12px;border:1px solid #2a2f35;background:#1a1d21;text-align:start}
+#ppl b{display:block;font-size:16px;line-height:1.3}
+#ppl .fb{font-size:13px;color:var(--mut);white-space:nowrap}
+#ppl .sel{border-color:var(--route)}
+#ppl .ic.wc{background:var(--wc)}#ppl .ic.plat{background:#5d6b7c}
+@media(max-width:860px){
+  .app{display:block;position:relative}
+  .stage{position:absolute;inset:0}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;border-left:0;border-top:1px solid #ffffff14;border-radius:20px 20px 0 0;max-height:82%;padding:4px 14px calc(14px + env(safe-area-inset-bottom));gap:12px;box-shadow:0 -12px 34px #0009;background:color-mix(in srgb,#16181c 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overscroll-behavior:contain}
+  .grab{display:flex;justify-content:center;align-items:center;gap:6px;min-height:30px;border:0;background:none;color:var(--mut);font-size:12px;flex:none;position:sticky;top:-4px;z-index:2;margin:0 -14px;background:inherit}
+  .grab i{width:40px;height:5px;border-radius:3px;background:#4a515a}
+  .sheet:not(.open) .more,.sheet:not(.open) #mode{display:none}
+  .sheet.open .more{animation:up .25s ease-out}
+  body.nav-on .sheet{display:none}
+  .attr{max-width:calc(100% - 84px)}
+  .lb.dim,.lb.fl{display:none}.lb{font-size:12px}.lb.vt{font-size:13px}
+  .pl{min-height:50px}.sum b{font-size:30px}
+}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sheet.open .more{animation:none}.toast{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <button class="stn" id="stn"><h1 id="ttl">みなと中央駅 立体ナビ</h1><small id="chg">駅を変える ▾</small></button>
-  <span class="note" id="note">試作です</span>
+  <button class="stn" id="stn"><h1 id="ttl">駅構内3Dナビ</h1><small id="chg">駅を変える ▾</small></button>
   <select class="lsel" id="lsel" aria-label="Language / 言語"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select>
 </header>
-<div id="pick" hidden><div class="in">
-  <select class="lsel" id="psel" style="align-self:flex-end;margin:0" aria-label="Language / 言語"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select>
+<div id="pick" class="full" hidden><div class="in">
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1f2328"/><g fill="none" stroke="#7d8a99" stroke-width="2"><path d="M18 70 52 60 84 70 50 80Z"/><path d="M18 52 52 42 84 52 50 62Z"/><path d="M18 34 52 24 84 34 50 44Z"/></g><path d="M30 74 50 66V48L66 40V30" fill="none" stroke="#ff2e88" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="30" r="6" fill="#ff2e88"/><circle cx="66" cy="30" r="2.4" fill="#ffd400"/></svg><span id="pbrand">エキナカ案内屋</span>
+    <select class="lsel" id="psel" aria-label="Language / 言語"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select></div>
   <h2 id="ph">どの駅を案内しますか？</h2>
-  <input id="pq" type="search" autocomplete="off" placeholder="駅名で探す（例: しんじゅく / Shinjuku）" aria-label="駅名で探す">
+  <p id="ptag"></p>
+  <input id="pq" type="search" autocomplete="off" aria-label="駅名で探す">
   <ul id="plist"></ul><p id="pmsg" aria-live="polite"></p>
+</div></div>
+<div id="pp" class="full" hidden><div class="in">
+  <div class="pph"><button id="ppx" aria-label="戻る">‹</button><h2 id="ppt"></h2></div>
+  <input id="ppq" type="search" autocomplete="off">
+  <div class="tabs" id="ppg"></div>
+  <ul id="ppl"></ul>
 </div></div>
 <div class="app">
   <div class="stage" id="stage">
     <div id="labels"></div>
-    <div class="card" id="card"><button class="nav" id="prev" aria-label="前へ">‹</button><div class="ct" id="ct" aria-live="polite"></div><button class="nav" id="next" aria-label="次へ">›</button></div>
     <div class="attr" id="attr" hidden>出典：国土交通省 高精度測位社会プロジェクト（加工して作成）</div>
-    <div class="hint" id="hint">ドラッグで回転・ピンチ/ホイールで拡大・ラベルをタップで目的地に</div>
+    <div class="rail"><div class="fls" id="fls" role="group"></div>
+      <button class="rb" id="home" aria-label="全体を見る"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    <div class="toast off" id="toast"></div>
+    <div class="nav" id="nav" hidden>
+      <div class="prog" id="prog"></div>
+      <div class="nrow" aria-live="polite"><span class="ic" id="nic"></span><div class="ntx"><small id="nn"></small><b id="nt"></b><small id="nu"></small><small class="lmk" id="nl" hidden></small></div></div>
+      <div class="nbtn"><button id="exit" aria-label="案内を終了">×</button><button id="prev">‹</button><button id="next">›</button></div>
+    </div>
   </div>
-  <aside>
+  <section class="sheet" id="sheet">
+    <button class="grab" id="grab" aria-expanded="false"><i></i></button>
     <div class="od">
-      <div><label class="f" for="from" id="lfrom">出発</label><select id="from"></select></div>
-      <button class="sw" id="swap" aria-label="入れ替え" title="入れ替え">⇅</button>
-      <div><label class="f" for="to" id="lto">到着</label><select id="to"></select></div>
+      <button class="pl" id="bfrom"><span class="dot a">A</span><span><small id="lfrom">出発</small><b id="nfrom"></b></span><span class="fb" id="ffrom"></span></button>
+      <button class="pl" id="bto"><span class="dot">B</span><span><small id="lto">到着</small><b id="nto"></b></span><span class="fb" id="fto"></span></button>
+      <button class="sw" id="swap" aria-label="入れ替え">⇅</button>
     </div>
-    <div>
-      <label class="f" id="lmode">ルートの条件</label>
-      <div class="seg" id="mode"><button data-m="fast" aria-pressed="true"></button><button data-m="nostairs" aria-pressed="false"></button><button data-m="bf" aria-pressed="false"></button></div>
+    <div class="chips" id="mode"><button data-m="fast" aria-pressed="true"></button><button data-m="nostairs" aria-pressed="false"></button><button data-m="bf" aria-pressed="false"></button></div>
+    <div class="go-row"><div class="sum" id="sum"></div><button class="go" id="go"></button></div>
+    <div class="more">
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <ol class="steps" id="steps"></ol>
+      <div><label class="f" for="gap" id="lgap">フロアの間隔</label><div class="rng"><input type="range" id="gap" min="1" max="3" step="0.1" value="1.8"></div></div>
+      <div class="leg" id="leg"></div>
+      <p class="attrs" id="attrs" hidden></p>
     </div>
-    <div class="sum" id="sum"></div>
-    <ol class="steps" id="steps"></ol>
-    <div class="row"><button class="btn" id="play"></button><button class="btn" id="reset"></button></div>
-    <div><label class="f" for="gap" id="lgap">フロアの間隔</label><div class="rng"><input type="range" id="gap" min="1" max="3" step="0.1" value="1.8"></div></div>
-    <div class="leg" id="leg"></div>
-    <p class="attrs" id="attrs" hidden>出典：国土交通省 高精度測位社会プロジェクト<br>「東京駅周辺屋内地図データ」（国土交通省）（<a href="https://www.geospatial.jp/ckan/dataset/mlit-indoor-tokyo-r2">https://www.geospatial.jp/ckan/dataset/mlit-indoor-tokyo-r2</a>）を加工して作成。2020年8月時点のデータで、現在の構内と異なる場合があります。ホーム階は未収録です。</p>
-  </aside>
+  </section>
 </div>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
@@ -337,7 +376,7 @@ function steps(r){
     legs.forEach((g,q)=>{const m=rnd(D[g.e]-D[g.s]),last=q===legs.length-1,A=N[P[g.s]],B=N[P[g.e]];
       const tx=g.turn?t.turn(t.sides[g.turn],m):t.walk(t.dirs[DEF.dir(B.x-A.x,B.z-A.z)],m);
       const lm=landmark(g.e,last?next:null);
-      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+(lm?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm})})};
+      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+(lm?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:g.turn||'S'})})};
   r.ES.forEach((e,i)=>{const A=N[P[i]],B=N[P[i+1]];
     if(e.t==='walk'){if(rs===null)rs=i;walk+=e.h;return}
     if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nm(A));out.push({ic:'gate',t:t.gate(nm(A)),u:AREA[B.a][li()],i});walk+=e.h;return}
@@ -351,11 +390,30 @@ function steps(r){
   out.push({ic:'end',t:t.end(S.to==='WC'?t.nwc:nm(last)),u:AREA[last.a][li()],i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
 }
 
+// ---------- extra strings ----------
+const T2={
+ja:{go:'案内を開始',exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・出口・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
+en:{go:'Start',exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, exits, facilities',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
+zh:{go:'开始导航',exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・出口・设施',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
+ko:{go:'안내 시작',exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·출구·시설 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
+LANGS.forEach(l=>Object.assign(T[l],T2[l]));
+
+// ---------- icons ----------
+const SV=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const ICP={S:'<path d="M12 20V5M6 11l6-6 6 6"/>',R:'<path d="M7 21v-8a4 4 0 0 1 4-4h9M16 5l4 4-4 4"/>',L:'<path d="M17 21v-8a4 4 0 0 0-4-4H4M8 5 4 9l4 4"/>',
+ r:'<path d="M8 21v-6l10-10M11 5h7v7"/>',l:'<path d="M16 21v-6L6 5M13 5H6v7"/>',U:'<path d="M8 21V10a4 4 0 0 1 8 0v8M12 14l4 4 4-4"/>',
+ stairs:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',esc:'<path d="M3 19h5l9-12h4"/><path d="M3 15h3l9-12"/>',elev:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 10 3-3 3 3M9 14l3 3 3-3"/>',
+ gate:'<path d="M4 20V9M10 20V9M14 20V9M20 20V9M2 9h20"/>',start:'<circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',end:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>',
+ wc:'<circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><path d="M8 9v11M5 9h6M16 9l-3 7h6l-3-7M16 16v4"/>',plat:'<path d="M3 17h18M5 13h14M8 13V7h8v6"/>',fac:'<path d="M4 10h16l-1.5-5h-13zM5 10v10h14V10M10 20v-5h4v5"/>'};
+const icon=s=>{if(s.ic==='walk')return SV(ICP[s.tn||'S']);if(s.ic==='stairs'||s.ic==='esc'||s.ic==='elev')return SV(ICP[s.ic]);return SV(ICP[s.ic]||ICP.S)};
+
 // ---------- 3D ----------
 const stage=$('stage'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(R.domElement);
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.5,4000);
-const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.49;ctl.minDistance=20;ctl.maxDistance=1400;
-scene.add(new THREE.HemisphereLight(0xdfe8ff,0x2a2f36,1.0));const sun=new THREE.DirectionalLight(0xffffff,0.6);sun.position.set(-40,90,60);scene.add(sun);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.5,6000);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=12;ctl.maxDistance=1600;
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x1a1d22,0.8));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(-60,140,90);scene.add(sun);
+const fill=new THREE.DirectionalLight(0x9fb4ff,0.25);fill.position.set(80,40,-60);scene.add(fill);
 const world=new THREE.Group();scene.add(world);let routeG=new THREE.Group();scene.add(routeG);
 const M=(c,o=1,extra={})=>new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,...extra});
 const Y=f=>f*H*S.gap;
@@ -363,16 +421,18 @@ let CF=null;
 const box=(w,h,d,x,y,z,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.userData={f:CF,o:m.opacity};world.add(b);return b};
 const P3=(n,lift=0)=>new THREE.Vector3(n.x,Y(n.f)+lift,n.z);
 function buildMinato(){
-  CF=1;box(84,0.4,32,0,Y(1)-0.2,2,M(0x4a525d,0.75));
-  CF=2;[[-6,0x59616c],[6,0x59616c]].forEach(([z,c])=>box(80,1,6,0,Y(2)-0.5,z,M(c,0.9)));
-  CF=0;box(80,1,8,0,Y(0)-0.5,10,M(0x4d5a6a,0.92));box(84,0.3,26,0,Y(0)-1.6,10,M(0x2b3138,0.5));
+  CF=1;box(84,0.6,32,0,Y(1)-0.3,2,M(0x434b55));
+  CF=2;[-6,6].forEach(z=>box(80,1.1,6,0,Y(2)-0.55,z,M(0x56606b)));
+  CF=0;box(80,1.1,8,0,Y(0)-0.55,10,M(0x4d5a6a));box(84,0.3,26,0,Y(0)-1.6,10,M(0x2b3138,0.6));
+  // platform edge lines (yellow tactile strip)
+  [[-6,2,-2.8],[-6,2,2.8],[6,2,-2.8],[6,2,2.8],[10,0,-3.8],[10,0,3.8]].forEach(([z,f,o])=>{CF=f;box(80,0.05,0.3,0,Y(f)+0.03,z+o,M(0x8a7a2a))});
   [[-10.5,2],[-1.5,2],[1.5,2],[10.5,2],[4.5,0],[15.5,0]].forEach(([z,f])=>{CF=f;box(80,0.25,2.4,0,Y(f)-1.3,z,M(0x1c2024));
     box(80,0.15,0.15,0,Y(f)-1.1,z-0.7,M(0xaab3bd));box(80,0.15,0.15,0,Y(f)-1.1,z+0.7,M(0xaab3bd))});
   CF=2;box(1.6,0.6,0.4,-44,Y(2)+0.1,-6,M(0x2f9e5f));box(1.6,0.6,0.4,-44,Y(2)+0.1,6,M(0x2f9e5f));
   CF=1;box(22,3,4,-4,Y(1)+1.5,15.5,M(0x6f8aa3,0.22));
   for(const id in N){const n=N[id];CF=n.f;
     if(n.k==='gate'){for(let i=-2;i<=2;i++)box(0.5,1.1,1.6,n.x+i*1.6,Y(n.f)+0.55,n.z,M(0xc9d0d8))}
-    const C={shop:0xa8743f,wc:0x3f6fc0,locker:0x6a7078,wait:0x3f7f55}[n.k];if(C)box(n.k==='locker'?3:7,2.6,4,n.x,Y(n.f)+1.3,n.z+(n.f===1?2:0),M(C,0.8))}
+    const C={shop:0x8a6440,wc:0x3f6fc0,locker:0x6a7078,wait:0x3f7f55}[n.k];if(C)box(n.k==='locker'?3:7,2.6,4,n.x,Y(n.f)+1.3,n.z+(n.f===1?2:0),M(C,0.92))}
   MIN_VT.forEach(([a,b,t])=>{const A=P3(N[a]),B=P3(N[b]);
     CF='v';if(t==='elev'){const h=B.y-A.y;box(2.8,h+2.4,2.8,A.x,A.y+h/2+1.2,A.z,M(0x3f82ea,0.35)).userData.e=a+b;return}
     const mid=A.clone().add(B).multiplyScalar(0.5),len=A.distanceTo(B),col=t==='stairs'?0xf2862a:0x1bb8a2;
@@ -381,52 +441,76 @@ function buildMinato(){
     if(t==='stairs')for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.28,len/n*0.8),M(col));s.position.z=-len/2+(i+0.5)*len/n;g.add(s)}
     else{const s=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.3,len),M(col));g.add(s);[-1.05,1.05].forEach(x=>{const r=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.9,len),M(0x0d6e64));r.position.set(x,0.45,0);g.add(r)})}});
 }
-const TCOL={walk:0x4a525d,shop:0x7a6247,stairs:0xf2862a,esc:0x1bb8a2,elev:0x3f82ea,wc:0x3f6fc0,other:0x5a616b};
+const TCOL={walk:0x3d444e,shop:0x8a6440,stairs:0xf2862a,esc:0x1bb8a2,elev:0x3f82ea,wc:0x3f6fc0,other:0x555c66};
+const THK={walk:0.8,shop:3.2,other:1.6,wc:2.6,elev:3.2,stairs:0.5,esc:0.5};
+function mergeGeos(list){const pos=[],nor=[];list.forEach(g=>{const n=g.index?g.toNonIndexed():g;pos.push(...n.attributes.position.array);nor.push(...n.attributes.normal.array)});
+  const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return bg}
 function buildTokyo(D){
-  // merge spaces per floor+category into one geometry each
+  // floors as slabs, shops and facilities as low blocks: one merged mesh per floor and kind
   const groups={};
   D.spaces.forEach(s=>{const key=s.o+'|'+s.c;(groups[key]=groups[key]||[]).push(s)});
-  for(const key in groups){const [o,c]=key.split('|'),f=+o,geos=[],lines=[];
-    groups[key].forEach(s=>{const sh=new THREE.Shape();for(let i=0;i<s.p.length;i+=2){const x=s.p[i],z=s.p[i+1];i?sh.lineTo(x,-z):sh.moveTo(x,-z);lines.push(x,0,z,s.p[(i+2)%s.p.length],0,s.p[(i+3)%s.p.length])}geos.push(new THREE.ShapeGeometry(sh))});
-    let pos=[];geos.forEach(g=>{const ng=g.index?g.toNonIndexed():g;pos.push(...ng.attributes.position.array)});
-    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.computeVertexNormals();
-    const mesh=new THREE.Mesh(bg,new THREE.MeshBasicMaterial({color:TCOL[c],transparent:true,opacity:c==='walk'?0.55:0.75,side:THREE.DoubleSide,depthWrite:false}));
-    mesh.rotation.x=-Math.PI/2;mesh.position.y=Y(f)-0.05+(c==='walk'?0:0.02);mesh.userData={f,o:mesh.material.opacity};mesh.renderOrder=c==='walk'?0:1;world.add(mesh);
+  for(const key in groups){const [o,c]=key.split('|'),f=+o,h=THK[c]||1,shapes=[],lines=[];
+    groups[key].forEach(s=>{const sh=new THREE.Shape();for(let i=0;i<s.p.length;i+=2){const x=s.p[i],z=s.p[i+1];i?sh.lineTo(x,-z):sh.moveTo(x,-z);lines.push(x,0,z,s.p[(i+2)%s.p.length],0,s.p[(i+3)%s.p.length])}shapes.push(sh)});
+    let g;try{g=new THREE.ExtrudeGeometry(shapes,{depth:h,bevelEnabled:false,curveSegments:1})}catch(e){g=new THREE.ShapeGeometry(shapes)}
+    const op=c==='walk'?0.96:c==='shop'||c==='other'?0.9:0.95;
+    const mesh=new THREE.Mesh(g,M(TCOL[c]||TCOL.other,op));mesh.material.transparent=true;
+    mesh.rotation.x=-Math.PI/2;mesh.position.y=Y(f)+(c==='walk'?-h:0.01);mesh.userData={f,o:op};mesh.renderOrder=c==='walk'?0:1;world.add(mesh);
     const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lines,3));
-    const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xb9c6d6,transparent:true,opacity:0.32}));ln.position.y=Y(f);ln.userData={f,o:0.32};world.add(ln)}
-  // vertical connections as coloured lines
-  const V={stairs:[],esc:[],elev:[]};E.forEach(e=>{if(!V[e.t])return;const A=N[e.a],B=N[e.b];if(A.f===B.f)return;V[e.t].push(A.x,Y(A.f),A.z,B.x,Y(B.f),B.z)});
-  for(const k in V){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V[k],3));
-    const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:TCOL[k],transparent:true,opacity:0.5}));l.userData={f:'vall',o:0.5};world.add(l)}
+    const lo=c==='walk'?0.45:0.3,ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:c==='walk'?0x9fb0c4:0xd6dde6,transparent:true,opacity:lo}));
+    ln.position.y=Y(f)+(c==='walk'?0.03:h+0.03);ln.userData={f,o:lo};world.add(ln)}
+  // stairs and escalators as sloped ramps, elevators as glass shafts
+  const VG={},o3=new THREE.Object3D();
+  E.forEach(e=>{if(!['stairs','esc','elev'].includes(e.t))return;const A=N[e.a],B=N[e.b];if(A.f===B.f)return;const pa=P3(A),pb=P3(B);let g;
+    if(e.t==='elev'){const h=Math.abs(pb.y-pa.y);g=new THREE.BoxGeometry(2.6,h,2.6);g.translate(pa.x,(pa.y+pb.y)/2,pa.z)}
+    else{const len=pa.distanceTo(pb);g=new THREE.BoxGeometry(e.t==='stairs'?2.6:2,0.4,len);o3.position.copy(pa).add(pb).multiplyScalar(0.5);o3.lookAt(pb);o3.updateMatrix();g.applyMatrix4(o3.matrix)}
+    const key=e.t+'|'+Math.min(A.f,B.f)+'|'+Math.max(A.f,B.f);(VG[key]=VG[key]||[]).push(g)});
+  for(const key in VG){const [k,f0,f1]=key.split('|'),op=k==='elev'?0.3:0.9,m=new THREE.Mesh(mergeGeos(VG[key]),M(TCOL[k],op,{depthWrite:k!=='elev'}));m.material.transparent=true;m.userData={f:'vall',fl:[+f0,+f1],o:op};world.add(m)}
 }
 function build(){world.clear();DEF.build();
-  const b=DEF.bbox,sz=Math.ceil(Math.max(b[2]-b[0],b[3]-b[1])*1.3/10)*10,g=new THREE.GridHelper(sz,Math.round(sz/(isReal()?20:4)),0x3a424c,0x262b31);
-  g.material.transparent=true;g.material.opacity=0.55;g.material.depthWrite=false;g.position.set((b[0]+b[2])/2,Y(Math.min(...DEF.floors))-(isReal()?3:2.5),(b[1]+b[3])/2);world.add(g);drawRoute()}
-const VC=[];let TUBE=null,SEG=null;let curve=null,clen=1,tt=0,marker=null,halo=null,cur=null;
+  const b=DEF.bbox,sz=Math.ceil(Math.max(b[2]-b[0],b[3]-b[1])*1.4/10)*10,g=new THREE.GridHelper(sz,Math.round(sz/(isReal()?20:4)),0x353c45,0x23272d);
+  g.material.transparent=true;g.material.opacity=0.5;g.material.depthWrite=false;g.position.set((b[0]+b[2])/2,Y(Math.min(...DEF.floors))-(isReal()?4:2.5),(b[1]+b[3])/2);world.add(g);
+    drawRoute()}
+const VC=[];let TUBE=null,GLOW=null,SEG=null,curve=null,clen=1,tt=0,marker=null,halo=null,cur=null,CHEV=[],PINS=[],DRAW=null,FLOW=0;
 let RS=1;
+function pin(p,head,ring){const g=new THREE.Group(),h=4*RS,dt=!isReal();
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.16*RS,0.16*RS,h,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:dt}));stem.position.y=h/2;
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(1*RS,24,16),new THREE.MeshBasicMaterial({color:head,transparent:true,depthTest:dt}));hd.position.y=h+0.4*RS;
+  const rg=new THREE.Mesh(new THREE.RingGeometry(1.4*RS,2*RS,40),new THREE.MeshBasicMaterial({color:ring,transparent:true,opacity:0.8,side:THREE.DoubleSide,depthTest:dt,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.y=0.05;
+  [stem,hd,rg].forEach(m=>m.renderOrder=8);g.add(stem,hd,rg);g.position.copy(p);g.position.y-=0.85;g.userData.ring=rg;routeG.add(g);PINS.push(g)}
 function drawRoute(){
-  scene.remove(routeG);routeG=new THREE.Group();scene.add(routeG);curve=null;dim();VC.forEach(o=>o.el.remove());VC.length=0;if(!cur)return;
+  scene.remove(routeG);routeG=new THREE.Group();scene.add(routeG);curve=null;CHEV=[];PINS=[];dim();VC.forEach(o=>o.el.remove());VC.length=0;if(!cur)return;
   const pts=cur.P.map(id=>P3(N[id],0.9)),path=new THREE.CurvePath();
   for(let i=0;i<pts.length-1;i++)path.add(new THREE.LineCurve3(pts[i],pts[i+1]));
   curve=path;CUM=[0];for(let i=1;i<pts.length;i++)CUM.push(CUM[i-1]+pts[i].distanceTo(pts[i-1]));CP=pts;clen=CUM[CUM.length-1]||1;
   RS=isReal()?Math.min(2.4,Math.max(1.2,Math.hypot(DEF.bbox[2]-DEF.bbox[0],DEF.bbox[3]-DEF.bbox[1])/420)):1;
-  TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,Math.min(4000,Math.max(40,pts.length*12)),0.38*RS,8,false),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,depthTest:!isReal()}));TUBE.renderOrder=5;routeG.add(TUBE);const GL=new THREE.Mesh(new THREE.TubeGeometry(path,Math.min(4000,Math.max(40,pts.length*12)),0.8*RS,8,false),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:!isReal()}));GL.renderOrder=4;routeG.add(GL);SEG=null;
-  [pts[0],pts[pts.length-1]].forEach(p=>{const r=new THREE.Mesh(new THREE.TorusGeometry(2.2*RS,0.35*RS,8,32),new THREE.MeshBasicMaterial({color:0xff2e88}));r.rotation.x=Math.PI/2;r.position.copy(p).y-=0.7;routeG.add(r)});
-  marker=new THREE.Mesh(new THREE.SphereGeometry(1.1*RS,20,14),new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false}));marker.renderOrder=7;
-  halo=new THREE.Mesh(new THREE.SphereGeometry(1.9*RS,20,14),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,opacity:0.35,depthTest:false}));halo.renderOrder=6;routeG.add(marker,halo);
-  const step=5*RS;for(let d=3;d<clen-2;d+=step){const p=at(d/clen),tg=dirAt(d/clen),c=new THREE.Mesh(new THREE.ConeGeometry(0.6*RS,1.3*RS,12),new THREE.MeshBasicMaterial({color:0xffffff,depthTest:!isReal()}));
-    c.renderOrder=6;c.position.copy(p);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tg);routeG.add(c)}
+  const dt=!isReal(),segs=Math.min(4000,Math.max(40,pts.length*12));
+  TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,segs,0.55*RS,8,false),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,depthTest:dt}));TUBE.renderOrder=5;
+  GLOW=new THREE.Mesh(new THREE.TubeGeometry(path,segs,1.3*RS,8,false),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,opacity:0.18,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:dt}));GLOW.renderOrder=4;
+  routeG.add(TUBE,GLOW);SEG=null;
+  DRAW={t:reduce?1:0,n:[TUBE.geometry.index.count,GLOW.geometry.index.count]};setDraw(DRAW.t);
+  pin(pts[0],0xffffff,0xffffff);pin(pts[pts.length-1],0xff2e88,0xff2e88);
+  marker=new THREE.Mesh(new THREE.SphereGeometry(1.1*RS,20,14),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:false}));marker.renderOrder=9;
+  halo=new THREE.Mesh(new THREE.SphereGeometry(2*RS,20,14),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,opacity:0.35,depthTest:false}));halo.renderOrder=8;routeG.add(marker,halo);marker.visible=halo.visible=false;
+  const cg=new THREE.ConeGeometry(0.62*RS,1.5*RS,12),cm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:dt});
+  const n=Math.min(260,Math.floor(clen/(5*RS)));for(let i=0;i<n;i++){const c=new THREE.Mesh(cg,cm);c.renderOrder=6;routeG.add(c);CHEV.push(c)}
   const t=T[L];
   ST.forEach((s,k)=>{if(!t.k[s.ic]||!s.arrow)return;const A=N[cur.P[s.i]],B=N[cur.P[s.j+1]],el=document.createElement('div');el.className='lb vt '+s.ic;
     el.textContent=s.arrow+t.k[s.ic]+' → '+flName(s.f1);LB.appendChild(el);VC.push({el,k,p:P3(A).add(P3(B)).multiplyScalar(0.5).add(new THREE.Vector3(0,2.5*RS,0))})});
   tt=0;placeMarker();
 }
-function dim(only){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
+function setDraw(u){const e=u>=1?1:1-Math.pow(1-u,3);[TUBE,GLOW].forEach((m,i)=>{m.geometry.setDrawRange(0,Math.floor(DRAW.n[i]*e/3)*3)})}
+const up3=new THREE.Vector3(0,1,0);
+function flowChevrons(dt){if(!CHEV.length)return;FLOW+=dt*7*RS;const lo=SK<0?0:U0*clen,hi=SK<0?clen:U1*clen,span=hi-lo,gap=5*RS,vis=(DRAW?Math.min(1,DRAW.t):1)*clen;
+  CHEV.forEach((c,i)=>{const d=lo+((i*gap+FLOW)%Math.max(span,gap));if(i*gap>=span+gap||d>hi||d>vis){c.visible=false;return}c.visible=true;const u=d/clen;c.position.copy(at(u));c.quaternion.setFromUnitVectors(up3,dirAt(u))})}
+function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
   world.children.forEach(o=>{const u=o.userData;if(u.f===undefined||u.f===null)return;
-    const a=!cur?1:u.f==='vall'?(TK?0.12:0.25):u.f==='v'?(ed.has(u.e)?1:0.18):!fl.has(u.f)?(TK?0.08:0.18):only&&!only.has(u.f)?0.3:1;
-    o.traverse(m=>{if(!m.material)return;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;if(u.f!=='vall'&&!TK)m.material.depthWrite=a===1})})}
+    const vin=S2=>u.fl&&S2.has(u.fl[0])&&S2.has(u.fl[1]);
+    let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:0.07;
+    else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):1;
+    o.traverse(m=>{if(!m.material)return;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;
+      if(!(m.material instanceof THREE.LineBasicMaterial))m.material.depthWrite=a>0.5&&!(u.f==='vall'&&base<0.5)})})}
 let CUM=[0],CP=[];
-function seg(u){const d=Math.max(0,Math.min(1,u))*clen;let i=1;while(i<CUM.length-1&&CUM[i]<d)i++;return {i,f:(d-CUM[i-1])/((CUM[i]-CUM[i-1])||1)}}
+function seg(u){const d=Math.max(0,Math.min(1,u))*clen;let lo=1,hi=CUM.length-1;while(lo<hi){const m=(lo+hi)>>1;if(CUM[m]<d)lo=m+1;else hi=m}return {i:lo,f:(d-CUM[lo-1])/((CUM[lo]-CUM[lo-1])||1)}}
 function at(u){const {i,f}=seg(u);return CP[i-1].clone().lerp(CP[i],f)}
 function dirAt(u){const {i}=seg(u);const d=CP[i].clone().sub(CP[i-1]);return d.lengthSq()?d.normalize():new THREE.Vector3(1,0,0)}
 function placeMarker(){if(!curve)return;const p=at(tt);marker.position.copy(p);halo.position.copy(p)}
@@ -439,103 +523,162 @@ function makeLabels(){LB.innerHTML='';labs=[];fls=[];
   fls=DEF.floors.map(f=>{const d=document.createElement('div');d.className='lb fl';LB.appendChild(d);return {el:d,f}})}
 const v3=new THREE.Vector3();
 function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isReal()?4:3.2;
-  labs.forEach(o=>{v3.set(o.n.x,Y(o.n.f)+(o.n.k==='gate'?2:lift),o.n.z+(ST_ID==='minato'&&o.n.f===1&&o.n.k!=='gate'&&o.n.k!=='plat'?2:0)).project(cam);
-    const vis=v3.z<1&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1;o.el.style.display=vis?'':'none';
+  labs.forEach(o=>{const isE=o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal);v3.set(o.n.x,Y(o.n.f)+(isE?6.5*RS:o.n.k==='gate'?2:lift),o.n.z+(ST_ID==='minato'&&o.n.f===1&&o.n.k!=='gate'&&o.n.k!=='plat'&&!isE?2:0)).project(cam);
+    const vis=v3.z<1&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1&&(FF!==null?(o.n.f===FF||isE):!ACT||ACT.has(o.n.f)||o.id===LMK);o.el.style.display=vis?'':'none';
     o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
-  VC.forEach(o=>{v3.copy(o.p).project(cam);const on=SK<0||SK===o.k;o.el.style.display=on&&v3.z<1?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
+  VC.forEach(o=>{v3.copy(o.p).project(cam);const on=(SK<0||SK===o.k)&&FF===null;o.el.style.display=on&&v3.z<1?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
   const isEnd=o=>o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal)||o.id===LMK;
-  const pri=[...VC.map(o=>o.el),...labs.filter(isEnd).map(o=>o.el)],rest=labs.filter(o=>!isEnd(o)).map(o=>o.el).sort((a,b)=>b.classList.contains('gate')-a.classList.contains('gate'));
+  const pri=[...labs.filter(isEnd).map(o=>o.el),...VC.map(o=>o.el)],rest=labs.filter(o=>!isEnd(o)).map(o=>o.el).sort((a,b)=>b.classList.contains('gate')-a.classList.contains('gate'));
   const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+3&&b.y<a.y+a.h+3;
   const rect=el=>{const W=el.offsetWidth,Hh=el.offsetHeight,x=parseFloat(el.style.left)-W/2,y=parseFloat(el.style.top)-(el.classList.contains('vt')?Hh/2:Hh);return {x,y,w:W,h:Hh}};
+  const clampX=el=>{const W=el.offsetWidth,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-64,x))+'px'};[...pri,...rest].forEach(el=>{if(el.style.display!=='none')clampX(el)});
   pri.forEach(el=>{if(el.style.display==='none'||getComputedStyle(el).display==='none')return;let r=rect(el),n=0;
     while(n<6&&placed.some(p=>ov(r,p))){const p=placed.find(p=>ov(r,p));const dy=(p.y-r.h-4)-r.y;r.y+=dy;el.style.top=(parseFloat(el.style.top)+dy)+'px';n++}placed.push(r)});
   rest.forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&placed.some(p=>ov(r,p)))el.style.display='none';else placed.push(r)});
-  [...pri,...rest].forEach(el=>{if(el.style.display==='none')return;const W=el.offsetWidth,x=parseFloat(el.style.left);if(!W)return;el.style.left=Math.max(W/2+4,Math.min(w-W/2-4,x))+'px'});
-  const bx=DEF.bbox||[-46,0];fls.forEach(o=>{v3.set(bx[0],Y(o.f),ST_ID==='minato'&&o.f===0?10:0).project(cam);o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'})}
+  const bx=DEF.bbox||[-46,0];fls.forEach(o=>{v3.set(bx[0],Y(o.f),ST_ID==='minato'&&o.f===0?10:0).project(cam);o.el.style.display=FF===null||FF===o.f?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'})}
 
 // ---------- UI ----------
-const sel=[$('from'),$('to')];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fillSelects(){const t=T[L],G={gate:[],plat:[],fac:[]};
-  for(const id in N){const n=N[id];if(n.nm)G[n.k==='gate'?'gate':n.k==='plat'?'plat':'fac'].push(n)}
-  const opt=(arr,withWc)=>Object.keys(G).map(g=>{let o=G[g].map(n=>`<option value="${n.id}">${esc(nm(n))}</option>`).join('');if(g==='fac'&&withWc)o+=`<option value="WC">${t.nwc}</option>`;return o?`<optgroup label="${t.g[g]}">${o}</optgroup>`:''}).join('');
-  sel[0].innerHTML=opt(G,false);sel[1].innerHTML=opt(G,!!DEF.nearestWc);sel[0].value=S.from;sel[1].value=S.to}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ST=[],SK=-1,TOT='',U0=0,U1=1,FOC=null,LMK=null,FF=null,ACT=null;
+const shortFl=f=>ST_ID==='minato'?['B1','1F','2F'][f]:!Number.isInteger(f)?'M':f>0?`${f}F`:f<0?`B${-f}`:'GL';
+function kindOf(n){return n.wc&&!n.nm?'wc':n.k==='gate'?'gate':n.k==='plat'?'plat':'fac'}
+function placeRow(id,nmEl,flEl){const t=T[L];if(id==='WC'){$(nmEl).textContent=t.nwc;$(flEl).textContent=cur?flName(N[cur.goal].f):'';return}
+  const n=N[id];$(nmEl).textContent=n?nm(n):'—';$(flEl).textContent=n?flName(n.f):''}
 function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];
-  $('ph').textContent=t.pick;$('pq').placeholder=t.pq;$('pq').setAttribute('aria-label',t.pq);$('chg').textContent=t.chg;if(!$('pick').hidden)plist();
-  $('ttl').textContent=t.ttl(DEF?(DEF.name[li()]??DEF.name[1]):'');$('note').textContent=t.note;$('hint').textContent=t.hint;$('lfrom').textContent=t.from;$('lto').textContent=t.to;$('lmode').textContent=t.mode;
-  $('lgap').textContent=t.gap;$('play').textContent=t.play;$('reset').textContent=t.reset;$('swap').setAttribute('aria-label',t.swap);$('swap').title=t.swap;
+  $('ph').textContent=t.pick;$('pbrand').textContent=t.brand;$('ptag').textContent=t.tag;$('pq').placeholder=t.pq;$('pq').setAttribute('aria-label',t.pq);$('chg').textContent=t.chg;if(!$('pick').hidden)plist();
+  $('ttl').textContent=t.ttl(DEF?(DEF.name[li()]??DEF.name[1]):'');$('lfrom').textContent=t.from;$('lto').textContent=t.to;
+  $('lgap').textContent=t.gap;$('go').textContent=t.go;$('swap').setAttribute('aria-label',t.swap);$('home').setAttribute('aria-label',t.over);$('home').title=t.over;
+  $('exit').setAttribute('aria-label',t.exit);$('exit').title=t.exit;$('prev').textContent='‹ '+t.prev;$('next').textContent=t.next+' ›';$('ppx').setAttribute('aria-label',t.less);
+  $('grab').setAttribute('aria-label',$('sheet').classList.contains('open')?t.less:t.more);
   document.querySelectorAll('#mode button').forEach(b=>{b.textContent=t.m[b.dataset.m];b.setAttribute('aria-pressed',b.dataset.m===S.mode)});
   $('lsel').value=L;$('psel').value=L;
-  const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',shop:'#e9b98a',wc:'#7fa7d8'};
+  const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
     $('attr').hidden=!DEF.attr;$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs;
-    labs.forEach(o=>{o.el.textContent=o.n.nm?nm(o.n):'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));fillSelects()}}
-function update(){const t=T[L];save();texts();if(!DEF)return;
-  labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to||(cur&&false);o.el.classList.toggle('dim',S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp+' '+flName(o.n.f):isG?t.gp+' '+flName(o.n.f):''});
-  ST=[];if(S.from===S.to){cur=null;card();$('sum').innerHTML=`<span class="err">${t.same}</span>`;$('steps').innerHTML='';drawRoute();return}
-  cur=route(S.from,S.to,S.mode);
-  if(!cur){card();$('sum').innerHTML=`<span class="err">${t.none}</span>`;$('steps').innerHTML='';drawRoute();return}
-  if(S.to==='WC')labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp+' '+flName(o.n.f)}});
-  const st=steps(cur);ST=st.out;const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);
-  $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span><div class="strip" aria-hidden="true">${st.out.map(s=>`<span class="ic ${s.ic}">${t.ic[s.ic]}</span>`).join('<span class="ar">›</span>')}</div>`;
-  $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${t.ic[s.ic]}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}</div></span></li>`).join('');
+    labs.forEach(o=>{o.el.textContent=o.n.nm?nm(o.n):'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
+    placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');rail()}}
+function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):new Set(),act=SK>=0&&cur?new Set(cur.P.slice(ST[SK].i,stepEnd(SK)+1).map(id=>N[id].f)):null;
+  $('fls').innerHTML=[...DEF.floors].sort((a,b)=>b-a).map(f=>`<button data-f="${f}" class="${used.has(f)?'on':''} ${FF===f||(FF===null&&act&&act.has(f)&&act.size===1)?'cur':''}" aria-pressed="${FF===f}" title="${esc(flName(f))}">${shortFl(f)}</button>`).join('');
+  $('fls').setAttribute('aria-label','Floors')}
+function update(){const t=T[L];save();FF=null;texts();if(!DEF)return;
+  labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to;o.el.classList.toggle('dim',S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp:isG?t.gp:''});
+  ST=[];const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
+  if(S.from===S.to)return fail(t.same);
+  cur=route(S.from,S.to,S.mode);if(!cur)return fail(t.none);
+  if(S.to==='WC')labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
+  const st=steps(cur);ST=st.out;const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
+  $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
+  $('strip').innerHTML=st.out.map(s=>`<span class="ic ${s.ic}">${icon(s)}</span>`).join('<span class="ar">›</span>');
+  $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}</div></span></li>`).join('');
+  placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');
   drawRoute();goStep(-1)}
-sel[0].addEventListener('change',()=>{S.from=sel[0].value;update()});sel[1].addEventListener('change',()=>{S.to=sel[1].value;update()});
 $('swap').addEventListener('click',()=>{if(S.to==='WC'&&cur)S.to=cur.goal;[S.from,S.to]=[S.to,S.from];update()});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;update()});
-['lsel','psel'].forEach(id=>$(id).addEventListener('change',e=>{L=e.target.value;update()}));
-$('gap').value=S.gap;$('gap').addEventListener('input',()=>{S.gap=+$('gap').value;if(DEF){build();goStep(SK)}save()});
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ST=[],SK=-1,TOT='',U0=0,U1=1,FOC=null,LMK=null;
+['lsel','psel'].forEach(id=>$(id).addEventListener('change',e=>{L=e.target.value;update();if(!$('pp').hidden)ppList()}));
+$('gap').value=S.gap;$('gap').addEventListener('input',()=>{S.gap=+$('gap').value;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}goStep(SK)}save()});
+// sheet open/close (tap or drag the handle)
+const sheet=$('sheet');let sy=null;
+const setOpen=o=>{sheet.classList.toggle('open',o);$('grab').setAttribute('aria-expanded',o);$('grab').setAttribute('aria-label',o?T[L].less:T[L].more);if(!o)sheet.scrollTop=0};
+$('grab').addEventListener('click',()=>setOpen(!sheet.classList.contains('open')));
+sheet.addEventListener('pointerdown',e=>{if(e.target.closest('.grab')||(sheet.scrollTop<=0&&!e.target.closest('button,input,select,a,li')))sy=e.clientY});
+addEventListener('pointerup',e=>{if(sy===null)return;const dy=e.clientY-sy;sy=null;if(dy<-30)setOpen(true);else if(dy>30)setOpen(false)});
+// station picker
 function plist(){const t=T[L],q=$('pq').value.trim().toLowerCase(),hit=STN.filter(x=>!q||[x[1],x[2],x[3],...(x[6]||[])].some(v=>v.toLowerCase().includes(q)));
   $('plist').innerHTML=hit.map(x=>`<li><button data-s="${x[0]}" class="${x[5]?'':'soon'}"><span><b>${stnName(x)}</b><span class="s">${x[4][li()]??x[4][1]}</span></span><span class="tag">${x[5]?t.ready:t.soon}</span></button></li>`).join('')||`<li class="u">${t.nohit}</li>`}
-function openPick(){$('pick').hidden=false;$('pmsg').textContent='';plist();setTimeout(()=>{try{$('pq').focus({preventScroll:true})}catch(e){}},50)}
+function openPick(){$('pick').hidden=false;$('pmsg').textContent='';plist()}
 $('stn').addEventListener('click',openPick);$('pq').addEventListener('input',plist);
 $('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=STN.find(v=>v[0]===b.dataset.s);
   if(!x[5]){$('pmsg').textContent=T[L].soonMsg(stnName(x));return}$('pick').hidden=true;if(x[0]!==ST_ID)loadStation(x[0],true)});
+// place picker (start / destination)
+let PPW='to',PPG='all';
+function ppList(){const t=T[L],q=$('ppq').value.trim().toLowerCase(),cats=['all','gate','plat','fac'];
+  const items=[];for(const id in N){const n=N[id];if(n.nm)items.push({id,n,k:kindOf(n)})}
+  const has=k=>items.some(x=>x.k===k);
+  $('ppg').innerHTML=cats.filter(c=>c==='all'||has(c)).map(c=>`<button data-g="${c}" aria-pressed="${PPG===c}">${c==='all'?t.all:t.g[c]}</button>`).join('');
+  let list=items.filter(x=>(PPG==='all'||x.k===PPG)&&(!q||x.n.nm.some(v=>String(v).toLowerCase().includes(q))));
+  list.sort((a,b)=>b.n.f-a.n.f||nm(a.n).localeCompare(nm(b.n),HTML_LANG[L]));
+  const cur0=PPW==='from'?S.from:S.to;
+  let html='';if(PPW==='to'&&DEF.nearestWc&&(PPG==='all'||PPG==='fac')&&(!q||t.nwc.toLowerCase().includes(q)||'wc toilet トイレ'.includes(q)))
+    html+=`<li><button data-id="WC" class="${cur0==='WC'?'sel':''}"><span class="ic wc">${SV(ICP.wc)}</span><span><b>${esc(t.nwc)}</b><span class="fb">${esc(t.nwcSub)}</span></span><span></span></button></li>`;
+  html+=list.map(x=>`<li><button data-id="${x.id}" class="${cur0===x.id?'sel':''}"><span class="ic ${x.k}">${SV(ICP[x.k]||ICP.fac)}</span><b>${esc(nm(x.n))}</b><span class="fb">${esc(flName(x.n.f))}</span></button></li>`).join('');
+  $('ppl').innerHTML=html||`<li class="fb">${t.nohit}</li>`}
+function openPP(w){PPW=w;PPG='all';$('ppq').value='';$('ppt').textContent=w==='from'?T[L].pfrom:T[L].pto;$('ppq').placeholder=T[L].pq2;$('ppq').setAttribute('aria-label',T[L].pq2);$('pp').hidden=false;ppList();$('pp').scrollTop=0}
+$('bfrom').addEventListener('click',()=>openPP('from'));$('bto').addEventListener('click',()=>openPP('to'));
+$('ppx').addEventListener('click',()=>{$('pp').hidden=true});$('ppq').addEventListener('input',ppList);
+$('ppg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;PPG=b.dataset.g;ppList()});
+$('ppl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;if(PPW==='from')S.from=id;else S.to=id;$('pp').hidden=true;update()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pp').hidden)$('pp').hidden=true;else if(SK>=0)goStep(-1)}
+  if(!$('pp').hidden||!$('pick').hidden||e.target.closest('input,select'))return;if(SK>=0&&e.key==='ArrowRight')goStep(Math.min(ST.length-1,SK+1));if(SK>=0&&e.key==='ArrowLeft')goStep(Math.max(0,SK-1))});
+// floors rail
+$('fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DEF)return;const f=+b.dataset.f;
+  if(FF===f){FF=null;goStep(SK);return}FF=f;dim(new Set([f]));
+  const idx=cur?cur.P.map((id,i)=>N[id].f===f?i:-1).filter(i=>i>=0):[];
+  if(idx.length)frame(idx[0],idx[idx.length-1],RS>1?40*RS:36,null);
+  else{const ns=Object.values(N).filter(n=>n.f===f).map(n=>P3(n));if(ns.length){const bb=new THREE.Box3().setFromPoints(ns);FOC={t:bb.getCenter(new THREE.Vector3()),d:Math.max(60,bb.getSize(new THREE.Vector3()).length()*1.1)/Math.min(1,cam.aspect*1.3),dir:null}}}
+  rail()});
+$('home').addEventListener('click',()=>{FF=null;if(SK>=0)goStep(SK);else goStep(-1)});
+// guidance
+$('go').addEventListener('click',()=>{if(ST.length)goStep(0)});
+$('exit').addEventListener('click',()=>goStep(-1));
+$('prev').addEventListener('click',()=>goStep(Math.max(0,SK-1)));$('next').addEventListener('click',()=>{if(SK>=ST.length-1)goStep(-1);else goStep(SK+1)});
+$('steps').addEventListener('click',e=>{const li=e.target.closest('li');if(li)goStep(+li.dataset.k)});
+let sx=null;$('nav').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX});
+$('nav').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(dx<-50&&SK<ST.length-1)goStep(SK+1);else if(dx>50&&SK>0)goStep(SK-1)});
+function navCard(){const t=T[L],on=SK>=0&&ST.length>0;$('nav').hidden=!on;document.body.classList.toggle('nav-on',on);if(on)$('toast').classList.add('off');
+  if(!on)return;const s=ST[SK],last=SK===ST.length-1;
+  $('prog').innerHTML=ST.map((_,k)=>`<i class="${k<SK?'d':k===SK?'c':''}"></i>`).join('');
+  $('nic').className='ic '+s.ic;$('nic').innerHTML=icon(s);
+  $('nn').textContent=t.stepn(SK+1,ST.length);$('nt').textContent=last?t.arrive:s.t;$('nu').textContent=last?s.t.replace(/^[^:：]*[:：]\s*/,''):s.lm?s.u.replace(' · '+t.lm(s.lm.name),''):s.u;
+  $('nl').hidden=!s.lm;if(s.lm)$('nl').textContent=t.lm(s.lm.name);
+  $('prev').disabled=SK<=0;$('next').textContent=last?t.exit:t.next+' ›'}
+function viewDir(){return (cam.aspect<0.9?new THREE.Vector3(0.5,0.75,0.75):new THREE.Vector3(0.45,0.62,0.75)).normalize()}
+function frame(a,b,minD,dir,extra=[]){const pts=[...CP.slice(a,b+1),...extra];if(!pts.length)return;const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
+  // keep the route clear of the bottom panel on phones: aim a little below the centre
+  const ph=stage.clientWidth<=860?(SK<0?sheet.offsetHeight:$('nav').offsetHeight)/stage.clientHeight:0;
+  FOC={t:c,d:Math.max(minD,sz*1.3)/Math.min(1,cam.aspect*1.25)*(1+ph*0.9),dir,sh:ph}}
+function stepEnd(k){const s=ST[k];if(s.ic==='start'||s.ic==='end')return s.i;if(s.e!==undefined)return s.e;if(s.j!==undefined)return s.j+1;return ST[k+1]?ST[k+1].i:s.i}
+function goStep(k){SK=k;FF=null;navCard();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();if(!curve)return;
+  if(SEG){routeG.remove(SEG);SEG=null}TUBE.material.opacity=k<0?1:0.35;GLOW.visible=k<0;marker.visible=halo.visible=k>=0;
+  if(k>=0){const a=ST[k].i,b=stepEnd(k);if(b>a){const sp=new THREE.CurvePath();for(let j=a;j<b;j++)sp.add(new THREE.LineCurve3(CP[j],CP[j+1]));
+    SEG=new THREE.Mesh(new THREE.TubeGeometry(sp,Math.min(2000,(b-a)*16),0.62*RS,10,false),new THREE.MeshBasicMaterial({color:0xff2e88,transparent:true,depthTest:!isReal()}));SEG.renderOrder=7;routeG.add(SEG)}}
+  LMK=k>=0&&ST[k].lm?ST[k].lm.id:null;labs.forEach(o=>o.el.classList.toggle('lm',o.id===LMK));
+  if(k<0){ACT=null;PINS.forEach(p=>p.visible=true);dim();U0=0;U1=1;tt=0;frame(0,CP.length-1,55,viewDir());return}
+  const a=ST[k].i,b=stepEnd(k);U0=CUM[a]/clen;U1=CUM[b]/clen;tt=U0;placeMarker();
+  const fs=new Set(cur.P.slice(a,b+1).map(id=>N[id].f)),vert=ST[k].f0!==undefined&&ST[k].f0!==ST[k].f1;ACT=fs;
+  // going between floors: fade the floor you leave from when it sits above, so the floor below shows through
+  const soft=vert&&ST[k].f0>ST[k].f1?ST[k].f0:null;dim([...fs].some(f=>DEF.floors.includes(f))?fs:null,soft);
+  PINS.forEach((p,i)=>{const id=i?cur.P[cur.P.length-1]:cur.P[0];p.visible=fs.has(N[id].f)&&(i===1||k===0)});
+  if(vert){const A=CP[a],B=CP[b],h=B.clone().sub(A);h.y=0;const side=h.lengthSq()>1?new THREE.Vector3(-h.z,0,h.x).normalize():new THREE.Vector3(1,0,0.6).normalize();
+    side.y=0.55;frame(Math.max(0,a-2),Math.min(CP.length-1,b+2),RS>1?40*RS:34,side.normalize());return}
+  let fd=null;if(ST[k].ic==='walk'&&b>a){const h=CP[b].clone().sub(CP[a]);h.y=0;if(h.lengthSq()>1){h.normalize();fd=new THREE.Vector3(-h.x*0.75,0.85,-h.z*0.75).normalize()}}
+  const lmN=LMK?N[LMK]:null,pts=lmN?[P3(lmN)]:[];
+  frame(Math.max(0,a-(a===b?1:0)),Math.min(CP.length-1,b+(a===b?1:0)),RS>1?44*RS:38,fd,pts)}
+ctl.addEventListener('start',()=>{FOC=null});
+function home(){if(DEF&&DEF.bbox){const b=DEF.bbox,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,sz=Math.hypot(b[2]-b[0],b[3]-b[1]);ctl.target.set(cx,Y(1),cz);cam.position.set(cx+sz*0.5,Y(1)+sz*0.9,cz+sz*0.8)}ctl.update()}
+let toastT=null;function toast(msg){const e=$('toast');e.textContent=msg;e.classList.remove('off');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add('off'),4500)}
 async function loadStation(id,fresh){
-  $('ct').innerHTML=`<div><b>${T[L].loading}</b></div>`;
-  try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('ct').innerHTML=`<div><b>${T[L].lerr}</b></div>`;if(id!=='minato')return loadStation('minato',true);return}
+  $('sum').innerHTML=`<span>${T[L].loading}</span>`;
+  try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
   ST_ID=id;S.stn=id;
   const xs=Object.values(N).map(n=>n.x),zs=Object.values(N).map(n=>n.z);DEF.bbox=[Math.min(...xs)-6,Math.min(...zs),Math.max(...xs),Math.max(...zs)];
   if(fresh||!N[S.from]||!(N[S.to]||(S.to==='WC'&&DEF.nearestWc))){S.from=DEF.def[0];S.to=DEF.def[1]}
-  makeLabels();cur=null;ST=[];build();home(false);update()}
-function card(){const t=T[L];$('prev').setAttribute('aria-label',t.prev);$('next').setAttribute('aria-label',t.next);
-  $('prev').disabled=!ST.length||SK<0;$('next').disabled=!ST.length||SK>=ST.length-1;
-  if(!ST.length){$('ct').innerHTML=`<div><b>${S.from===S.to?t.same:t.none}</b></div>`;return}
-  if(SK<0){$('ct').innerHTML=`<div><b>${t.all} · ${TOT}</b><small>${t.tapnext}</small></div>`;return}
-  const s=ST[SK];$('ct').innerHTML=`<span class="ic ${s.ic}">${t.ic[s.ic]}</span><div><small>${SK+1} / ${ST.length}</small><b>${esc(s.t)}</b>${s.lm?`<small class="lmk">${esc(t.lm(s.lm.name))}</small>`:''}</div>`}
-function viewDir(){return (cam.aspect<0.9?new THREE.Vector3(0.55,0.62,0.8):new THREE.Vector3(0.45,0.6,0.75)).normalize()}
-function frame(a,b,minD,dir,extra=[]){const pts=[...CP.slice(a,b+1),...extra];if(!pts.length)return;const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
-  FOC={t:c,d:Math.max(minD,sz*1.35)/Math.min(1,cam.aspect*1.3),dir}}
-function stepEnd(k){const s=ST[k];if(s.ic==='start'||s.ic==='end')return s.i;if(s.e!==undefined)return s.e;if(s.j!==undefined)return s.j+1;return ST[k+1]?ST[k+1].i:s.i}
-function goStep(k){SK=k;card();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));if(!curve)return;
-  if(SEG){routeG.remove(SEG);SEG=null}TUBE.material.opacity=k<0?1:0.3;
-  if(k>=0){const a=ST[k].i,b=stepEnd(k);if(b>a){const sp=new THREE.CurvePath();for(let j=a;j<b;j++)sp.add(new THREE.LineCurve3(CP[j],CP[j+1]));
-    SEG=new THREE.Mesh(new THREE.TubeGeometry(sp,Math.min(2000,(b-a)*16),0.6*RS,10,false),new THREE.MeshBasicMaterial({color:0xff2e88,depthTest:!isReal()}));SEG.renderOrder=6;routeG.add(SEG)}}
-  LMK=k>=0&&ST[k].lm?ST[k].lm.id:null;labs.forEach(o=>o.el.classList.toggle('lm',o.id===LMK));
-  if(k<0){dim();U0=0;U1=1;tt=0;frame(0,CP.length-1,55,viewDir());return}
-  const a=ST[k].i,b=stepEnd(k);U0=CUM[a]/clen;U1=CUM[b]/clen;tt=U0;placeMarker();
-  const fs=new Set(cur.P.slice(a,b+1).map(id=>N[id].f));dim([...fs].some(f=>DEF.floors.includes(f))?fs:null);
-  let fd=null;if(ST[k].ic==='walk'&&b>a){const h=CP[b].clone().sub(CP[a]);h.y=0;if(h.lengthSq()>1){h.normalize();fd=new THREE.Vector3(-h.x*0.75,0.8,-h.z*0.75).normalize()}}
-  const lmN=LMK?N[LMK]:null,pts=lmN?[P3(lmN)]:[];
-  frame(Math.max(0,a-(a===b?1:0)),Math.min(CP.length-1,b+(a===b?1:0)),RS>1?34*RS:36,fd,pts)}
-$('prev').addEventListener('click',()=>goStep(SK-1));$('next').addEventListener('click',()=>goStep(SK+1));
-$('play').addEventListener('click',()=>goStep(-1));
-$('steps').addEventListener('click',e=>{const li=e.target.closest('li');if(li){goStep(+li.dataset.k);stage.scrollIntoView({behavior:'smooth',block:'start'})}});
-ctl.addEventListener('start',()=>{FOC=null});
-function home(redraw=true){if(DEF&&DEF.bbox){const b=DEF.bbox,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,sz=Math.hypot(b[2]-b[0],b[3]-b[1]);ctl.target.set(cx,Y(1),cz);cam.position.set(cx+sz*0.35,Y(1)+sz*0.45,cz+sz*0.55)}
-  if(redraw&&cur){drawRoute();goStep(-1)}ctl.update()}
-$('reset').addEventListener('click',()=>home());
-const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(curve)goStep(SK)});ro.observe(stage);
+  makeLabels();cur=null;ST=[];SK=-1;build();home();update();let seen=0;try{seen=+localStorage.getItem('ekhint')||0;localStorage.setItem('ekhint',seen+1)}catch(e){}if(seen<2)toast(T[L].hint)}
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(curve)goStep(SK)});ro.observe(stage);
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
-  if(curve&&!reduce&&U1>U0){tt+=dt*16*RS/clen;if(tt>U1+(U1-U0)*0.25)tt=U0;const k=tt;tt=Math.min(tt,U1);placeMarker();tt=k}
-  if(FOC){const off=cam.position.clone().sub(ctl.target),d=FOC.t.clone().sub(ctl.target).multiplyScalar(0.12);ctl.target.add(d);
-    const ln=off.length();if(FOC.dir)off.normalize().lerp(FOC.dir,0.12).normalize();off.setLength(ln+(FOC.d-ln)*0.12);cam.position.copy(ctl.target).add(off);
+  if(DRAW&&DRAW.t<1){DRAW.t=Math.min(1,DRAW.t+dt/1.4);setDraw(DRAW.t)}
+  if(curve&&!reduce&&SK>=0&&U1>U0){tt+=dt*16*RS/clen;if(tt>U1+(U1-U0)*0.25)tt=U0;const k=tt;tt=Math.min(tt,U1);placeMarker();tt=k}
+  if(curve&&!reduce)flowChevrons(dt);else if(curve&&FLOW===0){flowChevrons(0);FLOW=0.001}
+  PINS.forEach(p=>{const r=p.userData.ring,q=reduce?0.5:(now/1400)%1;r.scale.setScalar(1+q*1.1);r.material.opacity=0.8*(1-q)});
+  if(FOC){const off=cam.position.clone().sub(ctl.target),d=FOC.t.clone().sub(ctl.target).multiplyScalar(0.1);ctl.target.add(d);
+    const ln=off.length();if(FOC.dir)off.normalize().lerp(FOC.dir,0.1).normalize();off.setLength(ln+(FOC.d-ln)*0.1);cam.position.copy(ctl.target).add(off);
     if(d.length()<0.02&&Math.abs(off.length()-FOC.d)<0.3)FOC=null}
-  if(halo)halo.scale.setScalar(1+0.15*Math.sin(now/250));
-  ctl.update();R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
+  if(halo&&halo.visible)halo.scale.setScalar(1+0.15*Math.sin(now/250));
+  ctl.update();
+  // shift the picture up so the route sits above the bottom panel on phones
+  const sh=stage.clientWidth<=860?(SK<0?sheet.offsetHeight:($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight):0;cam.setViewOffset(stage.clientWidth,stage.clientHeight,0,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
+  R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'minato',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
 }
