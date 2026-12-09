@@ -61,3 +61,4 @@ footer{max-width:900px;margin:0 auto;padding:10px max(3vw,12px) 32px;color:var(-
 .mds b{font-size:15px;color:#35e8ff}.mds small{font-size:11px;color:#d8cff8;line-height:1.3}.mds span{font-size:11px;font-weight:800;color:var(--au)}
 .mds.sk{grid-template-columns:repeat(3,minmax(0,1fr))}.skt{margin:14px 0 0;font-size:15px}
 .pk em{font-style:normal;font-size:13px;font-weight:800;color:#ffd23f}
+.gap{margin:6px 0 0;font-weight:800;color:#ffd23f}.tip{margin:10px auto 0;max-width:420px;font-size:13px;color:#9dff4f;line-height:1.5}
