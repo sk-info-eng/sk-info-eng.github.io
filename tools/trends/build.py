@@ -580,6 +580,8 @@ def main():
         (d / "live.json").write_text(dump({**live, "asof": live["meta"]["asof"]}), encoding="utf-8")
         (d / "regions.json").write_text(dump({"asof": live["meta"]["asof"], "reg": reg}), encoding="utf-8")
     print(f"built: {len(rows)} rows, sources ok={ok}")
+    for src in ("wiki_ja", "wiki_en"):  # 順位の上下が取れているかをログで確かめられるように
+        print(f"  {src} moves:", [(it["term"], it.get("prev"), it.get("new")) for it in sections.get(src, {}).get("items", [])[:6]])
     return 0
 
 
