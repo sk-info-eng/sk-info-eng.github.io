@@ -307,7 +307,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'day'};const VER='2026.12.09-4';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'day'};const VER='2026.12.09-5';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 document.documentElement.dataset.skin=S.skin;
 const save=()=>{try{localStorage.setItem('ekinaka3d',JSON.stringify({...S,lang:L}))}catch(e){}};
@@ -572,7 +572,7 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
 
 // ---------- UI ----------
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const PHONE=matchMedia('(max-width:860px)');
 let ST=[],SK=-1,TOT='',U0=0,U1=1,FOC=null,LMK=null,FF=null,ACT=null;
 const shortFl=f=>ST_ID==='minato'?['B1','1F','2F'][f]:!Number.isInteger(f)?'M':f>0?`${f}F`:f<0?`B${-f}`:'GL';
 function kindOf(n){return n.wc&&!n.nm?'wc':n.k==='gate'?'gate':n.k==='plat'?'plat':'fac'}
@@ -670,17 +670,17 @@ function navCard(){const t=T[L],on=SK>=0&&ST.length>0;$('nav').hidden=!on;docume
   $('nl').hidden=!s.lm;if(s.lm)$('nl').textContent=t.lm(s.lm.name);
   $('prev').disabled=SK<=0;$('next').textContent=last?t.exit:t.next+' ›'}
 function viewDir(){return (cam.aspect<0.9?new THREE.Vector3(0.5,0.75,0.75):new THREE.Vector3(0.45,0.62,0.75)).normalize()}
-function frame(a,b,minD,dir,extra=[]){const pts=[...CP.slice(a,b+1),...extra];if(!pts.length)return;const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
+function frame(a,b,minD,dir,extra=[],k=1.3){const pts=[...CP.slice(a,b+1),...extra];if(!pts.length)return;const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
   // keep the route clear of the bottom panel on phones: aim a little below the centre
-  const ph=stage.clientWidth<=860?(SK<0?sheet.offsetHeight:$('nav').offsetHeight)/stage.clientHeight:0;
-  FOC={t:c,d:Math.max(minD,sz*1.3)/Math.min(1,cam.aspect*1.25)*(1+ph*0.9),dir,sh:ph}}
+  const ph=(SK<0?(PHONE.matches?sheet.offsetHeight:0):$('nav').offsetHeight)/stage.clientHeight;
+  FOC={t:c,d:Math.max(minD,sz*k)/Math.min(1,cam.aspect*1.25)*(1+ph*0.9),dir,sh:ph}}
 function stepEnd(k){const s=ST[k];if(s.ic==='start'||s.ic==='end')return s.i;if(s.e!==undefined)return s.e;if(s.j!==undefined)return s.j+1;return ST[k+1]?ST[k+1].i:s.i}
 function goStep(k){SK=k;FF=null;navCard();bumpL();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();if(!curve)return;
   if(SEG){routeG.remove(SEG);SEG=null}TUBE.material.opacity=k<0?1:0.35;GLOW.visible=k<0;marker.visible=halo.visible=k>=0;
   if(k>=0){const a=ST[k].i,b=stepEnd(k);if(b>a){const sp=new THREE.CurvePath();for(let j=a;j<b;j++)sp.add(new THREE.LineCurve3(CP[j],CP[j+1]));
     SEG=new THREE.Mesh(new THREE.TubeGeometry(sp,Math.min(2000,(b-a)*16),0.62*RS,10,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:!isReal()}));SEG.renderOrder=7;routeG.add(SEG)}}
   LMK=k>=0&&ST[k].lm?ST[k].lm.id:null;labs.forEach(o=>o.el.classList.toggle('lm',o.id===LMK));
-  if(k<0){ACT=null;PINS.forEach(p=>p.visible=true);dim();U0=0;U1=1;tt=0;frame(0,CP.length-1,55,viewDir());return}
+  if(k<0){ACT=null;PINS.forEach(p=>p.visible=true);dim();U0=0;U1=1;tt=0;frame(0,CP.length-1,55,viewDir(),[],1.05);return}
   const a=ST[k].i,b=stepEnd(k);U0=CUM[a]/clen;U1=CUM[b]/clen;tt=U0;placeMarker();
   const fs=new Set(cur.P.slice(a,b+1).map(id=>N[id].f)),vert=ST[k].f0!==undefined&&ST[k].f0!==ST[k].f1;ACT=fs;
   // going between floors: fade the floor you leave from when it sits above, so the floor below shows through
@@ -714,7 +714,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(halo&&halo.visible)halo.scale.setScalar(1+0.15*Math.sin(now/250));
   ctl.update();
   // shift the picture up so the route sits above the bottom panel on phones
-  const sh=stage.clientWidth<=860?(SK<0?sheet.offsetHeight:($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight):0;cam.setViewOffset(stage.clientWidth,stage.clientHeight,0,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
+  const sh=(SK<0?(PHONE.matches?sheet.offsetHeight:0):($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight);cam.setViewOffset(stage.clientWidth,stage.clientHeight,0,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'minato',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
