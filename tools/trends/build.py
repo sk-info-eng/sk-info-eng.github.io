@@ -390,7 +390,7 @@ def main():
         sys.path.insert(0, str(HERE))
         import bsky_ja
         items, bja_base, info = bsky_ja.trends(bja_base)
-        if len(items) < 5:
+        if len(items) < 3:
             raise RuntimeError(f"only {len(items)} terms")
         sections["bsky_ja"] = {"date": None, "items": items, "info": info, "at": dt.datetime.now(JST).isoformat(timespec="minutes")}
         ok.append("bsky_ja")

@@ -20,7 +20,7 @@ from collections import Counter, defaultdict
 
 RECENT_MIN = 60                 # 直近この分数の投稿を数える
 REF_AGO_MIN = (24 * 60, 12 * 60, 6 * 60)  # 比べる相手：きのうの同じ時間帯、半日前、6時間前
-REF_MIN = 30                    # 比べる相手として読む長さ（分）
+REF_MIN = 40                    # 比べる相手として読む長さ（分）
 TOP_N = 15
 WARMUP_RUNS = 10    # 比べる相手が1つも読めないとき、base がこの回数たまっていれば base だけで判定する
 ALPHA = 0.15        # base（ふだんの出現率）の移動平均の重み
@@ -170,13 +170,14 @@ def analyze(recent, refs, base):
     if not ref_counts and runs < WARMUP_RUNS:
         raise RuntimeError("no reference window and no baseline yet")
     floor = 1.5 / n
-    min_a = max(8, round(n * 0.0004))
+    ref_n = sum(m for m, _ in ref_counts)  # 比べる相手はまとめて1つの母集団として扱う
+    min_a = max(6, round(n * 0.00025))
     cands = []
     for k, dids in who.items():
         a = len(dids)
         if a < min_a:
             continue
-        e = max([share.get(k, 0) / 1e6, floor] + [(c.get(k, 0) + 0.5) / (m + 1) for m, c in ref_counts])
+        e = max(share.get(k, 0) / 1e6, floor, (sum(c.get(k, 0) for _, c in ref_counts) + 1) / (ref_n + 1) if ref_n else 0)
         exp = e * n
         cands.append((k, a, a / exp, (a - exp) / math.sqrt(exp + 1)))
     cands.sort(key=lambda c: -c[3])
