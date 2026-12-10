@@ -97,6 +97,15 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .go:disabled{opacity:.35;box-shadow:none}
 .strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.strip .ic{width:28px;height:28px}.strip .ic svg{width:17px;height:17px}.strip .ar{color:var(--mut);font-size:12px}
 .more{display:flex;flex-direction:column;gap:14px}
+.trains{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.trains[hidden],.trkey[hidden]{display:none}
+.trh{display:flex;align-items:center;gap:8px}.trh b{font-size:15px}.beta{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.lk{margin-left:auto;background:none;border:0;color:var(--route);font:inherit;font-size:13px;cursor:pointer;padding:4px}
+.trkey{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.trkey input{flex:1 1 160px;min-width:0;font:inherit;font-size:16px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.trkey button{font:inherit;font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.trkey small{flex-basis:100%;color:var(--mut);font-size:12px;line-height:1.4}
+.trains #trf{font-size:11.5px;line-height:1.45;color:var(--mut);margin:0}
+.trln{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-top:1px solid var(--line)}.trln:first-child{border-top:0}
+.trln .nm{font-size:13px;color:var(--mut)}.trln .dp{font-size:14px;font-variant-numeric:tabular-nums}.trln .dp b{font-size:15px}.trln .dp em{font-style:normal;color:var(--route);font-weight:700;margin-left:4px}
+
 h3.sub{font-size:13px;color:var(--mut);margin:0;font-weight:500}
 ol.steps{font-size:14px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 ol.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
@@ -233,6 +242,9 @@ label.f{display:block;font-size:13px;color:var(--mut)}
     <div class="more">
       <div class="strip" id="strip" aria-hidden="true"></div>
       <ol class="steps" id="steps"></ol>
+      <section class="trains" id="trains" hidden><div class="trh"><b id="trt">次の電車</b><span class="beta">試作</span><button class="lk" id="trk" type="button"></button></div>
+        <form class="trkey" id="trform" hidden autocomplete="off"><input type="password" id="trin" autocomplete="off" spellcheck="false"><button type="submit" id="trsave"></button><button type="button" id="trdel"></button><small id="trnote"></small></form>
+        <div id="trl"></div><p class="fb" id="trf"></p></section>
       <div><label class="f" for="gap" id="lgap">フロアの間隔</label><div class="rng"><input type="range" id="gap" min="1" max="3" step="0.1" value="1.8"></div></div>
       <div class="leg" id="leg"></div>
       <p class="attrs" id="attrs" hidden></p>
@@ -316,7 +328,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.10-3';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.10-4';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -445,10 +457,10 @@ function steps(r){
 
 // ---------- extra strings ----------
 const T2={
-ja:{nlock:'いちばん近いコインロッカー',go:'案内を開始',nwca:'いちばん近い多機能トイレ',nev:'いちばん近いエレベーター',gbf:'バリアフリー',wstep:'段差あり',wslope:'急な坂あり',skin:'デザイン',skins:{mapdark:'地図アプリ風（ダーク）',day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・ホーム・店・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
-en:{nlock:'Nearest coin lockers',go:'Start',nwca:'Nearest accessible restroom',nev:'Nearest elevator',gbf:'Accessibility',wstep:'step on the way',wslope:'steep slope',skin:'Design',skins:{mapdark:'Map app (dark)',day:'Map app',sign:'Station sign',night:'Night'},ver:v=>`Version ${v}`,exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, platforms, shops',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
-zh:{nlock:'最近的投币储物柜',go:'开始导航',nwca:'最近的无障碍洗手间',nev:'最近的电梯',gbf:'无障碍',wstep:'有台阶',wslope:'有陡坡',skin:'设计',skins:{mapdark:'地图应用风（深色）',day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・站台・商店',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
-ko:{nlock:'가장 가까운 코인 로커',go:'안내 시작',nwca:'가장 가까운 다목적 화장실',nev:'가장 가까운 엘리베이터',gbf:'배리어프리',wstep:'단차 있음',wslope:'급경사 있음',skin:'디자인',skins:{mapdark:'지도 앱 스타일 (다크)',day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·승강장·상점 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
+ja:{tr:{t:'次の電車',k:'トークン設定',ph:'ODPTのアクセストークン',save:'この端末に保存',del:'削除',note:'トークンはこの端末の中だけに保存し、公共交通オープンデータセンター(api.odpt.org)への問い合わせにだけ使います。チャットには貼らないでください。',min:m=>m<1?'まもなく':`${m}分後`,to:d=>`${d}行`,none:'このあとの電車は今日はありません',nod:'この駅の時刻表は、今の設定では取得できませんでした',miss:o=>`取得できなかった会社: ${o}`,at:(d,off)=>`時刻表の取得: ${d}${off?'（圏外のため保存済みのデータ）':''}`,bad:'トークンが無効です。設定し直してください',err:'時刻表を取得できませんでした',pub:'トークン未設定のため都営地下鉄だけ表示しています',load:'時刻表を取得中…',src:'時刻表: 公共交通オープンデータセンター（ODPT）経由で各事業者が提供するデータ。正確さ・最新であることは保証されません。都営地下鉄: 東京都交通局（CC BY 4.0）'},nlock:'いちばん近いコインロッカー',go:'案内を開始',nwca:'いちばん近い多機能トイレ',nev:'いちばん近いエレベーター',gbf:'バリアフリー',wstep:'段差あり',wslope:'急な坂あり',skin:'デザイン',skins:{mapdark:'地図アプリ風（ダーク）',day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・ホーム・店・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
+en:{tr:{t:'Next trains',k:'Set token',ph:'ODPT access token',save:'Save on this device',del:'Remove',note:'The token stays on this device only and is sent only to the Open Data Center for Public Transportation (api.odpt.org).',min:m=>m<1?'now':`in ${m} min`,to:d=>`for ${d}`,none:'No more trains today',nod:'No timetable for this station with the current settings',miss:o=>`Not available: ${o}`,at:(d,off)=>`Timetable fetched ${d}${off?' (offline, saved copy)':''}`,bad:'The token was rejected. Please set it again',err:'Could not load the timetable',pub:'No token set, so only Toei Subway is shown',load:'Loading timetable…',src:'Timetables: data from each operator via the Open Data Center for Public Transportation (ODPT); accuracy is not guaranteed. Toei Subway: Bureau of Transportation, Tokyo Metropolitan Government (CC BY 4.0)'},nlock:'Nearest coin lockers',go:'Start',nwca:'Nearest accessible restroom',nev:'Nearest elevator',gbf:'Accessibility',wstep:'step on the way',wslope:'steep slope',skin:'Design',skins:{mapdark:'Map app (dark)',day:'Map app',sign:'Station sign',night:'Night'},ver:v=>`Version ${v}`,exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, platforms, shops',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
+zh:{tr:{t:'下一班车',k:'设置令牌',ph:'ODPT 访问令牌',save:'保存在本设备',del:'删除',note:'令牌只保存在本设备，只发送到 api.odpt.org。',min:m=>m<1?'即将发车':`${m}分钟后`,to:d=>`开往${d}`,none:'今天已无后续列车',nod:'当前设置无法获取本站时刻表',miss:o=>`无法获取: ${o}`,at:(d,off)=>`时刻表获取于 ${d}${off?'（离线，使用已保存数据）':''}`,bad:'令牌无效，请重新设置',err:'无法获取时刻表',pub:'未设置令牌，仅显示都营地铁',load:'正在获取时刻表…',src:'时刻表: 经由公共交通开放数据中心（ODPT）由各运营商提供，不保证准确。都营地铁: 东京都交通局（CC BY 4.0）'},nlock:'最近的投币储物柜',go:'开始导航',nwca:'最近的无障碍洗手间',nev:'最近的电梯',gbf:'无障碍',wstep:'有台阶',wslope:'有陡坡',skin:'设计',skins:{mapdark:'地图应用风（深色）',day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・站台・商店',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
+ko:{tr:{t:'다음 열차',k:'토큰 설정',ph:'ODPT 액세스 토큰',save:'이 기기에 저장',del:'삭제',note:'토큰은 이 기기에만 저장되며 api.odpt.org 에만 전송됩니다.',min:m=>m<1?'곧 출발':`${m}분 후`,to:d=>`${d}행`,none:'오늘은 더 이상 열차가 없습니다',nod:'현재 설정으로는 이 역의 시간표를 가져올 수 없습니다',miss:o=>`가져오지 못함: ${o}`,at:(d,off)=>`시간표 취득: ${d}${off?' (오프라인, 저장된 데이터)':''}`,bad:'토큰이 유효하지 않습니다. 다시 설정해 주세요',err:'시간표를 가져오지 못했습니다',pub:'토큰이 없어 도에이 지하철만 표시합니다',load:'시간표 불러오는 중…',src:'시간표: 공공교통 오픈데이터센터(ODPT)를 통해 각 사업자가 제공한 데이터. 정확성은 보장되지 않습니다. 도에이 지하철: 도쿄도 교통국 (CC BY 4.0)'},nlock:'가장 가까운 코인 로커',go:'안내 시작',nwca:'가장 가까운 다목적 화장실',nev:'가장 가까운 엘리베이터',gbf:'배리어프리',wstep:'단차 있음',wslope:'급경사 있음',skin:'디자인',skins:{mapdark:'지도 앱 스타일 (다크)',day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·승강장·상점 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
 LANGS.forEach(l=>Object.assign(T[l],T2[l]));
 
 // ---------- icons ----------
@@ -628,6 +640,7 @@ const WCF={ja:{ost:'オストメイト',bed:'介助用ベッド',baby:'おむつ
 function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(typeof bumpL==='function')bumpL();
   $('ph').textContent=t.pick;$('pbrand').textContent=t.brand;$('ptag').textContent=t.tag;$('pq').placeholder=t.pq;$('pq').setAttribute('aria-label',t.pq);$('chg').textContent=t.chg;if(!$('pick').hidden)plist();
   $('ttl').textContent=t.ttl(DEF?(DEF.name[li()]??DEF.name[1]):'');$('lfrom').textContent=t.from;$('lto').textContent=t.to;
+  {const r=t.tr,k=!!odKey();$('trt').textContent=r.t;$('trk').textContent=k?r.k+' ✓':r.k;$('trin').placeholder=r.ph;$('trin').setAttribute('aria-label',r.ph);$('trsave').textContent=r.save;$('trdel').textContent=r.del;$('trdel').hidden=!k;$('trnote').textContent=r.note;if(typeof renderTrains==='function'&&TRD)renderTrains()}
   $('lgap').textContent=t.gap;$('go').textContent=t.go;$('swap').setAttribute('aria-label',t.swap);$('home').setAttribute('aria-label',t.over);$('home').title=t.over;
   $('exit').setAttribute('aria-label',t.exit);$('exit').title=t.exit;$('prev').textContent='‹ '+t.prev;$('next').textContent=t.next+' ›';$('ppx').setAttribute('aria-label',t.less);
   $('grab').setAttribute('aria-label',$('sheet').classList.contains('open')?t.less:t.more);
@@ -761,13 +774,58 @@ ctl.addEventListener('start',()=>{FOC=null});
 const turn=deg=>{const o=cam.position.clone().sub(ctl.target),ln=o.length();o.applyAxisAngle(new THREE.Vector3(0,1,0),deg*Math.PI/180);FOC={t:ctl.target.clone(),d:ln,dir:o.normalize()}};
 function home(){if(DEF&&DEF.bbox){const b=DEF.bbox,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,sz=Math.hypot(b[2]-b[0],b[3]-b[1]);ctl.target.set(cx,Y(1),cz);cam.position.set(cx+sz*0.5,Y(1)+sz*0.9,cz+sz*0.8)}ctl.update()}
 let toastT=null;function toast(msg){const e=$('toast');e.textContent=msg;e.classList.remove('off');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add('off'),4500)}
+// ---------- next trains (ODPT). The token is typed by the user and kept only in this browser; it is never in the page source ----------
+const ODPT_NAME={tokyo:'東京',shinjuku:'新宿',shinyokohama:'新横浜'};let TRD=null,TRT=0;
+const odKey=()=>{try{return localStorage.getItem('ekodpt')||''}catch(e){return ''}};
+const HOL=new Set('2026-01-01 2026-01-12 2026-02-11 2026-02-23 2026-03-20 2026-04-29 2026-05-03 2026-05-04 2026-05-05 2026-05-06 2026-07-20 2026-08-11 2026-09-21 2026-09-22 2026-09-23 2026-10-12 2026-11-03 2026-11-23 2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'.split(' '));
+function svcDay(now){const d=new Date(now);if(d.getHours()<3)d.setDate(d.getDate()-1);const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,wd=d.getDay();
+  return HOL.has(ds)||wd===0?['Holiday','SaturdayHoliday','Sunday','SundayHoliday']:wd===6?['Saturday','SaturdayHoliday']:['Weekday']}
+async function odGet(path,q,pub){const u=new URL((pub?'https://api-public.odpt.org/api/v4/':'https://api.odpt.org/api/v4/')+path);for(const k in q)u.searchParams.set(k,q[k]);if(!pub)u.searchParams.set('acl:consumerKey',odKey());
+  const r=await fetch(u,{cache:'no-store',referrerPolicy:'no-referrer'});if(r.status===401||r.status===403)throw 'bad';if(!r.ok)throw 'err';return r.json()}
+const tl=o=>o?{ja:o.ja||o.en||'',en:o.en||o.ja||''}:null;
+async function fetchTrains(id){const name=ODPT_NAME[id],key=odKey(),pub=!key;
+  const sts=await odGet('odpt:Station',pub?{'dc:title':name,'odpt:operator':'odpt.Operator:Toei'}:{'dc:title':name},pub);
+  const dirs={};try{(await odGet('odpt:RailDirection',{},pub)).forEach(d=>dirs[d['owl:sameAs']]=tl(d['odpt:railDirectionTitle'])||{ja:d['dc:title'],en:d['dc:title']})}catch(e){if(e==='bad')throw e}
+  const lines=[],miss=new Set();
+  for(const st of sts){const op=String(st['odpt:operator']||'').split(':').pop(),rw=st['odpt:railway'];let tts=[];
+    try{tts=await odGet('odpt:StationTimetable',{'odpt:station':st['owl:sameAs']},pub)}catch(e){if(e==='bad')throw e}
+    if(!tts.length){miss.add(op);continue}
+    let rwT={ja:String(rw).split('.').pop(),en:String(rw).split('.').pop()},stT={};
+    try{const R0=(await odGet('odpt:Railway',{'owl:sameAs':rw},pub))[0];if(R0){rwT=tl(R0['odpt:railwayTitle'])||{ja:R0['dc:title'],en:R0['dc:title']};(R0['odpt:stationOrder']||[]).forEach(o=>stT[o['odpt:station']]=tl(o['odpt:stationTitle']))}}catch(e){}
+    const byDir={};
+    tts.forEach(t=>{const dk=t['odpt:railDirection']||'',cal=String(t['odpt:calendar']||'').split(':').pop();const D=byDir[dk]=byDir[dk]||{dir:dirs[dk]||{ja:dk.split('.').pop(),en:dk.split('.').pop()},cal:{}};
+      D.cal[cal]=(t['odpt:stationTimetableObject']||[]).filter(o=>o['odpt:departureTime']).map(o=>{const d=(o['odpt:destinationStation']||[])[0]||'';const ty=String(o['odpt:trainType']||'').split('.').pop();
+        return [o['odpt:departureTime'],stT[d]||{ja:d.split('.').pop(),en:d.split('.').pop()},ty]})});
+    lines.push({op,rw:rwT,dirs:Object.values(byDir)})}
+  return {at:Date.now(),pub,lines,miss:[...miss]}}
+const OPN={TokyoMetro:['東京メトロ','Tokyo Metro'],Toei:['都営地下鉄','Toei Subway'],'JR-East':['JR東日本','JR East'],'JR-Central':['JR東海','JR Central'],Odakyu:['小田急','Odakyu'],Keio:['京王','Keio'],Seibu:['西武','Seibu'],Tokyu:['東急','Tokyu'],Sotetsu:['相鉄','Sotetsu'],YokohamaMunicipal:['横浜市営地下鉄','Yokohama Subway']};
+const TTY={Local:null,Rapid:['快速','Rapid'],Express:['急行','Express'],LimitedExpress:['特急','Ltd. Exp.'],SemiExpress:['準急','Semi Exp.'],CommuterRapid:['通勤快速','Comm. Rapid'],RapidExpress:['快速急行','Rapid Exp.'],CommuterExpress:['通勤急行','Comm. Exp.']};
+function renderTrains(){const t=T[L].tr,box=$('trl'),now=new Date(),ja=L==='ja',lg=ja?'ja':'en';if(!TRD){return}
+  const cals=svcDay(now),mins=now.getHours()*60+now.getMinutes()+(now.getHours()<3?1440:0);let html='';
+  TRD.lines.forEach(l=>l.dirs.forEach(d=>{const ck=cals.find(c=>d.cal[c])||Object.keys(d.cal)[0];const list=(d.cal[ck]||[]).map(([tm,ds,ty])=>{const [h,m]=tm.split(':').map(Number);let v=h*60+m;if(h<3)v+=1440;return {v,tm,ds,ty}}).filter(x=>x.v>=mins).sort((a,b)=>a.v-b.v).slice(0,2);
+    const dp=list.length?list.map((x,i)=>{const ty=TTY[x.ty];return `<span><b>${x.tm}</b> ${esc(t.to(x.ds[lg]))}${ty?' '+esc(ty[ja?0:1]):''}${i===0?`<em>${esc(t.min(x.v-mins))}</em>`:''}</span>`}).join(' ・ '):esc(t.none);
+    html+=`<div class="trln"><span class="nm">${esc(l.rw[lg])} ${esc(d.dir[lg])}</span><span class="dp">${dp}</span></div>`}));
+  box.innerHTML=html||`<p class="fb">${esc(t.nod)}</p>`;
+  const dt=new Date(TRD.at),ds=`${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+  $('trf').textContent=[TRD.pub?t.pub:'',TRD.miss.length?t.miss(TRD.miss.map(o=>(OPN[o]||[o,o])[ja?0:1]).join(ja?'、':', ')):'',t.at(ds,TRD.off),t.src].filter(Boolean).join(' ／ ')}
+async function loadTrains(force){const id=ST_ID,t=T[L].tr;$('trains').hidden=!ODPT_NAME[id];if(!ODPT_NAME[id])return;
+  const ck='ektt:'+id+(odKey()?':k':':p');let saved=null;try{saved=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
+  if(saved){TRD=saved;TRD.off=false;renderTrains()}else{TRD=null;$('trl').innerHTML=`<p class="fb">${esc(t.load)}</p>`;$('trf').textContent=t.src}
+  if(!force&&saved&&Date.now()-saved.at<6*3600e3)return;
+  try{const d=await fetchTrains(id);if(id!==ST_ID)return;TRD=d;try{localStorage.setItem(ck,JSON.stringify(d))}catch(e){}renderTrains()}
+  catch(e){if(id!==ST_ID)return;if(e==='bad'){$('trl').innerHTML=`<p class="fb">${esc(t.bad)}</p>`;return}
+    if(saved){TRD=saved;TRD.off=true;renderTrains()}else $('trl').innerHTML=`<p class="fb">${esc(t.err)}</p>`}}
+$('trk').addEventListener('click',()=>{const f=$('trform');f.hidden=!f.hidden;$('trin').value='';if(!f.hidden)$('trin').focus()});
+$('trform').addEventListener('submit',e=>{e.preventDefault();const v=$('trin').value.trim();if(!v)return;try{localStorage.setItem('ekodpt',v)}catch(x){}$('trin').value='';$('trform').hidden=true;texts();loadTrains(true)});
+$('trdel').addEventListener('click',()=>{try{localStorage.removeItem('ekodpt');Object.keys(localStorage).filter(k=>k.startsWith('ektt:')&&k.endsWith(':k')).forEach(k=>localStorage.removeItem(k))}catch(x){}$('trin').value='';$('trform').hidden=true;texts();loadTrains(true)});
+setInterval(()=>{if(TRD&&!document.hidden)renderTrains()},30000);
 async function loadStation(id,fresh){
   $('sum').innerHTML=`<span>${T[L].loading}</span>`;
   try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
   ST_ID=id;S.stn=id;
   const xs=Object.values(N).map(n=>n.x),zs=Object.values(N).map(n=>n.z);DEF.bbox=[Math.min(...xs)-6,Math.min(...zs),Math.max(...xs),Math.max(...zs)];
   if(fresh||!N[S.from]||!(N[S.to]||isSp(S.to))){S.from=DEF.def[0];S.to=DEF.def[1]}
-  makeLabels();cur=null;ST=[];SK=-1;build();home();update();let seen=0;try{seen=+localStorage.getItem('ekhint')||0;localStorage.setItem('ekhint',seen+1)}catch(e){}if(seen<2)toast(T[L].hint)}
+  makeLabels();cur=null;ST=[];SK=-1;build();home();update();let seen=0;try{seen=+localStorage.getItem('ekhint')||0;localStorage.setItem('ekhint',seen+1)}catch(e){}if(seen<2)toast(T[L].hint);loadTrains(false)}
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(curve)goStep(SK)});ro.observe(stage);
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
