@@ -45,6 +45,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .stage{position:relative;overflow:hidden;isolation:isolate;background:var(--stagebg)}
 .stage canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #labels{position:absolute;inset:0;pointer-events:none;z-index:1}
+#leads{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}#leads line{stroke-width:1.8;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #000a)}
 .lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:12px;line-height:1.2;padding:4px 8px;border-radius:6px;background:var(--lb);color:var(--ink);border:1px solid var(--lbb);box-shadow:0 1px 0 #0006;pointer-events:auto;font-family:inherit}
 .lb.gate{background:var(--exit);color:#111;border-color:#ffe766;font-weight:700}
 .wf{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:1px}.wf[hidden]{display:none}
@@ -315,7 +316,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.10-2';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.10-3';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -576,12 +577,13 @@ function placeMarker(){if(!curve)return;const p=at(tt);marker.position.copy(p);h
 
 // ---------- labels ----------
 const LB=$('labels');let labs=[],fls=[];
-function makeLabels(){LB.innerHTML='';labs=[];fls=[];
+function makeLabels(){LB.innerHTML='';LB.appendChild(LEADS);labs=[];fls=[];
   const evs=[];for(const id in N){const n=N[id];if(!n.ev||n.nm||n.wc)continue;if(evs.some(m=>m.f===n.f&&Math.hypot(m.x-n.x,m.z-n.z)<10))continue;evs.push(n);n.evl=1}
   for(const id in N){const n=N[id];if(!n.nm&&!n.wc&&!n.evl)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':n.k==='plat'?' platl':'')+(n.wc?' wcl':'')+(n.evl?' evl':'');b.type='button';
     b.addEventListener('click',()=>{const to=n.wc&&!n.nm?(n.wcAcc?'WCA':'WC'):n.evl?'EV':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
   fls=DEF.floors.map(f=>{const d=document.createElement('div');d.className='lb fl';LB.appendChild(d);return {el:d,f}})}
 const v3=new THREE.Vector3();
+const LEADS=document.createElementNS('http://www.w3.org/2000/svg','svg');LEADS.id='leads';
 let LV=0,LKEY='';const bumpL=()=>{LV++;labs.forEach(o=>o.el._w=0);VC.forEach(o=>o.el._w=0)};
 function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isReal()?4:3.2;
   const key=LV+'|'+w+'|'+h+'|'+cam.matrixWorld.elements.map(v=>v.toFixed(3)).join(',')+'|'+cam.projectionMatrix.elements[9].toFixed(4);if(key===LKEY)return;LKEY=key;
@@ -593,10 +595,21 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
   const pri=labs.filter(isEnd).map(o=>o.el),vcs=VC.map(o=>o.el),rest=labs.filter(o=>!isEnd(o)).map(o=>o.el).sort((a,b)=>b.classList.contains('gate')-a.classList.contains('gate'));
   const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+3&&b.y<a.y+a.h+3;
   const meas=el=>{if(!el._w){const d=el.style.display;el.style.display='';el._w=el.offsetWidth||1;el._h=el.offsetHeight;el._hid=getComputedStyle(el).display==='none';el.style.display=d}};const rect=el=>{meas(el);const W=el._w,Hh=el._h,x=parseFloat(el.style.left)-W/2,y=parseFloat(el.style.top)-(el.classList.contains('vt')?Hh/2:Hh);return {x,y,w:W,h:Hh}};
-  const clampX=el=>{meas(el);const W=el._w,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-64,x))+'px'};[...pri,...vcs,...rest].forEach(el=>{if(el.style.display!=="none")clampX(el)});
-  pri.forEach(el=>{if(el.style.display==='none')return;meas(el);if(el._hid)return;let r=rect(el),n=0;
-    while(n<6&&placed.some(p=>ov(r,p))){const p=placed.find(p=>ov(r,p));const dy=(p.y-r.h-4)-r.y;r.y+=dy;el.style.top=(parseFloat(el.style.top)+dy)+'px';n++}placed.push(r)});
-  [...vcs,...rest].forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&placed.some(p=>ov(r,p)))el.style.display='none';else placed.push(r)});
+  const clampX=el=>{meas(el);const W=el._w,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-64,x))+'px'};rest.forEach(el=>{if(el.style.display!=="none")clampX(el)});
+  // Route labels never hide: each tries spots around its point, away from other labels and the route line, and a leader line ties it back
+  const rp=[];if(cur&&CP)for(let i=0;i<CP.length;i++){const a=CP[i],b=CP[i+1]||a;for(let k=0;k<3;k++){v3.copy(a).lerp(b,k/3).project(cam);if(v3.z<1)rp.push([(v3.x+1)/2*w,(1-v3.y)/2*h])}}
+  const top0=($('attr').hidden?8:$('attr').offsetTop+$('attr').offsetHeight+4),OFF=[[0,0],[0,-30],[-80,-26],[80,-26],[0,-62],[-110,10],[110,10],[0,44],[-120,-64],[120,-64],[0,-96],[0,80],[-150,40],[150,40]];
+  let lines='';
+  [...pri,...vcs].forEach(el=>{if(el.style.display==='none')return;meas(el);if(el._hid)return;const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top),vt=el.classList.contains('vt');
+    let best=null;for(const [dx,dy] of OFF){const r={x:ax+dx-el._w/2,y:ay+dy-(vt?el._h/2:el._h),w:el._w,h:el._h};
+      let sc=Math.hypot(dx,dy)*0.04+(dx||dy?2:0);if(r.x<4||r.x+r.w>w-62||r.y<top0||r.y+r.h>h-4)sc+=400;
+      for(const q of placed){if(ov(r,q))sc+=120;else if(dx||dy){const ex=Math.max(r.x,Math.min(r.x+r.w,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));for(let t=0.15;t<0.9;t+=0.15){const px=ax+(ex-ax)*t,py=ay+(ey-ay)*t;if(px>q.x&&px<q.x+q.w&&py>q.y&&py<q.y+q.h){sc+=40;break}}}}for(const [px,py] of rp)if(px>r.x-2&&px<r.x+r.w+2&&py>r.y-2&&py<r.y+r.h+2)sc+=6;
+      if(!best||sc<best.sc)best={sc,r,dx,dy};if(sc<1)break}
+    el.style.left=(ax+best.dx)+'px';el.style.top=(ay+best.dy)+'px';placed.push(best.r);
+    if(best.dx||best.dy){const r=best.r,ex=Math.max(r.x+6,Math.min(r.x+r.w-6,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));
+      const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor);lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`}});
+  LEADS.innerHTML=lines;
+  rest.forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&placed.some(p=>ov(r,p)))el.style.display='none';else placed.push(r)});
   const bx=DEF.bbox||[-46,0];fls.forEach(o=>{v3.set(bx[0],Y(o.f),ST_ID==='minato'&&o.f===0?10:0).project(cam);o.el.style.display=FF===null||FF===o.f?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'})}
 
 // ---------- UI ----------
@@ -709,7 +722,11 @@ function viewDir(){return (cam.aspect<0.9?new THREE.Vector3(0.5,0.75,0.75):new T
 function frame(a,b,minD,dir,extra=[],k=1.3){const pts=[...CP.slice(a,b+1),...extra];if(!pts.length)return;const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
   // keep the route clear of the bottom panel on phones: aim a little below the centre
   const ph=(SK<0?(PHONE.matches?sheet.offsetHeight:0):$('nav').offsetHeight)/stage.clientHeight;
-  FOC={t:c,d:Math.max(minD,sz*k)/Math.min(1,cam.aspect*1.25)*(1+ph*0.9),dir,sh:ph}}
+  // fit every point on screen from the chosen viewing direction, leaving room for the panel below and the floor buttons at the side
+  const back=(dir||cam.position.clone().sub(ctl.target)).clone().normalize(),rt=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),back).normalize(),up=new THREE.Vector3().crossVectors(back,rt);
+  const tv=Math.tan(cam.fov*Math.PI/360),tV=tv*(1-ph)*0.78,tH=tv*cam.aspect*Math.max(0.5,(stage.clientWidth-64)/stage.clientWidth)*0.8;let need=0;
+  for(const p of pts){const q=p.clone().sub(c),x=Math.abs(q.dot(rt)),y=Math.abs(q.dot(up)),z=q.dot(back);need=Math.max(need,x/tH+z,y/tV+z)}
+  FOC={t:c,d:Math.max(minD,need*k/1.05,sz*0.6),dir,sh:ph}}
 function stepEnd(k){const s=ST[k];if(s.ic==='start'||s.ic==='end')return s.i;if(s.e!==undefined)return s.e;if(s.j!==undefined)return s.j+1;return ST[k+1]?ST[k+1].i:s.i}
 function goStep(k){SK=k;FF=null;navCard();bumpL();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();if(!curve)return;
   if(SEG){routeG.remove(SEG);SEG=null}TUBE.material.opacity=k<0?1:0.35;GLOW.visible=k<0;marker.visible=halo.visible=k>=0;
@@ -764,7 +781,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(halo&&halo.visible)halo.scale.setScalar(1+0.15*Math.sin(now/250));
   ctl.update();
   // shift the picture up so the route sits above the bottom panel on phones
-  const sh=(SK<0?(PHONE.matches?sheet.offsetHeight:0):($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight);cam.setViewOffset(stage.clientWidth,stage.clientHeight,0,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
+  const sh=(SK<0?(PHONE.matches?sheet.offsetHeight:0):($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight);cam.setViewOffset(stage.clientWidth,stage.clientHeight,30,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
