@@ -262,10 +262,10 @@ const MIN_I18N={gN:['北口检票口','북쪽 개찰구'],gC:['中央检票口',
 const MIN_CH=[['c1','c2','c3','c4','c5'],['aW','tAs','aM','tAe','tAv','aE'],['bW','tBv','bM','tBs','wr','tBe','bE'],['fMs','mgi','fMe','fMv'],['sW','bMs','sM','bMv','bMe','sE']];
 const MIN_EX=[['gN','c1'],['gC','c3'],['gS','c5'],['lk','c1'],['cafe','c2'],['cvs','c5'],['wc','c4'],['mg','c3'],['fAs','c1'],['fAs','c2'],['fAe','c3'],['fAe','c4'],['fAv','c4'],['fAv','c5'],['fBs','c2'],['fBs','c3'],['fBe','c4'],['fBe','c5'],['fBv','c1']];
 const MIN_VT=[['fAs','tAs','stairs'],['fAe','tAe','esc'],['fAv','tAv','elev'],['fBs','tBs','stairs'],['fBe','tBe','esc'],['fBv','tBv','elev'],['fMs','bMs','stairs'],['fMe','bMe','esc'],['fMv','bMv','elev']];
-const STN=[['minato','みなと中央駅','Minato Central','みなとちゅうおう',['JR・地下鉄みなと線（架空の試作駅）','JR & Minato Line (fictional demo)','JR・地铁港线（虚构的演示车站）','JR·지하철 미나토선 (가상의 시범 역)'],1,['港中央站','미나토추오역']],
+const STN=[
  ['tokyo','東京駅','Tokyo','とうきょう',['JR・丸ノ内線（改札・コンコース階。ホームは未収録）','JR & Marunouchi Line (gates and concourses; platforms not included yet)','JR・丸之内线（检票口与大厅层，暂不含站台）','JR·마루노우치선 (개찰구·콘코스 층, 승강장은 아직 없음)'],1,['东京站','도쿄역']],['shinjuku','新宿駅','Shinjuku','しんじゅく',['JR・小田急・京王・地下鉄（改札・コンコース階。ホームは未収録）','JR, Odakyu, Keio & subway (gates and concourses; no platforms yet)','JR・小田急・京王・地铁（检票口与大厅层，暂不含站台）','JR·오다큐·게이오·지하철 (개찰구·콘코스 층, 승강장은 아직 없음)'],1,['新宿站','신주쿠역']],
  ['shibuya','渋谷駅','Shibuya','しぶや',['JR・私鉄・地下鉄','JR, private lines & subway','JR・私铁・地铁','JR·사철·지하철'],0,['涩谷站','시부야역']],['ikebukuro','池袋駅','Ikebukuro','いけぶくろ',['JR・私鉄・地下鉄','JR, private lines & subway','JR・私铁・地铁','JR·사철·지하철'],0,['池袋站','이케부쿠로역']],
- ['shinagawa','品川駅','Shinagawa','しながわ',['JR・京急','JR & Keikyu','JR・京急','JR·게이큐'],0,['品川站','시나가와역']],['shinyokohama','新横浜駅','Shin-Yokohama','しんよこはま',['JR・新幹線・地下鉄（改札・コンコース階。ホームは未収録）','JR, Shinkansen & subway (gates and concourses; no platforms yet)','JR・新干线・地铁（检票口与大厅层，暂不含站台）','JR·신칸센·지하철 (개찰구·콘코스 층, 승강장은 아직 없음)'],1,['新横滨站','신요코하마역']]];
+ ['shinagawa','品川駅','Shinagawa','しながわ',['JR・京急','JR & Keikyu','JR・京急','JR·게이큐'],0,['品川站','시나가와역']],['shinyokohama','新横浜駅','Shin-Yokohama','しんよこはま',['JR・新幹線・地下鉄（改札からホームまで）','JR, Shinkansen & subway (gates to platforms)','JR・新干线・地铁（检票口到站台）','JR·신칸센·지하철 (개찰구에서 승강장까지)'],1,['新横滨站','신요코하마역']],['minato','みなと中央駅','Minato Central','みなとちゅうおう',['JR・地下鉄みなと線（架空のサンプル駅）','JR & Minato Line (fictional sample)','JR・地铁港线（虚构的演示车站）','JR·지하철 미나토선 (가상의 시범 역)'],1,['港中央站','미나토추오역']]];
 const ALLOW={fast:'walk gate stairs esc elev',nostairs:'walk gate esc elev',bf:'walk gate elev'};
 
 const T={
@@ -315,9 +315,10 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.10-1';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.10-2';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
+if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
 document.documentElement.dataset.skin=S.skin;
 const save=()=>{try{localStorage.setItem('ekinaka3d',JSON.stringify({...S,lang:L}))}catch(e){}};
 
@@ -347,7 +348,7 @@ const REAL={
   ds:'東京駅周辺屋内地図データ',url:'https://www.geospatial.jp/ckan/dataset/mlit-indoor-tokyo-r2',note:'2020年8月時点のデータで、現在の構内と異なる場合があります。ホーム階は未収録です。'},
  shinjuku:{file:'shinjuku.json',osm:'osm_shinjuku.json',name:['新宿駅','Shinjuku','新宿站','신주쿠역'],def:['JR 新南口改札','丸ノ内線 東改札'],
   ds:'新宿駅周辺屋内地図オープンデータ（令和2年度更新版）',url:'https://www.geospatial.jp/ckan/dataset?q=%E5%B1%8B%E5%86%85%E5%9C%B0%E5%9B%B3',note:'令和2年度時点のデータで、現在の構内と異なる場合があります。ホーム階は未収録です。'},
- shinyokohama:{file:'shinyokohama.json',osm:'osm_shinyokohama.json',name:['新横浜駅','Shin-Yokohama','新横滨站','신요코하마역'],def:['新幹線のりば（東口）','地下鉄 JR連絡改札口'],
+ shinyokohama:{file:'shinyokohama.json',osm:'osm_shinyokohama.json',name:['新横浜駅','Shin-Yokohama','新横滨站','신요코하마역'],def:['新幹線のりば（東口）','地下鉄 JR連絡改札口'],defO:['地下鉄 JR連絡改札口','3・4番線ホーム'],
   ds:'新横浜駅屋内地図オープンデータ',url:'https://www.geospatial.jp/ckan/dataset?q=%E5%B1%8B%E5%86%85%E5%9C%B0%E5%9B%B3',note:'2018年作成のデータで、現在の構内と異なる場合があります。ホーム階は未収録です。'}};
 const compass=(dx,dz)=>Math.abs(dx)>Math.abs(dz)?(dx<-8?'w':dx>8?'e':''):(dz<-8?'n':dz>8?'s':'');
 const flNames=f=>f===0?LANGS.map(l=>T[l].out):!Number.isInteger(f)?LANGS.map(l=>T[l].mid):f>0?[`${f}階`,`${f}F`,`${f}层`,`${f}층`]:[`地下${-f}階`,`B${-f}`,`地下${-f}层`,`지하 ${-f}층`];
@@ -382,7 +383,7 @@ async function defReal(id){
   const def=(ja)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k};
   const D2=O?{...D,spaces:D.spaces.concat(O.spaces)}:D;
   const floors=[...new Set(D2.spaces.map(s=>s.o))].sort((a,b)=>a-b);
-  return {real:true,name:C.name,floors,fl:f=>flNames(f)[li()],def:C.def.map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate',...(O?['plat']:[]),'shop','wc'],
+  return {real:true,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate',...(O?['plat']:[]),'shop','wc'],
     attr:`${MLIT}／「${C.ds}」（国土交通省）を加工して作成`+(O?'／ホーム・店舗 © OpenStreetMap contributors':''),
     attrs:`${MLIT}<br>「${C.ds}」（国土交通省）（<a href="${C.url}">${C.url.includes('mlit-indoor')?C.url:'G空間情報センター'}</a>）を加工して作成。${C.note}`+
       (O?`<br>ホーム・番線・店舗・コインロッカー: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図のため、閉店や工事で現地と違う場合があります。`:'')+
@@ -589,13 +590,13 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
     o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
   VC.forEach(o=>{v3.copy(o.p).project(cam);const on=(SK<0||SK===o.k)&&FF===null;o.el.style.display=on&&v3.z<1?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
   const isEnd=o=>o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal)||o.id===LMK;
-  const pri=[...labs.filter(isEnd).map(o=>o.el),...VC.map(o=>o.el)],rest=labs.filter(o=>!isEnd(o)).map(o=>o.el).sort((a,b)=>b.classList.contains('gate')-a.classList.contains('gate'));
+  const pri=labs.filter(isEnd).map(o=>o.el),vcs=VC.map(o=>o.el),rest=labs.filter(o=>!isEnd(o)).map(o=>o.el).sort((a,b)=>b.classList.contains('gate')-a.classList.contains('gate'));
   const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+3&&b.y<a.y+a.h+3;
   const meas=el=>{if(!el._w){const d=el.style.display;el.style.display='';el._w=el.offsetWidth||1;el._h=el.offsetHeight;el._hid=getComputedStyle(el).display==='none';el.style.display=d}};const rect=el=>{meas(el);const W=el._w,Hh=el._h,x=parseFloat(el.style.left)-W/2,y=parseFloat(el.style.top)-(el.classList.contains('vt')?Hh/2:Hh);return {x,y,w:W,h:Hh}};
-  const clampX=el=>{meas(el);const W=el._w,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-64,x))+'px'};[...pri,...rest].forEach(el=>{if(el.style.display!=='none')clampX(el)});
+  const clampX=el=>{meas(el);const W=el._w,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-64,x))+'px'};[...pri,...vcs,...rest].forEach(el=>{if(el.style.display!=="none")clampX(el)});
   pri.forEach(el=>{if(el.style.display==='none')return;meas(el);if(el._hid)return;let r=rect(el),n=0;
     while(n<6&&placed.some(p=>ov(r,p))){const p=placed.find(p=>ov(r,p));const dy=(p.y-r.h-4)-r.y;r.y+=dy;el.style.top=(parseFloat(el.style.top)+dy)+'px';n++}placed.push(r)});
-  rest.forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&placed.some(p=>ov(r,p)))el.style.display='none';else placed.push(r)});
+  [...vcs,...rest].forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&placed.some(p=>ov(r,p)))el.style.display='none';else placed.push(r)});
   const bx=DEF.bbox||[-46,0];fls.forEach(o=>{v3.set(bx[0],Y(o.f),ST_ID==='minato'&&o.f===0?10:0).project(cam);o.el.style.display=FF===null||FF===o.f?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'})}
 
 // ---------- UI ----------
@@ -766,7 +767,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   const sh=(SK<0?(PHONE.matches?sheet.offsetHeight:0):($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight);cam.setViewOffset(stage.clientWidth,stage.clientHeight,0,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
-const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'minato',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
+const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
