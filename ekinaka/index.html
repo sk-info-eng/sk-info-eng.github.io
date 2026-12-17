@@ -192,12 +192,40 @@ label.f{display:block;font-size:13px;color:var(--mut)}
 .skins button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ctlb);background:var(--ctl);font-size:14px}
 .skins button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .ver{font-size:12px;color:var(--mut)}
+.ib{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--ctlb);background:var(--ctl);display:grid;place-items:center;margin-left:auto}
+.ib svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib+select.lsel{margin-left:0}
+#lblb[data-m=dim] svg{opacity:.5}#lblb[data-m=off]{border-color:var(--route)}
+body.lbl-dim #labels .lb:not(.s):not(.g):not(.lm){opacity:.3}
+body.lbl-dim #labels .lb.vt{opacity:.55}
+body.lbl-off #labels .lb:not(.s):not(.g):not(.lm){display:none!important}
+#si .sec{border:1px solid var(--ctlb);background:var(--panel);border-radius:12px;padding:12px 14px}
+#si h3{font-size:14px;margin:0 0 8px;color:var(--mut);font-weight:700}
+#sib2{display:flex;flex-direction:column;gap:12px}#si .yomi{margin:-6px 0 0;color:var(--mut);font-size:14px}
+#si .lines{display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+#si .op{font-size:12px;color:var(--mut);display:block}
+#si .ln{display:flex;flex-wrap:wrap;gap:6px}
+#si .ln span{font-size:13px;padding:3px 10px;border-radius:20px;border:1px solid var(--ctlb);background:var(--ctl)}
+#si .nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#si .nums div{border-radius:10px;background:var(--ctl);padding:8px 10px}
+#si .nums b{display:block;font-size:20px;line-height:1.1}#si .nums small{font-size:12px;color:var(--mut)}
+#si details{border:1px solid var(--ctlb);background:var(--panel);border-radius:12px}
+#si summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;font-weight:700;font-size:15px;list-style:none}
+#si summary::-webkit-details-marker{display:none}
+#si summary .n{margin-left:auto;color:var(--mut);font-weight:500;font-size:13px}
+#si summary::after{content:'▾';color:var(--mut);font-size:13px}#si details[open] summary::after{content:'▴'}
+#si ul{list-style:none;margin:0;padding:0 8px 8px;display:flex;flex-direction:column;gap:4px}
+#si li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:10px;border:0;background:var(--ctl);text-align:start;font-size:14px}
+#si li small{display:block;font-size:12px;color:var(--mut)}
+#si li .go2{font-size:12.5px;color:var(--route);font-weight:700;white-space:nowrap}
+#si .note{font-size:12.5px;color:var(--mut);margin:0;line-height:1.5}
 @media(max-width:860px){.lb{pointer-events:none}body.bfm .lb.dim.evl{display:block}}
 </style>
 </head>
 <body>
 <header>
   <button class="stn" id="stn"><h1 id="ttl">駅構内3Dナビ</h1><small id="chg">駅を変える ▾</small></button>
+  <button class="ib" id="sib" aria-label="駅の情報" title="駅の情報"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
   <select class="lsel" id="lsel" aria-label="Language / 言語"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select>
 </header>
 <div id="pick" class="full" hidden><div class="in">
@@ -216,13 +244,18 @@ label.f{display:block;font-size:13px;color:var(--mut)}
   <div class="tabs" id="ppg"></div>
   <ul id="ppl"></ul>
 </div></div>
+<div id="si" class="full" hidden><div class="in">
+  <div class="pph"><button id="six" aria-label="戻る">‹</button><h2 id="sit"></h2></div>
+  <div id="sib2"></div>
+</div></div>
 <div class="app">
   <div class="stage" id="stage">
     <div id="labels"></div>
     <div class="attr" id="attr" hidden>出典：国土交通省 高精度測位社会プロジェクト（加工して作成）</div>
     <div class="rail"><div class="fls" id="fls" role="group"></div>
       <div class="turn"><button class="rb" id="rotl" aria-label="左に回す"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></button><button class="rb" id="rotr" aria-label="右に回す"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button></div>
-      <button class="rb" id="home" aria-label="全体を見る"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <button class="rb" id="home" aria-label="全体を見る"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="rb" id="lblb" data-m="on" aria-label="ラベル"><svg viewBox="0 0 24 24"></svg></button></div>
     <div class="toast off" id="toast"></div>
     <div class="nav" id="nav" hidden>
       <div class="prog" id="prog"></div>
@@ -329,7 +362,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night'};const VER='2026.12.10-5';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.17-1';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -339,7 +372,7 @@ const save=()=>{try{localStorage.setItem('ekinaka3d',JSON.stringify({...S,lang:L
 // ---------- station model (filled by loadStation) ----------
 let ST_ID=null,DEF=null,N={},E=[],ADJ={},AREA={};
 const flName=f=>DEF.fl(f);
-const nm=n=>n.nm?(n.nm[li()]??n.nm[1]):(AREA[n.a][li()]??AREA[n.a][1]);
+const nm=n=>n.nm?(n.nm[li()]??n.nm[1]):n.wc&&T[L].wc?(n.wcAcc?T[L].wca:T[L].wc):n.evl&&T[L].ev?T[L].ev:(AREA[n.a][li()]??AREA[n.a][1]);
 function cost(e){return e.t==='walk'?e.h/1.3:e.t==='gate'?8+e.h/1.3:e.t==='stairs'?e.d/0.5:e.t==='esc'?e.d/0.6+4:40+e.v}
 function finish(){ADJ={};for(const k in N)ADJ[k]=[];E.forEach(e=>{if(e.t==='elev'){N[e.a].ev=1;N[e.b].ev=1}});
   E.forEach(e=>{const A=N[e.a],B=N[e.b];e.h=e.h||Math.hypot(A.x-B.x,A.z-B.z);e.v=Math.abs(A.f-B.f)*H;e.d=Math.hypot(e.h,e.v);e.c=cost(e);ADJ[e.a].push(e);ADJ[e.b].push(e)})}
@@ -463,6 +496,60 @@ en:{about:'About this app: routes are a guide built from open data dated 2018–
 zh:{about:'关于本应用: 路线基于2018〜2020年的公开数据，仅供参考，可能与车站现状不同。请以现场指示牌和工作人员的指引为准，请勿边走边操作。对于因导航错误造成的损失，作者概不负责。设置和令牌只保存在本设备，不会发送给作者。为显示文字会连接 Google Fonts，为显示下一班车会连接公共交通开放数据中心。',tr:{t:'下一班车',k:'设置令牌',ph:'ODPT 访问令牌',save:'保存在本设备',del:'删除',note:'令牌只保存在本设备，只发送到 api.odpt.org。',min:m=>m<1?'即将发车':`${m}分钟后`,to:d=>`开往${d}`,none:'今天已无后续列车',nod:'当前设置无法获取本站时刻表',miss:o=>`未公开时刻表: ${o}（请查看各公司官方应用）`,at:(d,off)=>`时刻表获取于 ${d}${off?'（离线，使用已保存数据）':''}`,bad:'令牌无效，请重新设置',err:'无法获取时刻表',pub:'未设置令牌，仅显示都营地铁',load:'正在获取时刻表…',src:'时刻表: 经由公共交通开放数据中心（ODPT）由各运营商提供，不保证准确。请勿就本应用的显示内容直接联系各交通运营商。都营地铁: 东京都交通局（CC BY 4.0）'},nlock:'最近的投币储物柜',go:'开始导航',nwca:'最近的无障碍洗手间',nev:'最近的电梯',gbf:'无障碍',wstep:'有台阶',wslope:'有陡坡',skin:'设计',skins:{mapdark:'地图应用风（深色）',day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・站台・商店',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
 ko:{about:'이 앱에 대해: 경로는 2018〜2020년 시점의 공개 데이터로 만든 참고용이며 현재 역 구내와 다를 수 있습니다. 현장의 안내 표지와 직원의 안내를 우선하고, 걸으면서 조작하지 마십시오. 안내 오류로 인한 손해에 대해 작성자는 책임을 지지 않습니다. 설정과 토큰은 이 기기에만 저장되며 작성자에게 전송되지 않습니다. 글자 표시를 위해 Google Fonts에, 다음 열차 표시를 위해 공공교통 오픈데이터센터에 접속합니다.',tr:{t:'다음 열차',k:'토큰 설정',ph:'ODPT 액세스 토큰',save:'이 기기에 저장',del:'삭제',note:'토큰은 이 기기에만 저장되며 api.odpt.org 에만 전송됩니다.',min:m=>m<1?'곧 출발':`${m}분 후`,to:d=>`${d}행`,none:'오늘은 더 이상 열차가 없습니다',nod:'현재 설정으로는 이 역의 시간표를 가져올 수 없습니다',miss:o=>`시간표 미공개: ${o} (각 회사 공식 앱에서 확인)`,at:(d,off)=>`시간표 취득: ${d}${off?' (오프라인, 저장된 데이터)':''}`,bad:'토큰이 유효하지 않습니다. 다시 설정해 주세요',err:'시간표를 가져오지 못했습니다',pub:'토큰이 없어 도에이 지하철만 표시합니다',load:'시간표 불러오는 중…',src:'시간표: 공공교통 오픈데이터센터(ODPT)를 통해 각 사업자가 제공한 데이터. 정확성은 보장되지 않습니다. 표시 내용에 대해 각 교통 사업자에게 직접 문의하지 마십시오. 도에이 지하철: 도쿄도 교통국 (CC BY 4.0)'},nlock:'가장 가까운 코인 로커',go:'안내 시작',nwca:'가장 가까운 다목적 화장실',nev:'가장 가까운 엘리베이터',gbf:'배리어프리',wstep:'단차 있음',wslope:'급경사 있음',skin:'디자인',skins:{mapdark:'지도 앱 스타일 (다크)',day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·승강장·상점 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
 LANGS.forEach(l=>Object.assign(T[l],T2[l]));
+
+// ---------- labels mode & station info strings ----------
+const T3={
+ja:{lbl:{on:'ラベル: 表示',dim:'ラベル: 半透明',off:'ラベル: 非表示（出発・到着だけ）'},si:'駅の情報',siL:'乗り入れ路線',siN:'この地図に入っているもの',siF:{gate:'改札・出口',wc:'トイレ',wca:'多機能トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',lock:'コインロッカー',fl:'階'},
+  siG:{gate:'改札・出口',wc:'トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',fac:'その他の施設'},go2:'ここへ行く',ev:'エレベーター',wc:'トイレ',wca:'多機能トイレ',
+  siNote:'路線は2026年12月時点の主なもの。設備の数はこのアプリの地図データ（国交省の屋内地図など）に入っている分だけで、実際の駅とは違う場合があります。最新の情報は駅の案内表示や各社の公式サイトで確認してください。'},
+en:{lbl:{on:'Labels: shown',dim:'Labels: faded',off:'Labels: hidden (start & goal only)'},si:'Station info',siL:'Lines',siN:'In this map',siF:{gate:'Gates & exits',wc:'Restrooms',wca:'Accessible WC',ev:'Elevators',plat:'Platforms',shop:'Shops & food',lock:'Coin lockers',fl:'Floors'},
+  siG:{gate:'Gates & exits',wc:'Restrooms',ev:'Elevators',plat:'Platforms',shop:'Shops & food',fac:'Other facilities'},go2:'Go here',ev:'Elevator',wc:'Restroom',wca:'Accessible restroom',
+  siNote:'Main lines as of December 2026. Facility counts only cover what is in this app\'s map data (MLIT indoor maps etc.) and may differ from the real station. Check station signs and the operators\' official sites for the latest information.'},
+zh:{lbl:{on:'标签: 显示',dim:'标签: 半透明',off:'标签: 隐藏（仅出发・到达）'},si:'车站信息',siL:'线路',siN:'本地图收录的设施',siF:{gate:'检票口・出口',wc:'洗手间',wca:'无障碍洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',lock:'投币储物柜',fl:'楼层'},
+  siG:{gate:'检票口・出口',wc:'洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',fac:'其他设施'},go2:'去这里',ev:'电梯',wc:'洗手间',wca:'无障碍洗手间',
+  siNote:'线路为2026年12月时的主要线路。设施数量仅为本应用地图数据（国土交通省室内地图等）中收录的部分，可能与实际不同。最新信息请以车站标识和各公司官网为准。'},
+ko:{lbl:{on:'라벨: 표시',dim:'라벨: 반투명',off:'라벨: 숨김 (출발·도착만)'},si:'역 정보',siL:'노선',siN:'이 지도에 있는 시설',siF:{gate:'개찰구·출구',wc:'화장실',wca:'다기능 화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',lock:'코인 로커',fl:'층'},
+  siG:{gate:'개찰구·출구',wc:'화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',fac:'기타 시설'},go2:'여기로 가기',ev:'엘리베이터',wc:'화장실',wca:'다기능 화장실',
+  siNote:'노선은 2026년 12월 기준 주요 노선입니다. 시설 수는 이 앱의 지도 데이터(국토교통성 실내 지도 등)에 있는 것만이며 실제 역과 다를 수 있습니다. 최신 정보는 역 안내 표시와 각 회사 공식 사이트에서 확인하세요.'}};
+LANGS.forEach(l=>Object.assign(T[l],T3[l]));
+// Lines per station: [operator names ja/en/zh/ko, [line names ja/en/zh/ko]...]
+const SLINES={
+ tokyo:{yomi:'とうきょう · Tōkyō',g:[
+  [['JR東日本','JR East','JR东日本','JR 동일본'],[['東北・山形・秋田・北海道新幹線','Tohoku/Yamagata/Akita/Hokkaido Shinkansen','东北・山形・秋田・北海道新干线','도호쿠·야마가타·아키타·홋카이도 신칸센'],['上越・北陸新幹線','Joetsu/Hokuriku Shinkansen','上越・北陆新干线','조에쓰·호쿠리쿠 신칸센'],['山手線','Yamanote Line','山手线','야마노테선'],['京浜東北線','Keihin-Tohoku Line','京滨东北线','게이힌토호쿠선'],['中央線快速','Chuo Line (Rapid)','中央线快速','주오선 쾌속'],['東海道線・上野東京ライン','Tokaido Line / Ueno-Tokyo Line','东海道线・上野东京线','도카이도선·우에노도쿄 라인'],['横須賀線・総武快速線','Yokosuka / Sobu Rapid Line','横须贺线・总武快速线','요코스카선·소부 쾌속선'],['京葉線','Keiyo Line','京叶线','게이요선']]],
+  [['JR東海','JR Central','JR东海','JR 도카이'],[['東海道新幹線','Tokaido Shinkansen','东海道新干线','도카이도 신칸센']]],
+  [['東京メトロ','Tokyo Metro','东京地铁','도쿄 메트로'],[['丸ノ内線','Marunouchi Line','丸之内线','마루노우치선']]]]},
+ shinjuku:{yomi:'しんじゅく · Shinjuku',g:[
+  [['JR東日本','JR East','JR东日本','JR 동일본'],[['山手線','Yamanote Line','山手线','야마노테선'],['中央線快速','Chuo Line (Rapid)','中央线快速','주오선 쾌속'],['中央・総武線各駅停車','Chuo-Sobu Line (Local)','中央・总武线各站停车','주오·소부선 각역정차'],['埼京線','Saikyo Line','埼京线','사이쿄선'],['湘南新宿ライン','Shonan-Shinjuku Line','湘南新宿线','쇼난신주쿠 라인'],['特急（成田エクスプレス・あずさ など）','Limited express (Narita Express, Azusa etc.)','特急（成田特快、梓号等）','특급 (나리타 익스프레스·아즈사 등)']]],
+  [['小田急電鉄','Odakyu','小田急电铁','오다큐'],[['小田原線','Odawara Line','小田原线','오다와라선']]],
+  [['京王電鉄','Keio','京王电铁','게이오'],[['京王線','Keio Line','京王线','게이오선'],['京王新線','Keio New Line','京王新线','게이오 신선']]],
+  [['東京メトロ','Tokyo Metro','东京地铁','도쿄 메트로'],[['丸ノ内線','Marunouchi Line','丸之内线','마루노우치선']]],
+  [['都営地下鉄','Toei Subway','都营地铁','도에이 지하철'],[['新宿線','Shinjuku Line','新宿线','신주쿠선'],['大江戸線','Oedo Line','大江户线','오에도선']]]]},
+ shinyokohama:{yomi:'しんよこはま · Shin-Yokohama',g:[
+  [['JR東海','JR Central','JR东海','JR 도카이'],[['東海道新幹線','Tokaido Shinkansen','东海道新干线','도카이도 신칸센']]],
+  [['JR東日本','JR East','JR东日本','JR 동일본'],[['横浜線','Yokohama Line','横滨线','요코하마선']]],
+  [['横浜市営地下鉄','Yokohama Municipal Subway','横滨市营地铁','요코하마 시영 지하철'],[['ブルーライン','Blue Line','蓝线','블루라인']]],
+  [['相鉄','Sotetsu','相铁','소테쓰'],[['相鉄新横浜線','Sotetsu Shin-Yokohama Line','相铁新横滨线','소테쓰 신요코하마선']]],
+  [['東急','Tokyu','东急','도큐'],[['東急新横浜線','Tokyu Shin-Yokohama Line','东急新横滨线','도큐 신요코하마선']]]]}};
+const LBLM=['on','dim','off'],LBLI={on:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',dim:'<path d="M3 12V4h8l10 10-8 8z" stroke-dasharray="3 2.5"/><circle cx="7.5" cy="8.5" r="1.5"/>',off:'<path d="M3 12V4h8l10 10-8 8z"/><path d="M3 3l18 18"/>'};
+function lblApply(){const m=LBLM.includes(S.lbl)?S.lbl:'on';document.body.classList.toggle('lbl-dim',m==='dim');document.body.classList.toggle('lbl-off',m==='off');
+  const b=$('lblb');b.dataset.m=m;b.querySelector('svg').innerHTML=LBLI[m];b.setAttribute('aria-label',T[L].lbl[m]);b.title=T[L].lbl[m];if(typeof bumpL==='function')bumpL()}
+function siRender(){if(!DEF)return;const t=T[L],i=li(),F=t.siF,lines=SLINES[ST_ID];
+  $('sit').textContent=DEF.name[i]??DEF.name[1];
+  const all=Object.entries(N).map(([id,n])=>({id,n}));
+  const grp={gate:[],wc:[],ev:[],plat:[],shop:[],fac:[]};
+  all.forEach(({id,n})=>{if(n.wc)grp.wc.push({id,n,to:n.nm?id:id});if(n.evl)grp.ev.push({id,n});if(n.nm&&!n.wc){const k=kindOf(n);(grp[k]||grp.fac).push({id,n})}});
+  const lock=all.filter(x=>x.n.lock).length,wca=grp.wc.filter(x=>x.n.wcAcc).length;
+  const lab=x=>x.n.wc&&!x.n.nm?(x.n.wcAcc?t.wca:t.wc):x.n.evl&&!x.n.nm?t.ev:nm(x.n);
+  const sub=x=>flName(x.n.f)+(x.n.wc?(wcFeat(x.n)?' · '+wcFeat(x.n):''):'');
+  let h='';
+  if(lines)h+=`<p class="yomi">${esc(lines.yomi)}</p><div class="sec"><h3>${esc(t.siL)}</h3><div class="lines">`+lines.g.map(([op,ls])=>`<div><span class="op">${esc(op[i])}</span><div class="ln">${ls.map(l=>`<span>${esc(l[i])}</span>`).join('')}</div></div>`).join('')+`</div></div>`;
+  const nums=[['fl',DEF.floors.length],['gate',grp.gate.length],['wc',grp.wc.length],['wca',wca],['ev',grp.ev.length],['plat',grp.plat.length],['shop',grp.shop.length],['lock',lock]].filter(([k,v])=>v||k==='gate'||k==='wc');
+  h+=`<div class="sec"><h3>${esc(t.siN)}</h3><div class="nums">${nums.map(([k,v])=>`<div><b>${v}</b><small>${esc(F[k])}</small></div>`).join('')}</div></div>`;
+  ['gate','plat','wc','ev','shop','fac'].forEach(k=>{const L2=grp[k];if(!L2.length)return;L2.sort((a,b)=>b.n.f-a.n.f||lab(a).localeCompare(lab(b),HTML_LANG[L]));
+    h+=`<details${k==='gate'?' open':''}><summary>${esc(t.siG[k])}<span class="n">${L2.length}</span></summary><ul>${L2.map(x=>`<li><button data-id="${x.id}"><span>${esc(lab(x))}<small>${esc(sub(x))}</small></span><span class="go2">${esc(t.go2)} ›</span></button></li>`).join('')}</ul></details>`});
+  h+=`<p class="note">${esc(t.siNote)}</p>`;
+  $('sib2').innerHTML=h}
+function openSI(){if(!DEF)return;siRender();$('si').hidden=false;$('si').scrollTop=0}
 
 // ---------- icons ----------
 const SV=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -646,7 +733,7 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   $('exit').setAttribute('aria-label',t.exit);$('exit').title=t.exit;$('prev').textContent='‹ '+t.prev;$('next').textContent=t.next+' ›';$('ppx').setAttribute('aria-label',t.less);
   $('grab').setAttribute('aria-label',$('sheet').classList.contains('open')?t.less:t.more);
   document.querySelectorAll('#mode button').forEach(b=>{b.textContent=t.m[b.dataset.m];b.setAttribute('aria-pressed',b.dataset.m===S.mode)});
-  $('lsel').value=L;$('psel').value=L;
+  $('lsel').value=L;$('psel').value=L;$('sib').setAttribute('aria-label',t.si);$('sib').title=t.si;$('six').setAttribute('aria-label',t.less);if($('lblb'))lblApply();if(!$('si').hidden)siRender();
   ['skins','skins2'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>{b.textContent=t.skins[b.dataset.k];b.setAttribute('aria-pressed',b.dataset.k===S.skin)}));
   $('lskin').textContent=t.skin;$('lskin2').textContent=t.skin;$('ver').textContent=t.ver(VER);$('ver2').textContent=t.ver(VER);$('about').textContent=t.about;
   const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#5a6b80',shop:'#8a6440',wc:'var(--wc)'};
@@ -717,6 +804,10 @@ $('fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   else{const ns=Object.values(N).filter(n=>n.f===f).map(n=>P3(n));if(ns.length){const bb=new THREE.Box3().setFromPoints(ns);FOC={t:bb.getCenter(new THREE.Vector3()),d:Math.max(60,bb.getSize(new THREE.Vector3()).length()*1.1)/Math.min(1,cam.aspect*1.3),dir:null}}}
   rail()});
 $('rotl').addEventListener('click',()=>turn(-45));$('rotr').addEventListener('click',()=>turn(45));
+$('lblb').addEventListener('click',()=>{const m=LBLM[(LBLM.indexOf(S.lbl)+1)%3]||'on';S.lbl=m;save();lblApply();toast(T[L].lbl[m])});
+$('sib').addEventListener('click',openSI);$('six').addEventListener('click',()=>{$('si').hidden=true});
+$('sib2').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const n=N[b.dataset.id];if(!n)return;const id=b.dataset.id;
+  S.to=id;$('si').hidden=true;if(S.to===S.from)S.from=DEF.def[0]!==S.to?DEF.def[0]:DEF.def[1];update();setOpen(true)});
 $('home').addEventListener('click',()=>{FF=null;if(SK>=0)goStep(SK);else goStep(-1)});
 // guidance
 $('go').addEventListener('click',()=>{if(ST.length)goStep(0)});
