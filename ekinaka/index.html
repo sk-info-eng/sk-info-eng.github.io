@@ -375,7 +375,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.18-5';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.18-6';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -629,6 +629,22 @@ function ring2shape(p,h){const sh=new THREE.Shape();for(let i=0;i<p.length;i+=2)
 function ringLines(p,out){for(let i=0;i<p.length;i+=2)out.push(p[i],0,p[i+1],p[(i+2)%p.length],0,p[(i+3)%p.length])}
 const WH=2.6; // wall height (m)
 // platforms that look like platforms: tracks (ballast, sleepers, rails) beside them, a white edge and the yellow tactile strip
+// one stair flight, escalator or elevator shaft as geometry lists (main body, handrails, glass, edge lines)
+function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,VL=O.l;if(!['stairs','esc','elev'].includes(e.t))return O;const A=N[e.a],B=N[e.b];if(A.f===B.f)return O;let pa=P3(A),pb=P3(B);if(pa.y>pb.y)[pa,pb]=[pb,pa];
+    const key=e.t+'|'+Math.min(A.f,B.f)+'|'+Math.max(A.f,B.f),rise=pb.y-pa.y;
+    if(e.t==='elev'){const g=new THREE.BoxGeometry(2.4,rise,2.4);g.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VG,key,g);
+      const c=new THREE.BoxGeometry(1.5,2.2,1.5);c.translate(pa.x,pa.y+1.1,pa.z);put(VS,key,c);
+      const ed=new THREE.EdgesGeometry(new THREE.BoxGeometry(2.4,rise,2.4));ed.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VL,key,ed);return O}
+    // local frame: x across, y up, z along the climb; a flight needs some run even when the data puts both ends on one spot
+    let dx=pb.x-pa.x,dz=pb.z-pa.z,run=Math.hypot(dx,dz);if(run<0.5){dx=1;dz=0;run=0}const ux=dx/(Math.hypot(dx,dz)),uz=dz/(Math.hypot(dx,dz));
+    const R=Math.max(run,rise*1.4),c0=run?pa:new THREE.Vector3(pa.x-ux*R/2,pa.y,pa.z-uz*R/2),ang=Math.atan2(ux,uz),w=e.t==='stairs'?2.4:1.3;
+    const T=g=>{g.rotateY(ang);g.translate(c0.x,c0.y-0.05,c0.z);return g};
+    const n=Math.max(6,Math.min(36,Math.round(rise/0.22))),sh=rise/n,sd=R/n;
+    for(let i=0;i<n;i++){const g=new THREE.BoxGeometry(w,sh,sd);g.translate(0,sh*(i+0.5),sd*(i+0.5));put(VG,key,T(g))}
+    const slope=Math.atan2(rise,R),L=Math.hypot(rise,R),mid=(yy,xx)=>{const g=new THREE.BoxGeometry(0.06,0.06,L);g.rotateX(-slope);g.translate(xx,rise/2+yy,R/2);return T(g)};
+    const under=new THREE.BoxGeometry(w,0.18,L);under.rotateX(-slope);under.translate(0,rise/2-0.12,R/2);put(VG,key,T(under));
+    for(const sx of [-1,1]){put(VR,key,mid(1.0,sx*(w/2+0.04)));
+      if(e.t==='esc'){const p=new THREE.BoxGeometry(0.05,0.9,L);p.rotateX(-slope);p.translate(sx*(w/2+0.04),rise/2+0.5,R/2);put(VS,key,T(p))}}return O}
 function buildTrack(D,addMesh,addLines){const PH=1.0,BG={},RG={},SL={},m4=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),one=new THREE.Vector3(1,1,1);
   (D.rails||[]).forEach(r=>{const f=r[0],y=Y(f)-PH;for(let i=1;i+3<r.length;i+=2){const x0=r[i],z0=r[i+1],x1=r[i+2],z1=r[i+3],L=Math.hypot(x1-x0,z1-z0);if(L<0.05)continue;const ang=-Math.atan2(z1-z0,x1-x0),cx=(x0+x1)/2,cz=(z0+z1)/2;
     const b=new THREE.BoxGeometry(L+0.05,0.22,3.0);b.rotateY(ang);b.translate(cx,y+0.11,cz);(BG[f]=BG[f]||[]).push(b);
@@ -639,9 +655,9 @@ function buildTrack(D,addMesh,addLines){const PH=1.0,BG={},RG={},SL={},m4=new TH
   for(const f in RG){const m=new THREE.Mesh(mergeGeos(RG[f]),mat(TH.rail,1));m.userData={f:+f,o:1};world.add(m)}
   for(const f in SL){const im=new THREE.InstancedMesh(new THREE.BoxGeometry(0.24,0.14,2.3),mat(TH.sleeper,1),SL[f].length);SL[f].forEach((mm,i)=>im.setMatrixAt(i,mm));im.userData={f:+f,o:1};world.add(im)}
   const PE={};D.spaces.forEach(s=>{if(s.c!=='plat')return;const l=(PE[s.o]=PE[s.o]||[]);ringLines(s.p,l)});
-  for(const f in PE)addLines(PE[f],+f,0xf4f4f2,0.95,Y(+f)+0.02);
+  for(const f in PE)addLines(PE[f],+f,0xf4f4f2,0.95,Y(+f)+0.2);
   const TG={};(D.tact||[]).forEach(s=>(TG[s.o]=TG[s.o]||[]).push(ring2shape(s.p,s.h)));
-  for(const f in TG){let g;try{g=new THREE.ExtrudeGeometry(TG[f],{depth:0.03,bevelEnabled:false,curveSegments:1})}catch(e){g=new THREE.ShapeGeometry(TG[f])}addMesh(g,+f,0xf2c21b,1,Y(+f)+0.005,1)}
+  for(const f in TG){let g;try{g=new THREE.ExtrudeGeometry(TG[f],{depth:0.03,bevelEnabled:false,curveSegments:1})}catch(e){g=new THREE.ShapeGeometry(TG[f])}addMesh(g,+f,0xf2c21b,1,Y(+f)+0.13,1)}
   (D.marks||[]).forEach(m=>world.add(markModel(m)))}
 function markModel(m){const G=new THREE.Group(),y=Y(m.f),M=(c,o=1)=>new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:o}),add=(g,c,x,yy,z)=>{const o=new THREE.Mesh(g,M(c));o.position.set(m.x+x,y+yy,m.z+z);o.userData={o:1};G.add(o);return o};
   G.userData={f:m.f};
@@ -675,8 +691,8 @@ function buildTokyo(D){
     groups[key].forEach(s=>{ringLines(s.p,lines);(s.h||[]).forEach(q=>ringLines(q,lines))});
     let g;try{g=new THREE.ExtrudeGeometry(shapes,{depth:h,bevelEnabled:false,curveSegments:1})}catch(e){g=new THREE.ShapeGeometry(shapes)}
     const fl=c==='walk'||c==='plat',op=fl?0.97:V2?0.95:(c==='shop'||c==='other'?0.9:0.95);
-    const mesh=addMesh(g,f,TH[c]||TH.other,op,Y(f)+(fl?-h:V2?0.02:0.01),fl?0:1);
-    const lo=fl?TH.lo:TH.lo2;if(!V2||!fl)addLines(lines,f,fl?TH.line:TH.line2,lo,Y(f)+(fl?0.03:h+0.03))}
+    const mesh=addMesh(g,f,TH[c]||TH.other,op,Y(f)+(fl?-h+(c==='plat'?0.08:0):V2?0.02:0.01),fl?0:1);
+    const lo=fl?TH.lo:TH.lo2;if(!V2||!fl)addLines(lines,f,fl?TH.line:TH.line2,lo,Y(f)+(fl?0.06:h+0.06))}
   if(V2){
     // walls: room edges and the floor outline (doorways left open), merged per floor
     const WG={},WT={};(D.walls||[]).forEach(w=>{const f=w[0];for(let i=1;i+3<w.length;i+=2){const x0=w[i],z0=w[i+1],x1=w[i+2],z1=w[i+3],L=Math.hypot(x1-x0,z1-z0);if(L<0.05)continue;
@@ -688,7 +704,7 @@ function buildTokyo(D){
     for(const f in CG)addMesh(new THREE.ExtrudeGeometry(CG[f],{depth:WH,bevelEnabled:false,curveSegments:1}),+f,TH.col,0.9,Y(+f),2);
     // stair treads (drawing layer) as fine lines just above the stair tiles
     const TL={};(D.treads||[]).forEach(w=>{const f=w[0];for(let i=1;i+3<w.length;i+=2)(TL[f]=TL[f]||[]).push(w[i],0,w[i+1],w[i+2],0,w[i+3])});
-    for(const f in TL)addLines(TL[f],+f,TH.tread,0.55,Y(+f)+0.33);
+    for(const f in TL)addLines(TL[f],+f,TH.tread,0.55,Y(+f)+0.4);
     // ticket gates: a row of gate cabinets along each named opening line
     const GG={};(D.gl||[]).forEach(w=>{const f=w[0];for(let i=1;i+3<w.length;i+=2){const x0=w[i],z0=w[i+1],x1=w[i+2],z1=w[i+3],L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/0.95)),ang=-Math.atan2(z1-z0,x1-x0);
       for(let k=0;k<=n;k++){const t=k/n,g=new THREE.BoxGeometry(0.22,1.0,1.5);g.rotateY(ang);g.translate(x0+(x1-x0)*t,Y(f)+0.5,z0+(z1-z0)*t);(GG[f]=GG[f]||[]).push(g)}}});
@@ -697,21 +713,8 @@ function buildTokyo(D){
   }
   // stairs and escalators as sloped ramps, elevators as glass shafts
   const VG={},VR={},VS={},VL={},put=(o,key,g)=>(o[key]=o[key]||[]).push(g);
-  E.forEach(e=>{if(!['stairs','esc','elev'].includes(e.t))return;const A=N[e.a],B=N[e.b];if(A.f===B.f)return;let pa=P3(A),pb=P3(B);if(pa.y>pb.y)[pa,pb]=[pb,pa];
-    const key=e.t+'|'+Math.min(A.f,B.f)+'|'+Math.max(A.f,B.f),rise=pb.y-pa.y;
-    if(e.t==='elev'){const g=new THREE.BoxGeometry(2.4,rise,2.4);g.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VG,key,g);
-      const c=new THREE.BoxGeometry(1.5,2.2,1.5);c.translate(pa.x,pa.y+1.1,pa.z);put(VS,key,c);
-      const ed=new THREE.EdgesGeometry(new THREE.BoxGeometry(2.4,rise,2.4));ed.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VL,key,ed);return}
-    // local frame: x across, y up, z along the climb; a flight needs some run even when the data puts both ends on one spot
-    let dx=pb.x-pa.x,dz=pb.z-pa.z,run=Math.hypot(dx,dz);if(run<0.5){dx=1;dz=0;run=0}const ux=dx/(Math.hypot(dx,dz)),uz=dz/(Math.hypot(dx,dz));
-    const R=Math.max(run,rise*1.4),c0=run?pa:new THREE.Vector3(pa.x-ux*R/2,pa.y,pa.z-uz*R/2),ang=Math.atan2(ux,uz),w=e.t==='stairs'?2.4:1.3;
-    const T=g=>{g.rotateY(ang);g.translate(c0.x,c0.y,c0.z);return g};
-    const n=Math.max(6,Math.min(36,Math.round(rise/0.22))),sh=rise/n,sd=R/n;
-    for(let i=0;i<n;i++){const g=new THREE.BoxGeometry(w,sh,sd);g.translate(0,sh*(i+0.5),sd*(i+0.5));put(VG,key,T(g))}
-    const slope=Math.atan2(rise,R),L=Math.hypot(rise,R),mid=(yy,xx)=>{const g=new THREE.BoxGeometry(0.06,0.06,L);g.rotateX(-slope);g.translate(xx,rise/2+yy,R/2);return T(g)};
-    const under=new THREE.BoxGeometry(w,0.18,L);under.rotateX(-slope);under.translate(0,rise/2-0.12,R/2);put(VG,key,T(under));
-    for(const sx of [-1,1]){put(VR,key,mid(1.0,sx*(w/2+0.04)));
-      if(e.t==='esc'){const p=new THREE.BoxGeometry(0.05,0.9,L);p.rotateX(-slope);p.translate(sx*(w/2+0.04),rise/2+0.5,R/2);put(VS,key,T(p))}}});
+  E.forEach(e=>{const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f||!['stairs','esc','elev'].includes(e.t))return;const key=e.t+'|'+Math.min(A.f,B.f)+'|'+Math.max(A.f,B.f);
+    const O=vertGeo(e,{m:[],r:[],g:[],l:[]});(VG[key]=VG[key]||[]).push(...O.m);(VR[key]=VR[key]||[]).push(...O.r);(VS[key]=VS[key]||[]).push(...O.g);(VL[key]=VL[key]||[]).push(...O.l)});
   const addV=(o,col,op,dw,lines)=>{for(const key in o){const [k,f0,f1]=key.split('|'),C=typeof col==='function'?col(k):col,m=lines?new THREE.LineSegments(mergeLines(o[key]),new THREE.LineBasicMaterial({color:C,transparent:true,opacity:op})):new THREE.Mesh(mergeGeos(o[key]),new THREE.MeshLambertMaterial({color:C,transparent:true,opacity:op,depthWrite:dw}));m.userData={f:'vall',fl:[+f0,+f1],o:op};world.add(m)}};
   const op0=k=>k==='elev'?0.28:0.95;
   for(const key in VG){const [k,f0,f1]=key.split('|'),op=op0(k),m=new THREE.Mesh(mergeGeos(VG[key]),new THREE.MeshLambertMaterial({color:TH[k],transparent:true,opacity:op,depthWrite:k!=='elev'}));m.userData={f:'vall',fl:[+f0,+f1],o:op};world.add(m)}
@@ -738,6 +741,9 @@ function drawRoute(){
   TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,segs,0.55*RS,8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:dt}));TUBE.renderOrder=5;
   GLOW=new THREE.Mesh(new THREE.TubeGeometry(path,segs,1.3*RS,8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,opacity:TH.light?0.16:0.18,blending:TH.light?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false,depthTest:dt}));GLOW.renderOrder=4;
   routeG.add(TUBE,GLOW);SEG=null;
+  if(isReal())cur.ES.forEach(e=>{const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f||!['stairs','esc','elev'].includes(e.t))return;const O=vertGeo(e,{m:[],r:[],g:[],l:[]});
+    const mk=(L,c,op)=>{if(!L.length)return;const m=new THREE.Mesh(mergeGeos(L),new THREE.MeshLambertMaterial({color:c,transparent:op<1,opacity:op}));m.renderOrder=3;routeG.add(m)};
+    mk(O.m,TH[e.t],e.t==='elev'?0.45:1);mk(O.r,0x202326,1);mk(O.g,e.t==='elev'?TH.elev:0xdfe7ef,0.6);if(O.l.length){const l=new THREE.LineSegments(mergeLines(O.l),new THREE.LineBasicMaterial({color:TH.elev}));routeG.add(l)}});
   DRAW={t:reduce?1:0,n:[TUBE.geometry.index.count,GLOW.geometry.index.count]};setDraw(DRAW.t);
   pin(pts[0],TH.start,TH.start);pin(pts[pts.length-1],TH.route,TH.route);
   marker=new THREE.Mesh(new THREE.SphereGeometry(1.1*RS,20,14),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:false}));marker.renderOrder=9;
