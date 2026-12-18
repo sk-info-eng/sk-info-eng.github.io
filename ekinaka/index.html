@@ -85,6 +85,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .pl .fb{font-size:12px;color:var(--mut);white-space:nowrap}
 .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--route)}
 .dot.a{background:#fff;color:#111}
+.sw[hidden]{display:none}#clr{top:auto;bottom:2px;transform:none;font-size:22px;color:var(--mut)}#swap:has(+#clr:not([hidden])){top:2px;transform:none}
 .sw{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;border:1px solid var(--ctlb);background:var(--ctl);font-size:20px}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .chips button{min-height:38px;border-radius:19px;border:1px solid var(--ctlb);background:var(--ctl);font-size:12.5px;line-height:1.15;padding:2px 8px}
@@ -200,8 +201,12 @@ label.f{display:block;font-size:13px;color:var(--mut)}
 .ib{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--ctlb);background:var(--ctl);display:grid;place-items:center;margin-left:auto}
 .ib svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ib+select.lsel{margin-left:0}.ib+.ib{margin-left:0}
-#lblb[data-m=dim] svg{opacity:.5}#lblb[data-m=off]{border-color:var(--route)}
-body.lbl-dim #labels .lb:not(.s):not(.g):not(.lm){opacity:.3}
+#lblb{width:auto;padding:0 8px;gap:4px;display:flex;align-items:center;font-size:12px;color:var(--ink);white-space:nowrap}#lblb[data-m=off],#lblb[data-m=dim]{border-color:var(--route)}
+#lblm{position:absolute;top:calc(100% + 4px);right:max(2vw,14px);z-index:60;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;border:1px solid var(--glassb);background:var(--card);box-shadow:0 10px 30px #000a;min-width:170px}
+#lblm[hidden]{display:none}#lblm b{font-size:12px;color:var(--mut);padding:4px 10px}
+#lblm button{min-height:44px;border:0;border-radius:10px;background:none;text-align:start;padding:0 12px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:10px}
+#lblm button::before{content:'';width:16px;text-align:center;color:var(--route);font-weight:700}#lblm button[aria-checked=true]{background:var(--ctl);font-weight:700}#lblm button[aria-checked=true]::before{content:'✓'}
+body.lbl-dim #labels .lb{opacity:.3}body.lbl-dim #labels .lb.s,body.lbl-dim #labels .lb.g{opacity:.45}body.lbl-dim #leads{opacity:.3}
 body.lbl-dim #labels .lb.vt{opacity:.55}
 body.lbl-off #labels .lb{display:none!important}body.lbl-off #leads{display:none}
 #si .sec{border:1px solid var(--ctlb);background:var(--panel);border-radius:12px;padding:12px 14px}
@@ -230,7 +235,8 @@ body.lbl-off #labels .lb{display:none!important}body.lbl-off #leads{display:none
 <body>
 <header>
   <button class="stn" id="stn"><h1 id="ttl">駅構内3Dナビ</h1><small id="chg">駅を変える ▾</small></button>
-  <button class="ib" id="lblb" data-m="on" aria-label="ラベル"><svg viewBox="0 0 24 24"></svg></button>
+  <button class="ib" id="lblb" data-m="on" aria-label="ラベル" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"></svg><span id="lblt"></span></button>
+  <div id="lblm" role="menu" hidden><b id="lblh"></b><button role="menuitemradio" data-m="on"></button><button role="menuitemradio" data-m="dim"></button><button role="menuitemradio" data-m="off"></button></div>
   <button class="ib" id="sib" aria-label="駅の情報" title="駅の情報"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
   <select class="lsel" id="lsel" aria-label="Language / 言語"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select>
 </header>
@@ -273,7 +279,7 @@ body.lbl-off #labels .lb{display:none!important}body.lbl-off #leads{display:none
     <div class="od">
       <button class="pl" id="bfrom"><span class="dot a">A</span><span><small id="lfrom">出発</small><b id="nfrom"></b></span><span class="fb" id="ffrom"></span></button>
       <button class="pl" id="bto"><span class="dot">B</span><span><small id="lto">到着</small><b id="nto"></b><em class="wf" id="wto" hidden></em></span><span class="fb" id="fto"></span></button>
-      <button class="sw" id="swap" aria-label="入れ替え">⇅</button>
+      <button class="sw" id="swap" aria-label="入れ替え">⇅</button><button class="sw" id="clr" aria-label="選択を解除" hidden>×</button>
     </div>
     <div class="chips" id="mode"><button data-m="fast" aria-pressed="true"></button><button data-m="nostairs" aria-pressed="false"></button><button data-m="bf" aria-pressed="false"></button></div>
     <div class="go-row"><div class="sum" id="sum"></div><button class="go" id="go"></button></div>
@@ -368,7 +374,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.18-3';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.18-4';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -510,16 +516,16 @@ LANGS.forEach(l=>Object.assign(T[l],T2[l]));
 
 // ---------- labels mode & station info strings ----------
 const T3={
-ja:{lbl:{on:'ラベル: 表示',dim:'ラベル: 半透明',off:'ラベル: 非表示'},sHide:'仕舞う',sShow:'出発・到着を表示',si:'駅の情報',siL:'乗り入れ路線',siN:'この地図に入っているもの',siF:{gate:'改札・出口',wc:'トイレ',wca:'多機能トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',lock:'コインロッカー',fl:'階'},
+ja:{lbl:{on:'ラベル: 表示',dim:'ラベル: 半透明',off:'ラベル: 非表示'},pickPh:'タップして選ぶ',noSel:'出発と到着を選ぶとルートが出ます',clr:'選択を解除',sHide:'仕舞う',sShow:'出発・到着を表示',si:'駅の情報',siL:'乗り入れ路線',siN:'この地図に入っているもの',siF:{gate:'改札・出口',wc:'トイレ',wca:'多機能トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',lock:'コインロッカー',fl:'階'},
   siG:{gate:'改札・出口',wc:'トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',fac:'その他の施設'},go2:'ここへ行く',ev:'エレベーター',wc:'トイレ',wca:'多機能トイレ',
   siNote:'路線は2026年12月時点の主なもの。設備の数はこのアプリの地図データ（国交省の屋内地図など）に入っている分だけで、実際の駅とは違う場合があります。最新の情報は駅の案内表示や各社の公式サイトで確認してください。'},
-en:{lbl:{on:'Labels: shown',dim:'Labels: faded',off:'Labels: hidden'},sHide:'Hide',sShow:'Show route panel',si:'Station info',siL:'Lines',siN:'In this map',siF:{gate:'Gates & exits',wc:'Restrooms',wca:'Accessible WC',ev:'Elevators',plat:'Platforms',shop:'Shops & food',lock:'Coin lockers',fl:'Floors'},
+en:{lbl:{on:'Labels: shown',dim:'Labels: faded',off:'Labels: hidden'},pickPh:'Tap to choose',noSel:'Choose a start and a goal to see the route',clr:'Clear',sHide:'Hide',sShow:'Show route panel',si:'Station info',siL:'Lines',siN:'In this map',siF:{gate:'Gates & exits',wc:'Restrooms',wca:'Accessible WC',ev:'Elevators',plat:'Platforms',shop:'Shops & food',lock:'Coin lockers',fl:'Floors'},
   siG:{gate:'Gates & exits',wc:'Restrooms',ev:'Elevators',plat:'Platforms',shop:'Shops & food',fac:'Other facilities'},go2:'Go here',ev:'Elevator',wc:'Restroom',wca:'Accessible restroom',
   siNote:'Main lines as of December 2026. Facility counts only cover what is in this app\'s map data (MLIT indoor maps etc.) and may differ from the real station. Check station signs and the operators\' official sites for the latest information.'},
-zh:{lbl:{on:'标签: 显示',dim:'标签: 半透明',off:'标签: 隐藏'},sHide:'收起',sShow:'显示出发・到达',si:'车站信息',siL:'线路',siN:'本地图收录的设施',siF:{gate:'检票口・出口',wc:'洗手间',wca:'无障碍洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',lock:'投币储物柜',fl:'楼层'},
+zh:{lbl:{on:'标签: 显示',dim:'标签: 半透明',off:'标签: 隐藏'},pickPh:'点击选择',noSel:'选择出发和到达后显示路线',clr:'清除选择',sHide:'收起',sShow:'显示出发・到达',si:'车站信息',siL:'线路',siN:'本地图收录的设施',siF:{gate:'检票口・出口',wc:'洗手间',wca:'无障碍洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',lock:'投币储物柜',fl:'楼层'},
   siG:{gate:'检票口・出口',wc:'洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',fac:'其他设施'},go2:'去这里',ev:'电梯',wc:'洗手间',wca:'无障碍洗手间',
   siNote:'线路为2026年12月时的主要线路。设施数量仅为本应用地图数据（国土交通省室内地图等）中收录的部分，可能与实际不同。最新信息请以车站标识和各公司官网为准。'},
-ko:{lbl:{on:'라벨: 표시',dim:'라벨: 반투명',off:'라벨: 숨김'},sHide:'접기',sShow:'출발·도착 표시',si:'역 정보',siL:'노선',siN:'이 지도에 있는 시설',siF:{gate:'개찰구·출구',wc:'화장실',wca:'다기능 화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',lock:'코인 로커',fl:'층'},
+ko:{lbl:{on:'라벨: 표시',dim:'라벨: 반투명',off:'라벨: 숨김'},pickPh:'눌러서 선택',noSel:'출발과 도착을 고르면 경로가 나옵니다',clr:'선택 해제',sHide:'접기',sShow:'출발·도착 표시',si:'역 정보',siL:'노선',siN:'이 지도에 있는 시설',siF:{gate:'개찰구·출구',wc:'화장실',wca:'다기능 화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',lock:'코인 로커',fl:'층'},
   siG:{gate:'개찰구·출구',wc:'화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',fac:'기타 시설'},go2:'여기로 가기',ev:'엘리베이터',wc:'화장실',wca:'다기능 화장실',
   siNote:'노선은 2026년 12월 기준 주요 노선입니다. 시설 수는 이 앱의 지도 데이터(국토교통성 실내 지도 등)에 있는 것만이며 실제 역과 다를 수 있습니다. 최신 정보는 역 안내 표시와 각 회사 공식 사이트에서 확인하세요.'}};
 LANGS.forEach(l=>Object.assign(T[l],T3[l]));
@@ -543,7 +549,7 @@ const SLINES={
   [['東急','Tokyu','东急','도큐'],[['東急新横浜線','Tokyu Shin-Yokohama Line','东急新横滨线','도큐 신요코하마선']]]]}};
 const LBLM=['on','dim','off'],LBLI={on:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',dim:'<path d="M3 12V4h8l10 10-8 8z" stroke-dasharray="3 2.5"/><circle cx="7.5" cy="8.5" r="1.5"/>',off:'<path d="M3 12V4h8l10 10-8 8z"/><path d="M3 3l18 18"/>'};
 function lblApply(){const m=LBLM.includes(S.lbl)?S.lbl:'on';document.body.classList.toggle('lbl-dim',m==='dim');document.body.classList.toggle('lbl-off',m==='off');
-  const b=$('lblb');b.dataset.m=m;b.querySelector('svg').innerHTML=LBLI[m];b.setAttribute('aria-label',T[L].lbl[m]);b.title=T[L].lbl[m];if(typeof bumpL==='function')bumpL()}
+  const b=$('lblb');b.dataset.m=m;b.querySelector('svg').innerHTML=LBLI[m];b.setAttribute('aria-label',T[L].lbl[m]);b.title=T[L].lbl[m];const sh=k=>T[L].lbl[k].replace(/^[^:：]*[:：]\s*/,'');$('lblt').textContent=sh(m);$('lblh').textContent=T[L].lbl.on.split(/[:：]/)[0];$('lblm').querySelectorAll('button').forEach(x=>{x.textContent=sh(x.dataset.m);x.setAttribute('aria-checked',x.dataset.m===m)});if(typeof bumpL==='function')bumpL()}
 function siRender(){if(!DEF)return;const t=T[L],i=li(),F=t.siF,lines=SLINES[ST_ID];
   $('sit').textContent=DEF.name[i]??DEF.name[1];
   const all=Object.entries(N).map(([id,n])=>({id,n}));
@@ -803,7 +809,7 @@ let ST=[],SK=-1,TOT='',U0=0,U1=1,FOC=null,LMK=null,FF=null,ACT=null;
 const shortFl=f=>ST_ID==='minato'?['B1','1F','2F'][f]:!Number.isInteger(f)?'M':f>0?`${f}F`:f<0?`B${-f}`:'GL';
 function kindOf(n){return n.wc&&!n.nm?'wc':n.k==='gate'?'gate':n.k==='plat'?'plat':n.k==='shop'?'shop':'fac'}
 const wcFeat=n=>n&&n.wcx?Object.keys(WCF[L]).filter(k=>n.wcx[k]).map(k=>WCF[L][k]).join('・'):'';
-function placeRow(id,nmEl,flEl){const t=T[L],g=isSp(id)?cur&&N[cur.goal]:N[id],w=wcFeat(g),we=nmEl==='nto'&&$('wto');
+function placeRow(id,nmEl,flEl){if(!id){$(nmEl).textContent=T[L].pickPh;$(flEl).textContent='';if(nmEl==='nto')$('wto').hidden=true;return}const t=T[L],g=isSp(id)?cur&&N[cur.goal]:N[id],w=wcFeat(g),we=nmEl==='nto'&&$('wto');
   if(we){we.textContent=w;we.hidden=!w}
   if(isSp(id)){$(nmEl).textContent=SPN(id);$(flEl).textContent=g?flName(g.f):'';return}
   $(nmEl).textContent=g?nm(g):'—';$(flEl).textContent=g?flName(g.f):''}
@@ -829,8 +835,10 @@ function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):ne
   $('fls').innerHTML=[...DEF.floors].sort((a,b)=>b-a).map(f=>`<button data-f="${f}" class="${used.has(f)?'on':''} ${FF===f||(FF===null&&act&&act.has(f)&&act.size===1)?'cur':''}" aria-pressed="${FF===f}" title="${esc(flName(f))}">${shortFl(f)}</button>`).join('');
   $('fls').setAttribute('aria-label','Floors')}
 function update(){const t=T[L];save();FF=null;document.body.classList.toggle('bfm',S.mode==='bf');texts();if(!DEF)return;setTimeout(bumpL,0);
-  labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to;o.el.classList.toggle('dim',S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp:isG?t.gp:''});
+  if(!N[S.from])S.from=null;if(S.to&&!N[S.to]&&!isSp(S.to))S.to=null;$('clr').hidden=!S.from&&!S.to;$('clr').setAttribute('aria-label',t.clr);$('clr').title=t.clr;
+  labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to;o.el.classList.toggle('dim',!!(S.from&&S.to)&&S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp:isG?t.gp:''});
   ST=[];const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
+  if(!S.from||!S.to){fail(t.noSel);$('sum').innerHTML=`<span>${esc(t.noSel)}</span>`;placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');return}
   if(S.from===S.to)return fail(t.same);
   cur=route(S.from,S.to,S.mode);if(!cur)return fail(t.none);
   if(isSp(S.to))labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
@@ -840,6 +848,7 @@ function update(){const t=T[L];save();FF=null;document.body.classList.toggle('bf
   $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}</div></span></li>`).join('');
   placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');
   drawRoute();goStep(-1)}
+$('clr').addEventListener('click',()=>{S.from=null;S.to=null;update();goStep(-1)});
 $('swap').addEventListener('click',()=>{if(isSp(S.to)&&cur)S.to=cur.goal;[S.from,S.to]=[S.to,S.from];update()});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;update()});
 ['skins','skins2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.skin)return;S.skin=b.dataset.k;S.skinV=2;TH=SKINS[S.skin];
@@ -890,10 +899,12 @@ $('fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   else{const ns=Object.values(N).filter(n=>n.f===f).map(n=>P3(n));if(ns.length){const bb=new THREE.Box3().setFromPoints(ns);FOC={t:bb.getCenter(new THREE.Vector3()),d:Math.max(60,bb.getSize(new THREE.Vector3()).length()*1.1)/Math.min(1,cam.aspect*1.3),dir:null}}}
   rail()});
 $('rotl').addEventListener('click',()=>turn(-45));$('rotr').addEventListener('click',()=>turn(45));
-$('lblb').addEventListener('click',()=>{const m=LBLM[(LBLM.indexOf(S.lbl)+1)%3]||'on';S.lbl=m;save();lblApply();toast(T[L].lbl[m])});
+$('lblb').addEventListener('click',e=>{e.stopPropagation();const o=$('lblm').hidden;$('lblm').hidden=!o;$('lblb').setAttribute('aria-expanded',o)});
+$('lblm').addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('button[data-m]');if(!x)return;S.lbl=x.dataset.m;save();lblApply();$('lblm').hidden=true;$('lblb').setAttribute('aria-expanded',false)});
+document.addEventListener('pointerdown',e=>{if(!$('lblm').hidden&&!e.target.closest('#lblm,#lblb')){$('lblm').hidden=true;$('lblb').setAttribute('aria-expanded',false)}});
 $('sib').addEventListener('click',openSI);$('six').addEventListener('click',()=>{$('si').hidden=true});
 $('sib2').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const n=N[b.dataset.id];if(!n)return;const id=b.dataset.id;
-  S.to=id;$('si').hidden=true;if(S.to===S.from)S.from=DEF.def[0]!==S.to?DEF.def[0]:DEF.def[1];update();setOpen(true)});
+  S.to=id;$('si').hidden=true;if(S.to===S.from)S.from=null;update();setOpen(true)});
 $('home').addEventListener('click',()=>{FF=null;if(SK>=0)goStep(SK);else goStep(-1)});
 // guidance
 $('go').addEventListener('click',()=>{if(ST.length)goStep(0)});
@@ -1005,7 +1016,7 @@ async function loadStation(id,fresh){
   try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
   ST_ID=id;S.stn=id;
   const xs=Object.values(N).map(n=>n.x),zs=Object.values(N).map(n=>n.z);DEF.bbox=[Math.min(...xs)-6,Math.min(...zs),Math.max(...xs),Math.max(...zs)];
-  if(fresh||!N[S.from]||!(N[S.to]||isSp(S.to))){S.from=DEF.def[0];S.to=DEF.def[1]}
+  S.from=null;S.to=null;
   makeLabels();cur=null;ST=[];SK=-1;build();home();update();let seen=0;try{seen=+localStorage.getItem('ekhint')||0;localStorage.setItem('ekhint',seen+1)}catch(e){}if(seen<2)toast(T[L].hint);loadTrains(false)}
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(curve)goStep(SK)});ro.observe(stage);
 let last=performance.now();
