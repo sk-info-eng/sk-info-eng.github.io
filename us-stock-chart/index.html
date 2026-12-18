@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="米国株チャート">
+<meta name="theme-color" content="#0b1220">
+<title>米国株リアルタイムチャート</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--card:#f1f5f9;--acc:#2563eb;--up:#16a34a;--down:#dc2626}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1220;--ink:#e5e7eb;--mut:#94a3b8;--line:#1e293b;--card:#111a2e;--acc:#3b82f6;--up:#22c55e;--down:#ef4444}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px max(16px,calc((100vw - 1400px)/2));border-bottom:1px solid var(--line)}
+h1{font:600 20px/1.1 "Instrument Sans",sans-serif;margin:0}
+#f{display:flex;gap:8px}
+input,select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#q{width:9em;text-transform:uppercase}
+button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+main{max-width:1400px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.top{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:flex-end}
+#sym{font:600 40px/1.1 "Instrument Sans",sans-serif}
+#nm{color:var(--mut);font-size:14px}
+#px{font:600 40px/1.1 "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums;border-radius:6px;padding:0 6px;transition:background .6s}
+#px.fu{background:color-mix(in srgb,var(--up) 25%,transparent);transition:none}
+#px.fd{background:color-mix(in srgb,var(--down) 25%,transparent);transition:none}
+#chg{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;padding-left:6px}
+.up{color:var(--up)}.dn{color:var(--down)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.sp{flex:1}
+#chart{height:calc(100vh - 290px);min-height:360px;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+#ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg);z-index:5;color:var(--mut)}
+#ov[hidden]{display:none}
+.st{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mut);font-size:13px;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:6px}
+.dot.live{background:#1bb36a}.dot.idle{background:#e0a400}.dot.err{background:var(--acc)}
+.ohlc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut)}
+.ohlc b{color:var(--ink);font-weight:500}
+h2{font:600 17px/1.2 "Instrument Sans",sans-serif;margin:4px 0 8px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#wl li{display:grid;grid-template-columns:minmax(0,1fr) 28px;border-bottom:1px solid var(--line)}
+#wl li.cur{background:var(--card)}
+#wl .pick{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:8px}
+#wl .p{text-align:end;font-variant-numeric:tabular-nums;border-radius:4px;transition:background .6s}
+#wl .p.fu{background:color-mix(in srgb,var(--up) 25%,transparent);transition:none}
+#wl .p.fd{background:color-mix(in srgb,var(--down) 25%,transparent);transition:none}
+#wl .c{text-align:end;font-size:13px;font-variant-numeric:tabular-nums;grid-column:2}
+#wl .x{all:unset;cursor:pointer;color:var(--mut);text-align:center}
+.add{margin-top:8px;width:100%}
+#tape{font-size:13px;font-variant-numeric:tabular-nums;max-height:260px;overflow:auto}
+#tape li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:3px 4px;border-bottom:1px solid var(--line)}
+#tape li span:nth-child(2){text-align:end}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:20px 24px}
+dialog h2{font-size:24px;margin:0 0 6px}
+dialog::backdrop{background:#0008}
+dialog label{display:block;margin:12px 0 4px;font-weight:600}
+dialog input{width:100%}
+dialog p{color:var(--mut);font-size:14px;margin:4px 0}
+dialog a{color:var(--acc)}
+#err{color:var(--down);font-size:13px}
+@media(max-width:600px){header{padding:10px 12px}h1{font-size:16px}#q{width:7em}main{padding:12px;gap:14px}#sym,#px{font-size:32px}#chart{height:58vh;min-height:300px}.bar button{padding:0 10px}#tape{max-height:200px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>米国株リアルタイムチャート</h1>
+  <form id="f"><input id="q" placeholder="銘柄 例: AAPL" autocomplete="off"><button class="go">表示</button><button type="button" id="cfg">設定</button></form>
+</header>
+<main>
+  <section>
+    <div class="top">
+      <div><div id="sym">—</div><div id="nm">&nbsp;</div></div>
+      <div><div id="px">—</div><div id="chg">&nbsp;</div></div>
+    </div>
+    <div class="bar"><div id="iv"></div><span class="sp"></span><button id="ma" class="on">移動平均20</button></div>
+    <div class="ohlc" id="ohlc"></div>
+    <div id="chart"><div id="ov">準備中…</div></div>
+    <div class="st"><span><span class="dot" id="dot"></span><span id="conn">未接続</span></span><span id="last">—</span><span id="rate"></span><span>時刻は米国東部時間</span></div><div id="err"></div>
+  </section>
+  <aside>
+    <h2>ウォッチリスト</h2>
+    <ul id="wl"></ul>
+    <button class="add" id="addw">表示中の銘柄を追加</button>
+    <h2 style="margin-top:20px">約定（表示中の銘柄）</h2>
+    <ul id="tape"></ul>
+  </aside>
+</main>
+<dialog id="dlg">
+  <form method="dialog" id="kf">
+    <h2>APIキーの設定</h2>
+    <p>キーはこのパソコンのブラウザの中だけに保存され、各データ会社にしか送られません。</p>
+    <label for="fk">Finnhub APIキー（必須・無料）</label>
+    <input id="fk" autocomplete="off" spellcheck="false">
+    <p>約定ごとのリアルタイム価格に使います。<a href="https://finnhub.io/register" target="_blank" rel="noopener">finnhub.io/register</a> で無料登録すると、ダッシュボードにキーが表示されます。</p>
+    <label for="tk">Twelve Data APIキー（任意・無料）</label>
+    <input id="tk" autocomplete="off" spellcheck="false">
+    <p>過去のローソク足に使います。<a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener">twelvedata.com の API Keys</a> にあります。入れない場合は、開いてからの約定だけでチャートを作ります。</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:20px"><button value="cancel" formnovalidate>閉じる</button><button class="go" value="ok">保存して接続</button></div>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+{
+const IV=[['1min','1分',60],['5min','5分',300],['15min','15分',900],['1h','1時間',3600],['1day','日足',86400]];
+const $=id=>document.getElementById(id);
+addEventListener('error',e=>{const el=$('err');if(el)el.textContent='エラー: '+e.message});addEventListener('unhandledrejection',e=>{const el=$('err');if(el)el.textContent='エラー: '+(e.reason?.message||e.reason)});
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let st={sym:ls.get('sym','AAPL'),iv:ls.get('iv','1min'),wl:ls.get('wl',['AAPL','MSFT','NVDA','TSLA','AMZN','GOOGL','META','SPY','QQQ']),ma:ls.get('ma',true),fk:ls.get('fk',''),tk:ls.get('tk','')};
+let chart,cs,vs,ms,bars=[],ws=null,subs=new Set(),info={},lastTick=0,nTicks=0,loadId=0,retry=0;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const fv=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.round(n));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ivSec=()=>IV.find(x=>x[0]===st.iv)[2];
+
+// 米国東部時間の「壁時計」をUTC秒として扱う（チャート軸を東部時間で表示するため）
+const etFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function etSec(ms){const p=Object.fromEntries(etFmt.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second)/1000}
+const strSec=s=>{const[d,t='00:00:00']=s.split(' ');const[y,m,dd]=d.split('-').map(Number);const[h,mi,se]=t.split(':').map(Number);return Date.UTC(y,m-1,dd,h,mi,se||0)/1000};
+const bucket=sec=>{const n=ivSec();const o=n===3600?1800:0;return Math.floor((sec-o)/n)*n+o};
+const hhmmss=sec=>new Date(sec*1000).toISOString().slice(11,19);
+
+function mkChart(){
+  chart=LightweightCharts.createChart($('chart'),{autoSize:true,layout:{background:{color:'transparent'},textColor:css('--mut')},grid:{vertLines:{color:css('--line')},horzLines:{color:css('--line')}},rightPriceScale:{borderColor:css('--line')},timeScale:{borderColor:css('--line'),timeVisible:true,secondsVisible:false,rightOffset:6},crosshair:{mode:0}});
+  const up=css('--up'),dn=css('--down');
+  cs=chart.addCandlestickSeries({upColor:up,downColor:dn,borderUpColor:up,borderDownColor:dn,wickUpColor:up,wickDownColor:dn});
+  vs=chart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'v'});
+  chart.priceScale('v').applyOptions({scaleMargins:{top:.8,bottom:0}});
+  cs.priceScale().applyOptions({scaleMargins:{top:.08,bottom:.24}});
+  ms=chart.addLineSeries({color:css('--ink'),lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+  chart.subscribeCrosshairMove(p=>{const b=p?.time!=null&&bars.find(x=>x.time===p.time);ohlc(b||bars.at(-1))});
+}
+const vcol=b=>(b.close>=b.open?css('--up'):css('--down'))+'66';
+function ohlc(b){if(!b){$('ohlc').textContent='';return}const d=new Date(b.time*1000).toISOString().replace('T',' ').slice(0,st.iv==='1day'?10:16);$('ohlc').innerHTML=[['',d],['始',fmt(b.open)],['高',fmt(b.high)],['安',fmt(b.low)],['終',fmt(b.close)],['出来高',fv(b.volume)]].map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')}
+function sma(){const n=20,o=[];for(let i=n-1;i<bars.length;i++){let s=0;for(let j=i-n+1;j<=i;j++)s+=bars[j].close;o.push({time:bars[i].time,value:s/n})}return o}
+function draw(){cs.setData(bars);vs.setData(bars.map(b=>({time:b.time,value:b.volume,color:vcol(b)})));ms.setData(st.ma?sma():[])}
+
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function fquote(s){
+  if(!st.fk)return;
+  try{const q=await getJSON(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(s)}&token=${encodeURIComponent(st.fk)}`);
+    if(q&&q.c){info[s]={...info[s],pc:q.pc,last:info[s]?.last??q.c,o:q.o,h:q.h,l:q.l}}}catch{}
+}
+async function fname(s){
+  if(!st.fk||info[s]?.name)return;
+  try{const p=await getJSON(`https://finnhub.io/api/v1/stock/profile2?symbol=${encodeURIComponent(s)}&token=${encodeURIComponent(st.fk)}`);if(p?.name)info[s]={...info[s],name:p.name,ex:p.exchange}}catch{}
+}
+
+async function load(){
+  const id=++loadId;
+  $('sym').textContent=st.sym;$('nm').innerHTML='&nbsp;';$('tape').innerHTML='';
+  renderIv();renderWl();bars=[];draw();
+  $('ov').hidden=false;$('ov').textContent=`${st.sym} を読み込み中…`;
+  await Promise.all([fquote(st.sym),fname(st.sym)]);
+  if(st.tk){
+    try{
+      const j=await getJSON(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(st.sym)}&interval=${st.iv}&outputsize=${st.iv==='1min'?390:300}&apikey=${encodeURIComponent(st.tk)}`);
+      if(id!==loadId)return;
+      if(j.status==='error')throw new Error(j.message);
+      bars=(j.values||[]).map(v=>({time:strSec(v.datetime),open:+v.open,high:+v.high,low:+v.low,close:+v.close,volume:+v.volume||0})).sort((a,b)=>a.time-b.time);
+      if(st.iv==='1day')bars.forEach(b=>b.time=bucket(b.time));
+    }catch(e){if(id!==loadId)return;$('nm').textContent='過去データを取れませんでした: '+String(e.message).slice(0,120)}
+  }
+  if(id!==loadId)return;
+  draw();chart.timeScale().fitContent();
+  $('ov').hidden=!!bars.length||!!lastTick;
+  if(!bars.length)$('ov').textContent=st.fk?'約定を待っています。取引が始まると、ここにローソク足ができていきます。':'右上の「設定」から Finnhub のAPIキーを入れてください。';
+  head();ohlc(bars.at(-1));subscribe();
+}
+function head(){
+  const i=info[st.sym]||{};const px=i.last??bars.at(-1)?.close;
+  $('nm').textContent=[i.name,i.ex].filter(Boolean).join(' · ')||'\u00a0';
+  $('px').textContent=fmt(px);
+  if(i.pc&&Number.isFinite(px)){const c=px-i.pc,p=c/i.pc*100;$('chg').textContent=`${c>=0?'+':''}${fmt(c)} (${c>=0?'+':''}${fmt(p)}%)`;$('chg').className=c>=0?'up':'dn'}
+  document.title=`${st.sym} ${fmt(px)} · 米国株リアルタイム`;
+}
+
+// ---- ストリーミング ----
+function connect(){
+  if(!st.fk){conn('err','APIキー未設定');return}
+  try{ws?.close()}catch{}
+  subs=new Set();
+  conn('','接続中…');
+  ws=new WebSocket('wss://ws.finnhub.io?token='+encodeURIComponent(st.fk));
+  ws.onopen=()=>{retry=0;conn('idle','接続済み・約定待ち');subscribe()};
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.type==='trade')m.data.forEach(trade);else if(m.type==='error')conn('err',String(m.msg||'エラー').slice(0,80))};
+  ws.onclose=()=>{conn('err','切断。再接続します…');setTimeout(connect,Math.min(30000,2000*2**retry++))};
+}
+function subscribe(){
+  if(!ws||ws.readyState!==1)return;
+  const want=new Set([st.sym,...st.wl]);
+  for(const s of subs)if(!want.has(s)){ws.send(JSON.stringify({type:'unsubscribe',symbol:s}));subs.delete(s)}
+  for(const s of want)if(!subs.has(s)){ws.send(JSON.stringify({type:'subscribe',symbol:s}));subs.add(s)}
+}
+function conn(c,t){$('dot').className='dot '+c;$('conn').textContent=t}
+const flash=(el,up)=>{el.classList.remove('fu','fd');void el.offsetWidth;el.classList.add(up?'fu':'fd');setTimeout(()=>el.classList.remove('fu','fd'),120)};
+let pend=new Set(),raf=0;
+function trade(t){
+  const s=t.s,p=+t.p,v=+t.v||0;if(!s||!Number.isFinite(p))return;
+  const prev=info[s]?.last;info[s]={...info[s],last:p,dir:prev==null?0:p>prev?1:p<prev?-1:info[s]?.dir};
+  nTicks++;lastTick=Date.now();
+  pend.add(s);
+  if(s===st.sym){
+    const sec=etSec(t.t),b=bucket(sec),last=bars.at(-1);
+    if(last&&b<last.time){}else if(last&&b===last.time){last.high=Math.max(last.high,p);last.low=Math.min(last.low,p);last.close=p;last.volume+=v}
+    else bars.push({time:b,open:p,high:p,low:p,close:p,volume:v});
+    tape.unshift([hhmmss(sec),p,v,info[s].dir]);if(tape.length>60)tape.length=60;
+  }
+  if(!raf)raf=requestAnimationFrame(paint);
+}
+let tape=[];
+function paint(){
+  raf=0;
+  if(pend.has(st.sym)&&bars.length){
+    const b=bars.at(-1);cs.update(b);vs.update({time:b.time,value:b.volume,color:vcol(b)});
+    if(st.ma){const m=sma();if(m.length)ms.update(m.at(-1))}
+    $('ov').hidden=true;
+    const prevTxt=$('px').textContent;head();if(prevTxt!==$('px').textContent)flash($('px'),info[st.sym].dir>=0);
+    ohlc(b);
+    $('tape').innerHTML=tape.map(([t,p,v,d])=>`<li><span>${t}</span><span class="${d>0?'up':d<0?'dn':''}">${fmt(p)}</span><span>${fv(v)}</span></li>`).join('');
+    $('last').textContent='最終約定 '+tape[0]?.[0];
+  }
+  for(const s of pend){const el=document.querySelector(`#wl [data-p="${CSS.escape(s)}"]`);if(el){updRow(s);flash(el,info[s].dir>=0)}}
+  pend.clear();
+}
+setInterval(()=>{
+  if(!ws||ws.readyState!==1)return;
+  $('rate').textContent=`約定 ${nTicks} 件/5秒`;nTicks=0;
+  if(Date.now()-lastTick<15000)conn('live','ストリーミング中');else conn('idle','接続済み・約定なし（閉場中の可能性）');
+},5000);
+
+function renderWl(){
+  $('wl').innerHTML=st.wl.map(s=>`<li class="${s===st.sym?'cur':''}"><button class="pick" data-s="${esc(s)}"><b>${esc(s)}</b><span class="p" data-p="${esc(s)}">—</span><span class="c" data-c="${esc(s)}"></span></button><button class="x" data-x="${esc(s)}" title="削除">×</button></li>`).join('');
+  st.wl.forEach(updRow);
+}
+function updRow(s){
+  const i=info[s]||{};const p=document.querySelector(`#wl [data-p="${CSS.escape(s)}"]`),c=document.querySelector(`#wl [data-c="${CSS.escape(s)}"]`);
+  if(!p)return;p.textContent=fmt(i.last);
+  if(i.pc&&Number.isFinite(i.last)){const r=(i.last-i.pc)/i.pc*100;c.textContent=`${r>=0?'+':''}${fmt(r)}%`;c.className='c '+(r>=0?'up':'dn')}
+}
+function renderIv(){$('iv').innerHTML=IV.map(([k,l])=>`<button data-iv="${k}" class="${k===st.iv?'on':''}">${l}</button> `).join('')}
+
+function pick(s){s=String(s||'').trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!s)return;st.sym=s;ls.set('sym',s);$('q').value='';load()}
+$('f').addEventListener('submit',e=>{e.preventDefault();pick($('q').value)});
+$('iv').addEventListener('click',e=>{const k=e.target.closest('[data-iv]')?.dataset.iv;if(k&&k!==st.iv){st.iv=k;ls.set('iv',k);load()}});
+$('wl').addEventListener('click',e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(x){st.wl=st.wl.filter(s=>s!==x);ls.set('wl',st.wl);renderWl();subscribe();return}const s=e.target.closest('[data-s]')?.dataset.s;if(s&&s!==st.sym)pick(s)});
+$('addw').addEventListener('click',async()=>{if(!st.wl.includes(st.sym)){st.wl.push(st.sym);ls.set('wl',st.wl);renderWl();subscribe();await fquote(st.sym);updRow(st.sym)}});
+const setMa=()=>$('ma').className=st.ma?'on':'';setMa();
+$('ma').addEventListener('click',()=>{st.ma=!st.ma;ls.set('ma',st.ma);setMa();ms.setData(st.ma?sma():[])});
+$('cfg').addEventListener('click',()=>{$('fk').value=st.fk;$('tk').value=st.tk;$('dlg').showModal()});
+$('dlg').addEventListener('close',()=>{if($('dlg').returnValue!=='ok')return;st.fk=$('fk').value.trim();st.tk=$('tk').value.trim();ls.set('fk',st.fk);ls.set('tk',st.tk);boot()});
+
+async function boot(){
+  connect();load();
+  for(const s of st.wl){await fquote(s);updRow(s)}
+}
+if(!window.LightweightCharts){$('ov').textContent='チャート部品を読み込めませんでした。インターネット接続を確認して再読み込みしてください。'}
+else{mkChart();renderIv();renderWl();if(!st.fk){$('ov').textContent='右上の「設定」から Finnhub のAPIキーを入れてください。';$('dlg').showModal()}else boot()}
+}
+</script>
+</body>
+</html>
