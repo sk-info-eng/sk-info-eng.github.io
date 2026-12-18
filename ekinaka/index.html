@@ -362,7 +362,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.17-1';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.17-2';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -565,10 +565,10 @@ const stage=$('stage'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.5,6000);
 const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.screenSpacePanning=false;ctl.touches={ONE:THREE.TOUCH.PAN,TWO:-1};ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};ctl.panSpeed=1.2;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=12;ctl.maxDistance=1600;
 const SKINS={
- night:{walk:0x3d444e,shop:0x8a6440,stairs:0xf2862a,esc:0x1bb8a2,elev:0x3f82ea,wc:0x3f6fc0,other:0x555c66,line:0x9fb0c4,line2:0xd6dde6,lo:0.45,lo2:0.3,grid:[0x353c45,0x23272d],plat:0x5a6b80,route:0xff2e88,start:0xffffff,hemi:[0xdfe8ff,0x1a1d22,0.8],sun:0.75},
- day:{walk:0xffffff,shop:0xe8cfa8,stairs:0xf6a35a,esc:0x45c2ad,elev:0x6fa2f0,wc:0x9cc0f2,other:0xe4e8ed,line:0x8c98a7,line2:0xa3adba,lo:0.6,lo2:0.45,grid:[0xc3cad3,0xd6dbe2],plat:0xc9d6e6,route:0x1a73e8,start:0x1a1f26,hemi:[0xffffff,0x9aa3ae,0.75],sun:0.4,light:true},
- mapdark:{walk:0x3a414c,shop:0x5d5444,stairs:0xd98a45,esc:0x3aa595,elev:0x5b88d6,wc:0x4a6fae,other:0x464d58,line:0x6c7684,line2:0x7f8895,lo:0.6,lo2:0.4,grid:[0x2a2f37,0x22262d],plat:0x55657a,route:0x5b9bff,start:0xe8eaed,hemi:[0xdfe6f0,0x1a1d22,0.85],sun:0.6},
- sign:{walk:0xf6f4f0,shop:0xcfc5b3,stairs:0xff9d1c,esc:0x2db3a0,elev:0x4b80e0,wc:0x8fb0e6,other:0xe7e3db,line:0x2a2a2a,line2:0x3a3a3a,lo:0.4,lo2:0.3,grid:[0xcbc6bc,0xdad6ce],plat:0xb9c6d6,route:0xff5a00,start:0x111111,hemi:[0xffffff,0xa49d90,0.75],sun:0.4,light:true}};
+ night:{base:0x22262c,wall:0x7f8da3,wtop:0xc9d6e8,wo:0.5,col:0x9aa6b6,tread:0x15181c,gatec:0xd8dee8,walk:0x3d444e,shop:0x8a6440,stairs:0xf2862a,esc:0x1bb8a2,elev:0x3f82ea,wc:0x3f6fc0,other:0x555c66,line:0x9fb0c4,line2:0xd6dde6,lo:0.45,lo2:0.3,grid:[0x353c45,0x23272d],plat:0x5a6b80,route:0xff2e88,start:0xffffff,hemi:[0xdfe8ff,0x1a1d22,0.8],sun:0.75},
+ day:{tread:0x555c66,gatec:0x5d6672,base:0xbcc3cc,wall:0x9aa4b2,wtop:0x6b7685,wo:0.45,col:0xa9b2bd,walk:0xffffff,shop:0xe8cfa8,stairs:0xf6a35a,esc:0x45c2ad,elev:0x6fa2f0,wc:0x9cc0f2,other:0xe4e8ed,line:0x8c98a7,line2:0xa3adba,lo:0.6,lo2:0.45,grid:[0xc3cad3,0xd6dbe2],plat:0xc9d6e6,route:0x1a73e8,start:0x1a1f26,hemi:[0xffffff,0x9aa3ae,0.75],sun:0.4,light:true},
+ mapdark:{tread:0x15181c,gatec:0xc8ced8,base:0x20242a,wall:0x7a8696,wtop:0xaab6c6,wo:0.45,col:0xa9b2bd,walk:0x3a414c,shop:0x5d5444,stairs:0xd98a45,esc:0x3aa595,elev:0x5b88d6,wc:0x4a6fae,other:0x464d58,line:0x6c7684,line2:0x7f8895,lo:0.6,lo2:0.4,grid:[0x2a2f37,0x22262d],plat:0x55657a,route:0x5b9bff,start:0xe8eaed,hemi:[0xdfe6f0,0x1a1d22,0.85],sun:0.6},
+ sign:{tread:0x555c66,gatec:0x5d6672,base:0xbcc3cc,wall:0x9aa4b2,wtop:0x6b7685,wo:0.45,col:0xa9b2bd,walk:0xf6f4f0,shop:0xcfc5b3,stairs:0xff9d1c,esc:0x2db3a0,elev:0x4b80e0,wc:0x8fb0e6,other:0xe7e3db,line:0x2a2a2a,line2:0x3a3a3a,lo:0.4,lo2:0.3,grid:[0xcbc6bc,0xdad6ce],plat:0xb9c6d6,route:0xff5a00,start:0x111111,hemi:[0xffffff,0xa49d90,0.75],sun:0.4,light:true}};
 let TH=SKINS[S.skin]||SKINS.night;
 const hemi=new THREE.HemisphereLight(...TH.hemi);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,TH.sun);sun.position.set(-60,140,90);scene.add(sun);
@@ -605,19 +605,45 @@ function buildMinato(){
 const THK={plat:1.0,walk:0.8,shop:3.2,other:1.6,wc:2.6,elev:3.2,stairs:0.5,esc:0.5};
 function mergeGeos(list){const pos=[],nor=[];list.forEach(g=>{const n=g.index?g.toNonIndexed():g;pos.push(...n.attributes.position.array);nor.push(...n.attributes.normal.array)});
   const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return bg}
+function ring2shape(p,h){const sh=new THREE.Shape();for(let i=0;i<p.length;i+=2)i?sh.lineTo(p[i],-p[i+1]):sh.moveTo(p[i],-p[i+1]);
+  (h||[]).forEach(q=>{const pa=new THREE.Path();for(let i=0;i<q.length;i+=2)i?pa.lineTo(q[i],-q[i+1]):pa.moveTo(q[i],-q[i+1]);sh.holes.push(pa)});return sh}
+function ringLines(p,out){for(let i=0;i<p.length;i+=2)out.push(p[i],0,p[i+1],p[(i+2)%p.length],0,p[(i+3)%p.length])}
+const WH=2.6; // wall height (m)
 function buildTokyo(D){
-  // floors as slabs, shops and facilities as low blocks: one merged mesh per floor and kind
+  const V2=D.geoV===2,THK2=V2?{plat:1.0,walk:0.25,shop:0.12,other:0.25,wc:0.12,elev:0.12,stairs:0.3,esc:0.3}:THK;
+  const addMesh=(g,f,col,op,y,ro=1,extra={})=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,transparent:true,opacity:op,...extra}));m.rotation.x=-Math.PI/2;m.position.y=y;m.userData={f,o:op};m.renderOrder=ro;world.add(m);return m};
+  const addLines=(arr,f,col,op,y)=>{if(!arr.length)return;const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));ln.position.y=y;ln.userData={f,o:op};world.add(ln)};
+  // whole-floor outline (includes areas with no listed use, e.g. under the tracks)
+  if(V2){const FG={};(D.floors||[]).forEach(s=>(FG[s.o]=FG[s.o]||[]).push(s));
+    for(const o in FG){const f=+o,shapes=FG[o].map(s=>ring2shape(s.p,s.h)),lines=[];FG[o].forEach(s=>{ringLines(s.p,lines);(s.h||[]).forEach(q=>ringLines(q,lines))});
+      addMesh(new THREE.ExtrudeGeometry(shapes,{depth:1.2,bevelEnabled:false,curveSegments:1}),f,TH.base,0.97,Y(f)-1.25,0);
+      addLines(lines,f,TH.wall,0.5,Y(f)-0.04)}}
+  // spaces: walkways/platforms as floor tiles; shops and rooms as tinted floors (walls are drawn separately)
   const groups={};
   D.spaces.forEach(s=>{const key=s.o+'|'+s.c;(groups[key]=groups[key]||[]).push(s)});
-  for(const key in groups){const [o,c]=key.split('|'),f=+o,h=THK[c]||1,shapes=[],lines=[];
-    groups[key].forEach(s=>{const sh=new THREE.Shape();for(let i=0;i<s.p.length;i+=2){const x=s.p[i],z=s.p[i+1];i?sh.lineTo(x,-z):sh.moveTo(x,-z);lines.push(x,0,z,s.p[(i+2)%s.p.length],0,s.p[(i+3)%s.p.length])}shapes.push(sh)});
+  for(const key in groups){const [o,c]=key.split('|'),f=+o,h=THK2[c]||1,lines=[],shapes=groups[key].map(s=>ring2shape(s.p,s.h));
+    groups[key].forEach(s=>{ringLines(s.p,lines);(s.h||[]).forEach(q=>ringLines(q,lines))});
     let g;try{g=new THREE.ExtrudeGeometry(shapes,{depth:h,bevelEnabled:false,curveSegments:1})}catch(e){g=new THREE.ShapeGeometry(shapes)}
-    const op=c==='walk'||c==='plat'?0.96:c==='shop'||c==='other'?0.9:0.95;
-    const mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:TH[c]||TH.other,transparent:true,opacity:op}));mesh.material.transparent=true;
-    mesh.rotation.x=-Math.PI/2;mesh.position.y=Y(f)+(c==='walk'||c==='plat'?-h:0.01);mesh.userData={f,o:op};mesh.renderOrder=c==='walk'?0:1;world.add(mesh);
-    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lines,3));
-    const fl=c==='walk'||c==='plat',lo=fl?TH.lo:TH.lo2,ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:fl?TH.line:TH.line2,transparent:true,opacity:lo}));
-    ln.position.y=Y(f)+(fl?0.03:h+0.03);ln.userData={f,o:lo};world.add(ln)}
+    const fl=c==='walk'||c==='plat',op=fl?0.97:V2?0.95:(c==='shop'||c==='other'?0.9:0.95);
+    const mesh=addMesh(g,f,TH[c]||TH.other,op,Y(f)+(fl?-h:V2?0.02:0.01),fl?0:1);
+    const lo=fl?TH.lo:TH.lo2;if(!V2||!fl)addLines(lines,f,fl?TH.line:TH.line2,lo,Y(f)+(fl?0.03:h+0.03))}
+  if(V2){
+    // walls: room edges and the floor outline (doorways left open), merged per floor
+    const WG={},WT={};(D.walls||[]).forEach(w=>{const f=w[0];for(let i=1;i+3<w.length;i+=2){const x0=w[i],z0=w[i+1],x1=w[i+2],z1=w[i+3],L=Math.hypot(x1-x0,z1-z0);if(L<0.05)continue;
+      const g=new THREE.BoxGeometry(L+0.12,WH,0.14);g.rotateY(-Math.atan2(z1-z0,x1-x0));g.translate((x0+x1)/2,Y(f)+WH/2,(z0+z1)/2);(WG[f]=WG[f]||[]).push(g);(WT[f]=WT[f]||[]).push(x0,0,z0,x1,0,z1)}});
+    for(const f in WG){const m=new THREE.Mesh(mergeGeos(WG[f]),new THREE.MeshLambertMaterial({color:TH.wall,transparent:true,opacity:TH.wo}));m.userData={f:+f,o:TH.wo};m.renderOrder=2;world.add(m);
+      addLines(WT[f],+f,TH.wtop,0.75,Y(+f)+WH+0.01)}
+    // pillars
+    const CG={};(D.cols||[]).forEach(c=>{const f=c[0];(CG[f]=CG[f]||[]).push(ring2shape(c.slice(1)))});
+    for(const f in CG)addMesh(new THREE.ExtrudeGeometry(CG[f],{depth:WH,bevelEnabled:false,curveSegments:1}),+f,TH.col,0.9,Y(+f),2);
+    // stair treads (drawing layer) as fine lines just above the stair tiles
+    const TL={};(D.treads||[]).forEach(w=>{const f=w[0];for(let i=1;i+3<w.length;i+=2)(TL[f]=TL[f]||[]).push(w[i],0,w[i+1],w[i+2],0,w[i+3])});
+    for(const f in TL)addLines(TL[f],+f,TH.tread,0.55,Y(+f)+0.33);
+    // ticket gates: a row of gate cabinets along each named opening line
+    const GG={};(D.gl||[]).forEach(w=>{const f=w[0];for(let i=1;i+3<w.length;i+=2){const x0=w[i],z0=w[i+1],x1=w[i+2],z1=w[i+3],L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/0.95)),ang=-Math.atan2(z1-z0,x1-x0);
+      for(let k=0;k<=n;k++){const t=k/n,g=new THREE.BoxGeometry(0.22,1.0,1.5);g.rotateY(ang);g.translate(x0+(x1-x0)*t,Y(f)+0.5,z0+(z1-z0)*t);(GG[f]=GG[f]||[]).push(g)}}});
+    for(const f in GG){const m=new THREE.Mesh(mergeGeos(GG[f]),new THREE.MeshLambertMaterial({color:TH.gatec,transparent:true,opacity:0.95}));m.userData={f:+f,o:0.95};m.renderOrder=2;world.add(m)}
+  }
   // stairs and escalators as sloped ramps, elevators as glass shafts
   const VG={},o3=new THREE.Object3D();
   E.forEach(e=>{if(!['stairs','esc','elev'].includes(e.t))return;const A=N[e.a],B=N[e.b];if(A.f===B.f)return;const pa=P3(A),pb=P3(B);let g;
@@ -939,6 +965,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
 }
+
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
