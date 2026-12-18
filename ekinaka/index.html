@@ -375,7 +375,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.18-7';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.18-8';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -446,7 +446,7 @@ async function defReal(id){
   finish();
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
   const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[]}:D;
-  const floors=[...new Set(D2.spaces.map(s=>s.o))].sort((a,b)=>a-b);
+  const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)).sort((a,b)=>a-b);
   return {real:true,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate',...(O?['plat']:[]),'shop','wc'],
     attr:C.osmOnly?'© OpenStreetMap contributors（ODbL）':`${MLIT}／「${C.ds}」（国土交通省）を加工して作成`+(O?'／ホーム・線路・店舗 © OpenStreetMap contributors':''),
     attrs:C.osmOnly?`駅の通路・階段・エスカレーター・エレベーター・ホーム・番線・線路・改札・出口・店舗・目印: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.file}">${C.file}</a>・<a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図から自動で作っているため、階の数え方や通路のつながりが現地と違う場合があります。ホームへの階段が地図に無い所は、近くの通路から推定でつないでいます。`:`${MLIT}<br>「${C.ds}」（国土交通省）（<a href="${C.url}">${C.url.includes('mlit-indoor')?C.url:'G空間情報センター'}</a>）を加工して作成。${C.note}`+
@@ -728,10 +728,6 @@ function buildTokyo(D){
       for(const n of [A,B]){const k=n.f+'|'+Math.round(n.x)+'|'+Math.round(n.z);if(seenL.has(k)||onFloor(n.x,n.z,n.f))continue;seenL.add(k);
         const g=new THREE.BoxGeometry(3.4,0.25,3.4);g.translate(n.x,Y(n.f)-0.125,n.z);(LG[n.f]=LG[n.f]||[]).push(g);
         const h=1.7;(LL[n.f]=LL[n.f]||[]).push(n.x-h,0,n.z-h,n.x+h,0,n.z-h,n.x+h,0,n.z-h,n.x+h,0,n.z+h,n.x+h,0,n.z+h,n.x-h,0,n.z+h,n.x-h,0,n.z+h,n.x-h,0,n.z-h)}});
-    // walkways the network has but the floor plans do not cover (outer underground passages): a 3m path along each link
-    E.forEach(e=>{if(e.t!=='walk')return;const A=N[e.a],B=N[e.b];if(!A||!B||A.f!==B.f||/^[qm]/.test(e.a)||/^[qm]/.test(e.b))return;
-      const L=Math.hypot(B.x-A.x,B.z-A.z);if(L<0.3)return;const mx=(A.x+B.x)/2,mz=(A.z+B.z)/2;if(onFloor(mx,mz,A.f)&&(onFloor(A.x,A.z,A.f)||onFloor(B.x,B.z,A.f)))return;
-      const g=new THREE.BoxGeometry(L+3,0.25,3);g.rotateY(-Math.atan2(B.z-A.z,B.x-A.x));g.translate(mx,Y(A.f)-0.125,mz);(LG[A.f]=LG[A.f]||[]).push(g)});
     for(const f in LG){const m=new THREE.Mesh(mergeGeos(LG[f]),new THREE.MeshLambertMaterial({color:TH.walk,transparent:true,opacity:0.97}));m.userData={f:+f,o:0.97};world.add(m);
       const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(LL[f],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:TH.line2,transparent:true,opacity:0.6}));ln.position.y=Y(+f)+0.02;ln.userData={f:+f,o:0.6};world.add(ln)}
     window.__landings=seenL.size}
