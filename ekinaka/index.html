@@ -77,7 +77,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .toast.off{opacity:0}
 /* sheet */
 .sheet{background:var(--sheet);border-left:1px solid var(--line);overflow-y:auto;padding:16px 18px 24px;display:flex;flex-direction:column;gap:14px}
-.grab{display:none}
+.grab{display:none}.shide{display:none}
 .od{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:52px}
 .pl{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid var(--ctlb);background:var(--ctl);text-align:start}
 .pl small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
@@ -169,6 +169,11 @@ label.f{display:block;font-size:13px;color:var(--mut)}
   .grab{display:flex;justify-content:center;align-items:center;gap:6px;min-height:30px;border:0;background:none;color:var(--mut);font-size:12px;flex:none;position:sticky;top:-4px;z-index:2;margin:0 -14px;background:inherit}
   .grab i{width:40px;height:5px;border-radius:3px;background:var(--ctlb)}
   .sheet:not(.open) .more,.sheet:not(.open) #mode{display:none}
+  .shide{display:block;position:absolute;right:10px;top:4px;z-index:3;min-height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--ctlb);background:var(--ctl);color:var(--mut);font-size:12.5px}
+  .sheet.hid{left:50%;right:auto;transform:translateX(-50%);border-radius:20px;bottom:calc(10px + env(safe-area-inset-bottom));padding:0 6px;overflow:hidden}
+  .sheet.hid>*:not(.grab){display:none!important}
+  .sheet.hid .grab{position:static;margin:0;padding:0 14px;min-height:40px;font-size:13.5px;color:var(--ink);font-weight:700}
+  .sheet.hid .grab i{display:none}#gtx:empty{display:none}
   .sheet.open .more{animation:up .25s ease-out}
   body.nav-on .sheet{display:none}
   .attr{max-width:calc(100% - 84px)}
@@ -194,11 +199,11 @@ label.f{display:block;font-size:13px;color:var(--mut)}
 .ver{font-size:12px;color:var(--mut)}
 .ib{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--ctlb);background:var(--ctl);display:grid;place-items:center;margin-left:auto}
 .ib svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ib+select.lsel{margin-left:0}
+.ib+select.lsel{margin-left:0}.ib+.ib{margin-left:0}
 #lblb[data-m=dim] svg{opacity:.5}#lblb[data-m=off]{border-color:var(--route)}
 body.lbl-dim #labels .lb:not(.s):not(.g):not(.lm){opacity:.3}
 body.lbl-dim #labels .lb.vt{opacity:.55}
-body.lbl-off #labels .lb:not(.s):not(.g):not(.lm){display:none!important}
+body.lbl-off #labels .lb{display:none!important}body.lbl-off #leads{display:none}
 #si .sec{border:1px solid var(--ctlb);background:var(--panel);border-radius:12px;padding:12px 14px}
 #si h3{font-size:14px;margin:0 0 8px;color:var(--mut);font-weight:700}
 #sib2{display:flex;flex-direction:column;gap:12px}#si .yomi{margin:-6px 0 0;color:var(--mut);font-size:14px}
@@ -225,6 +230,7 @@ body.lbl-off #labels .lb:not(.s):not(.g):not(.lm){display:none!important}
 <body>
 <header>
   <button class="stn" id="stn"><h1 id="ttl">駅構内3Dナビ</h1><small id="chg">駅を変える ▾</small></button>
+  <button class="ib" id="lblb" data-m="on" aria-label="ラベル"><svg viewBox="0 0 24 24"></svg></button>
   <button class="ib" id="sib" aria-label="駅の情報" title="駅の情報"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
   <select class="lsel" id="lsel" aria-label="Language / 言語"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select>
 </header>
@@ -254,8 +260,7 @@ body.lbl-off #labels .lb:not(.s):not(.g):not(.lm){display:none!important}
     <div class="attr" id="attr" hidden>出典：国土交通省 高精度測位社会プロジェクト（加工して作成）</div>
     <div class="rail"><div class="fls" id="fls" role="group"></div>
       <div class="turn"><button class="rb" id="rotl" aria-label="左に回す"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></button><button class="rb" id="rotr" aria-label="右に回す"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button></div>
-      <button class="rb" id="home" aria-label="全体を見る"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-      <button class="rb" id="lblb" data-m="on" aria-label="ラベル"><svg viewBox="0 0 24 24"></svg></button></div>
+      <button class="rb" id="home" aria-label="全体を見る"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     <div class="toast off" id="toast"></div>
     <div class="nav" id="nav" hidden>
       <div class="prog" id="prog"></div>
@@ -264,7 +269,7 @@ body.lbl-off #labels .lb:not(.s):not(.g):not(.lm){display:none!important}
     </div>
   </div>
   <section class="sheet" id="sheet">
-    <button class="grab" id="grab" aria-expanded="false"><i></i></button>
+    <button class="grab" id="grab" aria-expanded="false"><i></i><span id="gtx"></span></button><button class="shide" id="shide" type="button"></button>
     <div class="od">
       <button class="pl" id="bfrom"><span class="dot a">A</span><span><small id="lfrom">出発</small><b id="nfrom"></b></span><span class="fb" id="ffrom"></span></button>
       <button class="pl" id="bto"><span class="dot">B</span><span><small id="lto">到着</small><b id="nto"></b><em class="wf" id="wto" hidden></em></span><span class="fb" id="fto"></span></button>
@@ -363,7 +368,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.18-2';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.18-3';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -505,16 +510,16 @@ LANGS.forEach(l=>Object.assign(T[l],T2[l]));
 
 // ---------- labels mode & station info strings ----------
 const T3={
-ja:{lbl:{on:'ラベル: 表示',dim:'ラベル: 半透明',off:'ラベル: 非表示（出発・到着だけ）'},si:'駅の情報',siL:'乗り入れ路線',siN:'この地図に入っているもの',siF:{gate:'改札・出口',wc:'トイレ',wca:'多機能トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',lock:'コインロッカー',fl:'階'},
+ja:{lbl:{on:'ラベル: 表示',dim:'ラベル: 半透明',off:'ラベル: 非表示'},sHide:'仕舞う',sShow:'出発・到着を表示',si:'駅の情報',siL:'乗り入れ路線',siN:'この地図に入っているもの',siF:{gate:'改札・出口',wc:'トイレ',wca:'多機能トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',lock:'コインロッカー',fl:'階'},
   siG:{gate:'改札・出口',wc:'トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',fac:'その他の施設'},go2:'ここへ行く',ev:'エレベーター',wc:'トイレ',wca:'多機能トイレ',
   siNote:'路線は2026年12月時点の主なもの。設備の数はこのアプリの地図データ（国交省の屋内地図など）に入っている分だけで、実際の駅とは違う場合があります。最新の情報は駅の案内表示や各社の公式サイトで確認してください。'},
-en:{lbl:{on:'Labels: shown',dim:'Labels: faded',off:'Labels: hidden (start & goal only)'},si:'Station info',siL:'Lines',siN:'In this map',siF:{gate:'Gates & exits',wc:'Restrooms',wca:'Accessible WC',ev:'Elevators',plat:'Platforms',shop:'Shops & food',lock:'Coin lockers',fl:'Floors'},
+en:{lbl:{on:'Labels: shown',dim:'Labels: faded',off:'Labels: hidden'},sHide:'Hide',sShow:'Show route panel',si:'Station info',siL:'Lines',siN:'In this map',siF:{gate:'Gates & exits',wc:'Restrooms',wca:'Accessible WC',ev:'Elevators',plat:'Platforms',shop:'Shops & food',lock:'Coin lockers',fl:'Floors'},
   siG:{gate:'Gates & exits',wc:'Restrooms',ev:'Elevators',plat:'Platforms',shop:'Shops & food',fac:'Other facilities'},go2:'Go here',ev:'Elevator',wc:'Restroom',wca:'Accessible restroom',
   siNote:'Main lines as of December 2026. Facility counts only cover what is in this app\'s map data (MLIT indoor maps etc.) and may differ from the real station. Check station signs and the operators\' official sites for the latest information.'},
-zh:{lbl:{on:'标签: 显示',dim:'标签: 半透明',off:'标签: 隐藏（仅出发・到达）'},si:'车站信息',siL:'线路',siN:'本地图收录的设施',siF:{gate:'检票口・出口',wc:'洗手间',wca:'无障碍洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',lock:'投币储物柜',fl:'楼层'},
+zh:{lbl:{on:'标签: 显示',dim:'标签: 半透明',off:'标签: 隐藏'},sHide:'收起',sShow:'显示出发・到达',si:'车站信息',siL:'线路',siN:'本地图收录的设施',siF:{gate:'检票口・出口',wc:'洗手间',wca:'无障碍洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',lock:'投币储物柜',fl:'楼层'},
   siG:{gate:'检票口・出口',wc:'洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',fac:'其他设施'},go2:'去这里',ev:'电梯',wc:'洗手间',wca:'无障碍洗手间',
   siNote:'线路为2026年12月时的主要线路。设施数量仅为本应用地图数据（国土交通省室内地图等）中收录的部分，可能与实际不同。最新信息请以车站标识和各公司官网为准。'},
-ko:{lbl:{on:'라벨: 표시',dim:'라벨: 반투명',off:'라벨: 숨김 (출발·도착만)'},si:'역 정보',siL:'노선',siN:'이 지도에 있는 시설',siF:{gate:'개찰구·출구',wc:'화장실',wca:'다기능 화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',lock:'코인 로커',fl:'층'},
+ko:{lbl:{on:'라벨: 표시',dim:'라벨: 반투명',off:'라벨: 숨김'},sHide:'접기',sShow:'출발·도착 표시',si:'역 정보',siL:'노선',siN:'이 지도에 있는 시설',siF:{gate:'개찰구·출구',wc:'화장실',wca:'다기능 화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',lock:'코인 로커',fl:'층'},
   siG:{gate:'개찰구·출구',wc:'화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',fac:'기타 시설'},go2:'여기로 가기',ev:'엘리베이터',wc:'화장실',wca:'다기능 화장실',
   siNote:'노선은 2026년 12월 기준 주요 노선입니다. 시설 수는 이 앱의 지도 데이터(국토교통성 실내 지도 등)에 있는 것만이며 실제 역과 다를 수 있습니다. 최신 정보는 역 안내 표시와 각 회사 공식 사이트에서 확인하세요.'}};
 LANGS.forEach(l=>Object.assign(T[l],T3[l]));
@@ -812,7 +817,7 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   $('exit').setAttribute('aria-label',t.exit);$('exit').title=t.exit;$('prev').textContent='‹ '+t.prev;$('next').textContent=t.next+' ›';$('ppx').setAttribute('aria-label',t.less);
   $('grab').setAttribute('aria-label',$('sheet').classList.contains('open')?t.less:t.more);
   document.querySelectorAll('#mode button').forEach(b=>{b.textContent=t.m[b.dataset.m];b.setAttribute('aria-pressed',b.dataset.m===S.mode)});
-  $('lsel').value=L;$('psel').value=L;$('sib').setAttribute('aria-label',t.si);$('sib').title=t.si;$('six').setAttribute('aria-label',t.less);if($('lblb'))lblApply();if(!$('si').hidden)siRender();
+  $('lsel').value=L;$('psel').value=L;setHid($('sheet').classList.contains('hid'));$('sib').setAttribute('aria-label',t.si);$('sib').title=t.si;$('six').setAttribute('aria-label',t.less);if($('lblb'))lblApply();if(!$('si').hidden)siRender();
   ['skins','skins2'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>{b.textContent=t.skins[b.dataset.k];b.setAttribute('aria-pressed',b.dataset.k===S.skin)}));
   $('lskin').textContent=t.skin;$('lskin2').textContent=t.skin;$('ver').textContent=t.ver(VER);$('ver2').textContent=t.ver(VER);$('about').textContent=t.about;
   const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#8a9098',shop:'#8a6440',wc:'var(--wc)'};
@@ -843,10 +848,12 @@ $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('gap').value=S.gap;$('gap').addEventListener('input',()=>{S.gap=+$('gap').value;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}goStep(SK)}save()});
 // sheet open/close (tap or drag the handle)
 const sheet=$('sheet');let sy=null;
-const setOpen=o=>{sheet.classList.toggle('open',o);$('grab').setAttribute('aria-expanded',o);$('grab').setAttribute('aria-label',o?T[L].less:T[L].more);if(!o)sheet.scrollTop=0};
+function setHid(h){const sh=$('sheet');sh.classList.toggle('hid',h);$('gtx').textContent=h?'▴ '+T[L].sShow:'';$('shide').textContent='▾ '+T[L].sHide;if(h){sh.classList.remove('open');sh.scrollTop=0}}
+const setOpen=o=>{if(sheet.classList.contains('hid')){setHid(false);return}sheet.classList.toggle('open',o);$('grab').setAttribute('aria-expanded',o);$('grab').setAttribute('aria-label',o?T[L].less:T[L].more);if(!o)sheet.scrollTop=0};
 $('grab').addEventListener('click',()=>setOpen(!sheet.classList.contains('open')));$('sum').addEventListener('click',()=>setOpen(true));
 sheet.addEventListener('pointerdown',e=>{if(e.target.closest('.grab')||(sheet.scrollTop<=0&&!e.target.closest('button,input,select,a,li')))sy=e.clientY});
-addEventListener('pointerup',e=>{if(sy===null)return;const dy=e.clientY-sy;sy=null;if(dy<-30)setOpen(true);else if(dy>30)setOpen(false)});
+addEventListener('pointerup',e=>{if(sy===null)return;const dy=e.clientY-sy;sy=null;const hd=sheet.classList.contains('hid'),op=sheet.classList.contains('open');if(dy<-30){if(hd)setHid(false);else setOpen(true)}else if(dy>30){if(op)setOpen(false);else if(PHONE.matches)setHid(true)}});
+$('shide').addEventListener('click',()=>setHid(true));
 // station picker
 function plist(){const t=T[L],q=$('pq').value.trim().toLowerCase(),hit=STN.filter(x=>!q||[x[1],x[2],x[3],...(x[6]||[])].some(v=>v.toLowerCase().includes(q)));
   $('plist').innerHTML=hit.map(x=>`<li><button data-s="${x[0]}" class="${x[5]?'':'soon'}"><span><b>${stnName(x)}</b><span class="s">${x[4][li()]??x[4][1]}</span></span><span class="tag">${x[5]?t.ready:t.soon}</span></button></li>`).join('')||`<li class="u">${t.nohit}</li>`}
