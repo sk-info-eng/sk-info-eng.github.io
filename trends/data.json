@@ -1,78 +1,77 @@
 {
- "updated": "2026-12-20T00:45+09:00",
+ "updated": "2026-12-20T04:22+09:00",
  "sections": {
   "google_jp": {
    "date": null,
    "items": [
     {
-     "term": "三浦春馬",
-     "value": 100,
-     "valueLabel": "100+",
-     "new": true,
-     "genre": "エンタメ"
-    },
-    {
-     "term": "siri",
-     "value": 100,
-     "valueLabel": "100+",
-     "new": true,
-     "genre": "経済・テック"
-    },
-    {
-     "term": "ドゥームズデイ 考察",
-     "value": 2000,
-     "valueLabel": "2000+",
-     "new": true,
-     "genre": "エンタメ"
-    },
-    {
-     "term": "織田翔希 母親",
-     "value": 2000,
-     "valueLabel": "2000+",
-     "new": true,
-     "genre": "スポーツ"
-    },
-    {
-     "term": "探偵はbarにいる",
-     "value": 200,
-     "valueLabel": "200+",
-     "new": true,
-     "genre": "エンタメ"
-    },
-    {
-     "term": "x-men",
-     "value": 100,
-     "valueLabel": "100+",
-     "new": true,
-     "genre": "エンタメ"
-    },
-    {
-     "term": "バレンシア 対 エスパニョール",
+     "term": "バルセロナ 対 ソシエダ",
      "value": 200,
      "valueLabel": "200+",
      "new": true,
      "genre": "スポーツ"
     },
     {
-     "term": "千と千尋の神隠し 舞台",
+     "term": "rbライプツィヒ 対 ドルトムント",
      "value": 200,
      "valueLabel": "200+",
      "new": true,
-     "genre": "国際"
+     "genre": "その他"
     },
     {
-     "term": "issa",
+     "term": "アーリング・ブラウト・ハーランド",
+     "value": 100,
+     "valueLabel": "100+",
+     "new": true,
+     "genre": "スポーツ"
+    },
+    {
+     "term": "藤田ニコル",
+     "value": 100,
+     "valueLabel": "100+",
+     "new": true,
+     "genre": "エンタメ"
+    },
+    {
+     "term": "fod",
+     "value": 200,
+     "valueLabel": "200+",
+     "new": true,
+     "genre": "エンタメ"
+    },
+    {
+     "term": "スポティファイ",
+     "value": 100,
+     "valueLabel": "100+",
+     "new": true,
+     "genre": "その他"
+    },
+    {
+     "term": "リヴァプール 対 トッテナム",
+     "value": 2000,
+     "valueLabel": "2000+",
+     "new": true,
+     "genre": "スポーツ"
+    },
+    {
+     "term": "ミラン 対 コモ",
      "value": 1000,
      "valueLabel": "1000+",
      "new": true,
-     "genre": "エンタメ"
+     "genre": "スポーツ"
     },
     {
-     "term": "名良橋晃",
-     "value": 200,
-     "valueLabel": "200+",
+     "term": "ロックアウトとは",
+     "value": 2000,
+     "valueLabel": "2000+",
      "new": true,
      "genre": "スポーツ"
+    },
+    {
+     "term": "三浦春馬",
+     "value": 200,
+     "valueLabel": "200+",
+     "genre": "エンタメ"
     }
    ]
   },
@@ -80,74 +79,74 @@
    "date": null,
    "items": [
     {
-     "term": "al qadsiah vs al-ahli",
+     "term": "ryan seacrest",
+     "value": 500,
+     "valueLabel": "500+",
+     "new": true,
+     "genre": "エンタメ"
+    },
+    {
+     "term": "roma - juventus",
+     "value": 500,
+     "valueLabel": "500+",
+     "new": true,
+     "genre": "その他"
+    },
+    {
+     "term": "luke hughes",
+     "value": 200,
+     "valueLabel": "200+",
+     "new": true,
+     "genre": "スポーツ"
+    },
+    {
+     "term": "roma vs juventus",
      "value": 500,
      "valueLabel": "500+",
      "new": true,
      "genre": "スポーツ"
     },
     {
-     "term": "galatasaray - alanyaspor",
+     "term": "tell me about the recent earthquakes near simi valley and rancho palos verdes in southern california.",
+     "value": 20000,
+     "valueLabel": "20000+",
+     "new": true,
+     "genre": "事件・事故"
+    },
+    {
+     "term": "st bonaventure basketball",
      "value": 200,
      "valueLabel": "200+",
      "new": true,
      "genre": "スポーツ"
     },
     {
-     "term": "ro khanna",
-     "value": 200,
-     "valueLabel": "200+",
+     "term": "weather forecast",
+     "value": 10000,
+     "valueLabel": "10000+",
      "new": true,
-     "genre": "国際"
+     "genre": "事件・事故"
     },
     {
-     "term": "nfl football today",
-     "value": 200,
-     "valueLabel": "200+",
-     "new": true,
-     "genre": "エンタメ"
-    },
-    {
-     "term": "kirk ferentz",
+     "term": "barcelona vs real sociedad",
      "value": 500,
      "valueLabel": "500+",
      "new": true,
      "genre": "スポーツ"
     },
     {
-     "term": "ron howard",
-     "value": 200,
-     "valueLabel": "200+",
-     "new": true,
-     "genre": "エンタメ"
-    },
-    {
-     "term": "middlesbrough vs portsmouth",
+     "term": "malik willis",
      "value": 200,
      "valueLabel": "200+",
      "new": true,
      "genre": "スポーツ"
     },
     {
-     "term": "us population",
-     "value": 1000,
-     "valueLabel": "1000+",
-     "new": true,
-     "genre": "政治・社会"
-    },
-    {
-     "term": "galatasaray vs alanyaspor",
+     "term": "strait of hormuz",
      "value": 500,
      "valueLabel": "500+",
      "new": true,
-     "genre": "スポーツ"
-    },
-    {
-     "term": "robert pattinson",
-     "value": 1000,
-     "valueLabel": "1000+",
-     "new": true,
-     "genre": "エンタメ"
+     "genre": "その他"
     }
    ]
   },
@@ -515,139 +514,139 @@
    "date": null,
    "items": [
     {
-     "term": "Trump bypasses Congress on Israel arms",
-     "value": 161,
-     "valueLabel": "161",
-     "genre": "政治・社会",
-     "status": "saturating",
-     "startedAt": "2026-12-19T02:54:21.997036+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2890a0cfee14"
-    },
-    {
-     "term": "Calls to impeach Trump",
-     "value": 765,
-     "valueLabel": "765",
-     "genre": "政治・社会",
-     "status": "saturating",
-     "startedAt": "2026-12-17T16:54:27.341560+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/99abbd19ee05"
-    },
-    {
      "term": "Epstein files",
-     "value": 1460,
-     "valueLabel": "1,460",
+     "value": 1945,
+     "valueLabel": "1,945",
      "genre": "政治・社会",
-     "status": "cooling",
+     "status": "trending",
      "startedAt": "2026-12-18T21:54:21.497584+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/668fa4c26afa"
     },
     {
-     "term": "UK PM proposes daily school PE",
-     "value": 365,
-     "valueLabel": "365",
-     "genre": "政治・社会",
-     "status": "cooling",
-     "startedAt": "2026-12-19T11:54:21.715180+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0389fd149c50"
+     "term": "TV characters to the rescue",
+     "value": 911,
+     "valueLabel": "911",
+     "genre": "エンタメ",
+     "status": "trending",
+     "startedAt": "2026-12-19T13:04:22.698817+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/df196540d768"
     },
     {
-     "term": "FAA pushes AI for air traffic control",
-     "value": 399,
-     "valueLabel": "399",
-     "genre": "その他",
+     "term": "Serbia Prva Iskra plant explosions",
+     "value": 211,
+     "valueLabel": "211",
+     "genre": "政治・社会",
+     "status": "saturating",
+     "startedAt": "2026-12-19T17:24:20.585222+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/3919c4b00d9c"
+    },
+    {
+     "term": "Trump bypasses Congress on Israel arms",
+     "value": 470,
+     "valueLabel": "470",
+     "genre": "政治・社会",
      "status": "cooling",
-     "startedAt": "2026-12-19T03:34:19.501653+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/85b0e113ed3c"
+     "startedAt": "2026-12-19T02:54:21.997036+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2890a0cfee14"
     },
     {
      "term": "MLB bans Pride Night uniforms",
-     "value": 830,
-     "valueLabel": "830",
+     "value": 997,
+     "valueLabel": "997",
      "genre": "スポーツ",
      "status": "cooling",
      "startedAt": "2026-12-18T21:54:21.497584+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/b8e8486013ff"
     },
     {
+     "term": "UK PM proposes daily school PE",
+     "value": 633,
+     "valueLabel": "633",
+     "genre": "政治・社会",
+     "status": "cooling",
+     "startedAt": "2026-12-19T11:54:21.715180+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0389fd149c50"
+    },
+    {
      "term": "Avengers: Doomsday reviews",
-     "value": 8038,
-     "valueLabel": "8,038",
+     "value": 8604,
+     "valueLabel": "8,604",
      "genre": "エンタメ",
      "status": "cooling",
      "startedAt": "2026-12-16T22:04:34.076634+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/d97df5adec52"
     },
     {
-     "term": "Last sky photo in camera roll",
-     "value": 1276,
-     "valueLabel": "1,276",
+     "term": "Gen Z drives physical media comeback",
+     "value": 113,
+     "valueLabel": "113",
      "genre": "エンタメ",
      "status": "cooling",
-     "startedAt": "2026-12-18T14:49:29.557916+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/f65fc1f5d1f8"
+     "startedAt": "2026-12-19T16:44:23.753205+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/8bc204225c75"
     },
     {
-     "term": "Dune: Part Three hits theaters",
-     "value": 1300,
-     "valueLabel": "1,300",
-     "genre": "エンタメ",
+     "term": "Iowa vs. Tennessee",
+     "value": 212,
+     "valueLabel": "212",
+     "genre": "スポーツ",
      "status": "cooling",
-     "startedAt": "2026-12-17T12:54:23.776767+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1105fb9fea75"
+     "startedAt": "2026-12-19T16:44:23.753205+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/4d75c55ed248"
     },
     {
-     "term": "AI avatars of dead loved ones",
-     "value": 1203,
-     "valueLabel": "1,203",
-     "genre": "その他",
-     "status": "stale",
-     "startedAt": "2026-12-18T22:34:20.928499+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/d999d1a239e5"
+     "term": "A'ja Wilson pregnancy and engagement",
+     "value": 112,
+     "valueLabel": "112",
+     "genre": "スポーツ",
+     "status": "cooling",
+     "startedAt": "2026-12-19T16:14:23.308902+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/a7c57cad2025"
     },
     {
-     "term": "Hegseth misspeaks at Turning Point",
-     "value": 1630,
-     "valueLabel": "1,630",
+     "term": "Protests against ICE operations",
+     "value": 313,
+     "valueLabel": "313",
      "genre": "政治・社会",
      "status": "cooling",
-     "startedAt": "2026-12-17T22:54:24.127350+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e7c277cc37c5"
+     "startedAt": "2026-12-19T02:14:25.231721+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/6741dc4e7665"
     },
     {
-     "term": "Trump administration moves to deport Somali refugees",
-     "value": 980,
-     "valueLabel": "980",
+     "term": "DHS moves to deport Somali refugees",
+     "value": 1381,
+     "valueLabel": "1,381",
      "genre": "政治・社会",
      "status": "cooling",
      "startedAt": "2026-12-19T00:24:24.376249+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2fa45867e5d1"
     },
     {
-     "term": "Luigi Mangione federal sentencing",
-     "value": 1003,
-     "valueLabel": "1,003",
+     "term": "Calls to impeach Trump",
+     "value": 899,
+     "valueLabel": "899",
      "genre": "政治・社会",
      "status": "cooling",
-     "startedAt": "2026-12-18T12:44:40.556121+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/de022e90c13e"
+     "startedAt": "2026-12-17T16:54:27.341560+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/99abbd19ee05"
     },
     {
-     "term": "Arrest warrant for Border Patrol agent",
-     "value": 5380,
-     "valueLabel": "5,380",
-     "genre": "政治・社会",
+     "term": "Dune: Part Three hits theaters",
+     "value": 1431,
+     "valueLabel": "1,431",
+     "genre": "エンタメ",
      "status": "cooling",
-     "startedAt": "2026-12-15T19:44:21.749683+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/a7fcc7269bd7"
+     "startedAt": "2026-12-17T12:54:23.776767+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1105fb9fea75"
     },
     {
-     "term": "Possible US military Cuba operation",
-     "value": 870,
-     "valueLabel": "870",
-     "genre": "政治・社会",
+     "term": "Home Christmas tree decorating",
+     "value": 7453,
+     "valueLabel": "7,453",
+     "genre": "エンタメ",
      "status": "cooling",
-     "startedAt": "2026-12-17T19:44:21.131018+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/f3c7664f34ac"
+     "startedAt": "2026-12-03T03:04:25.721362+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/bb38da16a219"
     }
    ]
   }
@@ -890,10 +889,6 @@
   {
    "date": "2026-12-17",
    "views": 167163952
-  },
-  {
-   "date": "2026-12-18",
-   "views": 162703270
   }
  ],
  "bskyHist": [
@@ -1576,10 +1571,36 @@
     "Arrest warrant for Border Patrol agent": 5380,
     "Possible US military Cuba operation": 870
    }
+  },
+  {
+   "t": "2026-12-20T04:22+09:00",
+   "v": {
+    "Epstein files": 1945,
+    "TV characters to the rescue": 911,
+    "Serbia Prva Iskra plant explosions": 211,
+    "Trump bypasses Congress on Israel arms": 470,
+    "MLB bans Pride Night uniforms": 997,
+    "UK PM proposes daily school PE": 633,
+    "Avengers: Doomsday reviews": 8604,
+    "Gen Z drives physical media comeback": 113,
+    "Iowa vs. Tennessee": 212,
+    "A'ja Wilson pregnancy and engagement": 112,
+    "Protests against ICE operations": 313,
+    "DHS moves to deport Somali refugees": 1381,
+    "Calls to impeach Trump": 899,
+    "Dune: Part Three hits theaters": 1431,
+    "Home Christmas tree decorating": 7453
+   }
   }
  ],
  "regions": {
   "JP-01": [
+   {
+    "term": "スタバ タンブラー",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
    {
     "term": "石橋貴明",
     "value": 100,
@@ -1588,9 +1609,15 @@
    },
    {
     "term": "石橋貴俊",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "斎藤知事",
     "value": 200,
     "valueLabel": "200+",
-    "genre": "スポーツ"
+    "genre": "政治・社会"
    },
    {
     "term": "weather tomorrow",
@@ -1624,21 +1651,9 @@
    },
    {
     "term": "m1",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "エンタメ"
-   },
-   {
-    "term": "ダイソー ちい かわ ラッピング",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "朝日杯フューチュリティステークス",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
    }
   ],
   "JP-02": [
@@ -1730,7 +1745,7 @@
     "term": "47news",
     "value": 1000,
     "valueLabel": "1000+",
-    "genre": "その他"
+    "genre": "事件・事故"
    },
    {
     "term": "自動車税",
@@ -1967,10 +1982,22 @@
   ],
   "JP-11": [
    {
+    "term": "リーズ u 対 フラム",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
     "term": "マンc 対 ハル",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
+   },
+   {
+    "term": "スタバ タンブラー",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
    },
    {
     "term": "河合郁人 不祥事内容",
@@ -1979,16 +2006,16 @@
     "genre": "エンタメ"
    },
    {
-    "term": "石橋貴俊",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
     "term": "三井住友銀行",
     "value": 500,
     "valueLabel": "500+",
     "genre": "経済・テック"
+   },
+   {
+    "term": "石橋貴俊",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
    },
    {
     "term": "石橋貴明",
@@ -1997,7 +2024,7 @@
     "genre": "スポーツ"
    },
    {
-    "term": "俺たちの箱根駅伝 キャスト",
+    "term": "俺たちの箱根駅伝",
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
@@ -2013,21 +2040,21 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "その他"
-   },
-   {
-    "term": "生活保護",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "m-1",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
    }
   ],
   "JP-12": [
+   {
+    "term": "マンc 対 ハル",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "スタバ タンブラー",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
    {
     "term": "石橋貴俊",
     "value": 500,
@@ -2066,8 +2093,8 @@
    },
    {
     "term": "斎藤知事",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "政治・社会"
    },
    {
@@ -2075,21 +2102,51 @@
     "value": 500,
     "valueLabel": "500+",
     "genre": "その他"
-   },
+   }
+  ],
+  "JP-13": [
    {
-    "term": "箱根駅伝",
+    "term": "リヴァプール 対 トッテナム",
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
    },
    {
-    "term": "三井住友銀行",
+    "term": "坂元達裕",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "man city vs hull",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "マインツ 対 ケルン",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "渡辺裕太",
     "value": 500,
     "valueLabel": "500+",
-    "genre": "経済・テック"
-   }
-  ],
-  "JP-13": [
+    "genre": "エンタメ"
+   },
+   {
+    "term": "有馬記念 2026",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "sri lanka vs india",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
    {
     "term": "モンスト 中野五月",
     "value": 100,
@@ -2097,61 +2154,49 @@
     "genre": "エンタメ"
    },
    {
-    "term": "sl vs ind",
+    "term": "千と千尋の神隠し 舞台",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "国際"
+   },
+   {
+    "term": "リーズ u 対 フラム",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   }
+  ],
+  "JP-14": [
+   {
+    "term": "リヴァプール 対 トッテナム",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "issa",
+    "term": "坂元達裕",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "渡辺裕太",
     "value": 200,
     "valueLabel": "200+",
     "genre": "エンタメ"
    },
    {
-    "term": "マンc 対 ハル",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "令和ロマン",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "判決",
+    "term": "国民クイズ キャスト",
     "value": 100,
     "valueLabel": "100+",
     "genre": "エンタメ"
    },
    {
-    "term": "usj",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
-   },
-   {
-    "term": "ものまね王座決定戦",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "謝罪",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "国際"
-   },
-   {
-    "term": "v",
+    "term": "リーズ u 対 フラム",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
-   }
-  ],
-  "JP-14": [
+   },
    {
     "term": "ボートレース大村",
     "value": 200,
@@ -2159,9 +2204,15 @@
     "genre": "スポーツ"
    },
    {
+    "term": "スタバ タンブラー",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "経済・テック"
+   },
+   {
     "term": "マンc 対 ハル",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "スポーツ"
    },
    {
@@ -2172,42 +2223,6 @@
    },
    {
     "term": "usj",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "v",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "みなみかわ",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "石橋貴俊",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "石橋貴明",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "俺たちの箱根駅伝 キャスト",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "thời tiết ngày mai",
     "value": 100,
     "valueLabel": "100+",
     "genre": "その他"
@@ -2328,8 +2343,8 @@
    },
    {
     "term": "自動車税",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "その他"
    },
    {
@@ -2378,6 +2393,12 @@
    }
   ],
   "JP-22": [
+   {
+    "term": "スタバ タンブラー",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
    {
     "term": "ドラマ",
     "value": 100,
@@ -2431,20 +2452,20 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "その他"
-   },
-   {
-    "term": "鹿島 対 東京v",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
    }
   ],
   "JP-23": [
    {
     "term": "マンc 対 ハル",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
+   },
+   {
+    "term": "スタバ タンブラー",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
    },
    {
     "term": "ゲーム",
@@ -2453,13 +2474,13 @@
     "genre": "スポーツ"
    },
    {
-    "term": "河合郁人 不祥事内容",
+    "term": "usj",
     "value": 200,
     "valueLabel": "200+",
-    "genre": "エンタメ"
+    "genre": "その他"
    },
    {
-    "term": "usj",
+    "term": "ユニバーサル・スタジオ・ジャパン",
     "value": 200,
     "valueLabel": "200+",
     "genre": "その他"
@@ -2492,12 +2513,6 @@
     "term": "明日の天気",
     "value": 10000,
     "valueLabel": "10000+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "weather tomorrow",
-    "value": 500,
-    "valueLabel": "500+",
     "genre": "エンタメ"
    }
   ],
@@ -2555,7 +2570,19 @@
   ],
   "JP-26": [
    {
+    "term": "m1",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
     "term": "石橋貴俊",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "朝日杯フューチュリティステークス",
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
@@ -2601,21 +2628,15 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "エンタメ"
-   },
-   {
-    "term": "京都 対 岡山",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "その他"
-   },
-   {
-    "term": "摂津市駅",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "事件・事故"
    }
   ],
   "JP-27": [
+   {
+    "term": "リーズ u 対 フラム",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
    {
     "term": "マンc 対 ハル",
     "value": 200,
@@ -2624,6 +2645,18 @@
    },
    {
     "term": "ロックアウトとは",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "スタバ タンブラー",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "v",
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
@@ -2657,27 +2690,15 @@
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "石橋貴明",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "みなみかわ",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "こたけ正義感",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "政治・社会"
    }
   ],
   "JP-28": [
+   {
+    "term": "スタバ タンブラー",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
    {
     "term": "ユニバーサル・スタジオ・ジャパン",
     "value": 500,
@@ -2721,22 +2742,16 @@
     "genre": "エンタメ"
    },
    {
-    "term": "m1グランプリ",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
     "term": "ヒロアカ 映画",
     "value": 500,
     "valueLabel": "500+",
     "genre": "エンタメ"
    },
    {
-    "term": "エムワン 2026",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
+    "term": "松下洸平",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
    }
   ],
   "JP-29": [
@@ -2813,6 +2828,12 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
+   },
+   {
+    "term": "名古屋 対 広島",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
    },
    {
     "term": "j1",
@@ -2955,15 +2976,21 @@
   ],
   "JP-40": [
    {
-    "term": "ボートレース大村",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "マンc 対 ハル",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "スポーツ"
    },
    {
-    "term": "斎藤知事",
+    "term": "スタバ タンブラー",
     "value": 100,
     "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "斎藤知事",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "政治・社会"
    },
    {
@@ -2974,12 +3001,6 @@
    },
    {
     "term": "石橋貴明",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "競艇",
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
@@ -3003,15 +3024,15 @@
     "genre": "その他"
    },
    {
+    "term": "大村競艇",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
     "term": "山田裕貴",
     "value": 200,
     "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "ヒロアカ 映画",
-    "value": 500,
-    "valueLabel": "500+",
     "genre": "エンタメ"
    }
   ],
@@ -3024,8 +3045,8 @@
    },
    {
     "term": "佐賀 対 京都",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "スポーツ"
    }
   ],
@@ -3127,191 +3148,153 @@
   ],
   "GB": [
    {
-    "term": "anthony joshua daniel dubois rematch",
+    "term": "roma vs juventus",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "alisson becker",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "from sequel series",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "has katya ever won strictly",
     "value": 200,
     "valueLabel": "200+",
     "genre": "その他"
    },
    {
-    "term": "stenhousemuir vs inverness",
+    "term": "hsbc",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "barcola",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "gerwyn price",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "linfield vs cliftonville",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "assault",
+    "term": "signal iduna park",
     "value": 200,
     "valueLabel": "200+",
     "genre": "その他"
    },
    {
-    "term": "galatasaray vs alanyaspor",
+    "term": "olly murs",
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
    },
    {
-    "term": "felipe massa 2008 title lawsuit",
+    "term": "best steam winter sale games",
     "value": 200,
     "valueLabel": "200+",
-    "genre": "スポーツ"
+    "genre": "その他"
    },
    {
-    "term": "chinnor vs worcester",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "dominik szoboszlai",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "york city vs crawley town",
+    "term": "amanda holden",
     "value": 500,
     "valueLabel": "500+",
-    "genre": "スポーツ"
+    "genre": "エンタメ"
    }
   ],
   "CA": [
    {
-    "term": "zinédine zidane",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "russie",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "歴史・文化"
-   },
-   {
-    "term": "wrexham vs qpr",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "storm diane",
+    "term": "barcelona vs real sociedad",
     "value": 500,
     "valueLabel": "500+",
-    "genre": "事件・事故"
+    "genre": "スポーツ"
    },
    {
-    "term": "bournemouth vs coventry",
+    "term": "roma vs juventus",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "leeds vs fulham",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
+    "term": "the new york times",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
    },
    {
-    "term": "el nino effect on skiing",
+    "term": "club africain",
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
    },
    {
-    "term": "armed forces",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "nfl today",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "rob lowe",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "deces hopital",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "その他"
    },
    {
-    "term": "brighton vs chelsea",
-    "value": 100,
-    "valueLabel": "100+",
+    "term": "pnc championship",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "sevilla vs racing santander",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "osasuna vs villarreal",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "osasuna – villarreal",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "スポーツ"
    }
   ],
   "AU": [
    {
-    "term": "bournemouth vs coventry",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "leeds vs fulham",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "man city vs hull",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "vanessa kirby",
+    "term": "wsl",
     "value": 100,
     "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "florence pugh",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "rohit sharma",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "fpl",
-    "value": 200,
-    "valueLabel": "200+",
     "genre": "経済・テック"
    },
    {
-    "term": "brighton vs chelsea",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "james marsden",
+    "term": "liverpool f.c",
     "value": 100,
     "valueLabel": "100+",
-    "genre": "エンタメ"
+    "genre": "スポーツ"
    },
    {
-    "term": "bryce cotton sixers comeback win",
+    "term": "milan vs como",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
-   }
-  ],
-  "IN": [
+   },
+   {
+    "term": "efl championship",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
    {
     "term": "galatasaray vs alanyaspor",
     "value": 200,
@@ -3319,61 +3302,17 @@
     "genre": "スポーツ"
    },
    {
-    "term": "sevilla fc vs racing santander",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "liverpool vs spurs",
+    "value": 5000,
+    "valueLabel": "5000+",
     "genre": "スポーツ"
    },
    {
-    "term": "boney kapoor",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "rangbaaz season 4",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "reading vs leicester city",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "william, prince of wales",
+    "value": 5000,
+    "valueLabel": "5000+",
     "genre": "スポーツ"
    },
-   {
-    "term": "saw vs indw",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "al qadsiah vs al-ahli",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "how many centuries of virat kohli",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "sonia gandhi citizenship",
-    "value": 10000,
-    "valueLabel": "10000+",
-    "genre": "国際"
-   },
-   {
-    "term": "world cup 2027",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   }
-  ],
-  "IE": [
    {
     "term": "wrexham vs qpr",
     "value": 200,
@@ -3381,66 +3320,190 @@
     "genre": "スポーツ"
    },
    {
-    "term": "naga munchetty leaves morning show",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "supreme court of the united states",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "政治・社会"
-   },
-   {
-    "term": "court",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "政治・社会"
-   },
-   {
-    "term": "lord of the dance",
+    "term": "bournemouth vs coventry",
     "value": 500,
     "valueLabel": "500+",
-    "genre": "政治・社会"
+    "genre": "スポーツ"
    },
    {
-    "term": "bournemouth vs coventry",
+    "term": "leeds vs fulham",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "スポーツ"
+   }
+  ],
+  "IN": [
+   {
+    "term": "roma vs juventus",
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
-    "term": "house fire derry",
+    "term": "ac milan",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "mbappe",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "timothee chalamet",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "qazi",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "florian wirtz",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "chris evans",
     "value": 200,
     "valueLabel": "200+",
     "genre": "エンタメ"
    },
    {
-    "term": "man city vs hull",
-    "value": 2000,
-    "valueLabel": "2000+",
+    "term": "mateus fernandes",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "スポーツ"
    },
    {
-    "term": "leeds vs fulham",
-    "value": 2000,
-    "valueLabel": "2000+",
+    "term": "deadpool",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "dominic solanke",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   }
+  ],
+  "IE": [
+   {
+    "term": "connacht rugby",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
+    "term": "alexandra palace",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "former rte newsreader michael murphy",
+    "term": "rosie o'donnell",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "rb leipzig vs dortmund",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "valerii zaluzhnyi",
     "value": 200,
     "valueLabel": "200+",
     "genre": "国際"
+   },
+   {
+    "term": "milan vs como",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "jp mcmanus ap mccoy darts",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "championship",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "liverpool vs spurs",
+    "value": 20000,
+    "valueLabel": "20000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "leinster vs glasgow warriors",
+    "value": 10000,
+    "valueLabel": "10000+",
+    "genre": "スポーツ"
    }
   ],
   "NZ": [
    {
-    "term": "brentford vs newcastle",
+    "term": "brentford f.c. vs newcastle united f.c. standings",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
+   },
+   {
+    "term": "housing",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
+    "term": "man city vs hull city standings",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "weather",
+    "value": 5000,
+    "valueLabel": "5000+",
+    "genre": "その他"
+   },
+   {
+    "term": "liverpool vs spurs",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "fraud",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "christchurch weather",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "cnn",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
    },
    {
     "term": "eng vs sa",
@@ -3453,51 +3516,21 @@
     "value": 5000,
     "valueLabel": "5000+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "sri lanka vs india",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "helen george",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "forsyth barr stadium",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "rochelle moffitt",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "brisbane roar vs western sydney wanderers fc",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "michigan",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "事件・事故"
-   },
-   {
-    "term": "a league table",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
    }
   ],
   "SG": [
+   {
+    "term": "milan vs como",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "liverpool vs spurs",
+    "value": 5000,
+    "valueLabel": "5000+",
+    "genre": "スポーツ"
+   },
    {
     "term": "data breaches singapore",
     "value": 100,
@@ -3511,15 +3544,21 @@
     "genre": "エンタメ"
    },
    {
+    "term": "uniqlo final fantasy shirts",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
     "term": "leeds vs fulham",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
     "term": "bournemouth vs coventry",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
@@ -3530,8 +3569,8 @@
    },
    {
     "term": "man city vs hull",
-    "value": 2000,
-    "valueLabel": "2000+",
+    "value": 5000,
+    "valueLabel": "5000+",
     "genre": "スポーツ"
    },
    {
@@ -3539,37 +3578,43 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "benjamin netanyahu",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "国際"
-   },
-   {
-    "term": "birmingham vs west ham",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "india vs south africa",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
    }
   ],
   "PH": [
    {
-    "term": "shinobi origins roblox codes",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "liverpool vs spurs",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "is there a post credit scene in doomsday",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "code in anime pixel legends",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "その他"
    },
    {
-    "term": "black clover season 2 episode 12",
+    "term": "cooper flagg stats",
     "value": 100,
     "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "avengers doomsday cast",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "black clover season 2 episode 12",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
@@ -3580,485 +3625,149 @@
    },
    {
     "term": "man city vs hull",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "スポーツ"
    },
    {
     "term": "lewis pullman",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "エンタメ"
    },
    {
     "term": "doomsday quiz",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "エンタメ"
-   },
-   {
-    "term": "pbb collab 3.0 eviction night",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "その他"
-   },
-   {
-    "term": "lotto result december 19 2026",
-    "value": 5000,
-    "valueLabel": "5000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "brentford vs newcastle",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "epic games palworld",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
    }
   ],
   "ZA": [
    {
-    "term": "al qadsiah vs al-ahli",
+    "term": "weather tomorrow",
+    "value": 50000,
+    "valueLabel": "50000+",
+    "genre": "その他"
+   },
+   {
+    "term": "barcelona vs real sociedad",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "lleyton davids",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "southampton vs blackburn rovers",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "burnley vs stoke city",
+    "term": "dortmund fc",
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
    },
    {
-    "term": "galatasaray vs alanyaspor",
+    "term": "inclement weather",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "power station",
     "value": 500,
     "valueLabel": "500+",
-    "genre": "スポーツ"
+    "genre": "その他"
    },
    {
-    "term": "golden arrows",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "norwich city vs wolves",
+    "term": "leinster vs glasgow warriors",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "bayer leverkusen",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "cavin johnson",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "mainz vs köln",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   }
-  ],
-  "NG": [
-   {
-    "term": "al qadsiah vs al-ahli",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "reading vs leicester city",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "southampton vs blackburn rovers",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "galatasaray vs alanyaspor",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "burnley vs stoke city",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "norwich city vs wolves",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "bayer leverkusen",
+    "term": "pyramids fc",
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
-    "term": "sassuolo",
+    "term": "ac milan",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "mduduzi shabalala",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "trey nyoni",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   }
+  ],
+  "NG": [
+   {
+    "term": "rb leipzig vs borussia dortmund",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "real madrid fee manchester united",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "fc barcelona vs real sociedad lineups",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "trey nyoni",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "mainz vs köln",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "norwich city vs wolverhampton wanderers f.c. standings",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
-    "term": "mainz vs cologne",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "casado comments vinicius mbappe bellingham",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "cash app",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "ac milan",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "az alkmaar",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "middlesbrough vs portsmouth",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "スポーツ"
    }
   ]
  },
  "genreCache": {
-  "ja\t神戸 天気": [
-   "その他",
-   "2026-12-08"
-  ],
-  "ja\tロシア": [
-   "国際",
-   "2026-12-08"
-  ],
-  "ja\t踏み絵": [
-   "その他",
-   "2026-12-08"
-  ],
-  "ja\t徳島 天気": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "ja\t高松市天気": [
-   "その他",
-   "2026-12-08"
-  ],
-  "ja\t高松 天気": [
-   "その他",
-   "2026-12-08"
-  ],
-  "ja\t高知 天気": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "ja\t詐欺": [
-   "事件・事故",
-   "2026-12-08"
-  ],
-  "ja\t松尾統章": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "ja\t森口博子": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "ja\t中居 くん": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "ja\tしゃぶ葉 カニ食べ放題": [
-   "その他",
-   "2026-12-08"
-  ],
-  "ja\tアミュプラザ熊本": [
-   "その他",
-   "2026-12-08"
-  ],
-  "ja\t大分天気": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "ja\t宮崎市天気": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "ja\tイオン一日橋店": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "ja\t国際通り 火事": [
-   "事件・事故",
-   "2026-12-08"
-  ],
-  "en\ted o'neill": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tcloudflare": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "en\tprincess charlene": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tman city fixtures": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tslavia praha": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tkidderminster harriers f.c. vs carlisle united f.c. standings": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\topta stats": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "en\terling haaland": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tlake powell": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\testerhazy": [
-   "事件・事故",
-   "2026-12-08"
-  ],
-  "en\tmatt damon": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "en\tclassement fc barcelone – manchester city": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\ttumbler ridge": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "en\tchampionship": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\taek athènes – galatasaray": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tjez litten": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tchampions league results": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tjockey": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tsaxony anhalt": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tbirmingham vs watford": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tessendon": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "en\tvevo": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "en\tnational australia bank": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "en\tefl": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tswansea vs bolton": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tgta6 pc": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "en\twest indies vs pakistan": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tnicolò tresoldi": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\troma": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\trayan cherki": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tarishfa khan": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tchampions league stats": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\ttom bischof": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tanthony gordon": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tman utd fixtures": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\twest brom vs cardiff city": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tnusa": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tblackburn rovers vs norwich city": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\taek vs galatasaray": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tnapoli vs club brugge": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tkate middleton": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "en\troma vs sporting": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tnewmarket house prices drop 2026": [
-   "経済・テック",
-   "2026-12-08"
-  ],
-  "en\twind warning": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tprincess beatrice": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "en\tpowerball": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tliam lawson 2026 f1 stats": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tpsg": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\twest ham vs middlesbrough": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tbayern vs slavia praha": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tnetball nz stars franchise axed": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "en\tchampions league games": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tsim binding": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tuefa champions league": [
-   "その他",
-   "2026-12-08"
-  ],
-  "en\tbarcelona": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\taston villa vs psg": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tman utd vs rb leipzig": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tbarcelona vs man city": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tvillarreal vs sabah": [
-   "スポーツ",
-   "2026-12-08"
-  ],
-  "en\tfrank miller": [
-   "エンタメ",
-   "2026-12-08"
-  ],
-  "en\twater cannon": [
-   "その他",
-   "2026-12-08"
-  ],
   "en\tcovid 19 perijove": [
    "その他",
    "2026-12-08"
@@ -10765,10 +10474,6 @@
   ],
   "ja\t相撲": [
    "スポーツ",
-   "2026-12-14"
-  ],
-  "en\tweather forecast": [
-   "事件・事故",
    "2026-12-14"
   ],
   "en\tvacation": [
@@ -17655,6 +17360,10 @@
    "その他",
    "2026-12-18"
   ],
+  "en\tweather forecast": [
+   "事件・事故",
+   "2026-12-19"
+  ],
   "ja\t宇野千代": [
    "歴史・文化",
    "2026-12-19"
@@ -19746,29 +19455,341 @@
   "en\tmainz vs cologne": [
    "スポーツ",
    "2026-12-19"
+  ],
+  "ja\tバルセロナ 対 ソシエダ": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "ja\trbライプツィヒ 対 ドルトムント": [
+   "その他",
+   "2026-12-19"
+  ],
+  "ja\tアーリング・ブラウト・ハーランド": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "ja\t藤田ニコル": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "ja\tfod": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "ja\tスポティファイ": [
+   "その他",
+   "2026-12-19"
+  ],
+  "ja\tリヴァプール 対 トッテナム": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "ja\tミラン 対 コモ": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tryan seacrest": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\troma - juventus": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tluke hughes": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\troma vs juventus": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\ttell me about the recent earthquakes near simi valley and rancho palos verdes in southern california.": [
+   "事件・事故",
+   "2026-12-19"
+  ],
+  "en\tst bonaventure basketball": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tbarcelona vs real sociedad": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tmalik willis": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tstrait of hormuz": [
+   "その他",
+   "2026-12-19"
+  ],
+  "ja\tスタバ タンブラー": [
+   "経済・テック",
+   "2026-12-19"
+  ],
+  "ja\t47news": [
+   "事件・事故",
+   "2026-12-19"
+  ],
+  "ja\t逮捕": [
+   "事件・事故",
+   "2026-12-19"
+  ],
+  "ja\tリーズ u 対 フラム": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "ja\t坂元達裕": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "ja\tman city vs hull": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "ja\tマインツ 対 ケルン": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "ja\tsri lanka vs india": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "ja\t国民クイズ キャスト": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\talisson becker": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tfrom sequel series": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\thas katya ever won strictly": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\thsbc": [
+   "経済・テック",
+   "2026-12-19"
+  ],
+  "en\tbarcola": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tsignal iduna park": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tolly murs": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tbest steam winter sale games": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tamanda holden": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\tthe new york times": [
+   "経済・テック",
+   "2026-12-19"
+  ],
+  "en\tclub africain": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tnfl today": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\trob lowe": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\tdeces hopital": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tpnc championship": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tosasuna vs villarreal": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tosasuna – villarreal": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\twsl": [
+   "経済・テック",
+   "2026-12-19"
+  ],
+  "en\tliverpool f.c": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tmilan vs como": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tefl championship": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tliverpool vs spurs": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tac milan": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tmbappe": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tqazi": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\tmateus fernandes": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tdeadpool": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\tdominic solanke": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tconnacht rugby": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\talexandra palace": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\trosie o'donnell": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\trb leipzig vs dortmund": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tvalerii zaluzhnyi": [
+   "国際",
+   "2026-12-19"
+  ],
+  "en\tjp mcmanus ap mccoy darts": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tleinster vs glasgow warriors": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tbrentford f.c. vs newcastle united f.c. standings": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tman city vs hull city standings": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tchristchurch weather": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tuniqlo final fantasy shirts": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tcode in anime pixel legends": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tavengers doomsday cast": [
+   "エンタメ",
+   "2026-12-19"
+  ],
+  "en\tdortmund fc": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tinclement weather": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tpower station": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tpyramids fc": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tmduduzi shabalala": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\trb leipzig vs borussia dortmund": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\treal madrid fee manchester united": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tfc barcelona vs real sociedad lineups": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tnorwich city vs wolverhampton wanderers f.c. standings": [
+   "スポーツ",
+   "2026-12-19"
+  ],
+  "en\tcasado comments vinicius mbappe bellingham": [
+   "その他",
+   "2026-12-19"
+  ],
+  "en\tcash app": [
+   "経済・テック",
+   "2026-12-19"
   ]
  },
  "gSeen": {
+  "google_jp\tバルセロナ 対 ソシエダ": "2026-12-20T04:21+09:00",
+  "google_jp\trbライプツィヒ 対 ドルトムント": "2026-12-20T04:21+09:00",
+  "google_jp\tアーリング・ブラウト・ハーランド": "2026-12-20T04:21+09:00",
+  "google_jp\t藤田ニコル": "2026-12-20T04:21+09:00",
+  "google_jp\tfod": "2026-12-20T04:21+09:00",
+  "google_jp\tスポティファイ": "2026-12-20T04:21+09:00",
+  "google_jp\tリヴァプール 対 トッテナム": "2026-12-20T04:21+09:00",
+  "google_jp\tミラン 対 コモ": "2026-12-20T04:21+09:00",
+  "google_jp\tロックアウトとは": "2026-12-20T04:21+09:00",
   "google_jp\t三浦春馬": "2026-12-20T00:44+09:00",
-  "google_jp\tsiri": "2026-12-20T00:44+09:00",
-  "google_jp\tドゥームズデイ 考察": "2026-12-20T00:44+09:00",
-  "google_jp\t織田翔希 母親": "2026-12-20T00:44+09:00",
-  "google_jp\t探偵はbarにいる": "2026-12-20T00:44+09:00",
-  "google_jp\tx-men": "2026-12-20T00:44+09:00",
-  "google_jp\tバレンシア 対 エスパニョール": "2026-12-20T00:44+09:00",
-  "google_jp\t千と千尋の神隠し 舞台": "2026-12-20T00:44+09:00",
-  "google_jp\tissa": "2026-12-20T00:44+09:00",
-  "google_jp\t名良橋晃": "2026-12-20T00:44+09:00",
-  "google_us\tal qadsiah vs al-ahli": "2026-12-20T00:44+09:00",
-  "google_us\tgalatasaray - alanyaspor": "2026-12-20T00:44+09:00",
-  "google_us\tro khanna": "2026-12-20T00:44+09:00",
-  "google_us\tnfl football today": "2026-12-20T00:44+09:00",
-  "google_us\tkirk ferentz": "2026-12-20T00:44+09:00",
-  "google_us\tron howard": "2026-12-20T00:44+09:00",
-  "google_us\tmiddlesbrough vs portsmouth": "2026-12-20T00:44+09:00",
-  "google_us\tus population": "2026-12-20T00:44+09:00",
-  "google_us\tgalatasaray vs alanyaspor": "2026-12-20T00:44+09:00",
-  "google_us\trobert pattinson": "2026-12-20T00:44+09:00"
+  "google_us\tryan seacrest": "2026-12-20T04:21+09:00",
+  "google_us\troma - juventus": "2026-12-20T04:21+09:00",
+  "google_us\tluke hughes": "2026-12-20T04:21+09:00",
+  "google_us\troma vs juventus": "2026-12-20T04:21+09:00",
+  "google_us\ttell me about the recent earthquakes near simi valley and rancho palos verdes in southern california.": "2026-12-20T04:21+09:00",
+  "google_us\tst bonaventure basketball": "2026-12-20T04:21+09:00",
+  "google_us\tweather forecast": "2026-12-20T04:21+09:00",
+  "google_us\tbarcelona vs real sociedad": "2026-12-20T04:21+09:00",
+  "google_us\tmalik willis": "2026-12-20T04:21+09:00",
+  "google_us\tstrait of hormuz": "2026-12-20T04:21+09:00"
  },
  "xFetchedAt": null
 }
