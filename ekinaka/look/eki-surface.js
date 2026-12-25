@@ -1,0 +1,342 @@
+﻿/* Concourse stonework, panel cladding and landings. Plan coordinates are x,z. */
+(function () {
+  'use strict';
+  const list = a => Array.isArray(a) ? a : [];
+  const valid = n => Number.isFinite(n) && Math.abs(n) < 100000;
+  const cache = new WeakMap();
+
+  // Only maps survive a change of station. Each floor owns its materials.
+  function finish(T, kind, phone, height) {
+    let maps = cache.get(T);
+    if (!maps) cache.set(T, maps = new Map());
+    const stone = kind === 'stone', column = kind === 'column';
+    const key = kind + '/' + phone + '/' + height;
+    if (maps.has(key)) return maps.get(key);
+    const canvas = document.createElement('canvas');
+    const w = canvas.width = (stone ? 1024 : 256) / (phone ? 2 : 1);
+    const h = canvas.height = stone ? w : w*2;
+    const c = canvas.getContext('2d');
+    let seed = 18791;
+    const rand = () => ((seed = Math.imul(seed,1664525)+1013904223 >>> 0) / 4294967296);
+    const rect = (color,x,y,a,b) => {
+      c.fillStyle = color;
+      c.fillRect(x,y,a,b);
+    };
+    if (stone) {
+      // Eight 600 mm slabs per repeat. A narrow recessed joint and two
+      // differently lit arrises keep the grid legible at grazing angles.
+      const s = w/8, bevel = s/128;
+      rect('#838786',0,0,w,h);
+      for (let y=0;y<h;y+=s) for (let x=0;x<w;x+=s) {
+        const v = Math.round(218+rand()*16);
+        rect('#b0b2ae',x+bevel,y+bevel,s-bevel,s-bevel);
+        rect('#faf9f4',x+bevel,y+bevel,s-2*bevel,s-2*bevel);
+        rect('rgb('+v+','+v+','+(v-2)+')',x+2*bevel,y+2*bevel,s-3*bevel,s-3*bevel);
+        // Cloudy mineral inclusions below the finer chips.
+        for (let j=0;j<14;j++) {
+          const r = s*(.04+rand()*.15);
+          const u=x+r+rand()*(s-2*r), t=y+r+rand()*(s-2*r);
+          const g=c.createRadialGradient(u,t,0,u,t,r);
+          g.addColorStop(0,rand()<.5?'rgba(94,89,82,.09)':'rgba(255,255,255,.28)');
+          g.addColorStop(1,'rgba(210,210,210,0)');
+          rect(g,u-r,t-r,2*r,2*r);
+        }
+      }
+      if (!phone) for (let i=0;i<18000;i++) {
+        const x=rand()*w, y=rand()*h, r=.4+rand()**3*2.1;
+        c.fillStyle=rand()<.54?'rgba(80,76,69,.24)':'rgba(255,255,255,.72)';
+        c.beginPath();
+        c.moveTo(x-r,y); c.lineTo(x,y-r*.8); c.lineTo(x+r,y+r*.3);
+        c.lineTo(x-r*.3,y+r); c.fill();
+      }
+    } else {
+      // One panel in U, full wall height in V. Dimensions measured from floor.
+      function band(a,b,color) {
+        const top = Math.round(h*(1-b/height));
+        rect(color,0,top,w,Math.max(1,Math.round(h*(1-a/height))-top));
+      }
+      const glaze = c.createLinearGradient(0,0,w,0);
+      ['#d0d4d4','#f1f0ea','#faf9f4','#e8e9e6','#d9dddc'].forEach((v,i)=>glaze.addColorStop(i/4,v));
+      rect(glaze,0,0,w,h);
+      const foot = column ? .46 : .79;
+      band(0,foot,'#818e96');
+      band(0,.145,'#404d56');
+      band(.145,.16,'#c1ccd0');
+      band(foot-.055,foot,'#505d68');
+      band(foot,foot+.02,'#fafcfa');
+      band(foot+.02,foot+.034,'#9da7ac');
+      if (column) {
+        band(1.49,1.71,'#687c87');
+        band(1.51,1.69,'#fff5cf');
+        band(1.54,1.66,'#fffef6');
+      } else {
+        band(2.06,2.071,'#a8aeae');
+        band(2.071,2.08,'#ffffff');
+      }
+      band(height-.105,height-.085,'#727f89');
+      band(height-.085,height-.065,'#ffffff');
+      band(height-.065,height,'#adb9bf');
+      rect('#757f83',0,0,Math.max(1,w/100),h);
+      rect('rgba(255,255,255,.7)',Math.ceil(w/100),0,1,h);
+    }
+    const img=c.getImageData(0,0,w,h), data=img.data;
+    for (let i=0;i<data.length;i+=4) {
+      const d=(rand()+rand()-1)*(stone?18:5);
+      data[i]+=d; data[i+1]+=d; data[i+2]+=d;
+    }
+    c.putImageData(img,0,0);
+    const map=new T.CanvasTexture(canvas);
+    map.wrapS=T.RepeatWrapping;
+    if (stone) map.wrapT=T.RepeatWrapping;
+    map.anisotropy=phone?2:4;
+    maps.set(key,map);
+    return map;
+  }
+
+  class Batch {
+    constructor() {
+      this.p=[]; this.n=[]; this.uv=[]; this.c=[]; this.i=[];
+    }
+    vertex(a,y,nx,ny,nz,u,v,color) {
+      this.p.push(a.x,y,a.y);
+      this.n.push(nx,ny,nz);
+      this.uv.push(u,v);
+      this.c.push(color>>16,(color>>8)&255,color&255);
+    }
+    // Rings run counterclockwise in plan, holes clockwise.
+    side(a,b,bottom,top,u,v,lo,hi,color,na,nb) {
+      const i=this.p.length/3;
+      this.vertex(a,bottom,na.x,0,na.y,u,lo,color);
+      this.vertex(a,top,na.x,0,na.y,u,hi,color);
+      this.vertex(b,top,nb.x,0,nb.y,v,hi,color);
+      this.vertex(b,bottom,nb.x,0,nb.y,v,lo,color);
+      this.i.push(i,i+1,i+2,i,i+2,i+3);
+    }
+    geometry(T) {
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));
+      g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));
+      g.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2));
+      g.setAttribute('color',new T.Uint8BufferAttribute(this.c,3,true));
+      g.setIndex(this.i);
+      return g;
+    }
+  }
+
+  function ring(T,raw,hole) {
+    if (!Array.isArray(raw)||raw.length<6||raw.length%2) return null;
+    const r=[];
+    for (let i=0;i<raw.length;i+=2) {
+      if (!valid(raw[i])||!valid(raw[i+1])) return null;
+      // Triangulate at the same precision as the GPU position buffer.
+      const p=new T.Vector2(Math.fround(raw[i]),Math.fround(raw[i+1]));
+      if (!r.length||p.distanceToSquared(r[r.length-1])>1e-8) r.push(p);
+    }
+    if (r.length>1&&r[0].distanceToSquared(r[r.length-1])<1e-8) r.pop();
+    const area=T.ShapeUtils.area(r);
+    if (r.length<3||Math.abs(area)<1e-6) return null;
+    if ((area<0)!==hole) r.reverse();
+    return r;
+  }
+
+  function inside(r,x,z) {
+    let hit=false;
+    for (let i=0,j=r.length-1;i<r.length;j=i++) {
+      const a=r[i], b=r[j];
+      if ((a.y>z)!==(b.y>z)&&x<(b.x-a.x)*(z-a.y)/(b.y-a.y)+a.x) hit=!hit;
+    }
+    return hit;
+  }
+  function register(f,rings) {
+    let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;
+    for (const p of rings[0]) {
+      l=Math.min(l,p.x); r=Math.max(r,p.x); t=Math.min(t,p.y); b=Math.max(b,p.y);
+    }
+    f.bounds.push({l,t,r,b,rings});
+  }
+  function covered(f,x,z) {
+    return f.bounds.some(q=>{
+      if (x<q.l-1.5||x>q.r+1.5||z<q.t-1.5||z>q.b+1.5) return false;
+      const test=(u,v)=>inside(q.rings[0],u,v)&&!q.rings.some((r,i)=>i&&inside(r,u,v));
+      return test(x,z)||test(x-1.2,z)||test(x+1.2,z)||test(x,z-1.2)||test(x,z+1.2);
+    });
+  }
+
+  function build(ctx) {
+    const {THREE:T,D={},N={},E,Y,TH={},phone=false}=ctx;
+    const H=valid(ctx.WH)&&ctx.WH>0?ctx.WH:2.6;
+    const day=TH.light, floors=new Map(), out=[];
+    function floor(id) {
+      if (!valid(id)) return null;
+      if (!floors.has(id)) {
+        const y=Y(id);
+        if (!valid(y)) return null;
+        floors.set(id,{id,y,base:new Batch(),rooms:new Batch(),wall:new Batch(),
+          col:new Batch(),bounds:[],lines:[],colors:[]});
+      }
+      return floors.get(id);
+    }
+    function line(f,a,b,y,color,weight=1) {
+      f.lines.push(a.x,y,a.y,b.x,y,b.y);
+      for (let i=0;i<2;i++) f.colors.push(color>>16,(color>>8)&255,color&255,Math.round(255*weight));
+    }
+    const walk=day?0xdad8d0:0xaaa9a5;
+    const palette={
+      base:day?0xcacac5:0x999da0,walk,landing:walk,
+      shop:day?0xdab990:0xb49070,other:day?0xbac5c7:0x8c99a3,
+      wc:day?0xb6dce6:0x81afc3,stairs:day?0xa6aaac:0x797f87,
+      esc:day?0x9fa7aa:0x747f84,elev:day?0xa2adb6:0x798894
+    };
+    function solid(f,rings,k) {
+      const column=k==='column', base=k==='base', flat=k==='walk'||k==='landing';
+      const depth=column?H:base?1.2:(k==='esc'||k==='stairs')?.3:
+        (k==='shop'||k==='wc'||k==='elev')?.12:.25;
+      const top=f.y+(column?H:base?-.05:flat?0:.02+depth), bottom=top-depth;
+      const batch=column?f.col:base||flat?f.base:f.rooms;
+      let faces;
+      try { faces=T.ShapeUtils.triangulateShape(rings[0],rings.slice(1)); }
+      catch (_) { return; }
+      if (!faces.length) return;
+      const span=k==='wc'?1.2:4.8;
+      for (const up of [true,false]) {
+        const start=batch.p.length/3;
+        for (const r of rings) for (const p of r) {
+          const tiled=up&&!column;
+          batch.vertex(p,up?top:bottom,0,up?1:-1,0,tiled?p.x/span:.5,tiled?-p.y/span:.5,
+            up?(column?0xc2cbd0:palette[k]):0x646f79);
+        }
+        for (const [a,b,c] of faces) batch.i.push(start+a,start+(up?c:b),start+(up?b:c));
+      }
+      for (const r of rings) {
+        const n=r.length, normals=[], lengths=[];
+        let perimeter=0;
+        for (let i=0;i<n;i++) {
+          const a=r[i], b=r[(i+1)%n], d=a.distanceTo(b);
+          lengths.push(d); perimeter+=d;
+          normals.push(new T.Vector2((b.y-a.y)/d,(a.x-b.x)/d));
+        }
+        const smooth=column&&n>=7;
+        const joints=smooth?normals.map((p,i)=>{
+          const q=normals[(i+n-1)%n];
+          return p.dot(q)>.45?p.clone().add(q).normalize():null;
+        }):[];
+        let u=0;
+        for (let i=0;i<n;i++) {
+          const j=(i+1)%n,a=r[i],b=r[j],normal=normals[i];
+          if (column) {
+            const v=u+lengths[i]*Math.max(1,Math.round(perimeter/1.05))/perimeter;
+            batch.side(a,b,bottom,top,smooth?u:0,smooth?v:Math.max(1,Math.round(lengths[i])),0,1,
+              0xffffff,joints[i]||normal,joints[j]||normal);
+            u=v;
+          } else {
+            // Cut fascia with a brushed metal lip. No raised curb across doors.
+            const trim=top-Math.min(.095,depth*.55);
+            const strip=(l,h,color)=>batch.side(a,b,l,h,.04,.04,.04,.04,color,normal,normal);
+            strip(bottom,trim,base?0x626e7d:0x849099);
+            strip(trim,phone?top:top-.018,0x48545e);
+            if (!phone) strip(top-.018,top,0xd2d7d5);
+            if (!flat||k==='landing') line(f,a,b,top+.012,base?TH.wall:TH.line2,base?.66:.55);
+          }
+        }
+      }
+    }
+    for (const base of [true,false]) for (const s of list(base?D.floors:D.spaces)) {
+      if (!s) continue;
+      const f=floor(s.o), r=ring(T,s.p,false);
+      if (!f||!r) continue;
+      const rings=[r,...list(s.h).map(h=>ring(T,h,true)).filter(Boolean)];
+      register(f,rings);
+      if (!base&&s.c==='plat') continue;
+      const k=base?'base':['walk','shop','other','wc','esc','stairs','elev'].includes(s.c)?s.c:'other';
+      solid(f,rings,k);
+    }
+    for (const c of list(D.cols)) {
+      if (!Array.isArray(c)) continue;
+      const f=floor(c[0]),r=ring(T,c.slice(1),false);
+      if (f&&r) solid(f,[r],'column');
+    }
+
+    function paths(rows,wall) {
+      for (const w of list(rows)) {
+        if (!Array.isArray(w)) continue;
+        const f=floor(w[0]);
+        if (!f) continue;
+        let u=0;
+        for (let i=1;i+3<w.length;i+=2) {
+          if (![w[i],w[i+1],w[i+2],w[i+3]].every(valid)) continue;
+          const a=new T.Vector2(w[i],w[i+1]), b=new T.Vector2(w[i+2],w[i+3]);
+          const d=a.distanceTo(b);
+          if (d<(wall?.05:.001)) continue;
+          if (!wall) {
+            line(f,a,b,f.y+.4,TH.tread,.73);
+            continue;
+          }
+          const dir=b.clone().sub(a).normalize(), right=new T.Vector2(dir.y,-dir.x);
+          const corner=(p,end,side)=>p.clone().addScaledVector(dir,end*.06).addScaledVector(right,side*.07);
+          const p=corner(a,-1,1),q=corner(b,1,1),r=corner(b,1,-1),s=corner(a,-1,-1);
+          const batch=f.wall, y=f.y+H, v=u+d/1.2;
+          const side=(l,h,n,x,z)=>batch.side(l,h,f.y,y,x,z,0,1,0xffffff,n,n);
+          side(p,q,right,u-.05,v+.05);
+          side(q,r,dir,.4,.52);
+          side(r,s,right.clone().negate(),v+.05,u-.05);
+          side(s,p,dir.clone().negate(),.4,.52);
+          const start=batch.p.length/3;
+          for (const pt of [p,s,r,q]) batch.vertex(pt,y,0,1,0,.5,.5,day?0xaab6bf:0xcbd6de);
+          batch.i.push(start,start+1,start+2,start,start+2,start+3);
+          line(f,a,b,y+.01,TH.wtop,1);
+          u=v;
+        }
+      }
+    }
+    paths(D.walls,true);
+    paths(D.treads,false);
+
+    const seen=new Set();
+    for (const e of list(E)) {
+      if (!e||!['stairs','esc','elev'].includes(e.t)) continue;
+      const a=N[e.a],b=N[e.b];
+      if (!a||!b||a.f===b.f||![a.x,a.z,a.f,b.x,b.z,b.f].every(valid)) continue;
+      for (const n of [a,b]) {
+        const {x,z}=n, f=floor(n.f), key=[n.f,Math.round(x),Math.round(z)].join('|');
+        if (!f||seen.has(key)||covered(f,x,z)) continue;
+        seen.add(key);
+        const r=ring(T,[x-1.7,z-1.7,x+1.7,z-1.7,x+1.7,z+1.7,x-1.7,z+1.7],false);
+        if (r) solid(f,[r],'landing');
+      }
+    }
+    window.__landings=seen.size;
+
+    for (const f of floors.values()) {
+      const group=new T.Group();
+      group.userData={f:f.id};
+      function add(mesh,name,order) {
+        mesh.name=name;
+        mesh.renderOrder=order;
+        mesh.userData={o:mesh.material.opacity};
+        group.add(mesh);
+      }
+      function mesh(batch,kind,name,opacity,order) {
+        if (!batch.i.length) return;
+        const material=new T.MeshLambertMaterial({
+          map:finish(T,kind,phone,H),vertexColors:true,transparent:true,opacity,
+          emissive:kind==='stone'?0x030303:day?0x151515:0x232325
+        });
+        add(new T.Mesh(batch.geometry(T),material),name,order);
+      }
+      mesh(f.base,'stone','concourse',.97,0);
+      mesh(f.rooms,'stone','room floors',.95,1);
+      mesh(f.col,'column','column cladding',.9,2);
+      mesh(f.wall,'wall','wall panels',TH.wo??.5,2);
+      if (f.lines.length) {
+        const g=new T.BufferGeometry();
+        g.setAttribute('position',new T.Float32BufferAttribute(f.lines,3));
+        g.setAttribute('color',new T.Uint8BufferAttribute(f.colors,4,true));
+        const m=new T.LineBasicMaterial({vertexColors:true,opacity:.75,transparent:true,depthWrite:false});
+        add(new T.LineSegments(g,m),'surface outlines',2.2);
+      }
+      if (group.children.length) out.push(group);
+    }
+    return out;
+  }
+  window.EKI_SURFACE={build};
+})();
