@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* iOS zooms the page when a control with text under 16px gets focus; maximum-scale stops that */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=',maximum-scale=1'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,7 +33,8 @@
 :root[data-skin=sign]{--bg:#f6f5f2;--panel:#ffffff;--ink:#111111;--mut:#555a60;--line:#dedad3;--route:#ff5a00;--wc:#2f5fb3;
  --hdr:#111111;--hdri:#ffffff;--hdrb:#111;--ctl:#ffffff;--ctlb:#cfcac1;--sheet:#ffffff;--card:#fffffff5;--glass:#fffffff0;--glassb:#00000022;--lb:#ffffff;--lbb:#bdb7ad;--stagebg:linear-gradient(#f1efea,#e4e1da);--dgate:#fff3b0;--dgatei:#5a4a00;color-scheme:light}
 
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}/* no double-tap page zoom on quickly tapped buttons */
+body.pzoom *{touch-action:auto!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","PingFang SC","Noto Sans SC","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -379,7 +382,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.25-2';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.26-1';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -981,18 +984,21 @@ function goStep(k){SK=k;FF=null;navCard();bumpL();document.querySelectorAll('#st
   const lmN=LMK?N[LMK]:null,pts=lmN?[P3(lmN)]:[];
   frame(Math.max(0,a-(a===b?1:0)),Math.min(CP.length-1,b+(a===b?1:0)),RS>1?44*RS:38,fd,pts)}
 ctl.addEventListener('start',()=>{FOC=null});
+let PZ=false;
 // Two fingers, like a map app: twist to turn, pinch to zoom, slide both up/down to tilt (iOS Safari ignores OrbitControls' two-finger rotate)
 (()=>{const el=R.domElement,sph=new THREE.Spherical(),off=new THREE.Vector3();let g=null;
   const read=t=>{const a=t[0],b=t[1];return {a:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX),d:Math.hypot(b.clientX-a.clientX,b.clientY-a.clientY)||1,y:(a.clientY+b.clientY)/2}};
   el.addEventListener('touchstart',e=>{if(e.touches.length===2){g=read(e.touches);FOC=null}else g=null},{passive:true});
-  el.addEventListener('touchmove',e=>{if(e.touches.length!==2||!g)return;e.preventDefault();const c=read(e.touches);
+  el.addEventListener('touchmove',e=>{if(e.touches.length!==2||!g||PZ)return;e.preventDefault();const c=read(e.touches);
     let da=c.a-g.a;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;
     off.copy(cam.position).sub(ctl.target);sph.setFromVector3(off);
     sph.theta+=da;sph.radius=Math.max(ctl.minDistance,Math.min(ctl.maxDistance,sph.radius*g.d/c.d));
     if(Math.abs(c.d-g.d)<6)sph.phi=Math.max(0.08,Math.min(ctl.maxPolarAngle,sph.phi-(c.y-g.y)*0.006));
     off.setFromSpherical(sph);cam.position.copy(ctl.target).add(off);cam.lookAt(ctl.target);g=c;if(typeof bumpL==='function')bumpL()},{passive:false});
   el.addEventListener('touchend',e=>{g=e.touches.length===2?read(e.touches):null},{passive:true});
-  ['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}))})();
+  ['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>{if(!PZ)e.preventDefault()},{passive:false}))})();
+// If the page itself is ever zoomed, hand touches back to the browser so a pinch-in anywhere restores it (the map takes them again at 1x)
+if(window.visualViewport){const pz=()=>{const z=visualViewport.scale>1.02;if(z===PZ)return;PZ=z;ctl.enabled=!z;document.body.classList.toggle('pzoom',z)};visualViewport.addEventListener('resize',pz);pz()}
 // Turn buttons for one-handed use
 const turn=deg=>{const o=cam.position.clone().sub(ctl.target),ln=o.length();o.applyAxisAngle(new THREE.Vector3(0,1,0),deg*Math.PI/180);FOC={t:ctl.target.clone(),d:ln,dir:o.normalize()}};
 function home(){if(DEF&&DEF.bbox){const b=DEF.bbox,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,sz=Math.hypot(b[2]-b[0],b[3]-b[1]);ctl.target.set(cx,Y(1),cz);cam.position.set(cx+sz*0.5,Y(1)+sz*0.9,cz+sz*0.8)}ctl.update()}
