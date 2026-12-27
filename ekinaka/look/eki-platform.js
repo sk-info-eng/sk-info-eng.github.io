@@ -390,7 +390,9 @@
   function coping(f, p, ph, others=[]) {
     const n = p.length, dirs = p.map((a,i) => direction(a,p[(i+1)%n]));
     const normals = dirs.map((d,i) => joint(dirs[(i+n-1)%n],d));
-    const y = f.y, top = y+.105;
+    // the coping stands 3 cm proud of the tiles (y+.092) it overlaps: at 1.3 cm the two faces fought in the depth buffer from afar
+    // (点検: 床どうしが2cm以内で重なる, 難波 111)
+    const y = f.y, top = y+.122;
     let u = 0;
     for (let i = 0; i < n; i++) {
       const j = (i+1)%n, a = p[i], b = p[j], na = normals[i], nb = normals[j];

@@ -345,8 +345,8 @@ ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'1本指で移動・2本
  k:{stairs:'階段',esc:'エスカレーター',elev:'エレベーター'},ic:{stairs:'階',esc:'エ',elev:'EV',gate:'改',walk:'歩',start:'発',end:'着'},
  leg:{route:'ルート',stairs:'階段',esc:'エスカレーター',elev:'エレベーター',gate:'改札・出口',plat:'ホーム',shop:'店舗',wc:'トイレ',est:'推定の階段',estw:'推定の通路（地図データに無い所）'},
  dirs:{N:'北口方面へ',S:'南口方面へ',W:'丸の内側へ',E:'八重洲側へ',n:'北へ',s:'南へ',e:'東へ',w:'西へ','':''},
- start:n=>`${n} を出発`,walk:(d,m)=>`${d}約${m}m 歩く`,upto:x=>`${x} まで`,
- vert:(k,f,up)=>`${k}で${f}へ${up?'上がる':'下りる'}`,flat:k=>`少しの${k}を通る`,gate:n=>`${n}を通る`,gateE:n=>`⚠ ${n} の辺りで改札を通ります（つながりは推定）`,gateU:'⚠ この辺りで改札を通ります（改札の場所は地図データに無い）',end:n=>`到着：${n}`,
+ start:n=>`${n} を出発`,walk:(d,m)=>`${d}約${m}m 歩く`,ahead:m=>`そのまま約${m}m 歩く`,toward:(n,m)=>`${n}の方へ約${m}m 歩く`,upto:x=>`${x} まで`,
+ vert:(k,f,up)=>`${k}で${f}へ${up?'上がる':'下りる'}`,flat:k=>`少しの${k}を通る`,gate:n=>`${n}を通る`,gateE:n=>`⚠ ${n} の辺りで改札を通ります（つながりは推定）`,gateU:'⚠ この辺りで改札を通ります（改札の場所は地図データに無い）',gateA:n=>`⚠ この辺りで${n}の改札を通ります（改札の場所は地図データに無い）`,end:n=>`到着：${n}`,
  time:s=>s<60?`約${s}秒`:`約${Math.floor(s/60)}分${s%60?String(s%60).padStart(2,'0')+'秒':''}`,
  meta:(m,v)=>`歩く距離 約${m}m · 上下移動 ${v}回`,same:'出発と到着が同じです',none:'この条件では行けません',noEv:'地図データにエレベーター・エスカレーターの情報が足りないため、この条件では案内できません。駅の案内表示や係員に確かめてください',all:'ルート全体',pick:'どの駅を案内しますか？',pq:'駅名で探す（しんじゅく / Shinjuku）',chg:'駅を変える ▾',ready:'案内できます',soon:'準備中',soonMsg:n=>`${n}は構内データを準備中です。「案内できます」の駅を選んでください。`,nohit:'見つかりません',tapnext:'› を押すと1ステップずつ案内します',prev:'前へ',next:'次へ',loading:'構内データを読み込み中…',lerr:'データを読み込めませんでした',mid:'中間階',out:'地上（屋外）',
  sides:{R:'右に曲がって',L:'左に曲がって',r:'斜め右へ',l:'斜め左へ',U:'引き返して'},turn:(d,m)=>`${d}約${m}m`,lm:n=>`目印：${n}`},
@@ -356,8 +356,8 @@ en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'One finger to move · twist tw
  k:{stairs:'stairs',esc:'escalator',elev:'elevator'},ic:{stairs:'ST',esc:'ES',elev:'EV',gate:'G',walk:'→',start:'A',end:'B'},
  leg:{route:'Route',stairs:'Stairs',esc:'Escalator',elev:'Elevator',gate:'Gates & exits',plat:'Platforms',shop:'Shops',wc:'Restrooms',est:'Estimated stairs',estw:'Estimated walkway (not in map data)'},
  dirs:{N:'toward North Gate ',S:'toward South Gate ',W:'toward the Marunouchi side ',E:'toward the Yaesu side ',n:'north ',s:'south ',e:'east ',w:'west ','':''},
- start:n=>`Start at ${n}`,walk:(d,m)=>`Walk ${d}about ${m} m`,upto:x=>`to ${x}`,
- vert:(k,f,up)=>`Take the ${k} ${up?'up':'down'} to ${f}`,flat:k=>`Pass a few ${k==='stairs'?'steps':k}`,gate:n=>`Go through ${n}`,gateE:n=>`⚠ You pass the gates around ${n} (link estimated)`,gateU:'⚠ You pass a ticket gate around here (its place is not in the map data)',end:n=>`Arrive: ${n}`,
+ start:n=>`Start at ${n}`,walk:(d,m)=>`Walk ${d}about ${m} m`,ahead:m=>`Keep going about ${m} m`,toward:(n,m)=>`Walk toward ${n}, about ${m} m`,upto:x=>`to ${x}`,
+ vert:(k,f,up)=>`Take the ${k} ${up?'up':'down'} to ${f}`,flat:k=>`Pass a few ${k==='stairs'?'steps':k}`,gate:n=>`Go through ${n}`,gateE:n=>`⚠ You pass the gates around ${n} (link estimated)`,gateU:'⚠ You pass a ticket gate around here (its place is not in the map data)',gateA:n=>`⚠ You pass the ${n} gates around here (their place is not in the map data)`,end:n=>`Arrive: ${n}`,
  time:s=>s<60?`about ${s} s`:`about ${Math.floor(s/60)} min${s%60?' '+(s%60)+' s':''}`,
  meta:(m,v)=>`Walking about ${m} m · ${v} level change${v===1?'':'s'}`,same:'Start and destination are the same',none:'No route with this preference',noEv:'The map data lacks the elevators or escalators needed for this preference, so no route can be shown. Please check the station signs or ask staff.',all:'Whole route',pick:'Which station do you need?',pq:'Search stations (e.g. Shinjuku)',chg:'Change station ▾',ready:'Available',soon:'Coming soon',soonMsg:n=>`${n} is not ready yet. Pick a station marked Available.`,nohit:'No matching station',tapnext:'Tap › to go step by step',prev:'Previous',next:'Next',loading:'Loading station data…',lerr:'Could not load station data',mid:'Mezzanine',out:'Street level',
  sides:{R:'Turn right, ',L:'Turn left, ',r:'Bear right, ',l:'Bear left, ',U:'Turn back, '},turn:(d,m)=>`${d}walk about ${m} m`,lm:n=>`Look for: ${n}`},
@@ -367,8 +367,8 @@ zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'单指移动・双指扭转旋
  k:{stairs:'楼梯',esc:'自动扶梯',elev:'电梯'},ic:{stairs:'梯',esc:'扶',elev:'EV',gate:'检',walk:'→',start:'起',end:'终'},
  leg:{route:'路线',stairs:'楼梯',esc:'自动扶梯',elev:'电梯',gate:'检票口・出口',plat:'站台',shop:'商店',wc:'洗手间',est:'推测的楼梯',estw:'推测的通道（地图数据中没有）'},
  dirs:{N:'往北口方向',S:'往南口方向',W:'往丸之内一侧',E:'往八重洲一侧',n:'往北',s:'往南',e:'往东',w:'往西','':''},
- start:n=>`从 ${n} 出发`,walk:(d,m)=>`${d}步行约${m}米`,upto:x=>`至 ${x}`,
- vert:(k,f,up)=>`${k==='楼梯'?'走':'乘'}${k}${up?'上':'下'}到${f}`,flat:k=>`经过一小段${k}`,gate:n=>`通过 ${n}`,gateE:n=>`⚠ 在${n}附近通过检票口（连接为推测）`,gateU:'⚠ 在这附近通过检票口（地图数据中没有其位置）',end:n=>`到达：${n}`,
+ start:n=>`从 ${n} 出发`,walk:(d,m)=>`${d}步行约${m}米`,ahead:m=>`继续直行约${m}米`,toward:(n,m)=>`朝${n}方向步行约${m}米`,upto:x=>`至 ${x}`,
+ vert:(k,f,up)=>`${k==='楼梯'?'走':'乘'}${k}${up?'上':'下'}到${f}`,flat:k=>`经过一小段${k}`,gate:n=>`通过 ${n}`,gateE:n=>`⚠ 在${n}附近通过检票口（连接为推测）`,gateU:'⚠ 在这附近通过检票口（地图数据中没有其位置）',gateA:n=>`⚠ 在这附近通过${n}的检票口（地图数据中没有其位置）`,end:n=>`到达：${n}`,
  time:s=>s<60?`约${s}秒`:`约${Math.floor(s/60)}分${s%60?(s%60)+'秒':''}`,
  meta:(m,v)=>`步行约${m}米 · 上下楼${v}次`,same:'出发地和目的地相同',none:'此条件下无法到达',noEv:'地图数据中缺少所需的电梯或扶梯信息，无法按此条件导航。请查看车站指示或询问工作人员。',all:'全程',pick:'要导航哪个车站？',pq:'搜索车站（例：Shinjuku / 新宿）',chg:'切换车站 ▾',ready:'可导航',soon:'准备中',soonMsg:n=>`${n}的站内数据正在准备中。请选择标有“可导航”的车站。`,nohit:'未找到车站',tapnext:'按 › 逐步查看导航',prev:'上一步',next:'下一步',loading:'正在加载站内数据…',lerr:'无法加载数据',mid:'中间层',out:'地面（室外）',
  sides:{R:'右转，',L:'左转，',r:'向右前方，',l:'向左前方，',U:'掉头，'},turn:(d,m)=>`${d}步行约${m}米`,lm:n=>`标志：${n}`},
@@ -378,14 +378,14 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  k:{stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터'},ic:{stairs:'계',esc:'에',elev:'EV',gate:'개',walk:'→',start:'출',end:'도'},
  leg:{route:'경로',stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터',gate:'개찰구·출구',plat:'승강장',shop:'상점',wc:'화장실',est:'추정 계단',estw:'추정 통로(지도 데이터에 없음)'},
  dirs:{N:'북쪽 개찰구 방향으로 ',S:'남쪽 개찰구 방향으로 ',W:'마루노우치 쪽으로 ',E:'야에스 쪽으로 ',n:'북쪽으로 ',s:'남쪽으로 ',e:'동쪽으로 ',w:'서쪽으로 ','':''},
- start:n=>`${n}에서 출발`,walk:(d,m)=>`${d}약 ${m}m 걷기`,upto:x=>`${x}까지`,
- vert:(k,f,up)=>`${k}${k==='계단'?'으로':'로'} ${f}까지 ${up?'올라가기':'내려가기'}`,flat:k=>`짧은 ${k} 지나기`,gate:n=>`${n} 통과`,gateE:n=>`⚠ ${n} 근처에서 개찰구를 통과합니다（연결은 추정）`,gateU:'⚠ 이 근처에서 개찰구를 통과합니다（개찰구 위치는 지도 데이터에 없음）',end:n=>`도착: ${n}`,
+ start:n=>`${n}에서 출발`,walk:(d,m)=>`${d}약 ${m}m 걷기`,ahead:m=>`그대로 약 ${m}m 걷기`,toward:(n,m)=>`${n} 쪽으로 약 ${m}m 걷기`,upto:x=>`${x}까지`,
+ vert:(k,f,up)=>`${k}${k==='계단'?'으로':'로'} ${f}까지 ${up?'올라가기':'내려가기'}`,flat:k=>`짧은 ${k} 지나기`,gate:n=>`${n} 통과`,gateE:n=>`⚠ ${n} 근처에서 개찰구를 통과합니다（연결은 추정）`,gateU:'⚠ 이 근처에서 개찰구를 통과합니다（개찰구 위치는 지도 데이터에 없음）',gateA:n=>`⚠ 이 근처에서 ${n} 개찰구를 통과합니다（개찰구 위치는 지도 데이터에 없음）`,end:n=>`도착: ${n}`,
  time:s=>s<60?`약 ${s}초`:`약 ${Math.floor(s/60)}분${s%60?' '+(s%60)+'초':''}`,
  meta:(m,v)=>`도보 약 ${m}m · 층 이동 ${v}회`,same:'출발지와 도착지가 같습니다',none:'이 조건으로는 갈 수 없습니다',noEv:'지도 데이터에 필요한 엘리베이터·에스컬레이터 정보가 없어 이 조건으로는 안내할 수 없습니다. 역 안내판이나 직원에게 확인해 주세요.',all:'전체 경로',pick:'어느 역을 안내할까요?',pq:'역 이름 검색 (예: Shinjuku / 신주쿠)',chg:'역 변경 ▾',ready:'이용 가능',soon:'준비 중',soonMsg:n=>`${n}은(는) 아직 준비 중입니다. '이용 가능' 표시가 있는 역을 선택하세요.`,nohit:'검색 결과 없음',tapnext:'›를 누르면 한 단계씩 안내합니다',prev:'이전',next:'다음',loading:'역 구내 데이터를 불러오는 중…',lerr:'데이터를 불러오지 못했습니다',mid:'중간층',out:'지상(실외)',
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-29';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-30';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -459,10 +459,11 @@ async function defReal(id){
   N={};E=[];AREA={};
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
   D.links.forEach(([a,b,d,t,g,dir,es])=>E.push({a:'t'+a,b:'t'+b,t,g:g||0,dir:dir||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
-  const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;if(p.x)n.wcx=p.x;return}if(seen.has(p.ja)||n.nm)return;seen.add(p.ja);
+  const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;if(p.x)n.wcx=p.x;return}if(n.nm)return;if(seen.has(p.ja)&&p.src!=='osm')return;if(p.src==='osm'&&(seen.has(p.ja)||/地図データに無い/.test(p.ja))){n.nodest=1;n.nolab=1}seen.add(p.ja);   /* a gate OSM adds (conn/osm_gates.py) keeps its name for the steps even when it repeats one, but is no label or destination then */
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1});
   if(O)addOsm(O);
-  finish();markGates(D.gl||[],D.tg,D.fx);fixNames();
+  finish();markGates(D.gl||[],D.tg,D.fx,D.tgin,D.fxa);fixNames();
+  if(D.tga)for(const k in D.tga)if(N['t'+k])N['t'+k].fa=D.tga[k];if(D.parea)for(const k in D.parea)if(N['s'+k])N['s'+k].fa=D.parea[k];   // fare areas (conn/fare_edges.py)
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
   const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[],decks:O.decks||[],bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[]}:{...D,bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[]};
   const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)).sort((a,b)=>a-b);
@@ -482,32 +483,51 @@ const isReal=()=>!!(DEF&&DEF.real);
 // costs GATEP in the route search, so a way that leaves the paid area and comes back in through another gate is taken
 // only when there is no way inside; a change between companies, which has to pass gates, still goes through. Which side
 // of a gate is "inside" is not guessed: only gates passed are counted, and each one is said in the steps.
-const GATEP=400;let GATEN=0;   // passing a gate's node counts only where the data says which side is paid (D.fx): in older data a gate node also relays walks inside the gates
-function markGates(GL,tg,fx){const TG=tg?tg.map(i=>N['t'+i]).filter(Boolean):Object.values(N).filter(n=>n.k==='gate'&&!n.exit&&n.nm&&/改札|Gate/i.test(n.nm[0]));TG.forEach(n=>n.tg=1);GATEN=fx?1:0;
-  if(fx){const id=i=>i<0?'t'+(-i-1):'s'+i,FX=new Map();fx.forEach(([a,b,g,ge])=>{const v=g>=0?('t'+g+(ge?'~':'')):1;FX.set(id(a)+'|'+id(b),v);FX.set(id(b)+'|'+id(a),v)});for(const e of E){const v=FX.get(e.a+'|'+e.b);if(v===undefined)continue;if(v===1)e.fx=1;else{e.gx=v.replace('~','');if(v.endsWith('~'))e.gxe=1}e.c+=GATEP}}
+const GATEP=60;
+// one fare-line pass costs the same everywhere: a mapped gate, a guessed line (minimum cut) and a crossing with no gate in the
+// map. With less for a guess, routes went round a mapped gate through a guessed line (秋葉原 TX→6番線)
+const gw=e=>GATEP,GATEO=400;let GATEN=0;   // passing a gate's node counts only where the data says which side is paid (D.fx): in older data a gate node also relays walks inside the gates
+function markGates(GL,tg,fx,tgin,fxa){const TG=tg?tg.map(i=>N['t'+i]).filter(Boolean):Object.values(N).filter(n=>n.k==='gate'&&!n.exit&&n.nm&&/改札|Gate/i.test(n.nm[0]));TG.forEach(n=>n.tg=1);GATEN=fx?1:0;
+  if(fx){const id=i=>i<0?'t'+(-i-1):'s'+i,FX=new Map(),FA=new Map();fx.forEach(([a,b,g,ge,gc,ar])=>{const v=(g>=0?('t'+g+(ge?'~':'')):'1')+(gc?'?':'');FX.set(id(a)+'|'+id(b),v);FX.set(id(b)+'|'+id(a),v);if(ar!==undefined&&fxa){FA.set(id(a)+'|'+id(b),fxa[ar]);FA.set(id(b)+'|'+id(a),fxa[ar])}});for(const e of E){let v=FX.get(e.a+'|'+e.b);if(v===undefined)continue;const guess=v.endsWith('?');v=v.replace('?','');if(v==='1'){e.fx=1;e.fxa=FA.get(e.a+'|'+e.b)}else{e.gx=v.replace('~','');if(v.endsWith('~'))e.gxe=1}if(guess)e.gq=1;e.c+=gw(e)}}   /* gq: a guessed fare line (minimum cut); fxa: the fare area an unknown crossing enters, said in the steps */
+  // a gate whose inside neighbours are known (D.tgin): split it into its inside point and an outside copy joined by one
+  // edge that costs GATEP and says the gate. Walks inside the gates that only relay through the gate's point pay nothing.
+  if(fx&&tgin)for(const k in tgin){const g='t'+k,n=N[g];if(!n)continue;const I=new Set(tgin[k].map(i=>i<0?'t'+(-i-1):'s'+i)),o=g+'o';
+    N[o]={id:o,f:n.f,x:n.x,z:n.z,a:n.a};ADJ[o]=[];n.tgs=1;
+    ADJ[g]=ADJ[g].filter(e=>{const w=e.a===g?e.b:e.a;if(I.has(w))return true;if(e.a===g)e.a=o;else e.b=o;ADJ[o].push(e);return false});
+    const ge={a:g,b:o,t:'walk',g:0,h:0.5,v:0,d:0.5,gx:g};ge.c=cost(ge)+GATEP;E.push(ge);ADJ[g].push(ge);ADJ[o].push(ge)}
   const side=(ax,az,bx,bz,px,pz)=>(bx-ax)*(pz-az)-(bz-az)*(px-ax);
   const L=GL.filter(g=>g.length>=5).map(([f,ax,az,bx,bz])=>{const l=Math.hypot(bx-ax,bz-az)||1,ux=(bx-ax)/l,uz=(bz-az)/l;
     const m={f,ax:ax-ux,az:az-uz,bx:bx+ux,bz:bz+uz};let best=null,bd=15;for(const n of TG){if(n.f!==f)continue;const d=Math.hypot(n.x-(ax+bx)/2,n.z-(az+bz)/2);if(d<bd){bd=d;best=n}}
     if(best){m.g=best.id;best.tgl=1}return m}).filter(m=>m.g);
   for(const e of E){if(e.t!=='walk')continue;const A=N[e.a],B=N[e.b];if(A.f!==B.f)continue;
-    for(const m of L){if(m.f!==A.f||e.a===m.g||e.b===m.g)continue;const s1=side(m.ax,m.az,m.bx,m.bz,A.x,A.z)>=0,s2=side(m.ax,m.az,m.bx,m.bz,B.x,B.z)>=0;if(s1===s2)continue;
+    if(e.gx||e.fx)continue;   /* a gate's own split edge or a fare crossing from D.fx already carries one pass */
+    for(const m of L){if(m.f!==A.f||e.a===m.g||e.b===m.g||e.a===m.g+'o'||e.b===m.g+'o')continue;   /* the outer copy of a split gate is the gate too */const s1=side(m.ax,m.az,m.bx,m.bz,A.x,A.z)>=0,s2=side(m.ax,m.az,m.bx,m.bz,B.x,B.z)>=0;if(s1===s2)continue;
       const t1=side(A.x,A.z,B.x,B.z,m.ax,m.az),t2=side(A.x,A.z,B.x,B.z,m.bx,m.bz);if((t1>0)===(t2>0)&&t1!==0&&t2!==0)continue;e.gx=m.g;e.c+=GATEP;break}}}
 // the gate a route passes at its i-th edge, or null
 function gateAt(r,i){const e=r.ES[i];if(e.gx){const g=String(e.gx).replace('~','');return g===r.P[0]||g===r.P[r.P.length-1]?null:e.gx}   // the start/goal gate is already said as 出発/到着
-  if(e.fx)return 'FX';const v=r.P[i+1];return GATEN&&i+1<r.P.length-1&&N[v].tg?v:null}   // without D.fx a gate node also relays walks inside the gates: only gate lines crossed count
+  if(e.fx)return 'FX';const v=r.P[i+1];return GATEN&&i+1<r.P.length-1&&N[v].tg&&!N[v].tgs?v:null}   // without D.fx a gate node also relays walks inside the gates: only gate lines crossed count
 
 // ---------- routing ----------
 function route(s,g,m,oneway=true){
+  // a trip from or to a gate that knows its fare areas (D.tga) is on the gate's inside only when the other end is a platform of
+  // that area. Otherwise the person stands on its outer side: no walk through the paid area out of another gate (新宿 JR 南改札
+  // →丸ノ内線 left by JR 西改札)
+  const s0=s,g0=g,own=(a,b)=>N[a].fa&&N[b]&&N[b].k==='plat'&&N[b].fa!==undefined&&N[a].fa.includes(N[b].fa);
+  if(N[s+'o']&&N[s].fa&&!own(s,g))s=s+'o';if(N[g]&&N[g+'o']&&N[g].fa&&!own(g,s0))g=g+'o';
   const ok=ALLOW[m].split(' '),dist={[s]:0},prev={},done=new Set(),hp=[[0,s]];
+  // a trip with a platform at one end passes the fare line once, whichever gate: GATEP only steers between gates. A trip between
+  // two points outside the platforms (gate→exit, exit→gate…) should not cut through the paid area: each pass costs GATEO there
+  const xg=(N[s]&&N[s].k==='plat')||(N[g]&&N[g].k==='plat')?0:GATEO-GATEP;
   const isGoal=g==='WC'?(k=>N[k].wc&&(m!=='bf'||N[k].wcAcc!==false)):g==='WCA'?(k=>N[k].wc&&N[k].wcAcc):g==='EV'?(k=>N[k].ev):g==='LOCK'?(k=>N[k].lock):(k=>k===g);let goal=null;
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
-    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(m!=='bf'&&e.t==='elev'?70:0)+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!isGoal(v)?GATEP:0)-(e.gx&&(e.gx===s||e.gx===g)?GATEP:0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
+    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(m!=='bf'&&e.t==='elev'?70:0)+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!N[v].tgs&&!isGoal(v)?GATEP+xg:0)+((e.gx||e.fx)?(e.gx&&(e.gx===s||e.gx===g)?-gw(e):xg):0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
   // one-way escalators are never walked the wrong way: no route is better than a route that cannot be walked
   if(goal===null||goal===s)return null;const P=[goal],ES=[];let c=goal;while(c!==s){ES.unshift(prev[c].e);c=prev[c].u;P.unshift(c)}
+  if(P[0]!==s0)P[0]=s0;if(goal===g&&g!==g0)P[P.length-1]=g0;   // the outer copy stands on the gate's own spot
   // the gate weight steers the search only; it is not walking time
-  let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=GATEP;const v=P[i+1];if(GATEN&&i+1<P.length-1&&N[v].tg)gp+=GATEP});
+  let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=gw(e)+xg;const v=P[i+1];if(GATEN&&i+1<P.length-1&&N[v].tg&&!N[v].tgs)gp+=GATEP+xg});
   return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),goal};
 }
 const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
@@ -519,6 +539,22 @@ function steps(r){
     for(const c of LMS){if(c.f!==n.f||c.id===S.from||c.id===r.goal||(c.k==='plat'&&N[r.goal]&&N[r.goal].k==='plat'))continue;const d=Math.hypot(c.x-n.x,c.z-n.z);if(d<bd){bd=d;best=c}}
     if(!best)return null;const name=best.nm?nm(best):t.leg.wc;return name===next?null:{id:best.id,name}};
   const runLen=(a,b)=>{let d=0;for(let k=a;k<b;k++)d+=r.ES[k].h;return d};
+  // the way the person faces when a walk starts: the plan direction of the stairs, escalator or walk just before it (a lift turns you round: none)
+  const prevHead=i=>{for(let k=i-1;k>=Math.max(0,i-3);k--){if(r.ES[k].t==='elev')return null;const A=N[P[k]],B=N[P[k+1]],dx=B.x-A.x,dz=B.z-A.z;if(Math.hypot(dx,dz)>0.8)return [dx,dz]}return null};
+  // left/right at the start of a walk: the way the person comes in (the stairs or escalator just before it, else the last few
+  // metres walked) against the way to a point a few metres ahead. Measured over 3 lengths; when they disagree on the side the
+  // step names a landmark instead of 右/左 (点検 12.28: 階段や改札の直後の左右が、手順の端どうしの直線で決めていて逆になっていた)
+  const pd=k=>{const A=N[P[k]],B=N[P[k+1]];return Math.hypot(B.x-A.x,B.z-A.z)};
+  const outH=(i,e,w)=>{let l=0;const A=N[P[i]];for(let k=i;k<e;k++){const d=pd(k),C=N[P[k]],E=N[P[k+1]];if(l+d>=w){const u=(w-l)/d;return [C.x+(E.x-C.x)*u-A.x,C.z+(E.z-C.z)*u-A.z]}l+=d}const E=N[P[e]];return [E.x-A.x,E.z-A.z]};
+  const inH=(i,w)=>{let l=0,kk=0;const A=N[P[i]];for(let k=i-1;k>=0;k--){const d=pd(k),C=N[P[k]],E=N[P[k+1]],ty=r.ES[k].t;
+      if(ty==='elev'){kk=k+1;break}
+      if((ty==='stairs'||ty==='esc')&&d>.8){if(l<1.5)return [E.x-C.x,E.z-C.z];kk=k+1;break}
+      if(l+d>=w){const u=(w-l)/d;return [A.x-(E.x+(C.x-E.x)*u),A.z-(E.z+(C.z-E.z)*u)]}l+=d;kk=k}
+    if(l<.8)return null;const K=N[P[kk]];return [A.x-K.x,A.z-K.z]};
+  const ANG=(h,o)=>Math.atan2(h[0]*o[1]-h[1]*o[0],h[0]*o[0]+h[1]*o[1])*180/Math.PI;
+  const sideAt=(i,e)=>{const hs=[];for(const [wi,wo] of [[3,5],[6,8],[12,15]]){const h=inH(i,wi);if(!h)continue;const o=outH(i,e,wo);if(Math.hypot(...o)<.5||Math.hypot(...h)<.5)continue;hs.push(ANG(h,o))}
+    if(!hs.length)return null;const a=hs[Math.min(1,hs.length-1)],amb=hs.some(x=>x>=25)&&hs.some(x=>x<=-25),aa=Math.abs(a);
+    return {amb,c:aa<25?'S':aa>150?'U':aa<60?(a>0?'r':'l'):(a>0?'R':'L')}};
   const walkRun=(a,b,next)=>{rs=null;if(b<=a||runLen(a,b)<10)return;
     const D={[a]:0};for(let k=a;k<b;k++)D[k+1]=D[k]+r.ES[k].h;
     const eps=TK?4:1.5,keep=new Set([a,b]);
@@ -534,12 +570,25 @@ function steps(r){
     legs.push({s:st,e:b,turn});
     for(let q=legs.length-1;q>0;q--){const g=legs[q];if((g.turn==='r'||g.turn==='l')&&D[g.e]-D[g.s]<(TK?20:6)){legs[q-1].e=g.e;legs.splice(q,1)}}
     legs.forEach((g,q)=>{const m=rnd(D[g.e]-D[g.s]),last=q===legs.length-1,A=N[P[g.s]],B=N[P[g.e]];
-      const tx=g.turn?t.turn(t.sides[g.turn],m):t.walk(t.dirs[DEF.dir(B.x-A.x,B.z-A.z)],m);
-      const lm=landmark(g.e,last?next:null);let fg=0;for(let q=g.s;q<g.e;q++)fg|=(r.ES[q].g||0)|(r.ES[q].est?8:0);const warn=(fg&1?' · '+t.wstep:'')+(fg&2?' · '+t.wslope:'')+(fg&8?' · ⚠ '+t.westw:'');
-      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+warn+(lm?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:g.turn||'S'})})};
+      const lm=landmark(g.e,last?next:null);let tx,dc=DEF.dir(B.x-A.x,B.z-A.z),lmIn=false;
+      const sd=sideAt(g.s,g.e),lmA=lm&&N[lm.id]&&Math.hypot(N[lm.id].x-A.x,N[lm.id].z-A.z)>Math.hypot(N[lm.id].x-B.x,N[lm.id].z-B.z)+3;
+      if(sd&&!sd.amb)tx=sd.c==='S'?t.ahead(m):t.turn(t.sides[sd.c],m);
+      else if(sd&&sd.amb&&lmA){tx=t.toward(lm.name,m);lmIn=true}
+      else if(sd&&sd.amb&&last&&next)tx=t.toward(next,m);
+      else if(g.turn&&!sd)tx=t.turn(t.sides[g.turn],m);
+      else if(dc&&dc===dc.toUpperCase())tx=t.walk(t.dirs[dc],m);   // a named side (八重洲側へ, 北口方面へ) says enough
+      else{/* plain compass or no direction: say it from the way the person faces after the step before (stairs, escalator, gate),
+           else toward a landmark ahead; compass only when there is neither (点検: 東西南北だけの手順・どちらへ歩くか書いていない手順) */
+        const ph=prevHead(g.s),lx=B.x-A.x,lz=B.z-A.z;
+        if(ph&&Math.hypot(lx,lz)>1){const ang=Math.atan2(ph[0]*lz-ph[1]*lx,ph[0]*lx+ph[1]*lz)*180/Math.PI,aa=Math.abs(ang);
+          tx=aa<35?t.ahead(m):t.turn(t.sides[aa>150?'U':aa<60?(ang>0?'r':'l'):(ang>0?'R':'L')],m)}
+        else if(lm&&N[lm.id]&&Math.hypot(N[lm.id].x-A.x,N[lm.id].z-A.z)>Math.hypot(N[lm.id].x-B.x,N[lm.id].z-B.z)+3){tx=t.toward(lm.name,m);lmIn=true}
+        else if(last&&next)tx=t.toward(next,m);   // one straight walk to the stairs, gate… it ends at
+        else tx=t.walk(t.dirs[dc],m)}let fg=0;for(let q=g.s;q<g.e;q++)fg|=(r.ES[q].g||0)|(r.ES[q].est?8:0);const warn=(fg&1?' · '+t.wstep:'')+(fg&2?' · '+t.wslope:'')+(fg&8?' · ⚠ '+t.westw:'');
+      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+warn+(lm&&!lmIn?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:(sd&&!sd.amb?sd.c:g.turn)||'S'})})};   // the card's arrow follows the words
   r.ES.forEach((e,i)=>{const A=N[P[i]],B=N[P[i+1]];
     const gx=TK?gateAt(r,i):null;
-    if(gx==='FX'){if(rs!==null)walkRun(rs,i,t.leg.gate);rs=null;out.push({ic:'gate',t:t.gateU,u:AREA[B.a][li()],i});if(e.t==='walk'){walk+=e.h;return}}
+    if(gx==='FX'){if(rs!==null)walkRun(rs,i,t.leg.gate);rs=null;out.push({ic:'gate',t:e.fxa?t.gateA(e.fxa[li()]||e.fxa[1]):t.gateU,u:AREA[B.a][li()],i});if(e.t==='walk'){walk+=e.h;return}}
     else if(gx&&(e.t==='walk'||e.gxe||e.gx)){if(rs!==null)walkRun(rs,i,nm(N[gx]));rs=null;out.push({ic:'gate',t:e.gxe?t.gateE(nm(N[gx])):t.gate(nm(N[gx])),u:AREA[B.a][li()],i});if(e.t==='walk'){walk+=e.h;return}}
     if(e.t==='walk'){if(rs===null)rs=i;walk+=e.h;return}
     if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nm(A));out.push({ic:'gate',t:t.gate(nm(A)),u:AREA[B.a][li()],i});walk+=e.h;return}
@@ -972,7 +1021,7 @@ function placeMarker(){if(!curve)return;const p=at(tt);marker.position.copy(p);h
 const LB=$('labels');let labs=[],fls=[];
 function makeLabels(){LB.innerHTML='';LB.appendChild(LEADS);labs=[];fls=[];
   const evs=[];for(const id in N){const n=N[id];if(!n.ev||n.nm||n.wc)continue;if(evs.some(m=>m.f===n.f&&Math.hypot(m.x-n.x,m.z-n.z)<10))continue;evs.push(n);n.evl=1}
-  for(const id in N){const n=N[id];if(!n.nm&&!n.wc&&!n.evl)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':n.k==='plat'?' platl':'')+(n.wc?' wcl':'')+(n.evl?' evl':'');b.type='button';
+  for(const id in N){const n=N[id];if((!n.nm&&!n.wc&&!n.evl)||n.nolab)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':n.k==='plat'?' platl':'')+(n.wc?' wcl':'')+(n.evl?' evl':'');b.type='button';
     b.addEventListener('click',()=>{if(n.nodest)return;const to=n.wc&&!n.nm?(n.wcAcc?'WCA':'WC'):n.evl?'EV':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
   fls=DEF.floors.map(f=>{const d=document.createElement('div');d.className='lb fl';LB.appendChild(d);return {el:d,f}})}
 const v3=new THREE.Vector3();
@@ -994,14 +1043,19 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
   const rp=[];if(cur&&CP)for(let i=0;i<CP.length;i++){const a=CP[i],b=CP[i+1]||a;for(let k=0;k<3;k++){v3.copy(a).lerp(b,k/3).project(cam);if(v3.z<1)rp.push([(v3.x+1)/2*w,(1-v3.y)/2*h])}}
   // what covers the map: header, bottom sheet, step card, floor rail and buttons, the credit line. No label goes under them
   const OB=(()=>{const sr=stage.getBoundingClientRect(),o=[];for(const e of document.querySelectorAll('header,#top,#fls,.fls,#rotl,#rotr,#fit,#full,#sheet,#nav,#attr,.attr,#toast')){const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||(e.id==='toast'?e.classList.contains('off'):+c.opacity<0.05))continue;const b=e.getBoundingClientRect();if(b.width<2||b.height<2)continue;o.push({x:b.left-sr.left,y:b.top-sr.top,w:b.width,h:b.height})}return o})();
-  const top0=($('attr').hidden?8:$('attr').offsetTop+$('attr').offsetHeight+4),OFF=[[0,0],[0,-30],[-80,-26],[80,-26],[0,-62],[-110,10],[110,10],[0,44],[-120,-64],[120,-64],[0,-96],[0,80],[-150,40],[150,40]];
+  const top0=($('attr').hidden?8:$('attr').offsetTop+$('attr').offsetHeight+4),OFF=[[0,0],[0,-30],[-80,-26],[80,-26],[0,-62],[-110,10],[110,10],[0,44],[-120,-64],[120,-64],[0,-96],[0,80],[-150,40],[150,40],[-180,-30],[180,-30],[0,-130],[0,115],[-150,-100],[150,-100],[-210,10],[210,10]];   /* farther spots: with many route labels in a small screen the 14 near ones were all taken and two labels sat on each other */
   let lines='';
   [...pri,...vcs].forEach(el=>{if(el.style.display==='none')return;meas(el);if(el._hid)return;const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top),vt=el.classList.contains('vt');
-    let best=null;for(const [dx,dy] of OFF){const r={x:ax+dx-el._w/2,y:ay+dy-(vt?el._h/2:el._h),w:el._w,h:el._h};
+    const CND=OFF.slice();for(const q of placed){const cx=q.x+q.w/2,dd=Math.hypot(cx-ax,q.y+q.h/2-ay);if(dd>170)continue;const oy=vt?el._h/2:el._h;   /* right under or over a label already near: two flights from one spot stack instead of sitting on each other */
+      CND.push([cx-ax,q.y+q.h+4+oy-ay],[cx-ax,q.y-4-el._h+oy-ay])}
+    let best=null;for(const [dx,dy] of CND){const r={x:ax+dx-el._w/2,y:ay+dy-(vt?el._h/2:el._h),w:el._w,h:el._h};
       let sc=Math.hypot(dx,dy)*0.04+(dx||dy?2:0);if(r.x<4||r.x+r.w>w-RAILW||r.y<top0||r.y+r.h>h-4)sc+=400;for(const q of OB)if(ov(r,q))sc+=400;
       for(const q of placed){if(ov(r,q))sc+=120;else if(dx||dy){const ex=Math.max(r.x,Math.min(r.x+r.w,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));for(let t=0.15;t<0.9;t+=0.15){const px=ax+(ex-ax)*t,py=ay+(ey-ay)*t;if(px>q.x&&px<q.x+q.w&&py>q.y&&py<q.y+q.h){sc+=40;break}}}}for(const [px,py] of rp)if(px>r.x-2&&px<r.x+r.w+2&&py>r.y-2&&py<r.y+r.h+2)sc+=6;
       if(!best||sc<best.sc)best={sc,r,dx,dy};if(sc<1)break}
-    {const r=best.r;let sx=0,sy=0;if(r.x<4)sx=4-r.x;else if(r.x+r.w>w-RAILW)sx=Math.max(4-r.x,w-RAILW-r.x-r.w);if(r.y<top0)sy=top0-r.y;else if(r.y+r.h>h-4)sy=h-4-r.y-r.h;if(sx||sy){best.dx+=sx;best.dy+=sy;best.r={x:r.x+sx,y:r.y+sy,w:r.w,h:r.h}}const r2=best.r;for(const q of OB)if(q.y>h*0.45&&ov(r2,q)){const up=q.y-6-r2.h-r2.y;best.dy+=up;best.r={x:r2.x,y:r2.y+up,w:r2.w,h:r2.h};break}}   /* a name never runs off the screen: it slides in, its leader line still points at the spot */
+    {const r=best.r;let sx=0,sy=0;if(r.x<4)sx=4-r.x;else if(r.x+r.w>w-RAILW)sx=Math.max(4-r.x,w-RAILW-r.x-r.w);if(r.y<top0)sy=top0-r.y;else if(r.y+r.h>h-4)sy=h-4-r.y-r.h;if(sx||sy){best.dx+=sx;best.dy+=sy;best.r={x:r.x+sx,y:r.y+sy,w:r.w,h:r.h}}const r2=best.r;for(const q of OB)if(q.y>h*0.45&&ov(r2,q)){const up=q.y-6-r2.h-r2.y;best.dy+=up;best.r={x:r2.x,y:r2.y+up,w:r2.w,h:r2.h};break}}
+    {/* sliding in from the screen edge can land it on a label already there (two flights from one spot off the left edge):
+        step it below that label, or above when below runs off the screen */
+      for(let t=0;t<6;t++){const r=best.r,q=placed.find(q=>ov(r,q));if(!q)break;const free=y=>{const c={x:r.x,y,w:r.w,h:r.h};return y>=top0&&y+r.h<=h-4&&!OB.some(o=>ov(c,o))};const ny=[q.y+q.h+4,q.y-4-r.h].find(free);if(ny===undefined)break;best.dy+=ny-r.y;best.r={x:r.x,y:ny,w:r.w,h:r.h}}}   /* a name never runs off the screen: it slides in, its leader line still points at the spot */
     el.style.left=(ax+best.dx)+'px';el.style.top=(ay+best.dy)+'px';placed.push(best.r);
     if(best.dx||best.dy){const r=best.r,ex=Math.max(r.x+6,Math.min(r.x+r.w-6,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));
       const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor);lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`}});
@@ -1135,7 +1189,10 @@ $('fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   bumpL();if(FF===f){FF=null;goStep(SK);if(!curve)dim();rail();b.blur();return}FF=f;dim(new Set([f]));
   const idx=cur?cur.P.map((id,i)=>N[id].f===f?i:-1).filter(i=>i>=0):[];
   if(idx.length)frame(idx[0],idx[idx.length-1],RS>1?40*RS:36,null);
-  else{const ns=Object.values(N).filter(n=>n.f===f).map(n=>P3(n));if(ns.length){const bb=new THREE.Box3().setFromPoints(ns);FOC={t:bb.getCenter(new THREE.Vector3()),d:Math.max(60,bb.getSize(new THREE.Vector3()).length()*1.1)/Math.min(1,cam.aspect*1.3),dir:null}}}
+  else{/* the largest group of points joined on this floor: far-off bits (新宿 地下4階, 東京 地上) pulled the camera out to an empty middle */
+    const fn=Object.keys(N).filter(k=>N[k].f===f),seen=new Set();let best=[];
+    for(const k of fn){if(seen.has(k))continue;const g=[k];seen.add(k);for(let i=0;i<g.length;i++)for(const e of ADJ[g[i]]||[]){const v=e.a===g[i]?e.b:e.a;if(!seen.has(v)&&N[v]&&N[v].f===f){seen.add(v);g.push(v)}}if(g.length>best.length)best=g}
+    const ns=best.map(k=>P3(N[k]));if(ns.length){const bb=new THREE.Box3().setFromPoints(ns);FOC={t:bb.getCenter(new THREE.Vector3()),d:Math.max(60,bb.getSize(new THREE.Vector3()).length()*1.1)/Math.min(1,cam.aspect*1.3),dir:null}}}
   rail()});
 $('rotl').addEventListener('click',()=>turn(-45));$('rotr').addEventListener('click',()=>turn(45));
 $('lblb').addEventListener('click',e=>{e.stopPropagation();const o=$('lblm').hidden;$('lblm').hidden=!o;$('lblb').setAttribute('aria-expanded',o)});
@@ -1251,7 +1308,7 @@ const TTY={Local:null,Rapid:['快速','Rapid'],Express:['急行','Express'],Limi
 function renderTrains(){const t=T[L].tr,box=$('trl'),now=new Date(),ja=L==='ja',lg=ja?'ja':'en';if(!TRD){return}
   const cals=svcDay(now),mins=now.getHours()*60+now.getMinutes()+(now.getHours()<3?1440:0);let html='';
   TRD.lines.forEach(l=>l.dirs.forEach(d=>{const ck=cals.find(c=>d.cal[c])||Object.keys(d.cal)[0];const list=(d.cal[ck]||[]).map(([tm,ds,ty])=>{const [h,m]=tm.split(':').map(Number);let v=h*60+m;if(h<3)v+=1440;return {v,tm,ds,ty}}).filter(x=>x.v>=mins).sort((a,b)=>a.v-b.v).slice(0,2);
-    const dp=list.length?list.map((x,i)=>{const ty=TTY[x.ty];return `<span><b>${x.tm}</b> ${esc(t.to(x.ds[lg]))}${ty?' '+esc(ty[ja?0:1]):''}${i===0?`<em>${esc(t.min(x.v-mins))}</em>`:''}</span>`}).join(' ・ '):esc(t.none);
+    const dp=list.length?list.map((x,i)=>{const ty=TTY[x.ty];return `<span><b>${x.tm}</b> ${x.ds&&x.ds[lg]?esc(t.to(x.ds[lg])):''}${ty?' '+esc(ty[ja?0:1]):''}${i===0?`<em>${esc(t.min(x.v-mins))}</em>`:''}</span>`}).join(' ・ '):esc(t.none);
     html+=`<div class="trln"><span class="nm">${esc(l.rw[lg])} ${esc(d.dir[lg])}</span><span class="dp">${dp}</span></div>`}));
   box.innerHTML=html||`<p class="fb">${esc(t.nod)}</p>`;
   const dt=new Date(TRD.at),ds=`${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
