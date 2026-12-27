@@ -621,7 +621,7 @@
   function signs(f,poly,art,phone) {
     const y = f.y+.08+2.90, span = poly.hi-poly.lo;
     const count = Math.max(1,Math.round(span/40)), step = span/count;
-    let facing = 1;
+    let facing = -1;   /* reads upright from the east, the side the map opens on */
     for (let i = 0; i < count; i++) {
       const u = poly.lo+step*(i+.5);
       let board;
@@ -654,8 +654,7 @@
         if (!mark) continue;
         const {point:P,w,h} = mark, a = facing*w/2, b = facing*h/2, level = f.y+.115;
         art.quad(P(-a,level,b),P(a,level,b),P(a,level,-b),P(-a,level,-b),white,...poly.number);
-        facing *= -1;
-        break;
+        break;   /* every number reads the same way up, from the side the map opens on */
       }
     }
   }

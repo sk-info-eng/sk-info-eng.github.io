@@ -186,6 +186,7 @@ label.f{display:block;font-size:13px;color:var(--mut)}
   .sheet.open .more{animation:up .25s ease-out}
   body.nav-on .sheet{display:none}
   .attr{max-width:calc(100% - 84px)}
+#attr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer}#attr.open{white-space:normal}
   .lb.dim,.lb.fl{display:none}.lb{font-size:12px}.lb.vt{font-size:13px}
   .pl{min-height:46px}.sum b{font-size:24px}
 }
@@ -383,7 +384,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-17';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-18';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -434,7 +435,7 @@ function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
   O.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=AREA[a]||flNames(f);N['s'+i]={id:'s'+i,f,x,z,a}});
   O.links.forEach(([a,b,d,t,g,es])=>{const A=N[id(a)],B=N[id(b)];if(!A||!B)return;E.push({a:A.id,b:B.id,t,g:g||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(A.x-B.x,A.z-B.z))})});
   O.pois.forEach((p,i)=>{
-    if(p.k==='plat'){if(p.show&&!p.ok&&!p.dup){const n=N['s'+p.n];if(n&&!n.nm){n.nm=['ja','en','zh','ko'].map((l,j)=>p.ln[j]);n.k='plat';n.pref=p.ref||[];n.pln=p.ln;n.nodest=1}return}if(!p.ok||p.dup)return;const n=N['s'+p.n];if(!n||n.nm)return;const r=p.ref||[];n.nm=['ja','en','zh','ko'].map((l,j)=>(p.ln?p.ln[j]+' ':'')+PLN[l](r));n.k='plat';n.pref=r;n.pln=p.ln||null;if(p.est){n.est=1;E.forEach(e=>{if(e.a===n.id||e.b===n.id)e.est=1})}return}
+    if(p.k==='plat'){if(p.show&&!p.ok&&!p.dup){const n=N['s'+p.n];if(n&&!n.nm){n.nm=['ja','en','zh','ko'].map((l,j)=>p.ln[j]);n.k='note';n.nodest=1}return}if(!p.ok||p.dup)return;const n=N['s'+p.n];if(!n||n.nm)return;const r=p.ref||[];n.nm=['ja','en','zh','ko'].map((l,j)=>(p.ln?p.ln[j]+' ':'')+PLN[l](r));n.k='plat';n.pref=r;n.pln=p.ln||null;if(p.est){n.est=1;E.forEach(e=>{if(e.a===n.id||e.b===n.id)e.est=1})}return}
     const m=N['t'+p.m];if(!m)return;const k='q'+i,n={id:k,f:m.f,x:p.x,z:p.z,a:m.a,minor:1};N[k]=n;
     E.push({a:k,b:m.id,t:'walk',g:0,h:Math.max(0.5,Math.hypot(p.x-m.x,p.z-m.z))});
     if(p.k==='locker'){n.lock=1;return}
@@ -906,7 +907,7 @@ function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f))
     const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:u.fl&&(only.has(u.fl[0])||only.has(u.fl[1]))?0.75:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
     else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):u.f>FMIN?0.3:1;
     o.traverse(m=>{if(!m.material)return;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;
-      if(!(m.material instanceof THREE.LineBasicMaterial))m.material.depthWrite=a>0.5&&!(u.f==='vall'&&base<0.5)})})}
+      if(!(m.material instanceof THREE.LineBasicMaterial))m.material.depthWrite=a>0.5&&base>=0.5   /* a see-through face (tunnel walls 0.32) never hides what is behind it */})})}
 let CUM=[0],CP=[];
 function seg(u){const d=Math.max(0,Math.min(1,u))*clen;let lo=1,hi=CUM.length-1;while(lo<hi){const m=(lo+hi)>>1;if(CUM[m]<d)lo=m+1;else hi=m}return {i:lo,f:(d-CUM[lo-1])/((CUM[lo]-CUM[lo-1])||1)}}
 function at(u){const {i,f}=seg(u);return CP[i-1].clone().lerp(CP[i],f)}
@@ -946,6 +947,7 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
       let sc=Math.hypot(dx,dy)*0.04+(dx||dy?2:0);if(r.x<4||r.x+r.w>w-RAILW||r.y<top0||r.y+r.h>h-4)sc+=400;for(const q of OB)if(ov(r,q))sc+=400;
       for(const q of placed){if(ov(r,q))sc+=120;else if(dx||dy){const ex=Math.max(r.x,Math.min(r.x+r.w,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));for(let t=0.15;t<0.9;t+=0.15){const px=ax+(ex-ax)*t,py=ay+(ey-ay)*t;if(px>q.x&&px<q.x+q.w&&py>q.y&&py<q.y+q.h){sc+=40;break}}}}for(const [px,py] of rp)if(px>r.x-2&&px<r.x+r.w+2&&py>r.y-2&&py<r.y+r.h+2)sc+=6;
       if(!best||sc<best.sc)best={sc,r,dx,dy};if(sc<1)break}
+    {const r=best.r;let sx=0,sy=0;if(r.x<4)sx=4-r.x;else if(r.x+r.w>w-RAILW)sx=Math.max(4-r.x,w-RAILW-r.x-r.w);if(r.y<top0)sy=top0-r.y;else if(r.y+r.h>h-4)sy=h-4-r.y-r.h;if(sx||sy){best.dx+=sx;best.dy+=sy;best.r={x:r.x+sx,y:r.y+sy,w:r.w,h:r.h}}}   /* a name never runs off the screen: it slides in, its leader line still points at the spot */
     el.style.left=(ax+best.dx)+'px';el.style.top=(ay+best.dy)+'px';placed.push(best.r);
     if(best.dx||best.dy){const r=best.r,ex=Math.max(r.x+6,Math.min(r.x+r.w-6,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));
       const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor);lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`}});
@@ -979,7 +981,7 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   $('lskin').textContent=t.skin;$('lskin2').textContent=t.skin;$('ver').textContent=t.ver(VER);$('ver2').textContent=t.ver(VER);$('about').textContent=t.about;
   const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#8a9098',est:'#ffb020',estw:'#8c8168',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
-    $('attr').hidden=!DEF.attr;$('attr').textContent=(DEF.osmOnly?'出典：© OpenStreetMap contributors（ODbL）':'出典：国土交通省 高精度測位社会プロジェクト（加工して作成）'+(DEF.osm?'／© OpenStreetMap contributors':''))+(DEF.exs||'');$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs+(DEF.exh||'');
+    $('attr').hidden=!DEF.attr;$('attr').classList.remove('open');if(!$('attr')._t){$('attr')._t=1;$('attr').addEventListener('click',e=>{const t=e.currentTarget;t.classList.toggle('open');clearTimeout(t._c);if(t.classList.contains('open'))t._c=setTimeout(()=>t.classList.remove('open'),6000)})}   /* one line; a tap shows the whole credit */$('attr').textContent=(DEF.osmOnly?'出典：© OpenStreetMap contributors（ODbL）':'出典：国土交通省 高精度測位社会プロジェクト（加工して作成）'+(DEF.osm?'／© OpenStreetMap contributors':''))+(DEF.exs||'');$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs+(DEF.exh||'');
     labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'';o.el.innerHTML=(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<span class="pu">${esc(T[L].leg.plat)}</span>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
     placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');rail()}}
 function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):new Set(),act=SK>=0&&cur?new Set(cur.P.slice(ST[SK].i,stepEnd(SK)+1).map(id=>N[id].f)):null;
