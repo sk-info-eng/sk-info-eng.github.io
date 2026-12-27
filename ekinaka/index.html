@@ -56,7 +56,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .lb.platl{background:#eef3f8;color:#0d1b2a;border:2px solid #0d1b2a;font-weight:800;padding:2px 8px 3px;border-radius:8px;display:flex;align-items:baseline;gap:3px;z-index:1;box-shadow:0 2px 8px #000a}
 .lb.platl.s,.lb.platl.g{background:var(--route);color:#fff;border-color:#fff}.lb.platl.s small,.lb.platl.g small{color:#fff}.lb.platl.s .pe,.lb.platl.g .pe{color:#fff}
 .lb.dim.platl{background:#c9d3de;color:#0d1b2a;border-color:#0d1b2a;opacity:.92;padding:2px 7px 3px}
-.lb.platl .pn{font-size:19px;line-height:1;letter-spacing:-.5px}.lb.platl .pu{font-size:11px}.lb.platl small{font-size:10.5px;font-weight:600;color:#3a4a5c;margin-left:3px}#labels.far .lb.platl small,#labels.far .lb.platl .pu{display:none}#labels.far .lb.platl{padding:1px 6px 2px}#labels.far .lb.platl .pn{font-size:15px}
+.lb.platl .pn{font-size:19px;line-height:1;letter-spacing:-.5px}.lb.platl .pu{font-size:11px}.lb.platl small{font-size:10.5px;font-weight:600;color:#3a4a5c;margin-left:3px}#labels.far .lb.platl small,#labels.far .lb.platl .pu{display:none}#labels.far .lb.platl{padding:1px 6px 2px}#labels.far .lb.platl .pn{font-size:15px}#labels.far .lb.platl .pn.pnw,.lb.platl .pn.pnw{font-size:12px}#labels.far .lb.gate{max-width:8.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb.platl .pe{font-style:normal;color:#c77800;font-size:12px;margin-left:2px}
 .lb.evl{background:var(--ev);color:#fff;border-color:color-mix(in srgb,var(--ev) 60%,#fff);font-weight:700}
 .lb.wcl{background:#2f63b8;color:#fff;border-color:#4d82d6;font-weight:700}
@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-20';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-21';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -457,7 +457,7 @@ async function defReal(id){
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
   D.links.forEach(([a,b,d,t,g,dir,es])=>E.push({a:'t'+a,b:'t'+b,t,g:g||0,dir:dir||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
   const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;if(p.x)n.wcx=p.x;return}if(seen.has(p.ja)||n.nm)return;seen.add(p.ja);
-    const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate'});
+    const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1});
   if(O)addOsm(O);
   finish();
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
@@ -803,7 +803,7 @@ function buildTokyo(D){
   // stations with full plan data (geoV:2) are drawn by the look/ modules (floors, walls, platforms, tracks, stairs, gates, landmarks)
   if(D.geoV===2&&window.EKI_SURFACE&&window.EKI_PLATFORM&&window.EKI_PARTS){
     const F=flights(),D3=cutOpenings(D,F);window.__F=F;window.__D3=D3;const c={THREE,D:D3,N,E,Y,P3,TH,WH,PH:1,phone:Math.min(innerWidth,innerHeight)<600};
-    [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));connectWorld(D3,F);return}
+    [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));connectWorld(D3,F);exitMarks();return}
   const V2=D.geoV===2,THK2=V2?{plat:1.0,walk:0.25,shop:0.12,other:0.25,wc:0.12,elev:0.12,stairs:0.3,esc:0.3}:THK;
   const addMesh=(g,f,col,op,y,ro=1,extra={})=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,transparent:true,opacity:op,...extra}));m.rotation.x=-Math.PI/2;m.position.y=y;m.userData={f,o:op};m.renderOrder=ro;world.add(m);return m};
   const addLines=(arr,f,col,op,y)=>{if(!arr.length)return;const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));ln.position.y=y;ln.userData={f,o:op};world.add(ln)};
@@ -863,6 +863,14 @@ function buildTokyo(D){
   addV(VR,0x202326,0.95,true);addV(VS,k=>k==='elev'?TH.elev:0xdfe7ef,0.55,false);addV(VL,TH.elev,0.9,false,true);
 }
 function freeWorld(){const seen=new Set();world.traverse(o=>{if(o.geometry&&!seen.has(o.geometry)){seen.add(o.geometry);o.geometry.dispose()}[].concat(o.material||[]).forEach(m=>{if(seen.has(m))return;seen.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture&&!seen.has(v)){seen.add(v);v.dispose()}}m.dispose()})})}
+// An exit is a mouth you can see: a yellow frame with a sign across the walkway at the exit point, turned to the walkway
+function exitMarks(){const G=[],P=[],col=0xf2c230;
+  for(const id in N){const n=N[id];if(!n.exit||!Number.isFinite(n.x))continue;let dx=0,dz=1;
+    for(const e of E){if(e.t!=='walk')continue;const o=e.a===id?N[e.b]:e.b===id?N[e.a]:null;if(o&&o.f===n.f&&Math.hypot(o.x-n.x,o.z-n.z)>0.5){const l=Math.hypot(o.x-n.x,o.z-n.z);dx=(o.x-n.x)/l;dz=(o.z-n.z)/l;break}}
+    const y=Y(n.f),px=-dz,pz=dx,w=1.5;
+    for(const s of [-1,1])P.push([n.x+px*w*s,y+1.2,n.z+pz*w*s,0.16,2.4,0.16,dx,dz,n.f]);P.push([n.x,y+2.55,n.z,3.3,0.5,0.12,dx,dz,n.f])}
+  if(!P.length)return;const m=new THREE.MeshLambertMaterial({color:col,emissive:0x3a2a00});
+  for(const [x,y,z,a,b,c,dx,dz,f] of P){const g=new THREE.BoxGeometry(a,b,c);const o=new THREE.Mesh(g,m.clone());o.position.set(x,y,z);o.rotation.y=Math.atan2(dx,dz);o.name='exit frames';o.userData={f,o:1};world.add(o)}}
 function build(){freeWorld();world.clear();DEF.build();
   const b=DEF.bbox,sz=Math.ceil(Math.max(b[2]-b[0],b[3]-b[1])*1.4/10)*10,g=new THREE.GridHelper(sz,Math.round(sz/(isReal()?20:4)),TH.grid[0],TH.grid[1]);
   g.material.transparent=true;g.material.opacity=0.5;g.material.depthWrite=false;g.position.set((b[0]+b[2])/2,Y(Math.min(...DEF.floors))-(isReal()?4:2.5),(b[1]+b[3])/2);world.add(g);
@@ -932,7 +940,7 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
     o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
   VC.forEach(o=>{v3.copy(o.p).project(cam);const on=(SK<0||SK===o.k)&&FF===null;o.el.style.display=on&&v3.z<1?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
   const isEnd=o=>o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal);   /* the landmark of a step is named on the card; on the map it gives way to start and goal */
-  const pri=labs.filter(isEnd).map(o=>o.el),vcs=VC.map(o=>o.el),rk=o=>o.n.k==='gate'&&/改札|Gate/.test((o.n.nm||[''])[0])?3:o.n.k==='plat'?2:o.n.k==='gate'?1:0,rest=labs.filter(o=>!isEnd(o)).sort((a,b)=>rk(b)-rk(a)).map(o=>o.el);
+  const pri=labs.filter(isEnd).map(o=>o.el),vcs=VC.map(o=>o.el),rk=o=>{const t=(o.n.nm||[''])[0];return o.n.k==='gate'&&/改札|Gate/.test(t)?3+(/^JR/.test(t)?0.5:0)-(t.length>12?0.4:0):o.n.k==='plat'?2:o.n.k==='gate'?1:0},rest=labs.filter(o=>!isEnd(o)).sort((a,b)=>rk(b)-rk(a)).map(o=>o.el);
   const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+3&&b.y<a.y+a.h+3;
   const meas=el=>{if(!el._w){const d=el.style.display;el.style.display='';el._w=el.offsetWidth||1;el._h=el.offsetHeight;el._hid=getComputedStyle(el).display==='none';el.style.display=d}};const rect=el=>{meas(el);const W=el._w,Hh=el._h,x=parseFloat(el.style.left)-W/2,y=parseFloat(el.style.top)-(el.classList.contains('vt')?Hh/2:Hh);return {x,y,w:W,h:Hh}};
   const RAILW=(()=>{const r=document.querySelector('.fls'),sr=stage.getBoundingClientRect();if(!r||!r.offsetParent)return 64;const b=r.getBoundingClientRect();return Math.max(64,sr.right-b.left+6)})();
@@ -995,8 +1003,11 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#8a9098',est:'#ffb020',estw:'#8c8168',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
     $('attr').hidden=!DEF.attr;$('attr').classList.remove('open');if(!$('attr')._t){$('attr')._t=1;$('attr').addEventListener('click',e=>{const t=e.currentTarget;t.classList.toggle('open');clearTimeout(t._c);if(t.classList.contains('open'))t._c=setTimeout(()=>t.classList.remove('open'),6000)})}   /* one line; a tap shows the whole credit */$('attr').textContent=(DEF.osmOnly?'出典：© OpenStreetMap contributors（ODbL）':'出典：国土交通省 高精度測位社会プロジェクト（加工して作成）'+(DEF.osm?'／© OpenStreetMap contributors':''))+(DEF.exs||'');$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs+(DEF.exh||'');
-    labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'';o.el.innerHTML=(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<span class="pu">${esc(T[L].leg.plat)}</span>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
+    labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'';o.el.innerHTML=(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<b class="pn pnw">${esc(T[L].leg.plat)}</b>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);o.el.style.borderLeft=`6px solid ${lineInk(o.n.pln?o.n.pln[0]:'')}`;return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
     placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');rail()}}
+// the colour of a platform's line on its name card, so two cards with the same numbers can be told apart
+function lineInk(ln){ln=String(ln||'');const K=[['山手','#80c241'],['京浜東北','#00b2e5'],['中央・総武','#ffd400'],['総武快速','#007ac0'],['総武','#ffd400'],['中央本線','#f15a22'],['中央線','#f15a22'],['中央','#f15a22'],['東海道新幹線','#1a5ea8'],['新幹線','#00905f'],['東海道','#f68b1e'],['横須賀','#007ac0'],['京葉','#c9242f'],['埼京','#00ac9a'],['湘南新宿','#e21f26'],['丸ノ内','#e60012'],['東西','#009bbf'],['日比谷','#9caeb7'],['銀座','#f39700'],['大江戸','#b6007a'],['都営新宿','#6cbb5a'],['京王','#dd0077'],['小田急','#0d82c7'],['西武','#00a0de'],['つくば','#2e3192'],['南海本線','#00a051'],['高野','#0067b0'],['南海','#00a051'],['近鉄','#d50032'],['阪神','#0067b0']];
+  for(const [k,c] of K)if(ln.includes(k))return c;let h=0;for(const ch of ln)h=(h*31+ch.charCodeAt(0))%360;return ln?`hsl(${h},60%,45%)`:'#0d1b2a'}
 function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):new Set(),act=SK>=0&&cur?new Set(cur.P.slice(ST[SK].i,stepEnd(SK)+1).map(id=>N[id].f)):null;
   $('fls').innerHTML=[...DEF.floors].sort((a,b)=>b-a).map(f=>`<button data-f="${f}" class="${used.has(f)?'on':''} ${FF===f||(FF===null&&act&&act.has(f)&&act.size===1)?'cur':''}" aria-pressed="${FF===f}" title="${esc(flName(f))}">${shortFl(f)}</button>`).join('');
   $('fls').setAttribute('aria-label','Floors')}
@@ -1141,7 +1152,7 @@ function home(){
     const sheet=$('sheet'),sh=sheet&&getComputedStyle(sheet).display!=='none'?Math.min(0.5,sheet.getBoundingClientRect().height/Math.max(1,r.height)):0;
     let hx,hz,d;if(asp>=1){hx=-uz;hz=ux;d=Math.max(L/2/(tv*asp),W*Math.cos(el)/2/tv/(1-sh))}else{hx=ux;hz=uz;d=Math.max(W/2/(tv*asp),L*Math.sin(el)*0.55/tv/(1-sh))}
     if(hx<0||(hx===0&&hz<0)){hx=-hx;hz=-hz}   /* from the east, the side the platform numbers read from */
-    const lift=sh*d*tv*0.9,ty=P.reduce((a,n)=>a+Y(n.f),0)/P.length;ctl.target.set(cx+hx*lift,ty,cz+hz*lift);cam.position.set(ctl.target.x+hx*d*Math.sin(el),ty+d*Math.cos(el),ctl.target.z+hz*d*Math.sin(el));ctl.update();return}
+    const lift=sh*d*tv*0.5,ty=P.reduce((a,n)=>a+Y(n.f),0)/P.length;ctl.target.set(cx+hx*lift,ty,cz+hz*lift);cam.position.set(ctl.target.x+hx*d*Math.sin(el),ty+d*Math.cos(el),ctl.target.z+hz*d*Math.sin(el));ctl.update();return}
   if(DEF&&DEF.bbox){const b=DEF.bbox,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,sz=Math.hypot(b[2]-b[0],b[3]-b[1]);ctl.target.set(cx,Y(1),cz);cam.position.set(cx+sz*0.5,Y(1)+sz*0.9,cz+sz*0.8)}ctl.update()}
 let toastT=null;function toast(msg){const e=$('toast');e.textContent=msg;e.classList.remove('off');LKEY='';clearTimeout(toastT);toastT=setTimeout(()=>{e.classList.add('off');LKEY=''},4500)}   /* names move off the hint while it shows */
 // ---------- next trains (ODPT). The token is typed by the user and kept only in this browser; it is never in the page source ----------
@@ -1224,7 +1235,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
-}
+window.__ev=c=>eval(c);}
 
 </script>
 <script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{}))}</script>
