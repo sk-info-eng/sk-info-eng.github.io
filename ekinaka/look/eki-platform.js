@@ -377,7 +377,17 @@
     for (const [a,b,c] of faces) batch.index.push(i+c,i+b,i+a);
   }
 
-  function coping(f, p, ph) {
+  // distance from a point to the outline of another platform on the same floor
+  function nearOther(q, others) {
+    let d = Infinity;
+    for (const r of others) for (let i = 0, j = r.length-1; i < r.length; j = i++) {
+      const a = r[j], b = r[i], x = b.x-a.x, z = b.z-a.z, L = x*x+z*z || 1e-9;
+      const t = clamp(((q.x-a.x)*x+(q.z-a.z)*z)/L,0,1);
+      d = Math.min(d,Math.hypot(q.x-a.x-x*t,q.z-a.z-z*t));
+    }
+    return d;
+  }
+  function coping(f, p, ph, others=[]) {
     const n = p.length, dirs = p.map((a,i) => direction(a,p[(i+1)%n]));
     const normals = dirs.map((d,i) => joint(dirs[(i+n-1)%n],d));
     const y = f.y, top = y+.105;
@@ -385,6 +395,8 @@
     for (let i = 0; i < n; i++) {
       const j = (i+1)%n, a = p[i], b = p[j], na = normals[i], nb = normals[j];
       const end = u+dist(a,b)/2;
+      // an edge shared with the next platform (Namba: 0 and 1・2 share their north end) is one floor, not a lip
+      if (others.length && nearOther({x:(a.x+b.x)/2,z:(a.z+b.z)/2},others) < .3 && nearOther(a,others) < .3 && nearOther(b,others) < .3) { u = end; continue; }
       // The edge texture carries the recessed drip line on a single fascia.
       const band = (d,h,v,e,k,w,col) => f.edge.quad(
         offset(a,na,d,h),offset(b,nb,d,h),offset(b,nb,e,k),offset(a,na,e,k),col,u,v,end,w);
@@ -702,13 +714,12 @@
       }
       track(f,path,ph,phone);
     }
-    for (const s of list(D.spaces)) {
-      if (!s || s.c !== 'plat') continue;
-      const f = floor(s.o), p = polygon(s);
-      if (!p || !f) continue;
+    const plats = list(D.spaces).filter(s => s && s.c === 'plat').map(s => ({s,f:floor(s.o),p:polygon(s)})).filter(o => o.f && o.p);
+    for (const {f,p} of plats) {
       f.platforms.push(p);
       deck(T,p,f.tile,f.y+.092,3.6);
-      for (const r of p.rings) coping(f,r,ph);
+      const others = plats.filter(o => o.f === f && o.p !== p).map(o => o.p.rings[0]);
+      for (const r of p.rings) coping(f,r,ph,others);
     }
     for (const s of list(D.tact)) {
       if (!s) continue;

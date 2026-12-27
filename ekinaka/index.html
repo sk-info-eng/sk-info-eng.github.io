@@ -56,7 +56,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .lb.platl{background:#eef3f8;color:#0d1b2a;border:2px solid #0d1b2a;font-weight:800;padding:2px 8px 3px;border-radius:8px;display:flex;align-items:baseline;gap:3px;z-index:1;box-shadow:0 2px 8px #000a}
 .lb.platl.s,.lb.platl.g{background:var(--route);color:#fff;border-color:#fff}.lb.platl.s small,.lb.platl.g small{color:#fff}.lb.platl.s .pe,.lb.platl.g .pe{color:#fff}
 .lb.dim.platl{background:#c9d3de;color:#0d1b2a;border-color:#0d1b2a;opacity:.92;padding:2px 7px 3px}
-.lb.platl .pn{font-size:19px;line-height:1;letter-spacing:-.5px}.lb.platl .pu{font-size:11px}.lb.platl small{font-size:10.5px;font-weight:600;color:#3a4a5c;margin-left:3px}#labels.far .lb.platl small,#labels.far .lb.platl .pu{display:none}#labels.far .lb.platl{padding:1px 6px 2px}#labels.far .lb.platl .pn{font-size:15px}#labels.far .lb.platl .pn.pnw,.lb.platl .pn.pnw{font-size:12px}.lb.platl i.pi{font-style:normal;font-size:10px;font-weight:700;margin-right:3px;opacity:.85}.lb .lshort{display:none}#labels.far .lb .lshort{display:inline}#labels.far .lb .lfull{display:none}.lb small.ldown{display:block;font-size:9px;font-weight:500;opacity:.8}#labels.far .lb small.ldown{display:none}#labels.far .lb.gate{max-width:8.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb.platl .pn{font-size:19px;line-height:1;letter-spacing:-.5px}.lb.platl .pu{font-size:11px}.lb.platl small{font-size:10.5px;font-weight:600;color:#3a4a5c;margin-left:3px}#labels.far .lb.platl small,#labels.far .lb.platl .pu{display:none}#labels.far .lb.platl{padding:1px 6px 2px}#labels.far .lb.platl .pn{font-size:15px}#labels.far .lb.platl .pn.pnw,.lb.platl .pn.pnw{font-size:12px}.lb.platl i.pi{font-style:normal;font-size:10px;font-weight:700;margin-right:3px;opacity:.85}.lb .lshort{display:none}#labels.far .lb .lshort{display:inline}#labels.far .lb .lfull{display:none}.lb small.ldown{display:block;font-size:9px;font-weight:500;opacity:.8}#labels.far .lb small.ldown{display:none}#labels.far .lb.gate{max-width:10em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb.platl .pe{font-style:normal;color:#c77800;font-size:12px;margin-left:2px}
 .lb.evl{background:var(--ev);color:#fff;border-color:color-mix(in srgb,var(--ev) 60%,#fff);font-weight:700}
 .lb.wcl{background:#2f63b8;color:#fff;border-color:#4d82d6;font-weight:700}
@@ -68,7 +68,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .lb.dim.gate{background:var(--dgate);color:var(--dgatei);border-color:color-mix(in srgb,var(--dgatei) 30%,transparent)}
 .lb.dim.lm,.lb.lm{display:block;opacity:1;font-size:13px;padding:4px 8px;box-shadow:0 0 0 3px var(--route);z-index:2}
 .lb.vt{pointer-events:none;color:#fff;border:0;font-weight:700;font-size:12px;padding:4px 9px;border-radius:20px;transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 0 3px #0005,0 4px 14px #000a}
-.lb.vt.stairs{background:var(--st)}.lb.vt.esc{background:var(--es)}.lb.vt.elev{background:var(--ev)}
+.lb.vt.stairs{background:var(--st);color:#111}.lb.vt.esc{background:var(--es);color:#111}.lb.vt.elev{background:var(--ev)}
 .attr{position:absolute;left:10px;top:10px;font-size:11px;line-height:1.3;color:var(--mut);background:var(--glass);padding:3px 8px;border-radius:6px;pointer-events:none;max-width:calc(100% - 80px);z-index:4}
 .attr[hidden],.attrs[hidden]{display:none}
 /* floor rail */
@@ -296,7 +296,7 @@ body.lbl-off #labels .lb{display:none!important}body.lbl-off #leads{display:none
     <div class="more">
       <div class="strip" id="strip" aria-hidden="true"></div>
       <ol class="steps" id="steps"></ol>
-      <section class="trains" id="trains" hidden><div class="trh"><b id="trt">次の電車</b><span class="beta">試作</span><button class="lk" id="trk" type="button"></button></div>
+      <section class="trains" id="trains" hidden><div class="trh"><b id="trt">次の電車</b><span class="beta" id="trbeta">試作</span><button class="lk" id="trk" type="button"></button></div>
         <form class="trkey" id="trform" hidden autocomplete="off"><input type="password" id="trin" autocomplete="off" spellcheck="false"><button type="submit" id="trsave"></button><button type="button" id="trdel"></button><small id="trnote"></small></form>
         <div id="trl"></div><p class="fb" id="trf"></p></section>
       <div><label class="f" for="gap" id="lgap">フロアの間隔</label><div class="rng"><input type="range" id="gap" min="1" max="3" step="0.1" value="1.8"></div></div>
@@ -346,9 +346,9 @@ ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'1本指で移動・2本
  leg:{route:'ルート',stairs:'階段',esc:'エスカレーター',elev:'エレベーター',gate:'改札・出口',plat:'ホーム',shop:'店舗',wc:'トイレ',est:'推定の階段',estw:'推定の通路（地図データに無い所）'},
  dirs:{N:'北口方面へ',S:'南口方面へ',W:'丸の内側へ',E:'八重洲側へ',n:'北へ',s:'南へ',e:'東へ',w:'西へ','':''},
  start:n=>`${n} を出発`,walk:(d,m)=>`${d}約${m}m 歩く`,upto:x=>`${x} まで`,
- vert:(k,f,up)=>`${k}で${f}へ${up?'上がる':'下りる'}`,flat:k=>`少しの${k}を通る`,gate:n=>`${n}を通る`,end:n=>`到着：${n}`,
+ vert:(k,f,up)=>`${k}で${f}へ${up?'上がる':'下りる'}`,flat:k=>`少しの${k}を通る`,gate:n=>`${n}を通る`,gateE:n=>`⚠ ${n} の辺りで改札を通ります（つながりは推定）`,gateU:'⚠ この辺りで改札を通ります（改札の場所は地図データに無い）',end:n=>`到着：${n}`,
  time:s=>s<60?`約${s}秒`:`約${Math.floor(s/60)}分${s%60?String(s%60).padStart(2,'0')+'秒':''}`,
- meta:(m,v)=>`歩く距離 約${m}m · 上下移動 ${v}回`,same:'出発と到着が同じです',none:'この条件では行けません',all:'ルート全体',pick:'どの駅を案内しますか？',pq:'駅名で探す（しんじゅく / Shinjuku）',chg:'駅を変える ▾',ready:'案内できます',soon:'準備中',soonMsg:n=>`${n}は構内データを準備中です。「案内できます」の駅を選んでください。`,nohit:'見つかりません',tapnext:'› を押すと1ステップずつ案内します',prev:'前へ',next:'次へ',loading:'構内データを読み込み中…',lerr:'データを読み込めませんでした',mid:'中間階',out:'地上（屋外）',
+ meta:(m,v)=>`歩く距離 約${m}m · 上下移動 ${v}回`,same:'出発と到着が同じです',none:'この条件では行けません',noEv:'地図データにエレベーター・エスカレーターの情報が足りないため、この条件では案内できません。駅の案内表示や係員に確かめてください',all:'ルート全体',pick:'どの駅を案内しますか？',pq:'駅名で探す（しんじゅく / Shinjuku）',chg:'駅を変える ▾',ready:'案内できます',soon:'準備中',soonMsg:n=>`${n}は構内データを準備中です。「案内できます」の駅を選んでください。`,nohit:'見つかりません',tapnext:'› を押すと1ステップずつ案内します',prev:'前へ',next:'次へ',loading:'構内データを読み込み中…',lerr:'データを読み込めませんでした',mid:'中間階',out:'地上（屋外）',
  sides:{R:'右に曲がって',L:'左に曲がって',r:'斜め右へ',l:'斜め左へ',U:'引き返して'},turn:(d,m)=>`${d}約${m}m`,lm:n=>`目印：${n}`},
 en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'One finger to move · twist two fingers to turn, pinch to zoom, slide up/down to tilt (or use the turn buttons)',from:'From',to:'To',mode:'Route preference',
  m:{fast:'Fastest',nostairs:'No stairs',bf:'Step-free'},play:'Whole route',reset:'Reset view',gap:'Floor spacing',swap:'Swap',
@@ -357,9 +357,9 @@ en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'One finger to move · twist tw
  leg:{route:'Route',stairs:'Stairs',esc:'Escalator',elev:'Elevator',gate:'Gates & exits',plat:'Platforms',shop:'Shops',wc:'Restrooms',est:'Estimated stairs',estw:'Estimated walkway (not in map data)'},
  dirs:{N:'toward North Gate ',S:'toward South Gate ',W:'toward the Marunouchi side ',E:'toward the Yaesu side ',n:'north ',s:'south ',e:'east ',w:'west ','':''},
  start:n=>`Start at ${n}`,walk:(d,m)=>`Walk ${d}about ${m} m`,upto:x=>`to ${x}`,
- vert:(k,f,up)=>`Take the ${k} ${up?'up':'down'} to ${f}`,flat:k=>`Pass a few ${k==='stairs'?'steps':k}`,gate:n=>`Go through ${n}`,end:n=>`Arrive: ${n}`,
+ vert:(k,f,up)=>`Take the ${k} ${up?'up':'down'} to ${f}`,flat:k=>`Pass a few ${k==='stairs'?'steps':k}`,gate:n=>`Go through ${n}`,gateE:n=>`⚠ You pass the gates around ${n} (link estimated)`,gateU:'⚠ You pass a ticket gate around here (its place is not in the map data)',end:n=>`Arrive: ${n}`,
  time:s=>s<60?`about ${s} s`:`about ${Math.floor(s/60)} min${s%60?' '+(s%60)+' s':''}`,
- meta:(m,v)=>`Walking about ${m} m · ${v} level change${v===1?'':'s'}`,same:'Start and destination are the same',none:'No route with this preference',all:'Whole route',pick:'Which station do you need?',pq:'Search stations (e.g. Shinjuku)',chg:'Change station ▾',ready:'Available',soon:'Coming soon',soonMsg:n=>`${n} is not ready yet. Pick a station marked Available.`,nohit:'No matching station',tapnext:'Tap › to go step by step',prev:'Previous',next:'Next',loading:'Loading station data…',lerr:'Could not load station data',mid:'Mezzanine',out:'Street level',
+ meta:(m,v)=>`Walking about ${m} m · ${v} level change${v===1?'':'s'}`,same:'Start and destination are the same',none:'No route with this preference',noEv:'The map data lacks the elevators or escalators needed for this preference, so no route can be shown. Please check the station signs or ask staff.',all:'Whole route',pick:'Which station do you need?',pq:'Search stations (e.g. Shinjuku)',chg:'Change station ▾',ready:'Available',soon:'Coming soon',soonMsg:n=>`${n} is not ready yet. Pick a station marked Available.`,nohit:'No matching station',tapnext:'Tap › to go step by step',prev:'Previous',next:'Next',loading:'Loading station data…',lerr:'Could not load station data',mid:'Mezzanine',out:'Street level',
  sides:{R:'Turn right, ',L:'Turn left, ',r:'Bear right, ',l:'Bear left, ',U:'Turn back, '},turn:(d,m)=>`${d}walk about ${m} m`,lm:n=>`Look for: ${n}`},
 zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'单指移动・双指扭转旋转、张合缩放、上下滑动倾斜（也可用右侧旋转按钮）',from:'出发',to:'到达',mode:'路线条件',
  m:{fast:'最快',nostairs:'不走楼梯',bf:'轮椅・婴儿车'},play:'查看全程',reset:'重置视角',gap:'楼层间距',swap:'交换',
@@ -368,9 +368,9 @@ zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'单指移动・双指扭转旋
  leg:{route:'路线',stairs:'楼梯',esc:'自动扶梯',elev:'电梯',gate:'检票口・出口',plat:'站台',shop:'商店',wc:'洗手间',est:'推测的楼梯',estw:'推测的通道（地图数据中没有）'},
  dirs:{N:'往北口方向',S:'往南口方向',W:'往丸之内一侧',E:'往八重洲一侧',n:'往北',s:'往南',e:'往东',w:'往西','':''},
  start:n=>`从 ${n} 出发`,walk:(d,m)=>`${d}步行约${m}米`,upto:x=>`至 ${x}`,
- vert:(k,f,up)=>`${k==='楼梯'?'走':'乘'}${k}${up?'上':'下'}到${f}`,flat:k=>`经过一小段${k}`,gate:n=>`通过 ${n}`,end:n=>`到达：${n}`,
+ vert:(k,f,up)=>`${k==='楼梯'?'走':'乘'}${k}${up?'上':'下'}到${f}`,flat:k=>`经过一小段${k}`,gate:n=>`通过 ${n}`,gateE:n=>`⚠ 在${n}附近通过检票口（连接为推测）`,gateU:'⚠ 在这附近通过检票口（地图数据中没有其位置）',end:n=>`到达：${n}`,
  time:s=>s<60?`约${s}秒`:`约${Math.floor(s/60)}分${s%60?(s%60)+'秒':''}`,
- meta:(m,v)=>`步行约${m}米 · 上下楼${v}次`,same:'出发地和目的地相同',none:'此条件下无法到达',all:'全程',pick:'要导航哪个车站？',pq:'搜索车站（例：Shinjuku / 新宿）',chg:'切换车站 ▾',ready:'可导航',soon:'准备中',soonMsg:n=>`${n}的站内数据正在准备中。请选择标有“可导航”的车站。`,nohit:'未找到车站',tapnext:'按 › 逐步查看导航',prev:'上一步',next:'下一步',loading:'正在加载站内数据…',lerr:'无法加载数据',mid:'中间层',out:'地面（室外）',
+ meta:(m,v)=>`步行约${m}米 · 上下楼${v}次`,same:'出发地和目的地相同',none:'此条件下无法到达',noEv:'地图数据中缺少所需的电梯或扶梯信息，无法按此条件导航。请查看车站指示或询问工作人员。',all:'全程',pick:'要导航哪个车站？',pq:'搜索车站（例：Shinjuku / 新宿）',chg:'切换车站 ▾',ready:'可导航',soon:'准备中',soonMsg:n=>`${n}的站内数据正在准备中。请选择标有“可导航”的车站。`,nohit:'未找到车站',tapnext:'按 › 逐步查看导航',prev:'上一步',next:'下一步',loading:'正在加载站内数据…',lerr:'无法加载数据',mid:'中间层',out:'地面（室外）',
  sides:{R:'右转，',L:'左转，',r:'向右前方，',l:'向左前方，',U:'掉头，'},turn:(d,m)=>`${d}步行约${m}米`,lm:n=>`标志：${n}`},
 ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동 · 두 손가락을 돌리면 회전, 벌리면 확대, 위아래로 기울기 (오른쪽 회전 버튼도 가능)',from:'출발',to:'도착',mode:'경로 조건',
  m:{fast:'가장 빠른 길',nostairs:'계단 없이',bf:'휠체어·유모차'},play:'전체 경로',reset:'시점 초기화',gap:'층 간격',swap:'바꾸기',
@@ -379,13 +379,13 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  leg:{route:'경로',stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터',gate:'개찰구·출구',plat:'승강장',shop:'상점',wc:'화장실',est:'추정 계단',estw:'추정 통로(지도 데이터에 없음)'},
  dirs:{N:'북쪽 개찰구 방향으로 ',S:'남쪽 개찰구 방향으로 ',W:'마루노우치 쪽으로 ',E:'야에스 쪽으로 ',n:'북쪽으로 ',s:'남쪽으로 ',e:'동쪽으로 ',w:'서쪽으로 ','':''},
  start:n=>`${n}에서 출발`,walk:(d,m)=>`${d}약 ${m}m 걷기`,upto:x=>`${x}까지`,
- vert:(k,f,up)=>`${k}${k==='계단'?'으로':'로'} ${f}까지 ${up?'올라가기':'내려가기'}`,flat:k=>`짧은 ${k} 지나기`,gate:n=>`${n} 통과`,end:n=>`도착: ${n}`,
+ vert:(k,f,up)=>`${k}${k==='계단'?'으로':'로'} ${f}까지 ${up?'올라가기':'내려가기'}`,flat:k=>`짧은 ${k} 지나기`,gate:n=>`${n} 통과`,gateE:n=>`⚠ ${n} 근처에서 개찰구를 통과합니다（연결은 추정）`,gateU:'⚠ 이 근처에서 개찰구를 통과합니다（개찰구 위치는 지도 데이터에 없음）',end:n=>`도착: ${n}`,
  time:s=>s<60?`약 ${s}초`:`약 ${Math.floor(s/60)}분${s%60?' '+(s%60)+'초':''}`,
- meta:(m,v)=>`도보 약 ${m}m · 층 이동 ${v}회`,same:'출발지와 도착지가 같습니다',none:'이 조건으로는 갈 수 없습니다',all:'전체 경로',pick:'어느 역을 안내할까요?',pq:'역 이름 검색 (예: Shinjuku / 신주쿠)',chg:'역 변경 ▾',ready:'이용 가능',soon:'준비 중',soonMsg:n=>`${n}은(는) 아직 준비 중입니다. '이용 가능' 표시가 있는 역을 선택하세요.`,nohit:'검색 결과 없음',tapnext:'›를 누르면 한 단계씩 안내합니다',prev:'이전',next:'다음',loading:'역 구내 데이터를 불러오는 중…',lerr:'데이터를 불러오지 못했습니다',mid:'중간층',out:'지상(실외)',
+ meta:(m,v)=>`도보 약 ${m}m · 층 이동 ${v}회`,same:'출발지와 도착지가 같습니다',none:'이 조건으로는 갈 수 없습니다',noEv:'지도 데이터에 필요한 엘리베이터·에스컬레이터 정보가 없어 이 조건으로는 안내할 수 없습니다. 역 안내판이나 직원에게 확인해 주세요.',all:'전체 경로',pick:'어느 역을 안내할까요?',pq:'역 이름 검색 (예: Shinjuku / 신주쿠)',chg:'역 변경 ▾',ready:'이용 가능',soon:'준비 중',soonMsg:n=>`${n}은(는) 아직 준비 중입니다. '이용 가능' 표시가 있는 역을 선택하세요.`,nohit:'검색 결과 없음',tapnext:'›를 누르면 한 단계씩 안내합니다',prev:'이전',next:'다음',loading:'역 구내 데이터를 불러오는 중…',lerr:'데이터를 불러오지 못했습니다',mid:'중간층',out:'지상(실외)',
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-22';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-23';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -459,7 +459,7 @@ async function defReal(id){
   const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;if(p.x)n.wcx=p.x;return}if(seen.has(p.ja)||n.nm)return;seen.add(p.ja);
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1});
   if(O)addOsm(O);
-  finish();
+  finish();markGates(D.gl||[],D.tg,D.fx);fixNames();
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
   const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[],decks:O.decks||[],bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[]}:{...D,bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[]};
   const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)).sort((a,b)=>a-b);
@@ -473,6 +473,25 @@ async function defReal(id){
 }
 const isReal=()=>!!(DEF&&DEF.real);
 
+// ---------- ticket gates ----------
+// A walk that crosses a ticket gate's line (json gl, a short segment across the passage) passes that gate: e.gx is the
+// gate's node. A ticket gate with no line is passed by walking through its node (n.tg without n.tgl). Every gate passed
+// costs GATEP in the route search, so a way that leaves the paid area and comes back in through another gate is taken
+// only when there is no way inside; a change between companies, which has to pass gates, still goes through. Which side
+// of a gate is "inside" is not guessed: only gates passed are counted, and each one is said in the steps.
+const GATEP=400;
+function markGates(GL,tg,fx){const TG=tg?tg.map(i=>N['t'+i]).filter(Boolean):Object.values(N).filter(n=>n.k==='gate'&&!n.exit&&n.nm&&/改札|Gate/i.test(n.nm[0]));TG.forEach(n=>n.tg=1);
+  if(fx){const id=i=>i<0?'t'+(-i-1):'s'+i,FX=new Map();fx.forEach(([a,b,g,ge])=>{const v=g>=0?('t'+g+(ge?'~':'')):1;FX.set(id(a)+'|'+id(b),v);FX.set(id(b)+'|'+id(a),v)});for(const e of E){const v=FX.get(e.a+'|'+e.b);if(v===undefined)continue;if(v===1)e.fx=1;else{e.gx=v.replace('~','');if(v.endsWith('~'))e.gxe=1}e.c+=GATEP}}
+  const side=(ax,az,bx,bz,px,pz)=>(bx-ax)*(pz-az)-(bz-az)*(px-ax);
+  const L=GL.filter(g=>g.length>=5).map(([f,ax,az,bx,bz])=>{const l=Math.hypot(bx-ax,bz-az)||1,ux=(bx-ax)/l,uz=(bz-az)/l;
+    const m={f,ax:ax-ux,az:az-uz,bx:bx+ux,bz:bz+uz};let best=null,bd=15;for(const n of TG){if(n.f!==f)continue;const d=Math.hypot(n.x-(ax+bx)/2,n.z-(az+bz)/2);if(d<bd){bd=d;best=n}}
+    if(best){m.g=best.id;best.tgl=1}return m}).filter(m=>m.g);
+  for(const e of E){if(e.t!=='walk')continue;const A=N[e.a],B=N[e.b];if(A.f!==B.f)continue;
+    for(const m of L){if(m.f!==A.f||e.a===m.g||e.b===m.g)continue;const s1=side(m.ax,m.az,m.bx,m.bz,A.x,A.z)>=0,s2=side(m.ax,m.az,m.bx,m.bz,B.x,B.z)>=0;if(s1===s2)continue;
+      const t1=side(A.x,A.z,B.x,B.z,m.ax,m.az),t2=side(A.x,A.z,B.x,B.z,m.bx,m.bz);if((t1>0)===(t2>0)&&t1!==0&&t2!==0)continue;e.gx=m.g;e.c+=GATEP;break}}}
+// the gate a route passes at its i-th edge, or null
+function gateAt(r,i){const e=r.ES[i];if(e.gx)return e.gx;if(e.fx)return 'FX';const v=r.P[i+1];return i+1<r.P.length-1&&N[v].tg?v:null}
+
 // ---------- routing ----------
 function route(s,g,m,oneway=true){
   const ok=ALLOW[m].split(' '),dist={[s]:0},prev={},done=new Set(),hp=[[0,s]];
@@ -480,10 +499,12 @@ function route(s,g,m,oneway=true){
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
-    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(m!=='bf'&&e.t==='elev'?70:0)+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
+    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(m!=='bf'&&e.t==='elev'?70:0)+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(N[v].tg&&!isGoal(v)?GATEP:0)-(e.gx&&(e.gx===s||e.gx===g)?GATEP:0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
   // one-way escalators are never walked the wrong way: no route is better than a route that cannot be walked
   if(goal===null||goal===s)return null;const P=[goal],ES=[];let c=goal;while(c!==s){ES.unshift(prev[c].e);c=prev[c].u;P.unshift(c)}
-  return {P,ES,cost:dist[goal]||0,goal};
+  // the gate weight steers the search only; it is not walking time
+  let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=GATEP;const v=P[i+1];if(i+1<P.length-1&&N[v].tg)gp+=GATEP});
+  return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),goal};
 }
 const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
 const label=id=>isSp(id)?SPN(id):nm(N[id]);
@@ -513,6 +534,9 @@ function steps(r){
       const lm=landmark(g.e,last?next:null);let fg=0;for(let q=g.s;q<g.e;q++)fg|=(r.ES[q].g||0)|(r.ES[q].est?8:0);const warn=(fg&1?' · '+t.wstep:'')+(fg&2?' · '+t.wslope:'')+(fg&8?' · ⚠ '+t.westw:'');
       out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+warn+(lm?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:g.turn||'S'})})};
   r.ES.forEach((e,i)=>{const A=N[P[i]],B=N[P[i+1]];
+    const gx=TK?gateAt(r,i):null;
+    if(gx==='FX'){if(rs!==null)walkRun(rs,i,t.leg.gate);rs=null;out.push({ic:'gate',t:t.gateU,u:AREA[B.a][li()],i});if(e.t==='walk'){walk+=e.h;return}}
+    else if(gx&&(e.t==='walk'||e.gxe||e.gx)){if(rs!==null)walkRun(rs,i,nm(N[gx]));rs=null;out.push({ic:'gate',t:e.gxe?t.gateE(nm(N[gx])):t.gate(nm(N[gx])),u:AREA[B.a][li()],i});if(e.t==='walk'){walk+=e.h;return}}
     if(e.t==='walk'){if(rs===null)rs=i;walk+=e.h;return}
     if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nm(A));out.push({ic:'gate',t:t.gate(nm(A)),u:AREA[B.a][li()],i});walk+=e.h;return}
     const lastS=out[out.length-1],gap=rs===null?0:runLen(rs,i),cont=gap<10&&lastS.ic===e.t&&lastS.f0!==undefined;
@@ -872,6 +896,7 @@ function exitMarks(){const P=[],Q=[],col=0xf2c230;
     // a subway entrance (n.down, conn/exit_open.py): the passage below is not in the map, so draw only the mouth of the
     // stairs going down beyond the frame: a dark well with step edges and a low parapet round it, so it does not read as a cliff
     if(n.down){const ox=-dx,oz=-dz,L0=0.4,L=3.4,c=(t,o)=>[n.x+ox*t+px*o,n.z+oz*t+pz*o];
+      {const [x,z]=c(L0+L/2,0);Q.push([x,y-0.06,z,4.9,0.1,L+1.4,dx,dz,n.f,0xaeb4b9])}   // a pavement apron round it, just under the floor, so the box never ends over the dark
       {const [x,z]=c(L0+L/2,0);Q.push([x,y+0.03,z,2.8,0.04,L,dx,dz,n.f,0x1d2024])}
       for(let k=0;k<7;k++){const t=L0+0.25+k*0.45,[x,z]=c(t,0),g=Math.round(0xb0-k*0x14);Q.push([x,y+0.06,z,2.7,0.03,0.07,dx,dz,n.f,(g<<16)|(g<<8)|g])}
       for(const s2 of [-1,1]){const [x,z]=c(L0+L/2,1.45*s2);Q.push([x,y+0.45,z,0.14,0.9,L,dx,dz,n.f,0x8d939a])}
@@ -1005,7 +1030,7 @@ const WCF={ja:{ost:'オストメイト',bed:'介助用ベッド',baby:'おむつ
 function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(typeof bumpL==='function')bumpL();
   $('ph').textContent=t.pick;$('pbrand').textContent=t.brand;$('ptag').textContent=t.tag;$('pq').placeholder=t.pq;$('pq').setAttribute('aria-label',t.pq);$('chg').textContent=t.chg;if(!$('pick').hidden)plist();
   $('ttl').textContent=t.ttl(DEF?(DEF.name[li()]??DEF.name[1]):'');$('lfrom').textContent=t.from;$('lto').textContent=t.to;
-  {const r=t.tr,k=!!odKey();$('trt').textContent=r.t;$('trk').textContent=k?r.k+' ✓':r.k;$('trin').placeholder=r.ph;$('trin').setAttribute('aria-label',r.ph);$('trsave').textContent=r.save;$('trdel').textContent=r.del;$('trdel').hidden=!k;$('trnote').textContent=r.note;if(typeof renderTrains==='function'&&TRD)renderTrains()}
+  {const r=t.tr,k=!!odKey();$('trt').textContent=r.t;$('trbeta').textContent=t.note.replace(/です$/,'');$('trk').textContent=k?r.k+' ✓':r.k;$('trin').placeholder=r.ph;$('trin').setAttribute('aria-label',r.ph);$('trsave').textContent=r.save;$('trdel').textContent=r.del;$('trdel').hidden=!k;$('trnote').textContent=r.note;if(typeof renderTrains==='function'&&TRD)renderTrains()}
   $('lgap').textContent=t.gap;$('go').textContent=t.go;$('swap').setAttribute('aria-label',t.swap);$('home').setAttribute('aria-label',t.over);$('home').title=t.over;
   $('exit').setAttribute('aria-label',t.exit);$('exit').title=t.exit;$('prev').textContent='‹ '+t.prev;$('next').textContent=t.next+' ›';$('ppx').setAttribute('aria-label',t.less);
   $('grab').setAttribute('aria-label',$('sheet').classList.contains('open')?t.less:t.more);
@@ -1016,7 +1041,7 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#8a9098',est:'#ffb020',estw:'#8c8168',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
     $('attr').hidden=!DEF.attr;$('attr').classList.remove('open');if(!$('attr')._t){$('attr')._t=1;$('attr').addEventListener('click',e=>{const t=e.currentTarget;t.classList.toggle('open');clearTimeout(t._c);if(t.classList.contains('open'))t._c=setTimeout(()=>t.classList.remove('open'),6000)})}   /* one line; a tap shows the whole credit */$('attr').textContent=(DEF.osmOnly?'出典：© OpenStreetMap contributors（ODbL）':'出典：国土交通省 高精度測位社会プロジェクト（加工して作成）'+(DEF.osm?'／© OpenStreetMap contributors':''))+(DEF.exs||'');$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs+(DEF.exh||'');
-    const PDUP={};labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref&&o.n.pref.length){const k=o.n.pref.join('・');PDUP[k]=(PDUP[k]||0)+1}});
+    gateShorts();const PDUP={};labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref&&o.n.pref.length){const k=o.n.pref.join('・');PDUP[k]=(PDUP[k]||0)+1}});
     labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'',ab=r.length&&PDUP[r.join('・')]>1?lineAbbr(o.n.pln?o.n.pln[0]:''):'';o.el.innerHTML=(ab?`<i class="pi">${esc(ab)}</i>`:'')+(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<b class="pn pnw">${esc(T[L].leg.plat)}</b>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);o.el.style.borderLeft=`6px solid ${lineInk(o.n.pln?o.n.pln[0]:'')}`;return}if(o.n.nm&&o.n.k==='gate'){gateLab(o);return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
     placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');rail()}}
 // two cards with the same numbers (Tokyo: Keiyo 1・2 and Marunouchi 1・2, both red): a short line name before the number
@@ -1025,9 +1050,16 @@ function lineAbbr(ln){let t=String(ln||'').replace(/^(JR|東京メトロ|都営|
 // a gate's card: the full name close up; from far away only the part that tells it apart ("中央改札" of
 // "丸ノ内線 中央改札"), so cut names do not turn into identical cards. A subway entrance says the way down is not mapped.
 const DOWN_T={ja:'地下は未収録',en:'way down not mapped',zh:'地下未收录',ko:'지하 미수록'};
-function gateShort(s){let t=s.replace(/[（(][^）)]*未収録[^）)]*[）)]/g,'').trim();const w=t.split(/[\s　]+/).filter(Boolean);
-  if(w.length>1){const k=w.findIndex((x,i)=>i>0&&/改札|口|Gate|Exit/.test(x));if(k>0)t=w.slice(k).join(' ')}return t}
-function gateLab(o){const full=nm(o.n),sh=gateShort(full);o.el.innerHTML=(sh!==full?`<span class="lfull">${esc(full)}</span><span class="lshort">${esc(sh)}</span>`:esc(full))+(o.n.down?`<small class="ldown">${esc(DOWN_T[L]||DOWN_T.en)}</small>`:'')}
+function gateShort(s){let t=s.replace(/[（(][^）)]*未収録[^）)]*[）)]/g,'').replace(/^つくばエクスプレス\s*/,'TX ').trim();const w=t.split(/[\s　]+/).filter(Boolean);
+  if(w.length>1){let k=w.findIndex((x,i)=>i>0&&/改札|口|Gate|Exit/.test(x));if(k>0&&/改札|口|Gate|Exit/.test(w[w.length-1])&&!/^(改札|出口|Gate|Exit)/.test(w[w.length-1]))k=w.length-1;if(k>0){const g=/^(改札|出口|Gate|Exit)/.test(w[k])?k-1:k;
+    // keep the word before a bare "改札"/"出口" ("日本橋口 改札"); a line name is shortened ("丸ノ内線" -> "丸ノ内")
+    t=w.slice(g).join(' ');if(g<k&&g>=0)t=t.replace(/^(.+?)線\s/,'$1 ')}}return t}
+// short names that would read the same as another card, or say only "改札"/"出口", keep the line or exit name in front
+let GSHORT={};function gateShorts(){GSHORT={};const c={},q=s=>s.replace(/^(JR|東京メトロ|都営|東武|京王|小田急|西武|南海|近鉄|つくばエクスプレス|TX)\s*/,'');
+  const ab=w=>({'つくばエクスプレス':'TX','東京メトロ':'メトロ'}[w]||w.replace(/線$/,''));
+  const L1=labs.filter(o=>o.n.nm&&o.n.k==='gate').map(o=>{const full=nm(o.n),sh=gateShort(full);c[sh]=(c[sh]||0)+1;return [o.id,full,sh]});
+  for(const [id,full,sh] of L1){let t=sh;if(c[sh]>1||/^(改札|出口|Gate|Exit)$/.test(sh)){const w=full.split(/[\s　]+/).filter(Boolean);t=w.length>1&&!sh.startsWith(w[0])?ab(w[0])+' '+sh:full}GSHORT[id]=t}}
+function gateLab(o){const full=nm(o.n),sh=GSHORT[o.id]||gateShort(full);o.el.innerHTML=(sh!==full?`<span class="lfull">${esc(full)}</span><span class="lshort">${esc(sh)}</span>`:esc(full))+(o.n.down?`<small class="ldown">${esc(DOWN_T[L]||DOWN_T.en)}</small>`:'')}
 // the colour of a platform's line on its name card, so two cards with the same numbers can be told apart
 function lineInk(ln){ln=String(ln||'');const K=[['山手','#80c241'],['京浜東北','#00b2e5'],['中央・総武','#ffd400'],['総武快速','#007ac0'],['総武','#ffd400'],['中央本線','#f15a22'],['中央線','#f15a22'],['中央','#f15a22'],['東海道新幹線','#1a5ea8'],['新幹線','#00905f'],['東海道','#f68b1e'],['横須賀','#007ac0'],['京葉','#c9242f'],['埼京','#00ac9a'],['湘南新宿','#e21f26'],['丸ノ内','#e60012'],['東西','#009bbf'],['日比谷','#9caeb7'],['銀座','#f39700'],['大江戸','#b6007a'],['都営新宿','#6cbb5a'],['京王','#dd0077'],['小田急','#0d82c7'],['西武','#00a0de'],['つくば','#2e3192'],['南海本線','#00a051'],['高野','#0067b0'],['南海','#00a051'],['近鉄','#d50032'],['阪神','#0067b0']];
   for(const [k,c] of K)if(ln.includes(k))return c;let h=0;for(const ch of ln)h=(h*31+ch.charCodeAt(0))%360;return ln?`hsl(${h},60%,45%)`:'#0d1b2a'}
@@ -1040,7 +1072,7 @@ function update(){const t=T[L];save();FF=null;document.body.classList.toggle('bf
   ST=[];const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
   if(!S.from||!S.to){fail(t.noSel);$('sum').innerHTML=`<span>${esc(t.noSel)}</span>`;placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');return}
   if(S.from===S.to)return fail(t.same);
-  cur=route(S.from,S.to,S.mode);if(!cur)return fail(t.none);
+  cur=route(S.from,S.to,S.mode);if(!cur)return fail(S.mode==='fast'?t.none:t.noEv);
   if(isSp(S.to))labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
   const st=steps(cur);ST=st.out;const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
@@ -1130,7 +1162,9 @@ function frame(a,b,minD,dir,extra=[],k=1.3){const pts=[...CP.slice(a,b+1),...ext
   for(const p of pts){const q=p.clone().sub(c),x=Math.abs(q.dot(rt)),y=Math.abs(q.dot(up)),z=q.dot(back);need=Math.max(need,x/tH+z,y/tV+z)}
   FOC={t:c,d:Math.max(minD,need*k/1.05,sz*0.6),dir,sh:ph}}
 function stepEnd(k){const s=ST[k];if(s.ic==='start'||s.ic==='end')return s.i;if(s.e!==undefined)return s.e;if(s.j!==undefined)return s.j+1;return ST[k+1]?ST[k+1].i:s.i}
-function goStep(k){SK=k;FF=null;navCard();bumpL();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();if(!curve)return;
+function goStep(k){SK=k;FF=null;navCard();bumpL();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();
+  // no route line (cleared): still reset the step state, or the gate/platform labels stay hidden; back to the whole station view
+  if(!curve){if(k<0){ACT=null;LMK=null;labs.forEach(o=>o.el.classList.remove('lm'));PINS.forEach(p=>p.visible=true);dim();if(!S.from&&!S.to)home()}return}
   if(SEG){routeG.remove(SEG);SEG=null}TUBE.material.opacity=k<0?1:0.35;GLOW.visible=k<0;marker.visible=halo.visible=k>=0;
   if(k>=0){const a=ST[k].i,b=stepEnd(k);if(b>a){const sp=new THREE.CurvePath();for(let j=a;j<b;j++)sp.add(new THREE.LineCurve3(CP[j],CP[j+1]));
     SEG=new THREE.Mesh(new THREE.TubeGeometry(sp,Math.min(2000,(b-a)*16),0.62*RS,10,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:!isReal()}));SEG.renderOrder=7;routeG.add(SEG)}}
@@ -1226,7 +1260,17 @@ $('trk').addEventListener('click',()=>{const f=$('trform');f.hidden=!f.hidden;$(
 $('trform').addEventListener('submit',e=>{e.preventDefault();const v=$('trin').value.trim();if(!v)return;try{localStorage.setItem('ekodpt',v)}catch(x){}$('trin').value='';$('trform').hidden=true;texts();loadTrains(true)});
 $('trdel').addEventListener('click',()=>{try{localStorage.removeItem('ekodpt');Object.keys(localStorage).filter(k=>k.startsWith('ektt:')&&k.endsWith(':k')).forEach(k=>localStorage.removeItem(k))}catch(x){}$('trin').value='';$('trform').hidden=true;texts();loadTrains(true)});
 setInterval(()=>{if(TRD&&!document.hidden)renderTrains()},30000);
+// gate / exit / platform names that came through untranslated from the source data (OSM has no name:en etc. for
+// them). Whole names by the Japanese one, then line names inside platform names. [en, zh, ko]
+const NAMEFIX={'昭和通り改札':['Showa-dori Gate','昭和通检票口','쇼와도리 개찰구'],'電気街改札':['Electric Town Gate','电器街检票口','덴키가이 개찰구'],
+ '中央改札':['Central Gate','中央检票口','중앙 개찰구'],'ヨドバシカメラ マルチメディアAkiba つくば線口':['Yodobashi Akiba Tsukuba Express Entrance','友都八喜 Akiba 筑波快线口','요도바시 Akiba 쓰쿠바선 출입구'],
+ '電気街北口出口':['Electric Town North Exit','电器街北口出口','덴키가이 북쪽 출구'],'電気街南口出口':['Electric Town South Exit','电器街南口出口','덴키가이 남쪽 출구']};
+const LINEFIX=[[2,'東京メトロ日比谷線','东京地铁日比谷线'],[2,'つくばエクスプレス線','筑波快线'],[2,'中央·總武緩行線','JR中央·总武缓行线'],[2,'JR山手線・京浜東北線','JR山手线·京滨东北线'],
+ [3,'Tsukuba Express Line','쓰쿠바 익스프레스선'],[3,'JR Chuo-Sobu Line','JR 주오·소부선'],[3,'JR Yamanote Line','JR 야마노테선']];
+function fixNames(){for(const k in N){const n=N[k];if(!n.nm||!n.nm[0])continue;const f=NAMEFIX[n.nm[0]];if(f){n.nm=[n.nm[0],...f];continue}
+  for(const [i,a,b] of LINEFIX)if(n.nm[i]&&n.nm[i].includes(a))n.nm[i]=n.nm[i].split(a).join(b)}}
 async function loadStation(id,fresh){
+  ACT=null;LMK=null;   // a step left open on the previous station would keep this station's gate/platform labels hidden
   $('sum').innerHTML=`<span>${T[L].loading}</span>`;
   YMAP=REAL[id]&&!REAL[id].osmOnly?YM_MLIT:null;
   // 東京: 在来線・新幹線ホームは2階（1階の1つ上）、中央線ホームはその上の高架で半階ほど高い（conn/tokyo_levels.py）
