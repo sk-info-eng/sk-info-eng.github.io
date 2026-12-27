@@ -182,13 +182,13 @@
     }
     const walk=day?0xdad8d0:0xaaa9a5;
     const palette={
-      base:day?0xcacac5:0x999da0,walk,landing:walk,
+      base:day?0xcacac5:0x999da0,walk,landing:walk,est:day?0xe3d3a8:0x8c8168,
       shop:day?0xdab990:0xb49070,other:day?0xbac5c7:0x8c99a3,
       wc:day?0xb6dce6:0x81afc3,stairs:day?0xa6aaac:0x797f87,
       esc:day?0x9fa7aa:0x747f84,elev:day?0xa2adb6:0x798894
     };
     function solid(f,rings,k) {
-      const column=k==='column', base=k==='base', flat=k==='walk'||k==='landing';
+      const column=k==='column', base=k==='base', flat=k==='walk'||k==='landing'||k==='est';
       const depth=column?H:base?1.2:(k==='esc'||k==='stairs')?.3:
         (k==='shop'||k==='wc'||k==='elev')?.12:.25;
       const top=f.y+(column?H:base?-.05:flat?0:.02+depth), bottom=top-depth;
@@ -247,7 +247,7 @@
       const rings=[r,...list(s.h).map(h=>ring(T,h,true)).filter(Boolean)];
       register(f,rings);
       if (!base&&s.c==='plat') continue;
-      const k=base?'base':['walk','shop','other','wc','esc','stairs','elev'].includes(s.c)?s.c:'other';
+      const k=base?'base':['walk','shop','other','wc','esc','stairs','elev','est'].includes(s.c)?s.c:'other';
       solid(f,rings,k);
     }
     for (const c of list(D.cols)) {

@@ -836,8 +836,9 @@
       if (e.t!=='elev') {
         const dx=high.x-x,dz=high.z-z,l=Math.hypot(dx,dz);
         R=Math.max(l<0.5?0:l,H*1.4);
-        if (l<0.5) { s=1; c=0; x-=R/2; }
-        else { s=dx/l; c=dz/l; }
+        // Anchor the flight at its top: it meets the upper floor at the node, any extra run lands on the lower floor.
+        if (l<0.5) { s=1; c=0; x=high.x-R/2; z=high.z; }
+        else { s=dx/l; c=dz/l; x=high.x-s*R; z=high.z-c*R; }
       }
       const frame=[x,g.y-(e.t==='elev'?0:0.05),z,s,c];
       const col=TH[e.t] ?? (e.t==='stairs'?0xe28b35:e.t==='esc'?0x1cbba4:0x367bc9);

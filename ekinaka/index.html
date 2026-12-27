@@ -340,7 +340,7 @@ ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'1本指で移動・2本
  m:{fast:'いちばん早い',nostairs:'階段を使わない',bf:'車いす・ベビーカー'},play:'全体を見る',reset:'視点を戻す',gap:'フロアの間隔',swap:'入れ替え',
  g:{gate:'改札・出口',plat:'ホーム',shop:'店・飲食',fac:'施設'},sp:'出発',gp:'到着',nwc:'いちばん近いトイレ',
  k:{stairs:'階段',esc:'エスカレーター',elev:'エレベーター'},ic:{stairs:'階',esc:'エ',elev:'EV',gate:'改',walk:'歩',start:'発',end:'着'},
- leg:{route:'ルート',stairs:'階段',esc:'エスカレーター',elev:'エレベーター',gate:'改札・出口',plat:'ホーム',shop:'店舗',wc:'トイレ',est:'推定の階段'},
+ leg:{route:'ルート',stairs:'階段',esc:'エスカレーター',elev:'エレベーター',gate:'改札・出口',plat:'ホーム',shop:'店舗',wc:'トイレ',est:'推定の階段',estw:'推定の通路（地図データに無い所）'},
  dirs:{N:'北口方面へ',S:'南口方面へ',W:'丸の内側へ',E:'八重洲側へ',n:'北へ',s:'南へ',e:'東へ',w:'西へ','':''},
  start:n=>`${n} を出発`,walk:(d,m)=>`${d}約${m}m 歩く`,upto:x=>`${x} まで`,
  vert:(k,f,up)=>`${k}で${f}へ${up?'上がる':'下りる'}`,flat:k=>`少しの${k}を通る`,gate:n=>`${n}を通る`,end:n=>`到着：${n}`,
@@ -351,7 +351,7 @@ en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'One finger to move · twist tw
  m:{fast:'Fastest',nostairs:'No stairs',bf:'Step-free'},play:'Whole route',reset:'Reset view',gap:'Floor spacing',swap:'Swap',
  g:{gate:'Gates & exits',plat:'Platforms',shop:'Shops & food',fac:'Facilities'},sp:'From',gp:'To',nwc:'Nearest restroom',
  k:{stairs:'stairs',esc:'escalator',elev:'elevator'},ic:{stairs:'ST',esc:'ES',elev:'EV',gate:'G',walk:'→',start:'A',end:'B'},
- leg:{route:'Route',stairs:'Stairs',esc:'Escalator',elev:'Elevator',gate:'Gates & exits',plat:'Platforms',shop:'Shops',wc:'Restrooms',est:'Estimated stairs'},
+ leg:{route:'Route',stairs:'Stairs',esc:'Escalator',elev:'Elevator',gate:'Gates & exits',plat:'Platforms',shop:'Shops',wc:'Restrooms',est:'Estimated stairs',estw:'Estimated walkway (not in map data)'},
  dirs:{N:'toward North Gate ',S:'toward South Gate ',W:'toward the Marunouchi side ',E:'toward the Yaesu side ',n:'north ',s:'south ',e:'east ',w:'west ','':''},
  start:n=>`Start at ${n}`,walk:(d,m)=>`Walk ${d}about ${m} m`,upto:x=>`to ${x}`,
  vert:(k,f,up)=>`Take the ${k} ${up?'up':'down'} to ${f}`,flat:k=>`Pass a few ${k==='stairs'?'steps':k}`,gate:n=>`Go through ${n}`,end:n=>`Arrive: ${n}`,
@@ -362,7 +362,7 @@ zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'单指移动・双指扭转旋
  m:{fast:'最快',nostairs:'不走楼梯',bf:'轮椅・婴儿车'},play:'查看全程',reset:'重置视角',gap:'楼层间距',swap:'交换',
  g:{gate:'检票口・出口',plat:'站台',shop:'商店・餐饮',fac:'设施'},sp:'出发',gp:'到达',nwc:'最近的洗手间',
  k:{stairs:'楼梯',esc:'自动扶梯',elev:'电梯'},ic:{stairs:'梯',esc:'扶',elev:'EV',gate:'检',walk:'→',start:'起',end:'终'},
- leg:{route:'路线',stairs:'楼梯',esc:'自动扶梯',elev:'电梯',gate:'检票口・出口',plat:'站台',shop:'商店',wc:'洗手间',est:'推测的楼梯'},
+ leg:{route:'路线',stairs:'楼梯',esc:'自动扶梯',elev:'电梯',gate:'检票口・出口',plat:'站台',shop:'商店',wc:'洗手间',est:'推测的楼梯',estw:'推测的通道（地图数据中没有）'},
  dirs:{N:'往北口方向',S:'往南口方向',W:'往丸之内一侧',E:'往八重洲一侧',n:'往北',s:'往南',e:'往东',w:'往西','':''},
  start:n=>`从 ${n} 出发`,walk:(d,m)=>`${d}步行约${m}米`,upto:x=>`至 ${x}`,
  vert:(k,f,up)=>`${k==='楼梯'?'走':'乘'}${k}${up?'上':'下'}到${f}`,flat:k=>`经过一小段${k}`,gate:n=>`通过 ${n}`,end:n=>`到达：${n}`,
@@ -373,7 +373,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  m:{fast:'가장 빠른 길',nostairs:'계단 없이',bf:'휠체어·유모차'},play:'전체 경로',reset:'시점 초기화',gap:'층 간격',swap:'바꾸기',
  g:{gate:'개찰구·출구',plat:'승강장',shop:'상점·음식',fac:'시설'},sp:'출발',gp:'도착',nwc:'가장 가까운 화장실',
  k:{stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터'},ic:{stairs:'계',esc:'에',elev:'EV',gate:'개',walk:'→',start:'출',end:'도'},
- leg:{route:'경로',stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터',gate:'개찰구·출구',plat:'승강장',shop:'상점',wc:'화장실',est:'추정 계단'},
+ leg:{route:'경로',stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터',gate:'개찰구·출구',plat:'승강장',shop:'상점',wc:'화장실',est:'추정 계단',estw:'추정 통로(지도 데이터에 없음)'},
  dirs:{N:'북쪽 개찰구 방향으로 ',S:'남쪽 개찰구 방향으로 ',W:'마루노우치 쪽으로 ',E:'야에스 쪽으로 ',n:'북쪽으로 ',s:'남쪽으로 ',e:'동쪽으로 ',w:'서쪽으로 ','':''},
  start:n=>`${n}에서 출발`,walk:(d,m)=>`${d}약 ${m}m 걷기`,upto:x=>`${x}까지`,
  vert:(k,f,up)=>`${k}${k==='계단'?'으로':'로'} ${f}까지 ${up?'올라가기':'내려가기'}`,flat:k=>`짧은 ${k} 지나기`,gate:n=>`${n} 통과`,end:n=>`도착: ${n}`,
@@ -382,7 +382,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.26-2';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-1';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -452,9 +452,9 @@ async function defReal(id){
   if(O)addOsm(O);
   finish();
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
-  const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[]}:D;
+  const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[],decks:O.decks||[]}:D;
   const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)).sort((a,b)=>a-b);
-  return {real:true,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate',...(O?['plat']:[]),...(E.some(e=>e.est)?['est']:[]),'shop','wc'],
+  return {real:true,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate',...(O?['plat']:[]),...(E.some(e=>e.est)?['est']:[]),'estw','shop','wc'],
     attr:C.osmOnly?'© OpenStreetMap contributors（ODbL）':`${MLIT}／「${C.ds}」（国土交通省）を加工して作成`+(O?'／ホーム・線路・店舗 © OpenStreetMap contributors':''),
     attrs:C.osmOnly?`駅の通路・階段・エスカレーター・エレベーター・ホーム・番線・線路・改札・出口・店舗・目印: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.file}">${C.file}</a>・<a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図から自動で作っているため、階の数え方や通路のつながりが現地と違う場合があります。ホームへの階段が地図に無い所は、近くの通路から推定でつないでいます。`:`${MLIT}<br>「${C.ds}」（国土交通省）（<a href="${C.url}">${C.url.includes('mlit-indoor')?C.url:'G空間情報センター'}</a>）を加工して作成。${C.note}`+
       (O?`<br>ホーム・番線・線路・目印（モニュメント）・店舗・コインロッカー: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図のため、閉店や工事で現地と違う場合があります。`:'')+
@@ -604,7 +604,10 @@ const world=new THREE.Group();scene.add(world);let routeG=new THREE.Group();scen
 const hsl={};
 // light skins: lift the greys of the model so it reads like a paper map
 const M=(c,o=1,extra={})=>{const col=new THREE.Color(c);if(TH.light){col.getHSL(hsl);if(hsl.s<0.25)col.setHSL(hsl.h,hsl.s*0.5,0.7+hsl.l*0.3)}return new THREE.MeshLambertMaterial({color:col,transparent:o<1,opacity:o,...extra})};
-const Y=f=>f*H*S.gap;
+// MLIT data numbers the street outside as level 0 ("GL") and the station's ground floor as 1F (1): they are the
+// same height, so for those stations 0 sits just below 1F (a step up into the building) and the upper floors close up.
+let YMAP=null;const YM_MLIT=f=>f>=1?f-1:f>0?-0.03*(1-f):f===0?-0.03:f;
+const Y=f=>(YMAP?YMAP(f):f)*H*S.gap;
 let CF=null;
 const box=(w,h,d,x,y,z,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.userData={f:CF,o:m.opacity};world.add(b);return b};
 const P3=(n,lift=0)=>new THREE.Vector3(n.x,Y(n.f)+lift,n.z);
@@ -640,14 +643,14 @@ const WH=2.6; // wall height (m)
 // platforms that look like platforms: tracks (ballast, sleepers, rails) beside them, a white edge and the yellow tactile strip
 // one stair flight, escalator or elevator shaft as geometry lists (main body, handrails, glass, edge lines)
 const EST_C=0xffb020;
-function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,VL=O.l;if(!['stairs','esc','elev'].includes(e.t))return O;const A=N[e.a],B=N[e.b];if(A.f===B.f)return O;let pa=P3(A),pb=P3(B);if(pa.y>pb.y)[pa,pb]=[pb,pa];
+function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,VL=O.l;if(!['stairs','esc','elev'].includes(e.t))return O;const A=N[e.a],B=N[e.b];if(A.f===B.f||Math.abs(Y(A.f)-Y(B.f))<0.1)return O;let pa=P3(A),pb=P3(B);if(pa.y>pb.y)[pa,pb]=[pb,pa];
     const key=e.t+'|'+Math.min(A.f,B.f)+'|'+Math.max(A.f,B.f),rise=pb.y-pa.y;
     if(e.t==='elev'){const g=new THREE.BoxGeometry(2.4,rise,2.4);g.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VG,key,g);
       const c=new THREE.BoxGeometry(1.5,2.2,1.5);c.translate(pa.x,pa.y+1.1,pa.z);put(VS,key,c);
       const ed=new THREE.EdgesGeometry(new THREE.BoxGeometry(2.4,rise,2.4));ed.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VL,key,ed);return O}
     // local frame: x across, y up, z along the climb; a flight needs some run even when the data puts both ends on one spot
     let dx=pb.x-pa.x,dz=pb.z-pa.z,run=Math.hypot(dx,dz);if(run<0.5){dx=1;dz=0;run=0}const ux=dx/(Math.hypot(dx,dz)),uz=dz/(Math.hypot(dx,dz));
-    const R=Math.max(run,rise*1.4),c0=run?pa:new THREE.Vector3(pa.x-ux*R/2,pa.y,pa.z-uz*R/2),ang=Math.atan2(ux,uz),w=e.t==='stairs'?2.4:1.3;
+    const R=Math.max(run,rise*1.4),c0=run?new THREE.Vector3(pb.x-ux*R,pa.y,pb.z-uz*R):new THREE.Vector3(pb.x-ux*R/2,pa.y,pb.z-uz*R/2),ang=Math.atan2(ux,uz),w=e.t==='stairs'?2.4:1.3;
     const T=g=>{g.rotateY(ang);g.translate(c0.x,c0.y-0.05,c0.z);return g};
     if(e.est){const slope=Math.atan2(rise,R),L=Math.hypot(rise,R),k=Math.max(3,Math.round(L/2.2));O.x=O.x||[];for(let i=0;i<k;i++){const g=new THREE.BoxGeometry(w*0.8,0.35,L/k*0.55);g.rotateX(-slope);const t=(i+0.5)/k;g.translate(0,rise*t+0.2,R*t);O.x.push(T(g))}return O}
     const n=Math.max(6,Math.min(36,Math.round(rise/0.22))),sh=rise/n,sd=R/n;
@@ -686,11 +689,55 @@ function markModel(m){const G=new THREE.Group(),y=Y(m.f),M=(c,o=1)=>new THREE.Me
   else if(m.t==='eye'){const e=add(new THREE.SphereGeometry(1,32,16),0xdfeef8,0,2.2,0);e.scale.set(2.6,1.1,0.35);const i=add(new THREE.SphereGeometry(0.55,24,12),0x2a3440,0,2.2,0.2);i.scale.set(1,1,0.5);add(new THREE.BoxGeometry(6.4,3.6,0.2),0x8f8a84,0,2.0,-0.3)}
   else{add(new THREE.BoxGeometry(1.4,0.3,0.9),0x8f8a84,0,0.15,0);add(new THREE.BoxGeometry(1.0,1.8,0.3),0x5f5b57,0,1.2,0)}
   return G}
+// ---------- making the station hang together ----------
+// Every stair and escalator is drawn so that its top meets the upper floor exactly at the network node,
+// the upper floor gets an opening above it, each end that has no floor under it gets a landing, and
+// platforms and tracks stand on a deck (piers down to the ground when elevated, side walls when underground).
+const PIP=(x,z,p)=>{let r=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],zi=p[i+1],xj=p[j],zj=p[j+1];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)r=!r}return r};
+const inSp=(x,z,s)=>{if(!s||!s.p||s.p.length<6||!PIP(x,z,s.p))return false;for(const h of s.h||[])if(PIP(x,z,h))return false;return true};
+function flights(){const out=[];for(const e of E){if(!['stairs','esc','elev'].includes(e.t))continue;const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f)continue;
+  const low=Y(A.f)<Y(B.f)?A:B,high=low===A?B:A,H=Math.abs(Y(A.f)-Y(B.f));if(H<0.1)continue;let s=0,c=1,R=0,x=low.x,z=low.z;
+  if(e.t!=='elev'){const dx=high.x-low.x,dz=high.z-low.z,l=Math.hypot(dx,dz);R=Math.max(l<0.5?0:l,H*1.4);if(l<0.5){s=1;c=0;x=high.x-R/2;z=high.z}else{s=dx/l;c=dz/l;x=high.x-s*R;z=high.z-c*R}}
+  out.push({e,low,high,H,R,s,c,x,z,w:e.t==='stairs'?2.6:e.t==='esc'?1.7:2.6})}return out}
+function cutOpenings(D,F){
+  const byF={};const add=(s,i,arr)=>{(byF[s.o]=byF[s.o]||[]).push({s,i,arr})};
+  const floors=(D.floors||[]).map(s=>({...s})),spaces=(D.spaces||[]).map(s=>s.n?{...s,c:'est'}:{...s});floors.forEach((s,i)=>add(s,i,floors));spaces.forEach((s,i)=>add(s,i,spaces));
+  let n=0;const LV=[...new Set([...floors,...spaces].map(s=>s.o))];
+  for(const g of F){if(g.e.t==='elev'||g.e.est)continue;const y0=Y(g.low.f);
+    for(const f of LV){const yf=Y(f);if(!(yf>y0+0.5&&yf<=y0+g.H+0.01))continue;
+      const t0=Math.max(0,(yf-4.5-y0)/g.H),t1=Math.min(1,(yf+0.3-y0)/g.H),a=g.R*t0,b=Math.min(g.R*t1,g.R-0.25);if(b-a<1)continue;
+      const hw=g.w/2+0.25,rc=[[a,-hw],[b,-hw],[b,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);const ring=rc.flat().map(v=>Math.round(v*100)/100);
+      for(const it of byF[f]||[]){const s=it.s;if(!rc.every(([x,z])=>inSp(x,z,s)))continue;
+        if((s.h||[]).some(h=>rc.some(([x,z])=>PIP(x,z,h))||[0,2,4,6].some(k=>PIP(ring[k],ring[k+1],h))))continue;
+        s.h=[...(s.h||[]),ring];n++}}}
+  window.__openings=n;return {...D,floors,spaces}}
+function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad:{},deck:{},pier:{},tun:{}},put=(k,f,g)=>(G[k][f]=G[k][f]||[]).push(g);
+  const LV={};for(const s of [...(D.floors||[]),...(D.spaces||[]),...(D.decks||[])])(LV[s.o]=LV[s.o]||[]).push(s);
+  const covered=(x,z,f)=>[[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>(LV[f]||[]).some(s=>inSp(x+dx,z+dz,s)));
+  // landings where a flight or a gate ends with nothing under it
+  let pads=0;const pad=(x,z,f,s,c,len)=>{const g=new THREE.BoxGeometry(3.6,0.3,len);g.rotateY(Math.atan2(s,c));g.translate(x,Y(f)-0.15,z);put('pad',f,g);pads++};
+  for(const g of F){const ends=g.e.t==='elev'?[[g.low.x,g.low.z,g.low.f,0],[g.high.x,g.high.z,g.high.f,0]]:[[g.x,g.z,g.low.f,-1],[g.high.x,g.high.z,g.high.f,1]];
+    for(const [x,z,f,k] of ends)if(!covered(x,z,f))pad(x+g.s*k*1.6,z+g.c*k*1.6,f,g.s,g.c,g.e.t==='elev'?3.6:3.4)}
+  for(const id in N){const n=N[id];if(n.k==='gate'&&Number.isInteger(n.f)&&!covered(n.x,n.z,n.f))pad(n.x,n.z,n.f,0,1,4)}
+  // decks under platforms and tracks
+  for(const d of D.decks||[]){const f=d.o,top=Y(f)-1.33,ring=a=>{const v=[];for(let i=0;i<a.length;i+=2)v.push(new THREE.Vector2(a[i],-a[i+1]));return v};
+    const sh=new THREE.Shape(ring(d.p));(d.h||[]).forEach(h=>sh.holes.push(new THREE.Path(ring(h))));
+    const g=new THREE.ExtrudeGeometry(sh,{depth:0.7,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,top-0.7,0);put('deck',f,g);
+    let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<d.p.length;i+=2){x0=Math.min(x0,d.p[i]);x1=Math.max(x1,d.p[i]);z0=Math.min(z0,d.p[i+1]);z1=Math.max(z1,d.p[i+1])}
+    if(f>gnd){const yb=Y(gnd)-1.3,h=top-0.7-yb;if(h>1)for(let x=x0+4;x<x1;x+=12)for(let z=z0+4;z<z1;z+=12)if(inSp(x,z,d)){const p=new THREE.BoxGeometry(1.3,h,1.3);p.translate(x,yb+h/2,z);put('pier',f,p)}}
+    else if(f<gnd){for(let i=0;i<d.p.length;i+=2){const j=(i+2)%d.p.length,ax=d.p[i],az=d.p[i+1],bx=d.p[j],bz=d.p[j+1],L=Math.hypot(bx-ax,bz-az);if(L<0.5)continue;
+      const w=new THREE.BoxGeometry(L,6.5,0.3);w.rotateY(-Math.atan2(bz-az,bx-ax));w.translate((ax+bx)/2,top-0.7+3.25,(az+bz)/2);put('tun',f,w)}}}
+  const mk=(k,col,op,dw)=>{for(const f in G[k]){const m=new THREE.Mesh(mergeGeos(G[k][f]),new THREE.MeshLambertMaterial({color:col,transparent:op<1,opacity:op,depthWrite:dw}));m.userData={f:+f,o:op};world.add(m)}};
+  mk('pad',TH.light?0xe3d3a8:0x8c8168,0.97,true);mk('deck',TH.light?0x9aa1a6:0x5c636a,1,true);mk('pier',TH.light?0xa9b0b5:0x666d74,1,true);mk('tun',TH.light?0x8b949b:0x4a525a,0.32,false);
+  // the ground: a faint plane at street level so elevated decks stand on something and underground reads as underground
+  if(D.bbox){const [a,b,c2,d2]=D.bbox,w=Math.abs(c2-a)+160,h=Math.abs(d2-b)+160,g=new THREE.PlaneGeometry(w,h);g.rotateX(-Math.PI/2);g.translate((a+c2)/2,Y(gnd)-1.31,(b+d2)/2);
+    const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:TH.light?0xc9cfc5:0x2b3a33,transparent:true,opacity:0.55,depthWrite:false}));m.userData={f:gnd,o:0.55};m.renderOrder=-1;world.add(m)}
+  window.__pads=pads}
 function buildTokyo(D){
   // stations with full plan data (geoV:2) are drawn by the look/ modules (floors, walls, platforms, tracks, stairs, gates, landmarks)
   if(D.geoV===2&&window.EKI_SURFACE&&window.EKI_PLATFORM&&window.EKI_PARTS){
-    const c={THREE,D,N,E,Y,P3,TH,WH,PH:1,phone:Math.min(innerWidth,innerHeight)<600};
-    [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));return}
+    const F=flights(),D3=cutOpenings(D,F),c={THREE,D:D3,N,E,Y,P3,TH,WH,PH:1,phone:Math.min(innerWidth,innerHeight)<600};
+    [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));connectWorld(D3,F);return}
   const V2=D.geoV===2,THK2=V2?{plat:1.0,walk:0.25,shop:0.12,other:0.25,wc:0.12,elev:0.12,stairs:0.3,esc:0.3}:THK;
   const addMesh=(g,f,col,op,y,ro=1,extra={})=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,transparent:true,opacity:op,...extra}));m.rotation.x=-Math.PI/2;m.position.y=y;m.userData={f,o:op};m.renderOrder=ro;world.add(m);return m};
   const addLines=(arr,f,col,op,y)=>{if(!arr.length)return;const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));ln.position.y=y;ln.userData={f,o:op};world.add(ln)};
@@ -863,7 +910,7 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   $('lsel').value=L;$('psel').value=L;setHid($('sheet').classList.contains('hid'));$('sib').setAttribute('aria-label',t.si);$('sib').title=t.si;$('six').setAttribute('aria-label',t.less);if($('lblb'))lblApply();if(!$('si').hidden)siRender();
   ['skins','skins2'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>{b.textContent=t.skins[b.dataset.k];b.setAttribute('aria-pressed',b.dataset.k===S.skin)}));
   $('lskin').textContent=t.skin;$('lskin2').textContent=t.skin;$('ver').textContent=t.ver(VER);$('ver2').textContent=t.ver(VER);$('about').textContent=t.about;
-  const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#8a9098',est:'#ffb020',shop:'#8a6440',wc:'var(--wc)'};
+  const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#8a9098',est:'#ffb020',estw:'#8c8168',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
     $('attr').hidden=!DEF.attr;$('attr').textContent=(DEF.osmOnly?'出典：© OpenStreetMap contributors（ODbL）':'出典：国土交通省 高精度測位社会プロジェクト（加工して作成）'+(DEF.osm?'／© OpenStreetMap contributors':''))+(DEF.exs||'');$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs+(DEF.exh||'');
     labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'';o.el.innerHTML=(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<span class="pu">${esc(T[L].leg.plat)}</span>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
@@ -1053,6 +1100,7 @@ $('trdel').addEventListener('click',()=>{try{localStorage.removeItem('ekodpt');O
 setInterval(()=>{if(TRD&&!document.hidden)renderTrains()},30000);
 async function loadStation(id,fresh){
   $('sum').innerHTML=`<span>${T[L].loading}</span>`;
+  YMAP=REAL[id]&&!REAL[id].osmOnly?YM_MLIT:null;
   try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
   ST_ID=id;S.stn=id;
   const xs=Object.values(N).map(n=>n.x),zs=Object.values(N).map(n=>n.z);DEF.bbox=[Math.min(...xs)-6,Math.min(...zs),Math.max(...xs),Math.max(...zs)];
