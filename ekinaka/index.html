@@ -382,7 +382,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-3';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-4';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -606,6 +606,7 @@ const hsl={};
 const M=(c,o=1,extra={})=>{const col=new THREE.Color(c);if(TH.light){col.getHSL(hsl);if(hsl.s<0.25)col.setHSL(hsl.h,hsl.s*0.5,0.7+hsl.l*0.3)}return new THREE.MeshLambertMaterial({color:col,transparent:o<1,opacity:o,...extra})};
 // MLIT data numbers the street outside as level 0 ("GL") and the station's ground floor as 1F (1): they are the
 // same height, so for those stations 0 sits just below 1F (a step up into the building) and the upper floors close up.
+const STEEP=0.8;window.STEEP=STEEP; // a flight is drawn at its mapped length, at least STEEP x the drawn rise (conn/reshape_stairs.py K)
 let YMAP=null;const YM_MLIT=f=>f>=1?f-1:f>0?-0.03*(1-f):f===0?-0.03:f;
 const Y=f=>(YMAP?YMAP(f):f)*H*S.gap;
 let CF=null;
@@ -650,7 +651,7 @@ function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,
       const ed=new THREE.EdgesGeometry(new THREE.BoxGeometry(2.4,rise,2.4));ed.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VL,key,ed);return O}
     // local frame: x across, y up, z along the climb; a flight needs some run even when the data puts both ends on one spot
     let dx=pb.x-pa.x,dz=pb.z-pa.z,run=Math.hypot(dx,dz);if(run<0.5){dx=1;dz=0;run=0}const ux=dx/(Math.hypot(dx,dz)),uz=dz/(Math.hypot(dx,dz));
-    const R=Math.max(run,rise*1.4),c0=run?new THREE.Vector3(pb.x-ux*R,pa.y,pb.z-uz*R):new THREE.Vector3(pb.x-ux*R/2,pa.y,pb.z-uz*R/2),ang=Math.atan2(ux,uz),w=e.t==='stairs'?2.4:1.3;
+    const R=Math.max(run,rise*STEEP),c0=run?new THREE.Vector3(pb.x-ux*R,pa.y,pb.z-uz*R):new THREE.Vector3(pb.x-ux*R/2,pa.y,pb.z-uz*R/2),ang=Math.atan2(ux,uz),w=e.t==='stairs'?2.4:1.3;
     const T=g=>{g.rotateY(ang);g.translate(c0.x,c0.y-0.05,c0.z);return g};
     if(e.est){const slope=Math.atan2(rise,R),L=Math.hypot(rise,R),k=Math.max(3,Math.round(L/2.2));O.x=O.x||[];for(let i=0;i<k;i++){const g=new THREE.BoxGeometry(w*0.8,0.35,L/k*0.55);g.rotateX(-slope);const t=(i+0.5)/k;g.translate(0,rise*t+0.2,R*t);O.x.push(T(g))}return O}
     const n=Math.max(6,Math.min(36,Math.round(rise/0.22))),sh=rise/n,sd=R/n;
@@ -697,7 +698,7 @@ const PIP=(x,z,p)=>{let r=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){co
 const inSp=(x,z,s)=>{if(!s||!s.p||s.p.length<6||!PIP(x,z,s.p))return false;for(const h of s.h||[])if(PIP(x,z,h))return false;return true};
 function flights(){const out=[];for(const e of E){if(!['stairs','esc','elev'].includes(e.t))continue;const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f)continue;
   const low=Y(A.f)<Y(B.f)?A:B,high=low===A?B:A,H=Math.abs(Y(A.f)-Y(B.f));if(H<0.1)continue;let s=0,c=1,R=0,x=low.x,z=low.z;
-  if(e.t!=='elev'){const dx=high.x-low.x,dz=high.z-low.z,l=Math.hypot(dx,dz);R=Math.max(l<0.5?0:l,H*1.4);if(l<0.5){s=1;c=0;x=high.x-R/2;z=high.z}else{s=dx/l;c=dz/l;x=high.x-s*R;z=high.z-c*R}}
+  if(e.t!=='elev'){const dx=high.x-low.x,dz=high.z-low.z,l=Math.hypot(dx,dz);R=Math.max(l<0.5?0:l,H*STEEP);if(l<0.5){s=1;c=0;x=high.x-R/2;z=high.z}else{s=dx/l;c=dz/l;x=high.x-s*R;z=high.z-c*R}}
   out.push({e,low,high,H,R,s,c,x,z,w:e.t==='stairs'?2.6:e.t==='esc'?1.7:2.6})}return out}
 function cutOpenings(D,F){
   const byF={};const add=(s,i,arr)=>{(byF[s.o]=byF[s.o]||[]).push({s,i,arr})};
@@ -744,9 +745,9 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
   for(const b of D.bld||[]){const lv=Math.min(8,Math.max(1,b[0]-b[1])),y0=yg+Math.max(0,b[1])*LH,pts=[];for(let i=3;i+1<b.length;i+=2)pts.push(new THREE.Vector2(b[i],-b[i+1]));if(pts.length<3)continue;
     // walls only, no roof: from above you look into the building and see the station inside
     const yt=y0+lv*LH,P=[],Nn=[];for(let i=0;i<pts.length;i++){const a=pts[i],c=pts[(i+1)%pts.length],ax=a.x,az=-a.y,cx=c.x,cz=-c.y,L=Math.hypot(cx-ax,cz-az)||1,nx=(cz-az)/L,nz=-(cx-ax)/L;
-      P.push(ax,y0,az,cx,y0,cz,cx,yt,cz,ax,y0,az,cx,yt,cz,ax,yt,az);for(let k=0;k<6;k++)Nn.push(nx,0,nz);BL[b[2]].push(ax,yt,az,cx,yt,cz,ax,y0+0.05,az,cx,y0+0.05,cz,ax,y0,az,ax,yt,az)}
+      P.push(ax,y0,az,cx,y0,cz,cx,yt,cz,ax,y0,az,cx,yt,cz,ax,yt,az);for(let k=0;k<6;k++)Nn.push(nx,0,nz);BL[b[2]].push(ax,yt,az,cx,yt,cz,ax,y0+0.05,az,cx,y0+0.05,cz,ax,y0,az,ax,yt,az);if(b[2]===1)for(let j=1;j<lv;j++){const yj=y0+j*LH;BL[1].push(ax,yj,az,cx,yj,cz)}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));BG[b[2]].push(g)}
-  for(const k of [0,1]){if(!BG[k].length)continue;const op=k?0.24:0.1,m=new THREE.Mesh(mergeGeos(BG[k]),new THREE.MeshLambertMaterial({color:k?(TH.light?0xf0d9b5:0x8a7458):(TH.light?0xdfe4e8:0x56616b),transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.userData={f:'bld',o:op};m.renderOrder=8;world.add(m);
+  for(const k of [0,1]){if(!BG[k].length)continue;const op=k?0.34:0.1,m=new THREE.Mesh(mergeGeos(BG[k]),new THREE.MeshLambertMaterial({color:k?(TH.light?0xe9b97a:0xb07a3e):(TH.light?0xdfe4e8:0x56616b),transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.userData={f:'bld',o:op};m.renderOrder=8;world.add(m);
     const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.9:0.38}));ln.userData={f:'bld',o:k?0.9:0.38};world.add(ln)}
   // names of the station buildings and the biggest landmarks, always facing the camera at a fixed screen size
   const seenN=new Set(),uniq=([i,nm])=>{if(seenN.has(nm)||nm.length>22)return false;seenN.add(nm);return true},byA=[...(D.bldN||[])].filter(([i])=>D.bld[i]).sort((a,b)=>b[2]-a[2]).filter(uniq),pick=[...byA.filter(([i])=>D.bld[i][2]===1).slice(0,3),...byA.filter(([i])=>D.bld[i][2]!==1).slice(0,6)];
