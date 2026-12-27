@@ -835,7 +835,7 @@
       let x=low.x,z=low.z,s=0,c=1,R=0;
       if (e.t!=='elev') {
         const dx=high.x-x,dz=high.z-z,l=Math.hypot(dx,dz);
-        R=Math.max(l<0.5?0:l,H*(window.STEEP||0.8));
+        R=Math.max(l<0.5?0:l,H*(window.STEEP??0.8),1.2);
         // Anchor the flight at its top: it meets the upper floor at the node, any extra run lands on the lower floor.
         if (l<0.5) { s=1; c=0; x=high.x-R/2; z=high.z; }
         else { s=dx/l; c=dz/l; x=high.x-s*R; z=high.z-c*R; }
