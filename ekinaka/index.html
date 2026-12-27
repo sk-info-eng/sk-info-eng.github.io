@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-24';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-25';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -490,7 +490,7 @@ function markGates(GL,tg,fx){const TG=tg?tg.map(i=>N['t'+i]).filter(Boolean):Obj
     for(const m of L){if(m.f!==A.f||e.a===m.g||e.b===m.g)continue;const s1=side(m.ax,m.az,m.bx,m.bz,A.x,A.z)>=0,s2=side(m.ax,m.az,m.bx,m.bz,B.x,B.z)>=0;if(s1===s2)continue;
       const t1=side(A.x,A.z,B.x,B.z,m.ax,m.az),t2=side(A.x,A.z,B.x,B.z,m.bx,m.bz);if((t1>0)===(t2>0)&&t1!==0&&t2!==0)continue;e.gx=m.g;e.c+=GATEP;break}}}
 // the gate a route passes at its i-th edge, or null
-function gateAt(r,i){const e=r.ES[i];if(e.gx)return e.gx;if(e.fx)return 'FX';const v=r.P[i+1];return i+1<r.P.length-1&&N[v].tg?v:null}
+function gateAt(r,i){const e=r.ES[i];if(e.gx)return e.gx;if(e.fx)return 'FX';const v=r.P[i+1];return GATEN&&i+1<r.P.length-1&&N[v].tg?v:null}   // without D.fx a gate node also relays walks inside the gates: only gate lines crossed count
 
 // ---------- routing ----------
 function route(s,g,m,oneway=true){
