@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-25';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-26';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -452,7 +452,9 @@ async function defReal(id){
     const el=f=>{const x=e.find(q=>q[0]===f);if(x)return x[1];let lo=null,hi=null;for(const q of e){if(q[0]<f)lo=q;else if(q[0]>f&&!hi)hi=q}
       if(!lo)return hi[1]-6*(hi[0]-f);if(!hi)return lo[1]+6*(f-lo[0]);return lo[1]+(f-lo[0])/(hi[0]-lo[0])*(hi[1]-lo[1])};
     YMAP=f=>(el(f)-e1)*k/9}
-  window.__FLT=D.flt||null;window.__FOLD=!!D.lev;
+  window.__FLT=D.flt||null;window.__FOLD=!!D.lev;window.__FOLDMAX=D.lev?3:5;
+  // D.fold: real flights kept at their mapped ends that would be steeper than 50 degrees (Namba, Akihabara): only these are drawn as switchbacks
+  window.__FOLDSET=Array.isArray(D.fold)?new Set(D.fold.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;
   N={};E=[];AREA={};
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
   D.links.forEach(([a,b,d,t,g,dir,es])=>E.push({a:'t'+a,b:'t'+b,t,g:g||0,dir:dir||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
@@ -490,7 +492,8 @@ function markGates(GL,tg,fx){const TG=tg?tg.map(i=>N['t'+i]).filter(Boolean):Obj
     for(const m of L){if(m.f!==A.f||e.a===m.g||e.b===m.g)continue;const s1=side(m.ax,m.az,m.bx,m.bz,A.x,A.z)>=0,s2=side(m.ax,m.az,m.bx,m.bz,B.x,B.z)>=0;if(s1===s2)continue;
       const t1=side(A.x,A.z,B.x,B.z,m.ax,m.az),t2=side(A.x,A.z,B.x,B.z,m.bx,m.bz);if((t1>0)===(t2>0)&&t1!==0&&t2!==0)continue;e.gx=m.g;e.c+=GATEP;break}}}
 // the gate a route passes at its i-th edge, or null
-function gateAt(r,i){const e=r.ES[i];if(e.gx)return e.gx;if(e.fx)return 'FX';const v=r.P[i+1];return GATEN&&i+1<r.P.length-1&&N[v].tg?v:null}   // without D.fx a gate node also relays walks inside the gates: only gate lines crossed count
+function gateAt(r,i){const e=r.ES[i];if(e.gx){const g=String(e.gx).replace('~','');return g===r.P[0]||g===r.P[r.P.length-1]?null:e.gx}   // the start/goal gate is already said as 出発/到着
+  if(e.fx)return 'FX';const v=r.P[i+1];return GATEN&&i+1<r.P.length-1&&N[v].tg?v:null}   // without D.fx a gate node also relays walks inside the gates: only gate lines crossed count
 
 // ---------- routing ----------
 function route(s,g,m,oneway=true){
@@ -688,7 +691,7 @@ function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,
     const T=g=>{g.rotateY(ang);g.translate(c0.x,c0.y-0.05,c0.z);return g};
     if(e.est){const slope=Math.atan2(rise,R),L=Math.hypot(rise,R),k=Math.max(3,Math.round(L/2.2));O.x=O.x||[];for(let i=0;i<k;i++){const g=new THREE.BoxGeometry(w*0.8,0.35,L/k*0.55);g.rotateX(-slope);const t=(i+0.5)/k;g.translate(0,rise*t+0.2,R*t);O.x.push(T(g))}return O}
     // too steep over the map's run: switchback lanes side by side (look/eki-parts.js foldLanes), lane k-1 ends at the top node
-    const K=window.foldLanes?foldLanes(R,rise):1,hk=rise/K,lw=w+0.3;
+    const K=window.foldLanes?foldLanes(R,rise,e):1,hk=rise/K,lw=w+0.3;
     for(let li=0;li<K;li++){const q=(li-(K-1)/2)*lw,fwd=(K-1-li)%2===0;
       const LT=g=>{if(!fwd){g.rotateY(Math.PI);g.translate(0,0,R)}g.translate(q,li*hk,0);return T(g)};
       const n=Math.max(K>1?3:6,Math.min(36,Math.round(hk/0.22))),sh=hk/n,sd=R/n;
@@ -741,7 +744,7 @@ function flights(){const out=[];for(const e of E){if(!['stairs','esc','elev'].in
   const low=Y(A.f)<Y(B.f)?A:B,high=low===A?B:A,H=Math.abs(Y(A.f)-Y(B.f));if(H<0.1)continue;let s=0,c=1,R=0,x=low.x,z=low.z;
   if(e.t!=='elev'){const dx=high.x-low.x,dz=high.z-low.z,l=Math.hypot(dx,dz);R=Math.max(l<0.5?0:l,H*STEEP,1.2);if(l<0.5){s=1;c=0;x=high.x-R/2;z=high.z}else{s=dx/l;c=dz/l;x=high.x-s*R;z=high.z-c*R}}
   const fw=e.t==='elev'?0:fltW(low,high),bw=e.t==='stairs'?2.4:1.3,wk=fw?Math.min(3,Math.max(0.45,fw/bw)):1;
-  const k=e.t==='elev'||!window.foldLanes?1:foldLanes(R,H),lw=(e.t==='stairs'?2.4:1.3)*wk+0.3;
+  const k=e.t==='elev'||!window.foldLanes?1:foldLanes(R,H,e),lw=(e.t==='stairs'?2.4:1.3)*wk+0.3;
   out.push({e,low,high,H,R,s,c,x,z,k,w:k>1?k*lw+0.2:e.t==='stairs'?2.4*wk+0.2:e.t==='esc'?1.3*wk+0.4:2.6})}return out}
 function cutOpenings(D,F){
   // every stair/escalator cuts the slabs it passes through: the cut-outs of one level are merged and subtracted from each

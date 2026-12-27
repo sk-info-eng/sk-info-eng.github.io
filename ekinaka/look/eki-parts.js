@@ -305,14 +305,15 @@
     b.top(0,base+0.018,z,2.4,0.31,white,tile.dots);
   }
   // Lanes for a flight steeper than 40 degrees over its run: an odd count, so the lowest lane starts at the low end.
-  // Only where floors are drawn at their real heights (window.__FOLD, Tokyo/Shinjuku): at 9 m a floor, a steep
+  // Only where floors are drawn at their real heights (window.__FOLD, Tokyo/Shinjuku), or where real flights keep their mapped ends (D.fold, Namba/Akihabara, up to 5 lanes): at 9 m a floor, a steep
   // flight is an artefact of the spacing and is kept as one flight.
-  function foldLanes(R,H) {
-    if (!window.__FOLD || !(R>0)) return 1;
+  function foldLanes(R,H,e) {
+    const pick=window.__FOLDSET&&e&&window.__FOLDSET.has(e.a+'|'+e.b);
+    if (!(window.__FOLD||pick) || !(R>0)) return 1;
     let k=Math.ceil(H/(R*Math.tan(40*PI/180)));
     if (k<=1) return 1;
     if (k%2===0) k++;
-    return Math.min(k,3);
+    return Math.min(k,window.__FOLDMAX||3);
   }
   window.foldLanes=foldLanes;
   function stairs(b,R,H,n,phone,accent,fl,platforms) {
@@ -864,7 +865,7 @@
       const n=fn?Math.max(3,Math.min(phone?80:116,phone?Math.round(fn*0.6):fn)):Math.max(6,Math.min(phone?80:116,Math.round(H/(phone?0.32:0.29))));
       // route(): dir 2 starts at A, dir 1 at B, even if B is lower.
       const from=e.dir===2?A:e.dir===1?B:null, edir=from?(from===low?1:-1):0;
-      const k=e.t==='elev'?1:foldLanes(R,H);
+      const k=e.t==='elev'?1:foldLanes(R,H,e);
       if (k===1) {
         const b=g.solid.frame(...frame);
         if (e.t==='stairs') stairs(b,R,H,n,phone,col,g.data.fl,platforms);
