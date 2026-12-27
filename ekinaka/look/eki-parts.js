@@ -304,6 +304,15 @@
     b.box(0,base+0.008,z,2.4,0.016,0.31,0xb78825);
     b.top(0,base+0.018,z,2.4,0.31,white,tile.dots);
   }
+  // Lanes for a flight steeper than 40 degrees over its run: an odd count, so the lowest lane starts at the low end.
+  function foldLanes(R,H) {
+    if (!(R>0)) return 1;
+    let k=Math.ceil(H/(R*Math.tan(40*PI/180)));
+    if (k<=1) return 1;
+    if (k%2===0) k++;
+    return Math.min(k,3);
+  }
+  window.foldLanes=foldLanes;
   function stairs(b,R,H,n,phone,accent,fl,platforms) {
     const dy=H/n;
     b.box(0,H/2-0.12,R/2,2.4,0.22,R,0xaaa9a5,H,true);
@@ -850,16 +859,34 @@
       const col=TH[e.t] ?? (e.t==='stairs'?0xe28b35:e.t==='esc'?0x1cbba4:0x367bc9);
       if (e.est) { estimate(g,frame,e.t,R,H,col); continue; }
       // The endpoints, width and pitch of the complete flight stay fixed.
-      const b=g.solid.frame(...frame);
       const n=fn?Math.max(3,Math.min(phone?80:116,phone?Math.round(fn*0.6):fn)):Math.max(6,Math.min(phone?80:116,Math.round(H/(phone?0.32:0.29))));
-      if (e.t==='stairs') stairs(b,R,H,n,phone,col,g.data.fl,platforms);
-      else {
-        const glass=(g.glass || (g.glass=new Batch())).frame(...frame);
-        if (e.t==='elev') elevator(b,glass,H,phone,col);
+      // route(): dir 2 starts at A, dir 1 at B, even if B is lower.
+      const from=e.dir===2?A:e.dir===1?B:null, edir=from?(from===low?1:-1):0;
+      const k=e.t==='elev'?1:foldLanes(R,H);
+      if (k===1) {
+        const b=g.solid.frame(...frame);
+        if (e.t==='stairs') stairs(b,R,H,n,phone,col,g.data.fl,platforms);
         else {
-          // route(): dir 2 starts at A, dir 1 at B, even if B is lower.
-          const from=e.dir===2?A:e.dir===1?B:null;
-          escalator(b,glass,R,H,n,phone,from?(from===low?1:-1):0,col);
+          const glass=(g.glass || (g.glass=new Batch())).frame(...frame);
+          if (e.t==='elev') elevator(b,glass,H,phone,col);
+          else escalator(b,glass,R,H,n,phone,edir,col);
+        }
+        continue;
+      }
+      // Too steep for one flight over the map's run: the same two ends, joined by k flights that turn back at
+      // landings (a switchback), side by side across the line between the ends. Lane k-1 ends at the top node.
+      const h=H/k, lw=(e.t==='stairs'?2.4:1.3)*wk+0.3, nk=Math.max(3,Math.round(n/k));
+      for (let i=0;i<k;i++) {
+        const q=(i-(k-1)/2)*lw, fwd=(k-1-i)%2===0, y=frame[1]+i*h;
+        const ox=(fwd?x:high.x)+c*q, oz=(fwd?z:high.z)-s*q;
+        const fr=[ox,y,oz,fwd?s:-s,fwd?c:-c,wk];
+        const b=g.solid.frame(...fr);
+        if (e.t==='stairs') stairs(b,R,h,nk,phone,col,g.data.fl,platforms);
+        else escalator(b,(g.glass || (g.glass=new Batch())).frame(...fr),R,h,nk,phone,edir,col);
+        if (i<k-1) {
+          // landing where lane i ends and lane i+1 starts
+          const ex=(fwd?high.x:x)+c*(q+lw/2), ez=(fwd?high.z:z)-s*(q+lw/2);
+          g.solid.frame(ex,y+h,ez,s,c).box(0,-0.1,fwd?0.75:-0.75,2*lw,0.2,1.5,0xaaa9a5);
         }
       }
     }
