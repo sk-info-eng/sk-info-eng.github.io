@@ -383,7 +383,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-16';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-17';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -434,7 +434,7 @@ function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
   O.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=AREA[a]||flNames(f);N['s'+i]={id:'s'+i,f,x,z,a}});
   O.links.forEach(([a,b,d,t,g,es])=>{const A=N[id(a)],B=N[id(b)];if(!A||!B)return;E.push({a:A.id,b:B.id,t,g:g||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(A.x-B.x,A.z-B.z))})});
   O.pois.forEach((p,i)=>{
-    if(p.k==='plat'){if(!p.ok||p.dup)return;const n=N['s'+p.n];if(!n||n.nm)return;const r=p.ref||[];n.nm=['ja','en','zh','ko'].map((l,j)=>(p.ln?p.ln[j]+' ':'')+PLN[l](r));n.k='plat';n.pref=r;n.pln=p.ln||null;if(p.est){n.est=1;E.forEach(e=>{if(e.a===n.id||e.b===n.id)e.est=1})}return}
+    if(p.k==='plat'){if(p.show&&!p.ok&&!p.dup){const n=N['s'+p.n];if(n&&!n.nm){n.nm=['ja','en','zh','ko'].map((l,j)=>p.ln[j]);n.k='plat';n.pref=p.ref||[];n.pln=p.ln;n.nodest=1}return}if(!p.ok||p.dup)return;const n=N['s'+p.n];if(!n||n.nm)return;const r=p.ref||[];n.nm=['ja','en','zh','ko'].map((l,j)=>(p.ln?p.ln[j]+' ':'')+PLN[l](r));n.k='plat';n.pref=r;n.pln=p.ln||null;if(p.est){n.est=1;E.forEach(e=>{if(e.a===n.id||e.b===n.id)e.est=1})}return}
     const m=N['t'+p.m];if(!m)return;const k='q'+i,n={id:k,f:m.f,x:p.x,z:p.z,a:m.a,minor:1};N[k]=n;
     E.push({a:k,b:m.id,t:'walk',g:0,h:Math.max(0.5,Math.hypot(p.x-m.x,p.z-m.z))});
     if(p.k==='locker'){n.lock=1;return}
@@ -785,10 +785,10 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
   for(const b of D.bld||[]){const lv=Math.min(8,Math.max(1,b[0]-b[1])),y0=yg+Math.max(0,b[1])*LH,pts=[];for(let i=3;i+1<b.length;i+=2)pts.push(new THREE.Vector2(b[i],-b[i+1]));if(pts.length<3)continue;
     // walls only, no roof: from above you look into the building and see the station inside
     const yt=y0+lv*LH,P=[],Nn=[];for(let i=0;i<pts.length;i++){const a=pts[i],c=pts[(i+1)%pts.length],ax=a.x,az=-a.y,cx=c.x,cz=-c.y,L=Math.hypot(cx-ax,cz-az)||1,nx=(cz-az)/L,nz=-(cx-ax)/L;
-      P.push(ax,y0,az,cx,y0,cz,cx,yt,cz,ax,y0,az,cx,yt,cz,ax,yt,az);for(let k=0;k<6;k++)Nn.push(nx,0,nz);BL[b[2]].push(ax,yt,az,cx,yt,cz,ax,y0+0.05,az,cx,y0+0.05,cz,ax,y0,az,ax,yt,az);if(b[2]===1)for(let j=1;j<lv;j++){const yj=y0+j*LH;BL[1].push(ax,yj,az,cx,yj,cz)}}
+      P.push(ax,y0,az,cx,y0,cz,cx,yt,cz,ax,y0,az,cx,yt,cz,ax,yt,az);for(let k=0;k<6;k++)Nn.push(nx,0,nz);BL[b[2]].push(ax,yt,az,cx,yt,cz,ax,y0+0.05,az,cx,y0+0.05,cz);/* no vertical corner lines: they ran through the station's floors */if(b[2]===1)for(let j=1;j<lv;j++){const yj=y0+j*LH;BL[1].push(ax,yj,az,cx,yj,cz)}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));BG[b[2]].push(g)}
   for(const k of [0,1]){if(!BG[k].length)continue;const op=k?0.34:0.1,m=new THREE.Mesh(mergeGeos(BG[k]),new THREE.MeshLambertMaterial({color:k?(TH.light?0xe9b97a:0xb07a3e):(TH.light?0xdfe4e8:0x56616b),transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.userData={f:'bld',o:op};m.renderOrder=8;world.add(m);
-    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.9:0.16}));ln.userData={f:'bld',o:k?0.9:0.16};world.add(ln)}
+    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.9:0.09}));ln.userData={f:'bld',o:k?0.9:0.09};world.add(ln)}
   // names of the station buildings and the biggest landmarks, always facing the camera at a fixed screen size
   const seenN=new Set(),uniq=([i,nm])=>{if(seenN.has(nm)||nm.length>22)return false;seenN.add(nm);return true},byA=[...(D.bldN||[])].filter(([i])=>D.bld[i]).sort((a,b)=>b[2]-a[2]).filter(uniq),pick=[...byA.filter(([i])=>D.bld[i][2]===1).slice(0,3),...byA.filter(([i])=>D.bld[i][2]!==1).slice(0,6)];
   for(const [i,nm] of pick){const b=D.bld[i],stB=b[2]===1;let cx=0,cz=0,n=0;for(let k=3;k+1<b.length;k+=2){cx+=b[k];cz+=b[k+1];n++}cx/=n;cz/=n;
@@ -879,8 +879,8 @@ function drawRoute(){
   curve=path;CUM=[0];for(let i=1;i<pts.length;i++)CUM.push(CUM[i-1]+pts[i].distanceTo(pts[i-1]));CP=pts;clen=CUM[CUM.length-1]||1;
   RS=isReal()?Math.min(2.4,Math.max(1.2,Math.hypot(DEF.bbox[2]-DEF.bbox[0],DEF.bbox[3]-DEF.bbox[1])/420)):1;
   const dt=!isReal(),segs=Math.min(4000,Math.max(40,pts.length*12));
-  TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,segs,0.55*RS,8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:dt}));TUBE.renderOrder=5;
-  GLOW=new THREE.Mesh(new THREE.TubeGeometry(path,segs,1.3*RS,8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,opacity:TH.light?0.16:0.18,blending:TH.light?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false,depthTest:dt}));GLOW.renderOrder=4;
+  TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,segs,0.5*Math.min(RS,1.4),8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:dt}));TUBE.renderOrder=5;
+  GLOW=new THREE.Mesh(new THREE.TubeGeometry(path,segs,1.0*Math.min(RS,1.4),8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,opacity:TH.light?0.16:0.18,blending:TH.light?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false,depthTest:dt}));GLOW.renderOrder=4;
   routeG.add(TUBE,GLOW);SEG=null;
   if(isReal())cur.ES.forEach(e=>{const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f||!['stairs','esc','elev'].includes(e.t))return;const O=vertGeo(e,{m:[],r:[],g:[],l:[]});
     const mk=(L,c,op)=>{if(!L.length)return;const m=new THREE.Mesh(mergeGeos(L),new THREE.MeshLambertMaterial({color:c,transparent:op<1,opacity:op}));m.renderOrder=3;routeG.add(m)};
@@ -918,7 +918,7 @@ const LB=$('labels');let labs=[],fls=[];
 function makeLabels(){LB.innerHTML='';LB.appendChild(LEADS);labs=[];fls=[];
   const evs=[];for(const id in N){const n=N[id];if(!n.ev||n.nm||n.wc)continue;if(evs.some(m=>m.f===n.f&&Math.hypot(m.x-n.x,m.z-n.z)<10))continue;evs.push(n);n.evl=1}
   for(const id in N){const n=N[id];if(!n.nm&&!n.wc&&!n.evl)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':n.k==='plat'?' platl':'')+(n.wc?' wcl':'')+(n.evl?' evl':'');b.type='button';
-    b.addEventListener('click',()=>{const to=n.wc&&!n.nm?(n.wcAcc?'WCA':'WC'):n.evl?'EV':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
+    b.addEventListener('click',()=>{if(n.nodest)return;const to=n.wc&&!n.nm?(n.wcAcc?'WCA':'WC'):n.evl?'EV':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
   fls=DEF.floors.map(f=>{const d=document.createElement('div');d.className='lb fl';LB.appendChild(d);return {el:d,f}})}
 const v3=new THREE.Vector3();
 const LEADS=document.createElementNS('http://www.w3.org/2000/svg','svg');LEADS.id='leads';
@@ -933,21 +933,24 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
   const pri=labs.filter(isEnd).map(o=>o.el),vcs=VC.map(o=>o.el),rest=labs.filter(o=>!isEnd(o)).map(o=>o.el).sort((a,b)=>(b.classList.contains('platl')*2+b.classList.contains('gate'))-(a.classList.contains('platl')*2+a.classList.contains('gate')));
   const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+3&&b.y<a.y+a.h+3;
   const meas=el=>{if(!el._w){const d=el.style.display;el.style.display='';el._w=el.offsetWidth||1;el._h=el.offsetHeight;el._hid=getComputedStyle(el).display==='none';el.style.display=d}};const rect=el=>{meas(el);const W=el._w,Hh=el._h,x=parseFloat(el.style.left)-W/2,y=parseFloat(el.style.top)-(el.classList.contains('vt')?Hh/2:Hh);return {x,y,w:W,h:Hh}};
-  const clampX=el=>{meas(el);const W=el._w,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-64,x))+'px'};rest.forEach(el=>{if(el.style.display!=="none")clampX(el)});
+  const RAILW=(()=>{const r=document.querySelector('.fls'),sr=stage.getBoundingClientRect();if(!r||!r.offsetParent)return 64;const b=r.getBoundingClientRect();return Math.max(64,sr.right-b.left+6)})();
+  const clampX=el=>{meas(el);const W=el._w,x=parseFloat(el.style.left);if(W)el.style.left=Math.max(W/2+4,Math.min(w-W/2-RAILW,x))+'px'};rest.forEach(el=>{if(el.style.display!=="none")clampX(el)});
   // Route labels never hide: each tries spots around its point, away from other labels and the route line, and a leader line ties it back
   const rp=[];if(cur&&CP)for(let i=0;i<CP.length;i++){const a=CP[i],b=CP[i+1]||a;for(let k=0;k<3;k++){v3.copy(a).lerp(b,k/3).project(cam);if(v3.z<1)rp.push([(v3.x+1)/2*w,(1-v3.y)/2*h])}}
+  // what covers the map: header, bottom sheet, step card, floor rail and buttons, the credit line. No label goes under them
+  const OB=(()=>{const sr=stage.getBoundingClientRect(),o=[];for(const e of document.querySelectorAll('header,#top,#fls,.fls,#rotl,#rotr,#fit,#full,#sheet,#nav,#attr,.attr,#toast')){const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<0.05)continue;const b=e.getBoundingClientRect();if(b.width<2||b.height<2)continue;o.push({x:b.left-sr.left,y:b.top-sr.top,w:b.width,h:b.height})}return o})();
   const top0=($('attr').hidden?8:$('attr').offsetTop+$('attr').offsetHeight+4),OFF=[[0,0],[0,-30],[-80,-26],[80,-26],[0,-62],[-110,10],[110,10],[0,44],[-120,-64],[120,-64],[0,-96],[0,80],[-150,40],[150,40]];
   let lines='';
   [...pri,...vcs].forEach(el=>{if(el.style.display==='none')return;meas(el);if(el._hid)return;const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top),vt=el.classList.contains('vt');
     let best=null;for(const [dx,dy] of OFF){const r={x:ax+dx-el._w/2,y:ay+dy-(vt?el._h/2:el._h),w:el._w,h:el._h};
-      let sc=Math.hypot(dx,dy)*0.04+(dx||dy?2:0);if(r.x<4||r.x+r.w>w-62||r.y<top0||r.y+r.h>h-4)sc+=400;
+      let sc=Math.hypot(dx,dy)*0.04+(dx||dy?2:0);if(r.x<4||r.x+r.w>w-RAILW||r.y<top0||r.y+r.h>h-4)sc+=400;for(const q of OB)if(ov(r,q))sc+=400;
       for(const q of placed){if(ov(r,q))sc+=120;else if(dx||dy){const ex=Math.max(r.x,Math.min(r.x+r.w,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));for(let t=0.15;t<0.9;t+=0.15){const px=ax+(ex-ax)*t,py=ay+(ey-ay)*t;if(px>q.x&&px<q.x+q.w&&py>q.y&&py<q.y+q.h){sc+=40;break}}}}for(const [px,py] of rp)if(px>r.x-2&&px<r.x+r.w+2&&py>r.y-2&&py<r.y+r.h+2)sc+=6;
       if(!best||sc<best.sc)best={sc,r,dx,dy};if(sc<1)break}
     el.style.left=(ax+best.dx)+'px';el.style.top=(ay+best.dy)+'px';placed.push(best.r);
     if(best.dx||best.dy){const r=best.r,ex=Math.max(r.x+6,Math.min(r.x+r.w-6,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));
       const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor);lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`}});
   LEADS.innerHTML=lines;
-  rest.forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&placed.some(p=>ov(r,p)))el.style.display='none';else placed.push(r)});
+  rest.forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&(placed.some(p=>ov(r,p))||OB.some(p=>ov(r,p))||r.x<2||r.x+r.w>w-2||r.y<2||r.y+r.h>h-2))el.style.display='none';else placed.push(r)});
   const bx=DEF.bbox||[-46,0];fls.forEach(o=>{v3.set(bx[0],Y(o.f),ST_ID==='minato'&&o.f===0?10:0).project(cam);o.el.style.display=FF===null||FF===o.f?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'})}
 
 // ---------- UI ----------
@@ -1021,7 +1024,7 @@ $('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 // place picker (start / destination)
 let PPW='to',PPG='all';
 function ppList(){const t=T[L],q=$('ppq').value.trim().toLowerCase(),cats=['all','bf','gate','plat','shop','fac'];
-  const items=[];for(const id in N){const n=N[id];if(n.nm)items.push({id,n,k:kindOf(n)})}
+  const items=[];for(const id in N){const n=N[id];if(n.nm&&!n.nodest)items.push({id,n,k:kindOf(n)})}
   const has=k=>items.some(x=>x.k===k);
   const spAv={EV:Object.values(N).some(n=>n.ev),WCA:Object.values(N).some(n=>n.wc&&n.wcAcc),WC:Object.values(N).some(n=>n.wc),LOCK:Object.values(N).some(n=>n.lock)};
   $('ppg').innerHTML=cats.filter(c=>c==='all'||(c==='bf'?PPW==='to'&&(spAv.EV||spAv.WCA):has(c))).map(c=>`<button data-g="${c}" aria-pressed="${PPG===c}">${c==='all'?t.all:c==='bf'?t.gbf:t.g[c]}</button>`).join('');
