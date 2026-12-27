@@ -382,7 +382,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-1';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-2';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -431,7 +431,7 @@ const preloadAll=()=>Object.values(REAL).filter(c=>!c.lazy).forEach(c=>{getData(
 const PLN={ja:r=>r.length?`${r.join('・')}番線ホーム`:'ホーム',en:r=>r.length?`Platform ${r.join('/')}`:'Platform',zh:r=>r.length?`${r.join('・')}号站台`:'站台',ko:r=>r.length?`${r.join('·')}번 승강장`:'승강장'};
 function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
   O.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=AREA[a]||flNames(f);N['s'+i]={id:'s'+i,f,x,z,a}});
-  O.links.forEach(([a,b,d,t,g])=>{const A=N[id(a)],B=N[id(b)];if(!A||!B)return;E.push({a:A.id,b:B.id,t,g:g||0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(A.x-B.x,A.z-B.z))})});
+  O.links.forEach(([a,b,d,t,g,es])=>{const A=N[id(a)],B=N[id(b)];if(!A||!B)return;E.push({a:A.id,b:B.id,t,g:g||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(A.x-B.x,A.z-B.z))})});
   O.pois.forEach((p,i)=>{
     if(p.k==='plat'){if(!p.ok||p.dup)return;const n=N['s'+p.n];if(!n||n.nm)return;const r=p.ref||[];n.nm=['ja','en','zh','ko'].map((l,j)=>(p.ln?p.ln[j]+' ':'')+PLN[l](r));n.k='plat';n.pref=r;n.pln=p.ln||null;if(p.est){n.est=1;E.forEach(e=>{if(e.a===n.id||e.b===n.id)e.est=1})}return}
     const m=N['t'+p.m];if(!m)return;const k='q'+i,n={id:k,f:m.f,x:p.x,z:p.z,a:m.a,minor:1};N[k]=n;
@@ -443,7 +443,7 @@ function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
     if(!best||bd>60)return;const k='m'+i;N[k]={id:k,f:m.f,x:m.x,z:m.z,a:best.a,nm:[m.ja,m.en,m.ja,m.en],k:'fac',mark:m.t};E.push({a:k,b:best.id,t:'walk',g:0,h:Math.max(0.5,bd)})});
 }
 async function defReal(id){
-  const C=REAL[id],D=await getData(C.file),O=C.osm?await getData(C.osm).catch(()=>null):null;
+  const C=REAL[id],D=await getData(C.file),O=C.osm?await getData(C.osm).catch(()=>null):null,BLD=await getData('st/bld_'+id+'.json').catch(()=>null);
   N={};E=[];AREA={};
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
   D.links.forEach(([a,b,d,t,g,dir])=>E.push({a:'t'+a,b:'t'+b,t,g:g||0,dir:dir||0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
@@ -452,7 +452,7 @@ async function defReal(id){
   if(O)addOsm(O);
   finish();
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
-  const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[],decks:O.decks||[]}:D;
+  const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[],decks:O.decks||[],bld:BLD&&BLD.b||[]}:{...D,bld:BLD&&BLD.b||[]};
   const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)).sort((a,b)=>a-b);
   return {real:true,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate',...(O?['plat']:[]),...(E.some(e=>e.est)?['est']:[]),'estw','shop','wc'],
     attr:C.osmOnly?'© OpenStreetMap contributors（ODbL）':`${MLIT}／「${C.ds}」（国土交通省）を加工して作成`+(O?'／ホーム・線路・店舗 © OpenStreetMap contributors':''),
@@ -710,7 +710,14 @@ function cutOpenings(D,F){
       for(const it of byF[f]||[]){const s=it.s;if(!rc.every(([x,z])=>inSp(x,z,s)))continue;
         if((s.h||[]).some(h=>rc.some(([x,z])=>PIP(x,z,h))||[0,2,4,6].some(k=>PIP(ring[k],ring[k+1],h))))continue;
         s.h=[...(s.h||[]),ring];n++}}}
-  window.__openings=n;return {...D,floors,spaces}}
+  // stray fragments (data kept, only not drawn): floor pieces under 10 m² with no walkway point on them, track pieces under 20 m
+  const area=p=>{let a=0;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)a+=(p[j]+p[i])*(p[j+1]-p[i+1]);return Math.abs(a/2)};
+  const NL=Object.values(N),keep=s=>s.c==='plat'||area(s.p||[])>=10||NL.some(q=>q.f===s.o&&Math.hypot(q.x-s.p[0],q.z-s.p[1])<12&&inSp(q.x,q.z,s));
+  const rl=r=>{let l=0;for(let i=1;i+3<r.length;i+=2)l+=Math.hypot(r[i+2]-r[i],r[i+3]-r[i+1]);return l};
+  const R0=D.rails||[],ends=R0.map(r=>[[r[1],r[2]],[r[r.length-2],r[r.length-1]]]),joined=i=>ends[i].some(([x,z])=>R0.some((r,j)=>j!==i&&r[0]===R0[i][0]&&ends[j].some(([u,w])=>Math.hypot(u-x,w-z)<3)));
+  const sp2=spaces.filter(keep),fl2=floors.filter(keep),rails=R0.filter((r,i)=>rl(r)>=20||joined(i));
+  window.__hidden=[spaces.length-sp2.length,floors.length-fl2.length,(D.rails||[]).length-rails.length];
+  window.__openings=n;return {...D,floors:fl2,spaces:sp2,rails}}
 function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad:{},deck:{},pier:{},tun:{}},put=(k,f,g)=>(G[k][f]=G[k][f]||[]).push(g);
   const LV={};for(const s of [...(D.floors||[]),...(D.spaces||[]),...(D.decks||[])])(LV[s.o]=LV[s.o]||[]).push(s);
   const covered=(x,z,f)=>[[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>(LV[f]||[]).some(s=>inSp(x+dx,z+dz,s)));
@@ -731,7 +738,16 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
   mk('pad',TH.light?0xe3d3a8:0x8c8168,0.97,true);mk('deck',TH.light?0x9aa1a6:0x5c636a,1,true);mk('pier',TH.light?0xa9b0b5:0x666d74,1,true);mk('tun',TH.light?0x8b949b:0x4a525a,0.32,false);
   // the ground: a faint plane at street level so elevated decks stand on something and underground reads as underground
   if(D.bbox){const [a,b,c2,d2]=D.bbox,w=Math.abs(c2-a)+160,h=Math.abs(d2-b)+160,g=new THREE.PlaneGeometry(w,h);g.rotateX(-Math.PI/2);g.translate((a+c2)/2,Y(gnd)-1.31,(b+d2)/2);
-    const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:TH.light?0xc9cfc5:0x2b3a33,transparent:true,opacity:0.55,depthWrite:false}));m.userData={f:gnd,o:0.55};m.renderOrder=-1;world.add(m)}
+    const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:TH.light?0xc9cfc5:0x2b3a33,transparent:true,opacity:0.3,depthWrite:false}));m.userData={f:gnd,o:0.3};m.renderOrder=-1;world.add(m)}
+  // the town around: buildings from OpenStreetMap, glass-like so the station inside stays visible; station buildings warmer
+  const LH=H*S.gap,yg=Y(gnd)-1.3,BG={0:[],1:[]},BL={0:[],1:[]};
+  for(const b of D.bld||[]){const lv=Math.min(8,Math.max(1,b[0]-b[1])),y0=yg+Math.max(0,b[1])*LH,pts=[];for(let i=3;i+1<b.length;i+=2)pts.push(new THREE.Vector2(b[i],-b[i+1]));if(pts.length<3)continue;
+    // walls only, no roof: from above you look into the building and see the station inside
+    const yt=y0+lv*LH,P=[],Nn=[];for(let i=0;i<pts.length;i++){const a=pts[i],c=pts[(i+1)%pts.length],ax=a.x,az=-a.y,cx=c.x,cz=-c.y,L=Math.hypot(cx-ax,cz-az)||1,nx=(cz-az)/L,nz=-(cx-ax)/L;
+      P.push(ax,y0,az,cx,y0,cz,cx,yt,cz,ax,y0,az,cx,yt,cz,ax,yt,az);for(let k=0;k<6;k++)Nn.push(nx,0,nz);BL[b[2]].push(ax,yt,az,cx,yt,cz)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));BG[b[2]].push(g)}
+  for(const k of [0,1]){if(!BG[k].length)continue;const op=k?0.16:0.07,m=new THREE.Mesh(mergeGeos(BG[k]),new THREE.MeshLambertMaterial({color:k?(TH.light?0xf0d9b5:0x8a7458):(TH.light?0xdfe4e8:0x56616b),transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.userData={f:'bld',o:op};m.renderOrder=8;world.add(m);
+    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.6:0.35}));ln.userData={f:'bld',o:k?0.6:0.35};world.add(ln)}
   window.__pads=pads}
 function buildTokyo(D){
   // stations with full plan data (geoV:2) are drawn by the look/ modules (floors, walls, platforms, tracks, stairs, gates, landmarks)
