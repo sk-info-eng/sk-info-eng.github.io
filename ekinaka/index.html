@@ -56,7 +56,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .lb.platl{background:#eef3f8;color:#0d1b2a;border:2px solid #0d1b2a;font-weight:800;padding:2px 8px 3px;border-radius:8px;display:flex;align-items:baseline;gap:3px;z-index:1;box-shadow:0 2px 8px #000a}
 .lb.platl.s,.lb.platl.g{background:var(--route);color:#fff;border-color:#fff}.lb.platl.s small,.lb.platl.g small{color:#fff}.lb.platl.s .pe,.lb.platl.g .pe{color:#fff}
 .lb.dim.platl{background:#c9d3de;color:#0d1b2a;border-color:#0d1b2a;opacity:.92;padding:2px 7px 3px}
-.lb.platl .pn{font-size:19px;line-height:1;letter-spacing:-.5px}.lb.platl .pu{font-size:11px}.lb.platl small{font-size:10.5px;font-weight:600;color:#3a4a5c;margin-left:3px}#labels.far .lb.platl small,#labels.far .lb.platl .pu{display:none}#labels.far .lb.platl{padding:1px 6px 2px}#labels.far .lb.platl .pn{font-size:15px}#labels.far .lb.platl .pn.pnw,.lb.platl .pn.pnw{font-size:12px}#labels.far .lb.gate{max-width:8.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb.platl .pn{font-size:19px;line-height:1;letter-spacing:-.5px}.lb.platl .pu{font-size:11px}.lb.platl small{font-size:10.5px;font-weight:600;color:#3a4a5c;margin-left:3px}#labels.far .lb.platl small,#labels.far .lb.platl .pu{display:none}#labels.far .lb.platl{padding:1px 6px 2px}#labels.far .lb.platl .pn{font-size:15px}#labels.far .lb.platl .pn.pnw,.lb.platl .pn.pnw{font-size:12px}.lb.platl i.pi{font-style:normal;font-size:10px;font-weight:700;margin-right:3px;opacity:.85}.lb .lshort{display:none}#labels.far .lb .lshort{display:inline}#labels.far .lb .lfull{display:none}.lb small.ldown{display:block;font-size:9px;font-weight:500;opacity:.8}#labels.far .lb small.ldown{display:none}#labels.far .lb.gate{max-width:8.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb.platl .pe{font-style:normal;color:#c77800;font-size:12px;margin-left:2px}
 .lb.evl{background:var(--ev);color:#fff;border-color:color-mix(in srgb,var(--ev) 60%,#fff);font-weight:700}
 .lb.wcl{background:#2f63b8;color:#fff;border-color:#4d82d6;font-weight:700}
@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-21';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-22';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -457,7 +457,7 @@ async function defReal(id){
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
   D.links.forEach(([a,b,d,t,g,dir,es])=>E.push({a:'t'+a,b:'t'+b,t,g:g||0,dir:dir||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
   const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;if(p.x)n.wcx=p.x;return}if(seen.has(p.ja)||n.nm)return;seen.add(p.ja);
-    const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1});
+    const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1});
   if(O)addOsm(O);
   finish();
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
@@ -864,13 +864,22 @@ function buildTokyo(D){
 }
 function freeWorld(){const seen=new Set();world.traverse(o=>{if(o.geometry&&!seen.has(o.geometry)){seen.add(o.geometry);o.geometry.dispose()}[].concat(o.material||[]).forEach(m=>{if(seen.has(m))return;seen.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture&&!seen.has(v)){seen.add(v);v.dispose()}}m.dispose()})})}
 // An exit is a mouth you can see: a yellow frame with a sign across the walkway at the exit point, turned to the walkway
-function exitMarks(){const G=[],P=[],col=0xf2c230;
+function exitMarks(){const P=[],Q=[],col=0xf2c230;
   for(const id in N){const n=N[id];if(!n.exit||!Number.isFinite(n.x))continue;let dx=0,dz=1;
     for(const e of E){if(e.t!=='walk')continue;const o=e.a===id?N[e.b]:e.b===id?N[e.a]:null;if(o&&o.f===n.f&&Math.hypot(o.x-n.x,o.z-n.z)>0.5){const l=Math.hypot(o.x-n.x,o.z-n.z);dx=(o.x-n.x)/l;dz=(o.z-n.z)/l;break}}
     const y=Y(n.f),px=-dz,pz=dx,w=1.5;
-    for(const s of [-1,1])P.push([n.x+px*w*s,y+1.2,n.z+pz*w*s,0.16,2.4,0.16,dx,dz,n.f]);P.push([n.x,y+2.55,n.z,3.3,0.5,0.12,dx,dz,n.f])}
-  if(!P.length)return;const m=new THREE.MeshLambertMaterial({color:col,emissive:0x3a2a00});
-  for(const [x,y,z,a,b,c,dx,dz,f] of P){const g=new THREE.BoxGeometry(a,b,c);const o=new THREE.Mesh(g,m.clone());o.position.set(x,y,z);o.rotation.y=Math.atan2(dx,dz);o.name='exit frames';o.userData={f,o:1};world.add(o)}}
+    for(const s of [-1,1])P.push([n.x+px*w*s,y+1.2,n.z+pz*w*s,0.16,2.4,0.16,dx,dz,n.f]);P.push([n.x,y+2.55,n.z,3.3,0.5,0.12,dx,dz,n.f]);
+    // a subway entrance (n.down, conn/exit_open.py): the passage below is not in the map, so draw only the mouth of the
+    // stairs going down beyond the frame: a dark well with step edges and a low parapet round it, so it does not read as a cliff
+    if(n.down){const ox=-dx,oz=-dz,L0=0.4,L=3.4,c=(t,o)=>[n.x+ox*t+px*o,n.z+oz*t+pz*o];
+      {const [x,z]=c(L0+L/2,0);Q.push([x,y+0.03,z,2.8,0.04,L,dx,dz,n.f,0x1d2024])}
+      for(let k=0;k<7;k++){const t=L0+0.25+k*0.45,[x,z]=c(t,0),g=Math.round(0xb0-k*0x14);Q.push([x,y+0.06,z,2.7,0.03,0.07,dx,dz,n.f,(g<<16)|(g<<8)|g])}
+      for(const s2 of [-1,1]){const [x,z]=c(L0+L/2,1.45*s2);Q.push([x,y+0.45,z,0.14,0.9,L,dx,dz,n.f,0x8d939a])}
+      {const [x,z]=c(L0+L,0);Q.push([x,y+0.45,z,3.04,0.9,0.14,dx,dz,n.f,0x8d939a])}}}
+  const m=new THREE.MeshLambertMaterial({color:col,emissive:0x3a2a00});
+  const put=(x,y,z,a,b,c,dx,dz,f,mt)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),mt);o.position.set(x,y,z);o.rotation.y=Math.atan2(dx,dz);o.name='exit frames';o.userData={f,o:1};world.add(o)};
+  for(const [x,y,z,a,b,c,dx,dz,f] of P)put(x,y,z,a,b,c,dx,dz,f,m.clone());
+  for(const [x,y,z,a,b,c,dx,dz,f,cl] of Q)put(x,y,z,a,b,c,dx,dz,f,new THREE.MeshLambertMaterial({color:cl}))}
 function build(){freeWorld();world.clear();DEF.build();
   const b=DEF.bbox,sz=Math.ceil(Math.max(b[2]-b[0],b[3]-b[1])*1.4/10)*10,g=new THREE.GridHelper(sz,Math.round(sz/(isReal()?20:4)),TH.grid[0],TH.grid[1]);
   g.material.transparent=true;g.material.opacity=0.5;g.material.depthWrite=false;g.position.set((b[0]+b[2])/2,Y(Math.min(...DEF.floors))-(isReal()?4:2.5),(b[1]+b[3])/2);world.add(g);
@@ -911,9 +920,13 @@ const up3=new THREE.Vector3(0,1,0);
 function flowChevrons(dt){if(!CHEV.length)return;FLOW+=dt*7*RS;const lo=SK<0?0:U0*clen,hi=SK<0?clen:U1*clen,span=hi-lo,gap=5*RS,vis=(DRAW?Math.min(1,DRAW.t):1)*clen;
   CHEV.forEach((c,i)=>{const d=lo+((i*gap+FLOW)%Math.max(span,gap));if(i*gap>=span+gap||d>hi||d>vis){c.visible=false;return}c.visible=true;const u=d/clen;c.position.copy(at(u));c.quaternion.setFromUnitVectors(up3,dirAt(u))})}
 function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,FMIN=fl?Math.min(...[...fl].filter(f=>DEF.floors.includes(f))):0,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
+  // overview with nothing chosen: a street level with neither platforms nor ticket gates (Namba 1F, bright pavements)
+  // is drawn lighter so the station itself stands out
+  let FG=null;if(!only&&!cur){const ks=Object.values(N).filter(n=>n.k==='plat'||(n.k==='gate'&&!n.exit&&/改札|Gate/.test((n.nm||[''])[0])));if(ks.length&&!ks.some(n=>n.f===1)&&DEF.floors.includes(1))FG=1}
   world.children.forEach(o=>{const u=o.userData;if(u.f===undefined||u.f===null)return;
     const vin=S2=>u.fl&&S2.has(u.fl[0])&&S2.has(u.fl[1]);
     const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:u.fl&&(only.has(u.fl[0])||only.has(u.fl[1]))?0.75:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
+    else if(FG!==null&&u.f===FG)a=0.4;
     else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):u.f>FMIN?0.3:1;
     o.traverse(m=>{if(!m.material)return;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;
       if(!(m.material instanceof THREE.LineBasicMaterial))m.material.depthWrite=a>0.5&&base>=0.5   /* a see-through face (tunnel walls 0.32) never hides what is behind it */})})}
@@ -1003,8 +1016,18 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#8a9098',est:'#ffb020',estw:'#8c8168',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
     $('attr').hidden=!DEF.attr;$('attr').classList.remove('open');if(!$('attr')._t){$('attr')._t=1;$('attr').addEventListener('click',e=>{const t=e.currentTarget;t.classList.toggle('open');clearTimeout(t._c);if(t.classList.contains('open'))t._c=setTimeout(()=>t.classList.remove('open'),6000)})}   /* one line; a tap shows the whole credit */$('attr').textContent=(DEF.osmOnly?'出典：© OpenStreetMap contributors（ODbL）':'出典：国土交通省 高精度測位社会プロジェクト（加工して作成）'+(DEF.osm?'／© OpenStreetMap contributors':''))+(DEF.exs||'');$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs+(DEF.exh||'');
-    labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'';o.el.innerHTML=(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<b class="pn pnw">${esc(T[L].leg.plat)}</b>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);o.el.style.borderLeft=`6px solid ${lineInk(o.n.pln?o.n.pln[0]:'')}`;return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
+    const PDUP={};labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref&&o.n.pref.length){const k=o.n.pref.join('・');PDUP[k]=(PDUP[k]||0)+1}});
+    labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'',ab=r.length&&PDUP[r.join('・')]>1?lineAbbr(o.n.pln?o.n.pln[0]:''):'';o.el.innerHTML=(ab?`<i class="pi">${esc(ab)}</i>`:'')+(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<b class="pn pnw">${esc(T[L].leg.plat)}</b>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);o.el.style.borderLeft=`6px solid ${lineInk(o.n.pln?o.n.pln[0]:'')}`;return}if(o.n.nm&&o.n.k==='gate'){gateLab(o);return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
     placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');rail()}}
+// two cards with the same numbers (Tokyo: Keiyo 1・2 and Marunouchi 1・2, both red): a short line name before the number
+function lineAbbr(ln){let t=String(ln||'').replace(/^(JR|東京メトロ|都営|南海|近鉄|阪神|京王|小田急|西武|東武|つくばエクスプレス)\s*/,'').replace(/[（(].*$/,'').replace(/線.*$/,'').trim();
+  if(/^丸ノ内/.test(t))return '丸';if(/^大江戸/.test(t))return '大江戸';return t.slice(0,2)}
+// a gate's card: the full name close up; from far away only the part that tells it apart ("中央改札" of
+// "丸ノ内線 中央改札"), so cut names do not turn into identical cards. A subway entrance says the way down is not mapped.
+const DOWN_T={ja:'地下は未収録',en:'way down not mapped',zh:'地下未收录',ko:'지하 미수록'};
+function gateShort(s){let t=s.replace(/[（(][^）)]*未収録[^）)]*[）)]/g,'').trim();const w=t.split(/[\s　]+/).filter(Boolean);
+  if(w.length>1){const k=w.findIndex((x,i)=>i>0&&/改札|口|Gate|Exit/.test(x));if(k>0)t=w.slice(k).join(' ')}return t}
+function gateLab(o){const full=nm(o.n),sh=gateShort(full);o.el.innerHTML=(sh!==full?`<span class="lfull">${esc(full)}</span><span class="lshort">${esc(sh)}</span>`:esc(full))+(o.n.down?`<small class="ldown">${esc(DOWN_T[L]||DOWN_T.en)}</small>`:'')}
 // the colour of a platform's line on its name card, so two cards with the same numbers can be told apart
 function lineInk(ln){ln=String(ln||'');const K=[['山手','#80c241'],['京浜東北','#00b2e5'],['中央・総武','#ffd400'],['総武快速','#007ac0'],['総武','#ffd400'],['中央本線','#f15a22'],['中央線','#f15a22'],['中央','#f15a22'],['東海道新幹線','#1a5ea8'],['新幹線','#00905f'],['東海道','#f68b1e'],['横須賀','#007ac0'],['京葉','#c9242f'],['埼京','#00ac9a'],['湘南新宿','#e21f26'],['丸ノ内','#e60012'],['東西','#009bbf'],['日比谷','#9caeb7'],['銀座','#f39700'],['大江戸','#b6007a'],['都営新宿','#6cbb5a'],['京王','#dd0077'],['小田急','#0d82c7'],['西武','#00a0de'],['つくば','#2e3192'],['南海本線','#00a051'],['高野','#0067b0'],['南海','#00a051'],['近鉄','#d50032'],['阪神','#0067b0']];
   for(const [k,c] of K)if(ln.includes(k))return c;let h=0;for(const ch of ln)h=(h*31+ch.charCodeAt(0))%360;return ln?`hsl(${h},60%,45%)`:'#0d1b2a'}
@@ -1235,7 +1258,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
-window.__ev=c=>eval(c);}
+}
 
 </script>
 <script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{}))}</script>

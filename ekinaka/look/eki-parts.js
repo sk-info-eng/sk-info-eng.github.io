@@ -859,7 +859,7 @@
       const wk=fw?Math.min(3,Math.max(0.45,fw/(e.t==='stairs'?2.4:1.3))):1;
       const frame=[x,g.y-(e.t==='elev'?0:0.05),z,s,c,wk];
       const col=TH[e.t] ?? (e.t==='stairs'?0xe28b35:e.t==='esc'?0x1cbba4:0x367bc9);
-      if (e.est) { estimate(g,frame,e.t,R,H,col); continue; }
+      if (e.est) estimate(g,frame,e.t,R,H,col);   // the orange dashes mark it as estimated; the flight itself is still drawn, so it does not hang as a bare line
       // The endpoints, width and pitch of the complete flight stay fixed.
       const n=fn?Math.max(3,Math.min(phone?80:116,phone?Math.round(fn*0.6):fn)):Math.max(6,Math.min(phone?80:116,Math.round(H/(phone?0.32:0.29))));
       // route(): dir 2 starts at A, dir 1 at B, even if B is lower.

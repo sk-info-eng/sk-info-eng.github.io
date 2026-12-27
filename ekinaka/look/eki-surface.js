@@ -258,7 +258,7 @@
       if (f&&r) solid(f,[r],'column');
     }
 
-    function paths(rows,wall) {
+    function paths(rows,wall,hh) {
       for (const w of list(rows)) {
         if (!Array.isArray(w)) continue;
         const f=floor(w[0]);
@@ -276,7 +276,7 @@
           const dir=b.clone().sub(a).normalize(), right=new T.Vector2(dir.y,-dir.x);
           const corner=(p,end,side)=>p.clone().addScaledVector(dir,end*.06).addScaledVector(right,side*.07);
           const p=corner(a,-1,1),q=corner(b,1,1),r=corner(b,1,-1),s=corner(a,-1,-1);
-          const batch=f.wall, y=f.y+H, v=u+d/1.2;
+          const batch=f.wall, y=f.y+(hh||H), v=u+d/1.2;
           const side=(l,h,n,x,z)=>batch.side(l,h,f.y,y,x,z,0,1,0xffffff,n,n);
           side(p,q,right,u-.05,v+.05);
           side(q,r,dir,.4,.52);
@@ -291,6 +291,7 @@
       }
     }
     paths(D.walls,true);
+    paths(D.curbs,true,.18);   // pavement kerbs (conn/outdoor.py --wallsonly)
     paths(D.treads,false);
 
     const seen=new Set();
