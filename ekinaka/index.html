@@ -384,7 +384,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-18';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-19';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -788,8 +788,8 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
     const yt=y0+lv*LH,P=[],Nn=[];for(let i=0;i<pts.length;i++){const a=pts[i],c=pts[(i+1)%pts.length],ax=a.x,az=-a.y,cx=c.x,cz=-c.y,L=Math.hypot(cx-ax,cz-az)||1,nx=(cz-az)/L,nz=-(cx-ax)/L;
       P.push(ax,y0,az,cx,y0,cz,cx,yt,cz,ax,y0,az,cx,yt,cz,ax,yt,az);for(let k=0;k<6;k++)Nn.push(nx,0,nz);BL[b[2]].push(ax,yt,az,cx,yt,cz,ax,y0+0.05,az,cx,y0+0.05,cz);/* no vertical corner lines: they ran through the station's floors */if(b[2]===1)for(let j=1;j<lv;j++){const yj=y0+j*LH;BL[1].push(ax,yj,az,cx,yj,cz)}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));BG[b[2]].push(g)}
-  for(const k of [0,1]){if(!BG[k].length)continue;const op=k?0.34:0.1,m=new THREE.Mesh(mergeGeos(BG[k]),new THREE.MeshLambertMaterial({color:k?(TH.light?0xe9b97a:0xb07a3e):(TH.light?0xdfe4e8:0x56616b),transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.userData={f:'bld',o:op};m.renderOrder=8;world.add(m);
-    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.9:0.09}));ln.userData={f:'bld',o:k?0.9:0.09};world.add(ln)}
+  for(const k of [0,1]){if(!BG[k].length)continue;const op=k?0.14:0.1,m=new THREE.Mesh(mergeGeos(BG[k]),new THREE.MeshLambertMaterial({color:k?(TH.light?0xe9b97a:0xb07a3e):(TH.light?0xdfe4e8:0x56616b),transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.userData={f:'bld',o:op};m.renderOrder=8;world.add(m);
+    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.35:0.09}));ln.userData={f:'bld',o:k?0.35:0.09}   /* the buildings stay a hint; the station is what stands out */;world.add(ln)}
   // names of the station buildings and the biggest landmarks, always facing the camera at a fixed screen size
   const seenN=new Set(),uniq=([i,nm])=>{if(seenN.has(nm)||nm.length>22)return false;seenN.add(nm);return true},byA=[...(D.bldN||[])].filter(([i])=>D.bld[i]).sort((a,b)=>b[2]-a[2]).filter(uniq),pick=[...byA.filter(([i])=>D.bld[i][2]===1).slice(0,3),...byA.filter(([i])=>D.bld[i][2]!==1).slice(0,6)];
   for(const [i,nm] of pick){const b=D.bld[i],stB=b[2]===1;let cx=0,cz=0,n=0;for(let k=3;k+1<b.length;k+=2){cx+=b[k];cz+=b[k+1];n++}cx/=n;cz/=n;
@@ -947,12 +947,23 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
       let sc=Math.hypot(dx,dy)*0.04+(dx||dy?2:0);if(r.x<4||r.x+r.w>w-RAILW||r.y<top0||r.y+r.h>h-4)sc+=400;for(const q of OB)if(ov(r,q))sc+=400;
       for(const q of placed){if(ov(r,q))sc+=120;else if(dx||dy){const ex=Math.max(r.x,Math.min(r.x+r.w,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));for(let t=0.15;t<0.9;t+=0.15){const px=ax+(ex-ax)*t,py=ay+(ey-ay)*t;if(px>q.x&&px<q.x+q.w&&py>q.y&&py<q.y+q.h){sc+=40;break}}}}for(const [px,py] of rp)if(px>r.x-2&&px<r.x+r.w+2&&py>r.y-2&&py<r.y+r.h+2)sc+=6;
       if(!best||sc<best.sc)best={sc,r,dx,dy};if(sc<1)break}
-    {const r=best.r;let sx=0,sy=0;if(r.x<4)sx=4-r.x;else if(r.x+r.w>w-RAILW)sx=Math.max(4-r.x,w-RAILW-r.x-r.w);if(r.y<top0)sy=top0-r.y;else if(r.y+r.h>h-4)sy=h-4-r.y-r.h;if(sx||sy){best.dx+=sx;best.dy+=sy;best.r={x:r.x+sx,y:r.y+sy,w:r.w,h:r.h}}}   /* a name never runs off the screen: it slides in, its leader line still points at the spot */
+    {const r=best.r;let sx=0,sy=0;if(r.x<4)sx=4-r.x;else if(r.x+r.w>w-RAILW)sx=Math.max(4-r.x,w-RAILW-r.x-r.w);if(r.y<top0)sy=top0-r.y;else if(r.y+r.h>h-4)sy=h-4-r.y-r.h;if(sx||sy){best.dx+=sx;best.dy+=sy;best.r={x:r.x+sx,y:r.y+sy,w:r.w,h:r.h}}const r2=best.r;for(const q of OB)if(q.y>h*0.45&&ov(r2,q)){const up=q.y-6-r2.h-r2.y;best.dy+=up;best.r={x:r2.x,y:r2.y+up,w:r2.w,h:r2.h};break}}   /* a name never runs off the screen: it slides in, its leader line still points at the spot */
     el.style.left=(ax+best.dx)+'px';el.style.top=(ay+best.dy)+'px';placed.push(best.r);
     if(best.dx||best.dy){const r=best.r,ex=Math.max(r.x+6,Math.min(r.x+r.w-6,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));
       const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor);lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`}});
   LEADS.innerHTML=lines;
-  rest.forEach(el=>{if(el.style.display==='none')return;const r=rect(el);if(r.w&&(placed.some(p=>ov(r,p))||OB.some(p=>ov(r,p))||r.x<2||r.x+r.w>w-2||r.y<2||r.y+r.h>h-2))el.style.display='none';else placed.push(r)});
+  /* gates and platforms come first and look for a free spot nearby before giving up; landmarks such as statues
+     only show once you are close */
+  const far=cam.position.distanceTo(ctl.target)>140;
+  const bad=r=>placed.some(p=>ov(r,p))||OB.some(p=>ov(r,p))||r.x<2||r.x+r.w>w-RAILW||r.y<top0||r.y+r.h>h-2;
+  rest.forEach(el=>{if(el.style.display==='none')return;const key=el.classList.contains('platl')||el.classList.contains('gate');
+    if(far&&!key&&!el.classList.contains('wcl')&&!el.classList.contains('evl')){el.style.display='none';return}
+    const r=rect(el);if(!r.w){return}
+    if(!bad(r)){placed.push(r);return}
+    if(key){for(const [dx,dy] of [[0,-28],[0,28],[-90,0],[90,0],[0,-56],[0,56],[-90,-28],[90,-28],[-90,28],[90,28]]){const q={x:r.x+dx,y:r.y+dy,w:r.w,h:r.h};if(!bad(q)){const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top);el.style.left=(ax+dx)+'px';el.style.top=(ay+dy)+'px';placed.push(q);
+      const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor),ex=Math.max(q.x+6,Math.min(q.x+q.w-6,ax)),ey=Math.max(q.y,Math.min(q.y+q.h,ay));lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`;return}}}
+    el.style.display='none'});
+  LEADS.innerHTML=lines;
   const bx=DEF.bbox||[-46,0];fls.forEach(o=>{v3.set(bx[0],Y(o.f),ST_ID==='minato'&&o.f===0?10:0).project(cam);o.el.style.display=FF===null||FF===o.f?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'})}
 
 // ---------- UI ----------
@@ -1117,7 +1128,19 @@ let PZ=false;
 if(window.visualViewport){const pz=()=>{const z=visualViewport.scale>1.02;if(z===PZ)return;PZ=z;ctl.enabled=!z;document.body.classList.toggle('pzoom',z)};visualViewport.addEventListener('resize',pz);pz()}
 // Turn buttons for one-handed use
 const turn=deg=>{const o=cam.position.clone().sub(ctl.target),ln=o.length();o.applyAxisAngle(new THREE.Vector3(0,1,0),deg*Math.PI/180);FOC={t:ctl.target.clone(),d:ln,dir:o.normalize()}};
-function home(){if(DEF&&DEF.bbox){const b=DEF.bbox,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,sz=Math.hypot(b[2]-b[0],b[3]-b[1]);ctl.target.set(cx,Y(1),cz);cam.position.set(cx+sz*0.5,Y(1)+sz*0.9,cz+sz*0.8)}ctl.update()}
+function home(){
+  /* open on the station itself: frame the platforms and gates (not the town round them), long side across a wide
+     screen, along the view on a tall one, above the bottom panel */
+  const P=Object.values(N).filter(n=>n&&(n.k==='plat'||n.k==='gate')&&Number.isFinite(n.x)&&Number.isFinite(n.z));
+  if(P.length>=3){let mx=0,mz=0;P.forEach(n=>{mx+=n.x;mz+=n.z});mx/=P.length;mz/=P.length;let sxx=0,szz=0,sxz=0;P.forEach(n=>{const dx=n.x-mx,dz=n.z-mz;sxx+=dx*dx;szz+=dz*dz;sxz+=dx*dz});
+    const an=0.5*Math.atan2(2*sxz,sxx-szz),ux=Math.cos(an),uz=Math.sin(an),u=P.map(n=>(n.x-mx)*ux+(n.z-mz)*uz).sort((a,b)=>a-b),v=P.map(n=>-(n.x-mx)*uz+(n.z-mz)*ux).sort((a,b)=>a-b);
+    const L=Math.max(40,u[u.length-1]-u[0]+30),W=Math.max(30,v[v.length-1]-v[0]+30),cu=(u[0]+u[u.length-1])/2,cv=(v[0]+v[v.length-1])/2;
+    const cx=mx+cu*ux-cv*uz,cz=mz+cu*uz+cv*ux,r=stage.getBoundingClientRect(),asp=Math.max(0.3,r.width/Math.max(1,r.height)),tv=Math.tan(cam.fov*Math.PI/360),el=0.8;
+    const sheet=$('sheet'),sh=sheet&&getComputedStyle(sheet).display!=='none'?Math.min(0.5,sheet.getBoundingClientRect().height/Math.max(1,r.height)):0;
+    let hx,hz,d;if(asp>=1){hx=-uz;hz=ux;d=Math.max(L/2/(tv*asp),W*Math.cos(el)/2/tv/(1-sh))}else{hx=ux;hz=uz;d=Math.max(W/2/(tv*asp),L*Math.sin(el)*0.55/tv/(1-sh))}
+    if(hx<0||(hx===0&&hz<0)){hx=-hx;hz=-hz}   /* from the east, the side the platform numbers read from */
+    const lift=sh*d*tv*0.9;ctl.target.set(cx+hx*lift,Y(1),cz+hz*lift);cam.position.set(ctl.target.x+hx*d*Math.sin(el),Y(1)+d*Math.cos(el),ctl.target.z+hz*d*Math.sin(el));ctl.update();return}
+  if(DEF&&DEF.bbox){const b=DEF.bbox,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,sz=Math.hypot(b[2]-b[0],b[3]-b[1]);ctl.target.set(cx,Y(1),cz);cam.position.set(cx+sz*0.5,Y(1)+sz*0.9,cz+sz*0.8)}ctl.update()}
 let toastT=null;function toast(msg){const e=$('toast');e.textContent=msg;e.classList.remove('off');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add('off'),4500)}
 // ---------- next trains (ODPT). The token is typed by the user and kept only in this browser; it is never in the page source ----------
 const ODPT_NAME={tokyo:'東京',shinjuku:'新宿',shinyokohama:'新横浜'};let TRD=null,TRT=0;

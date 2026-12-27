@@ -446,6 +446,17 @@
     return true;
   }
 
+  // A board or a painted number never stands on a stair or escalator that lands on the platform.
+  function onFlight(x,z,r) {
+    for (const F of (typeof window !== 'undefined' && window.__F) || []) {
+      if (!F.high || F.e.t === 'elev') continue;
+      const ax = F.x, az = F.z, bx = F.high.x, bz = F.high.z, vx = bx-ax, vz = bz-az, l2 = vx*vx+vz*vz || 1;
+      const t = Math.max(0,Math.min(1,((x-ax)*vx+(z-az)*vz)/l2)), d = Math.hypot(x-ax-vx*t,z-az-vz*t);
+      if (d < r+F.w/2) return true;
+    }
+    return false;
+  }
+
   function placement(poly,u,mark) {
     const c = slice(poly,u);
     if (!c) return null;
@@ -461,7 +472,7 @@
     for (let tries = 0; tries < 6 && w >= 1.15; tries++, w *= .85) {
       const h = mark ? w/2.55 : .30;
       // Include the frame and both base plates in the clearance test.
-      if (fits(poly,x,z,dx,dz,h/2+margin,w/2+margin+(mark ? 0 : .06))) {
+      if (fits(poly,x,z,dx,dz,h/2+margin,w/2+margin+(mark ? 0 : .06)) && !onFlight(x,z,mark ? h/2 : w/2)) {
         return {point,w,h};
       }
     }
