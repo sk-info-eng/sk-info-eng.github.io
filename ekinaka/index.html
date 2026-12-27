@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-26';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-27';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -953,7 +953,7 @@ function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f))
   let FG=null;if(!only&&!cur){const ks=Object.values(N).filter(n=>n.k==='plat'||(n.k==='gate'&&!n.exit&&/改札|Gate/.test((n.nm||[''])[0])));if(ks.length&&!ks.some(n=>n.f===1)&&DEF.floors.includes(1))FG=1}
   world.children.forEach(o=>{const u=o.userData;if(u.f===undefined||u.f===null)return;
     const vin=S2=>u.fl&&S2.has(u.fl[0])&&S2.has(u.fl[1]);
-    const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:u.fl&&(only.has(u.fl[0])||only.has(u.fl[1]))?0.75:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
+    const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:u.fl&&(only.has(u.fl[0])||only.has(u.fl[1]))?(only.has(Math.min(u.fl[0],u.fl[1]))?0.35:0.75):0.04)   /* going up into a floor that is hidden: kept faint, or it hangs in the air; going down through the floor's opening stays clear */:u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
     else if(FG!==null&&u.f===FG)a=0.4;
     else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):u.f>FMIN?0.3:1;
     o.traverse(m=>{if(!m.material)return;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;
