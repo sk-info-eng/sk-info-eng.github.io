@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-23';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-24';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -479,8 +479,8 @@ const isReal=()=>!!(DEF&&DEF.real);
 // costs GATEP in the route search, so a way that leaves the paid area and comes back in through another gate is taken
 // only when there is no way inside; a change between companies, which has to pass gates, still goes through. Which side
 // of a gate is "inside" is not guessed: only gates passed are counted, and each one is said in the steps.
-const GATEP=400;
-function markGates(GL,tg,fx){const TG=tg?tg.map(i=>N['t'+i]).filter(Boolean):Object.values(N).filter(n=>n.k==='gate'&&!n.exit&&n.nm&&/改札|Gate/i.test(n.nm[0]));TG.forEach(n=>n.tg=1);
+const GATEP=400;let GATEN=0;   // passing a gate's node counts only where the data says which side is paid (D.fx): in older data a gate node also relays walks inside the gates
+function markGates(GL,tg,fx){const TG=tg?tg.map(i=>N['t'+i]).filter(Boolean):Object.values(N).filter(n=>n.k==='gate'&&!n.exit&&n.nm&&/改札|Gate/i.test(n.nm[0]));TG.forEach(n=>n.tg=1);GATEN=fx?1:0;
   if(fx){const id=i=>i<0?'t'+(-i-1):'s'+i,FX=new Map();fx.forEach(([a,b,g,ge])=>{const v=g>=0?('t'+g+(ge?'~':'')):1;FX.set(id(a)+'|'+id(b),v);FX.set(id(b)+'|'+id(a),v)});for(const e of E){const v=FX.get(e.a+'|'+e.b);if(v===undefined)continue;if(v===1)e.fx=1;else{e.gx=v.replace('~','');if(v.endsWith('~'))e.gxe=1}e.c+=GATEP}}
   const side=(ax,az,bx,bz,px,pz)=>(bx-ax)*(pz-az)-(bz-az)*(px-ax);
   const L=GL.filter(g=>g.length>=5).map(([f,ax,az,bx,bz])=>{const l=Math.hypot(bx-ax,bz-az)||1,ux=(bx-ax)/l,uz=(bz-az)/l;
@@ -499,11 +499,11 @@ function route(s,g,m,oneway=true){
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
-    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(m!=='bf'&&e.t==='elev'?70:0)+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(N[v].tg&&!isGoal(v)?GATEP:0)-(e.gx&&(e.gx===s||e.gx===g)?GATEP:0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
+    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(m!=='bf'&&e.t==='elev'?70:0)+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!isGoal(v)?GATEP:0)-(e.gx&&(e.gx===s||e.gx===g)?GATEP:0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
   // one-way escalators are never walked the wrong way: no route is better than a route that cannot be walked
   if(goal===null||goal===s)return null;const P=[goal],ES=[];let c=goal;while(c!==s){ES.unshift(prev[c].e);c=prev[c].u;P.unshift(c)}
   // the gate weight steers the search only; it is not walking time
-  let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=GATEP;const v=P[i+1];if(i+1<P.length-1&&N[v].tg)gp+=GATEP});
+  let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=GATEP;const v=P[i+1];if(GATEN&&i+1<P.length-1&&N[v].tg)gp+=GATEP});
   return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),goal};
 }
 const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
