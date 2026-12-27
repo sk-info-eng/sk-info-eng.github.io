@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-28';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-29';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -454,6 +454,7 @@ async function defReal(id){
     YMAP=f=>(el(f)-e1)*k/9}
   window.__FLT=D.flt||null;window.__FOLD=!!D.lev;window.__FOLDMAX=D.lev?3:5;
   // D.fold: real flights kept at their mapped ends that would be steeper than 50 degrees (Namba, Akihabara): only these are drawn as switchbacks
+  window.__HIDEF=Array.isArray(D.hideflt)?new Set(D.hideflt.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;
   window.__FOLDSET=Array.isArray(D.fold)?new Set(D.fold.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;
   N={};E=[];AREA={};
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
@@ -624,7 +625,7 @@ const ICP={S:'<path d="M12 20V5M6 11l6-6 6 6"/>',R:'<path d="M7 21v-8a4 4 0 0 1 
 const icon=s=>{if(s.ic==='walk')return SV(ICP[s.tn||'S']);if(s.ic==='stairs'||s.ic==='esc'||s.ic==='elev')return SV(ICP[s.ic]);return SV(ICP[s.ic]||ICP.S)};
 
 // ---------- 3D ----------
-const stage=$('stage'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(R.domElement);
+const stage=$('stage'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.localClippingEnabled=true;R.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(R.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.5,6000);
 const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.screenSpacePanning=false;ctl.touches={ONE:THREE.TOUCH.PAN,TWO:-1};ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};ctl.panSpeed=1.2;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=12;ctl.maxDistance=1600;
 const SKINS={
@@ -740,7 +741,7 @@ const PIP=(x,z,p)=>{let r=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){co
 const inSp=(x,z,s)=>{if(!s||!s.p||s.p.length<6||!PIP(x,z,s.p))return false;for(const h of s.h||[])if(PIP(x,z,h))return false;return true};
 // PLATEAU width of a flight (conn/plateau_heights.py), drawn width = PLATEAU width; 0 when unknown
 const fltW=(low,high)=>{const F=window.__FLT;if(!F)return 0;for(const q of F)if(Math.hypot(q[0]-low.x,q[1]-low.z)<0.3&&Math.hypot(q[2]-high.x,q[3]-high.z)<0.3)return q[4];return 0};
-function flights(){const out=[];for(const e of E){if(!['stairs','esc','elev'].includes(e.t))continue;const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f)continue;
+function flights(){const out=[];for(const e of E){if(!['stairs','esc','elev'].includes(e.t))continue;if(window.__HIDEF&&window.__HIDEF.has(e.a+'|'+e.b))continue;const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f)continue;
   const low=Y(A.f)<Y(B.f)?A:B,high=low===A?B:A,H=Math.abs(Y(A.f)-Y(B.f));if(H<0.1)continue;let s=0,c=1,R=0,x=low.x,z=low.z;
   if(e.t!=='elev'){const dx=high.x-low.x,dz=high.z-low.z,l=Math.hypot(dx,dz);R=Math.max(l<0.5?0:l,H*STEEP,1.2);if(l<0.5){s=1;c=0;x=high.x-R/2;z=high.z}else{s=dx/l;c=dz/l;x=high.x-s*R;z=high.z-c*R}}
   const fw=e.t==='elev'?0:fltW(low,high),bw=e.t==='stairs'?2.4:1.3,wk=fw?Math.min(3,Math.max(0.45,fw/bw)):1;
@@ -953,10 +954,13 @@ function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f))
   let FG=null;if(!only&&!cur){const ks=Object.values(N).filter(n=>n.k==='plat'||(n.k==='gate'&&!n.exit&&/改札|Gate/.test((n.nm||[''])[0])));if(ks.length&&!ks.some(n=>n.f===1)&&DEF.floors.includes(1))FG=1}
   world.children.forEach(o=>{const u=o.userData;if(u.f===undefined||u.f===null)return;
     const vin=S2=>u.fl&&S2.has(u.fl[0])&&S2.has(u.fl[1]);
-    const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:u.fl&&(only.has(u.fl[0])||only.has(u.fl[1]))?(only.has(Math.min(u.fl[0],u.fl[1]))?0.35:0.75):0.04)   /* going up into a floor that is hidden: kept faint, or it hangs in the air; going down through the floor's opening stays clear */:u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
+    const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:u.fl&&(only.has(u.fl[0])||only.has(u.fl[1]))?0.75:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
     else if(FG!==null&&u.f===FG)a=0.4;
     else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):u.f>FMIN?0.3:1;
-    o.traverse(m=>{if(!m.material)return;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;
+    // a flight going up from the chosen floor into a hidden one: only its lowest 3 m are drawn, so it rises out of the floor
+    // instead of hanging in the air. Not while a route is shown: the flights the route takes stay whole.
+    const lo=u.fl?Math.min(u.fl[0],u.fl[1]):0,clip=only&&u.f==='vall'&&u.fl&&only.has(lo)&&!only.has(Math.max(u.fl[0],u.fl[1]))&&!(cur&&vin(fl))?[new THREE.Plane(new THREE.Vector3(0,-1,0),Y(lo)+3)]:null;
+    o.traverse(m=>{if(!m.material)return;m.material.clippingPlanes=clip;const base=m.userData.o??m.material.opacity??1;m.userData.o=base;m.material.transparent=true;m.material.opacity=base*a;
       if(!(m.material instanceof THREE.LineBasicMaterial))m.material.depthWrite=a>0.5&&base>=0.5   /* a see-through face (tunnel walls 0.32) never hides what is behind it */})})}
 let CUM=[0],CP=[];
 function seg(u){const d=Math.max(0,Math.min(1,u))*clen;let lo=1,hi=CUM.length-1;while(lo<hi){const m=(lo+hi)>>1;if(CUM[m]<d)lo=m+1;else hi=m}return {i:lo,f:(d-CUM[lo-1])/((CUM[lo]-CUM[lo-1])||1)}}

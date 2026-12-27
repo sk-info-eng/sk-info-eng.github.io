@@ -838,6 +838,8 @@
     };
     for (const e of all?list(ctx.E):[one]) {
       if (!e || !['stairs','esc','elev'].includes(e.t)) continue;
+      // D.hideflt: a real flight whose mapped ends are too close to draw (an 80-degree board); its openings' edges still show
+      if (window.__HIDEF && window.__HIDEF.has(e.a+'|'+e.b)) continue;
       const A=N[e.a], B=N[e.b];
       if (!position(A) || !position(B) || A.f===B.f) continue;
       const ya=Y(A.f),yb=Y(B.f);
