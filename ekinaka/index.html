@@ -382,7 +382,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-12';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-13';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -715,7 +715,7 @@ function cutOpenings(D,F){
   const floors=(D.floors||[]).map(s=>({...s})),spaces=(D.spaces||[]).map(s=>s.n?{...s,c:'est'}:{...s}),decks=(D.decks||[]).map(s=>({...s}));
   const cuts={};let n=0;const PC=window.polygonClipping;
   const LV=[...new Set([...floors,...spaces,...decks].map(s=>s.o))];
-  for(const g of F){if(g.e.t==='elev'||g.e.est||g.sym)continue;const y0=Y(g.low.f);
+  for(const g of F){if(g.e.t==='elev'||g.sym)continue;const y0=Y(g.low.f);
     for(const f of LV){const yf=Y(f);if(!(yf>y0+0.5&&yf<=y0+g.H+0.01))continue;
       const t0=Math.max(0,(yf-4.5-y0)/g.H),t1=Math.min(1,(yf+0.3-y0)/g.H),a=g.R*t0,b=Math.min(g.R*t1,g.R-0.25);if(b-a<0.6)continue;
       const hw=g.w/2+0.25,rc=[[a,-hw],[b,-hw],[b,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);(cuts[f]=cuts[f]||[]).push([[...rc,rc[0]]])}}
