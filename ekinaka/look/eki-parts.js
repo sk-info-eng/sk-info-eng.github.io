@@ -175,14 +175,15 @@
       }
       this.capacity = n;
     }
-    frame(x,y,z,s=0,c=1) {
-      this.x=x; this.y=y; this.z=z; this.sin=s; this.cos=c;
+    // w widens the local x axis (a flight drawn at its real width).
+    frame(x,y,z,s=0,c=1,w=1) {
+      this.x=x; this.y=y; this.z=z; this.sin=s; this.cos=c; this.w=w;
       return this;
     }
     quad(a,b,c,d,color,uv=plain) {
       const ax=b[0]-a[0], ay=b[1]-a[1], az=b[2]-a[2];
       const bx=d[0]-a[0], by=d[1]-a[1], bz=d[2]-a[2];
-      const nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx;
+      const W=this.w||1, nx=(ay*bz-az*by)/W, ny=az*bx-ax*bz, nz=ax*by-ay*bx;
       const len=Math.sqrt(nx*nx+ny*ny+nz*nz);
       if (!(len>1e-10)) return;
       if (this.count===this.capacity) this.resize(this.capacity*2);
@@ -190,8 +191,8 @@
       const X=Math.round((nx*C+nz*S)*fac), Y=Math.round(ny*fac), Z=Math.round((nz*C-nx*S)*fac);
       for (let i=0;i<4;i++) {
         const v=i===0?a:i===1?b:i===2?c:d, j=this.count*3, k=this.count*2;
-        this.p[j]=this.x+v[0]*C+v[2]*S;
-        this.p[j+1]=this.y+v[1]; this.p[j+2]=this.z+v[2]*C-v[0]*S;
+        this.p[j]=this.x+v[0]*W*C+v[2]*S;
+        this.p[j+1]=this.y+v[1]; this.p[j+2]=this.z+v[2]*C-v[0]*W*S;
         this.n[j]=X; this.n[j+1]=Y; this.n[j+2]=Z;
         this.c[j]=color>>16; this.c[j+1]=color>>8; this.c[j+2]=color;
         this.uv[k]=uv[i===1||i===2?2:0]*65535; this.uv[k+1]=uv[i<2?1:3]*65535;
@@ -840,12 +841,17 @@
         if (l<0.5) { s=1; c=0; x=high.x-R/2; z=high.z; }
         else { s=dx/l; c=dz/l; x=high.x-s*R; z=high.z-c*R; }
       }
-      const frame=[x,g.y-(e.t==='elev'?0:0.05),z,s,c];
+      // PLATEAU width and step count where this flight matches one (conn/plateau_heights.py).
+      let fw=0,fn=0;
+      if (e.t!=='elev' && window.__FLT) for (const q of window.__FLT)
+        if (Math.hypot(q[0]-low.x,q[1]-low.z)<0.3 && Math.hypot(q[2]-high.x,q[3]-high.z)<0.3) { fw=q[4]; fn=q[5]; break; }
+      const wk=fw?Math.min(3,Math.max(0.45,fw/(e.t==='stairs'?2.4:1.3))):1;
+      const frame=[x,g.y-(e.t==='elev'?0:0.05),z,s,c,wk];
       const col=TH[e.t] ?? (e.t==='stairs'?0xe28b35:e.t==='esc'?0x1cbba4:0x367bc9);
       if (e.est) { estimate(g,frame,e.t,R,H,col); continue; }
       // The endpoints, width and pitch of the complete flight stay fixed.
       const b=g.solid.frame(...frame);
-      const n=Math.max(6,Math.min(phone?80:116,Math.round(H/(phone?0.32:0.29))));
+      const n=fn?Math.max(3,Math.min(phone?80:116,phone?Math.round(fn*0.6):fn)):Math.max(6,Math.min(phone?80:116,Math.round(H/(phone?0.32:0.29))));
       if (e.t==='stairs') stairs(b,R,H,n,phone,col,g.data.fl,platforms);
       else {
         const glass=(g.glass || (g.glass=new Batch())).frame(...frame);
