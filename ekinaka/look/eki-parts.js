@@ -305,8 +305,10 @@
     b.top(0,base+0.018,z,2.4,0.31,white,tile.dots);
   }
   // Lanes for a flight steeper than 40 degrees over its run: an odd count, so the lowest lane starts at the low end.
+  // Only where floors are drawn at their real heights (window.__FOLD, Tokyo/Shinjuku): at 9 m a floor, a steep
+  // flight is an artefact of the spacing and is kept as one flight.
   function foldLanes(R,H) {
-    if (!(R>0)) return 1;
+    if (!window.__FOLD || !(R>0)) return 1;
     let k=Math.ceil(H/(R*Math.tan(40*PI/180)));
     if (k<=1) return 1;
     if (k%2===0) k++;
