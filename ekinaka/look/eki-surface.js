@@ -182,16 +182,16 @@
     }
     const walk=day?0xdad8d0:0xaaa9a5;
     const palette={
-      base:day?0xcacac5:0x999da0,walk,landing:walk,est:day?0xe3d3a8:0x8c8168,
+      base:day?0xcacac5:0x999da0,out:day?0xb9bcbd:0x5d6368,walk,landing:walk,est:day?0xe3d3a8:0x8c8168,
       shop:day?0xdab990:0xb49070,other:day?0xbac5c7:0x8c99a3,
       wc:day?0xb6dce6:0x81afc3,stairs:day?0xa6aaac:0x797f87,
       esc:day?0x9fa7aa:0x747f84,elev:day?0xa2adb6:0x798894
     };
     function solid(f,rings,k) {
-      const column=k==='column', base=k==='base', flat=k==='walk'||k==='landing'||k==='est';
-      const depth=column?H:base?1.2:(k==='esc'||k==='stairs')?.3:
+      const column=k==='column', base=k==='base', out=k==='out', flat=k==='walk'||k==='landing'||k==='est'||out;
+      const depth=column?H:out?.04:base?1.2:(k==='esc'||k==='stairs')?.3:
         (k==='shop'||k==='wc'||k==='elev')?.12:.25;
-      const top=f.y+(column?H:base?-.05:flat?0:.02+depth), bottom=top-depth;
+      const top=f.y+(column?H:base?-.05:out?-.08:flat?0:.02+depth), bottom=top-depth;
       const batch=column?f.col:base||flat?f.base:f.rooms;
       let faces;
       try { faces=T.ShapeUtils.triangulateShape(rings[0],rings.slice(1)); }
@@ -201,7 +201,7 @@
       for (const up of [true,false]) {
         const start=batch.p.length/3;
         for (const r of rings) for (const p of r) {
-          const tiled=up&&!column;
+          const tiled=up&&!column&&!out;
           batch.vertex(p,up?top:bottom,0,up?1:-1,0,tiled?p.x/span:.5,tiled?-p.y/span:.5,
             up?(column?0xc2cbd0:palette[k]):0x646f79);
         }
@@ -223,6 +223,7 @@
         let u=0;
         for (let i=0;i<n;i++) {
           const j=(i+1)%n,a=r[i],b=r[j],normal=normals[i];
+          if (out) { u+=lengths[i]; continue; }
           if (column) {
             const v=u+lengths[i]*Math.max(1,Math.round(perimeter/1.05))/perimeter;
             batch.side(a,b,bottom,top,smooth?u:0,smooth?v:Math.max(1,Math.round(lengths[i])),0,1,
@@ -247,7 +248,8 @@
       const rings=[r,...list(s.h).map(h=>ring(T,h,true)).filter(Boolean)];
       register(f,rings);
       if (!base&&s.c==='plat') continue;
-      const k=base?'base':['walk','shop','other','wc','esc','stairs','elev','est'].includes(s.c)?s.c:'other';
+      // outside the station (out:1, conn/outdoor.py): a flat street surface, no fascia and no slab under it
+      const k=s.out?'out':base?'base':['walk','shop','other','wc','esc','stairs','elev','est'].includes(s.c)?s.c:'other';
       solid(f,rings,k);
     }
     for (const c of list(D.cols)) {
@@ -305,6 +307,22 @@
       }
     }
     window.__landings=seen.size;
+
+    // a few steps on one floor (a 'stairs' link whose ends are on the same level): draw the nosings across the way
+    // so the short flight is visible (yellow edge lines every 0.3 m over the link, 2.4 m wide)
+    for (const e of list(E)) {
+      if (!e||e.t!=='stairs') continue;
+      const a=N[e.a],b=N[e.b];
+      if (!a||!b||a.f!==b.f||![a.x,a.z,b.x,b.z].every(valid)) continue;
+      const f=floor(a.f), L=Math.hypot(b.x-a.x,b.z-a.z);
+      if (!f||L<0.6||L>12) continue;
+      const ux=(b.x-a.x)/L, uz=(b.z-a.z)/L, px=-uz*1.2, pz=ux*1.2, n=Math.max(3,Math.min(12,Math.round(L/0.6)));
+      for (let i=0;i<=n;i++) {
+        const t=L*(0.15+0.7*i/n), cx=a.x+ux*t, cz=a.z+uz*t;
+        line(f,new T.Vector2(cx-px,cz-pz),new T.Vector2(cx+px,cz+pz),f.y+.03,0xf2c200,.95);
+      }
+      for (const sd of [-1,1]) line(f,new T.Vector2(a.x+ux*L*.15+sd*px,a.z+uz*L*.15+sd*pz),new T.Vector2(a.x+ux*L*.85+sd*px,a.z+uz*L*.85+sd*pz),f.y+.03,0xd2d7d5,.9);
+    }
 
     for (const f of floors.values()) {
       const group=new T.Group();
