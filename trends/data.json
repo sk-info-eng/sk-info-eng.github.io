@@ -1,78 +1,78 @@
 {
- "updated": "2026-12-28T05:58+09:00",
+ "updated": "2026-12-28T09:52+09:00",
  "sections": {
   "google_jp": {
    "date": null,
    "items": [
     {
-     "term": "韓国ドラマ",
+     "term": "武田",
      "value": 200,
      "valueLabel": "200+",
      "new": true,
      "genre": "エンタメ"
     },
     {
-     "term": "ngoại hạng anh",
+     "term": "小川直也",
      "value": 200,
      "valueLabel": "200+",
      "new": true,
-     "genre": "その他"
+     "genre": "スポーツ"
     },
     {
-     "term": "めざましテレビ",
+     "term": "ビアードパパ 福袋",
      "value": 100,
      "valueLabel": "100+",
      "new": true,
      "genre": "エンタメ"
     },
     {
-     "term": "大納会",
-     "value": 200,
-     "valueLabel": "200+",
+     "term": "植松聖",
+     "value": 5000,
+     "valueLabel": "5000+",
      "new": true,
-     "genre": "経済・テック"
+     "genre": "事件・事故"
     },
     {
-     "term": "福岡 県議会 蔵内 勇夫",
-     "value": 500,
-     "valueLabel": "500+",
+     "term": "関文部科学大臣",
+     "value": 5000,
+     "valueLabel": "5000+",
      "new": true,
      "genre": "政治・社会"
     },
     {
-     "term": "日刊スポーツ",
-     "value": 100,
-     "valueLabel": "100+",
+     "term": "死刑執行",
+     "value": 2000,
+     "valueLabel": "2000+",
      "new": true,
-     "genre": "スポーツ"
+     "genre": "政治・社会"
     },
     {
-     "term": "palace vs arsenal",
-     "value": 200,
-     "valueLabel": "200+",
-     "new": true,
-     "genre": "スポーツ"
-    },
-    {
-     "term": "カルディ エコバッグ",
-     "value": 1000,
-     "valueLabel": "1000+",
+     "term": "死刑",
+     "value": 500,
+     "valueLabel": "500+",
      "new": true,
      "genre": "その他"
     },
     {
-     "term": "ローカル路線バス乗り継ぎの旅",
-     "value": 2000,
-     "valueLabel": "2000+",
+     "term": "ニュース速報",
+     "value": 500,
+     "valueLabel": "500+",
      "new": true,
      "genre": "エンタメ"
     },
     {
-     "term": "ニケ ドロシー",
+     "term": "ニチレイ",
      "value": 100,
      "valueLabel": "100+",
      "new": true,
-     "genre": "エンタメ"
+     "genre": "経済・テック"
+    },
+    {
+     "term": "コストコ年末年始おすすめ",
+     "value": 500,
+     "valueLabel": "500+",
+     "new": true,
+     "genre": "その他"
     }
    ]
   },
@@ -80,74 +80,74 @@
    "date": null,
    "items": [
     {
-     "term": "allar",
+     "term": "old farmer's almanac",
+     "value": 2000,
+     "valueLabel": "2000+",
+     "new": true,
+     "genre": "経済・テック"
+    },
+    {
+     "term": "byd stock",
+     "value": 500,
+     "valueLabel": "500+",
+     "new": true,
+     "genre": "経済・テック"
+    },
+    {
+     "term": "ryan fitzpatrick",
+     "value": 500,
+     "valueLabel": "500+",
+     "new": true,
+     "genre": "スポーツ"
+    },
+    {
+     "term": "spacex investment news",
+     "value": 200,
+     "valueLabel": "200+",
+     "new": true,
+     "genre": "経済・テック"
+    },
+    {
+     "term": "raiders nfl standings",
+     "value": 50000,
+     "valueLabel": "50000+",
+     "new": true,
+     "genre": "スポーツ"
+    },
+    {
+     "term": "titans nfl standings",
      "value": 20000,
      "valueLabel": "20000+",
      "new": true,
      "genre": "スポーツ"
     },
     {
-     "term": "nfl draft order 2027",
+     "term": "super bowl 2027",
+     "value": 5000,
+     "valueLabel": "5000+",
+     "new": true,
+     "genre": "スポーツ"
+    },
+    {
+     "term": "jalen brunson",
      "value": 1000,
      "valueLabel": "1000+",
      "new": true,
      "genre": "スポーツ"
     },
     {
-     "term": "ne patriots",
-     "value": 1000,
-     "valueLabel": "1000+",
+     "term": "how many episodes in the first season of harry potter",
+     "value": 10000,
+     "valueLabel": "10000+",
      "new": true,
-     "genre": "スポーツ"
+     "genre": "エンタメ"
     },
     {
-     "term": "pittsburgh steelers quarterback",
-     "value": 200,
-     "valueLabel": "200+",
-     "new": true,
-     "genre": "その他"
-    },
-    {
-     "term": "cupertino",
-     "value": 200,
-     "valueLabel": "200+",
-     "new": true,
-     "genre": "その他"
-    },
-    {
-     "term": "behren morton",
-     "value": 2000,
-     "valueLabel": "2000+",
-     "new": true,
-     "genre": "スポーツ"
-    },
-    {
-     "term": "asante samuel",
+     "term": "who plays football tonight",
      "value": 500,
      "valueLabel": "500+",
      "new": true,
-     "genre": "スポーツ"
-    },
-    {
-     "term": "kai havertz",
-     "value": 500,
-     "valueLabel": "500+",
-     "new": true,
-     "genre": "スポーツ"
-    },
-    {
-     "term": "steelers coach",
-     "value": 200,
-     "valueLabel": "200+",
-     "new": true,
-     "genre": "スポーツ"
-    },
-    {
-     "term": "dolphins game today",
-     "value": 200,
-     "valueLabel": "200+",
-     "new": true,
-     "genre": "スポーツ"
+     "genre": "エンタメ"
     }
    ]
   },
@@ -515,148 +515,144 @@
    "date": null,
    "items": [
     {
-     "term": "Stephen Miller on seating new Congress",
-     "value": 170,
-     "valueLabel": "170",
-     "genre": "政治・社会",
-     "status": "trending",
-     "startedAt": "2026-12-27T18:34:24.983200+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/9912c6b31528"
-    },
-    {
-     "term": "Year-end 2026 roundups",
-     "value": 3733,
-     "valueLabel": "3,733",
+     "term": "Films you'll never watch again",
+     "value": 369,
+     "valueLabel": "369",
      "genre": "エンタメ",
      "status": "trending",
-     "startedAt": "2026-12-24T11:44:20.139301+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0d5b9ea9de3b"
+     "startedAt": "2026-12-27T22:54:23.958644+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/752121f09251"
     },
     {
      "term": "Least glamorous celebrity sightings",
-     "value": 745,
-     "valueLabel": "745",
+     "value": 1497,
+     "valueLabel": "1,497",
      "genre": "エンタメ",
-     "status": "saturating",
+     "status": "cooling",
      "startedAt": "2026-12-27T17:44:22.270210+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/28547b9a0f16"
     },
     {
-     "term": "Trump bans remittances to Somalia",
-     "value": 355,
-     "valueLabel": "355",
-     "genre": "政治・社会",
+     "term": "Pope Leo XIV has a dog",
+     "value": 202,
+     "valueLabel": "202",
+     "genre": "エンタメ",
      "status": "cooling",
-     "startedAt": "2026-12-27T17:14:27.352503+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/888605e5cf65"
+     "startedAt": "2026-12-27T21:24:23.107366+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/d7fa3481f057"
     },
     {
-     "term": "Report finds Air Force unprepared for Iran war",
-     "value": 549,
-     "valueLabel": "549",
+     "term": "White House warns chip bill risks Taiwan",
+     "value": 697,
+     "valueLabel": "697",
      "genre": "政治・社会",
      "status": "cooling",
-     "startedAt": "2026-12-27T16:04:24.152439+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/c51a0de2b0da"
+     "startedAt": "2026-12-27T18:54:22.324296+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1ea21f8fa117"
+    },
+    {
+     "term": "China's threat to Taiwan",
+     "value": 264,
+     "valueLabel": "264",
+     "genre": "政治・社会",
+     "status": "cooling",
+     "startedAt": "2026-12-27T16:24:25.431464+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/b584955a701e"
     },
     {
      "term": "First video game you remember",
-     "value": 1174,
-     "valueLabel": "1,174",
+     "value": 1665,
+     "valueLabel": "1,665",
      "genre": "エンタメ",
      "status": "cooling",
      "startedAt": "2026-12-27T14:04:24.006827+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/33447c2cfcc7"
     },
     {
-     "term": "Justice Department withholds Epstein files",
-     "value": 4350,
-     "valueLabel": "4,350",
-     "genre": "政治・社会",
+     "term": "Robert Eggers' Werwulf",
+     "value": 1054,
+     "valueLabel": "1,054",
+     "genre": "エンタメ",
      "status": "cooling",
-     "startedAt": "2026-12-20T14:47:21.725057+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1a982283946d"
+     "startedAt": "2026-12-25T13:04:20.186452+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/be992ad021a7"
     },
     {
      "term": "Avengers: Doomsday",
-     "value": 1987,
-     "valueLabel": "1,987",
+     "value": 2166,
+     "valueLabel": "2,166",
      "genre": "エンタメ",
      "status": "cooling",
      "startedAt": "2026-12-24T13:24:20.107162+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/53671f40c953"
     },
     {
-     "term": "Will Howard plays for Steelers",
-     "value": 130,
-     "valueLabel": "130",
+     "term": "Travis Kelce's gesture at Nick Bosa",
+     "value": 138,
+     "valueLabel": "138",
      "genre": "スポーツ",
      "status": "cooling",
-     "startedAt": "2026-12-27T18:44:24.870171+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/8fe3dca3fb9c"
+     "startedAt": "2026-12-27T20:24:23.938409+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5e309d8229e7"
     },
     {
-     "term": "Age yourself with a childhood crush",
-     "value": 1896,
-     "valueLabel": "1,896",
-     "genre": "エンタメ",
-     "status": "cooling",
-     "startedAt": "2026-12-25T01:04:20.486216+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/de1908aef99e"
-    },
-    {
-     "term": "Russia strikes Kyiv after truce",
-     "value": 4741,
-     "valueLabel": "4,741",
-     "genre": "政治・社会",
-     "status": "cooling",
-     "startedAt": "2026-12-24T09:54:19.438666+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2a1ded0ec886"
-    },
-    {
-     "term": "China warns US over Cuba threats",
-     "value": 12774,
-     "valueLabel": "12,774",
+     "term": "Trump says chance to \"free Cuba\"",
+     "value": 13745,
+     "valueLabel": "13,745",
      "genre": "政治・社会",
      "status": "cooling",
      "startedAt": "2026-12-16T20:37:22.412521+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/6434cd461d97"
     },
     {
-     "term": "Patriots vs. Jets",
-     "value": 101,
-     "valueLabel": "101",
-     "genre": "スポーツ",
+     "term": "Year-end 2026 roundups",
+     "value": 4063,
+     "valueLabel": "4,063",
+     "genre": "エンタメ",
      "status": "cooling",
-     "startedAt": "2026-12-27T18:04:25.127990+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/f9e0e66081d4"
-    },
-    {
-     "term": "Calls to impeach Trump",
-     "value": 2421,
-     "valueLabel": "2,421",
-     "genre": "政治・社会",
-     "status": "cooling",
-     "startedAt": "2026-12-22T15:34:20.467776+00:00",
-     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/41817ee4541e"
+     "startedAt": "2026-12-24T11:44:20.139301+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0d5b9ea9de3b"
     },
     {
      "term": "Boxing Day activities",
-     "value": 13805,
-     "valueLabel": "13,805",
+     "value": 13943,
+     "valueLabel": "13,943",
      "genre": "エンタメ",
      "status": "cooling",
      "startedAt": "2026-12-24T15:34:26.676082+00:00",
      "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2f26416997e4"
+    },
+    {
+     "term": "Trump bans remittances to Somalia",
+     "value": 489,
+     "valueLabel": "489",
+     "genre": "政治・社会",
+     "status": "stale",
+     "startedAt": "2026-12-27T17:14:27.352503+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/888605e5cf65"
+    },
+    {
+     "term": "Whitmer seeks kidnap case meeting",
+     "value": 284,
+     "valueLabel": "284",
+     "genre": "政治・社会",
+     "status": "stale",
+     "startedAt": "2026-12-27T21:34:22.972612+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/38cfeb429929"
+    },
+    {
+     "term": "Report finds Air Force unprepared for Iran war",
+     "value": 735,
+     "valueLabel": "735",
+     "genre": "政治・社会",
+     "status": "stale",
+     "startedAt": "2026-12-27T16:04:24.152439+00:00",
+     "link": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/c51a0de2b0da"
     }
    ]
   }
  },
  "daily": [
-  {
-   "date": "2026-11-27",
-   "views": 37069456
-  },
   {
    "date": "2026-11-28",
    "views": 42347245
@@ -775,10 +771,6 @@
   }
  ],
  "dailyEn": [
-  {
-   "date": "2026-11-27",
-   "views": 174300003
-  },
   {
    "date": "2026-11-28",
    "views": 185328639
@@ -2296,20 +2288,58 @@
     "Calls to impeach Trump": 2421,
     "Boxing Day activities": 13805
    }
+  },
+  {
+   "t": "2026-12-28T09:52+09:00",
+   "v": {
+    "Films you'll never watch again": 369,
+    "Least glamorous celebrity sightings": 1497,
+    "Pope Leo XIV has a dog": 202,
+    "White House warns chip bill risks Taiwan": 697,
+    "China's threat to Taiwan": 264,
+    "First video game you remember": 1665,
+    "Robert Eggers' Werwulf": 1054,
+    "Avengers: Doomsday": 2166,
+    "Travis Kelce's gesture at Nick Bosa": 138,
+    "Trump says chance to \"free Cuba\"": 13745,
+    "Year-end 2026 roundups": 4063,
+    "Boxing Day activities": 13943,
+    "Trump bans remittances to Somalia": 489,
+    "Whitmer seeks kidnap case meeting": 284,
+    "Report finds Air Force unprepared for Iran war": 735
+   }
   }
  ],
  "regions": {
   "JP-01": [
    {
+    "term": "千葉百音",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "カルディ エコバッグ",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "年金",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
     "term": "峯岸みなみ",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "エンタメ"
    },
    {
     "term": "バディスポーツ幼児園",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "エンタメ"
    },
    {
@@ -2317,6 +2347,12 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "エンタメ"
+   },
+   {
+    "term": "台湾有事",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "国際"
    },
    {
     "term": "大泉洋",
@@ -2335,30 +2371,6 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "その他"
-   },
-   {
-    "term": "東国原英夫",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "政治・社会"
-   },
-   {
-    "term": "アイナジエンド",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "チンギス",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "宇野昌磨",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
    }
   ],
   "JP-02": [
@@ -2385,15 +2397,15 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "経済・テック"
-   },
-   {
-    "term": "活動 休止",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "経済・テック"
    }
   ],
   "JP-03": [
+   {
+    "term": "東国原英夫",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
+   },
    {
     "term": "明日の天気",
     "value": 2000,
@@ -2429,25 +2441,25 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "経済・テック"
-   },
-   {
-    "term": "有馬記念 オッズ",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "再放送",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
    }
   ],
   "JP-04": [
    {
+    "term": "バディスポーツ幼児園",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "千葉百音",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
     "term": "東国原英夫",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "政治・社会"
    },
    {
@@ -2482,8 +2494,8 @@
    },
    {
     "term": "東京大賞典",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "事件・事故"
    },
    {
@@ -2491,18 +2503,6 @@
     "value": 2000,
     "valueLabel": "2000+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "デカキン 有馬記念",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "天皇杯",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
    }
   ],
   "JP-05": [
@@ -2529,12 +2529,6 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "活動 休止",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "経済・テック"
    }
   ],
   "JP-06": [
@@ -2557,19 +2551,25 @@
     "genre": "スポーツ"
    },
    {
+    "term": "jra",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
+   {
     "term": "モンテディオ山形",
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "有馬記念 2026",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
    }
   ],
   "JP-07": [
+   {
+    "term": "東国原英夫",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "政治・社会"
+   },
    {
     "term": "アイナジエンド",
     "value": 500,
@@ -2578,8 +2578,8 @@
    },
    {
     "term": "東京大賞典",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "事件・事故"
    },
    {
@@ -2589,47 +2589,41 @@
     "genre": "スポーツ"
    },
    {
-    "term": "活動 休止",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "経済・テック"
+    "term": "デカキン 有馬記念",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
    },
    {
-    "term": "再放送",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "住吉りをん",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "有馬記念 オッズ",
+    "term": "競馬",
     "value": 1000,
     "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "jra",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "経済・テック"
+    "genre": "その他"
    }
   ],
   "JP-08": [
    {
     "term": "地震",
-    "value": 2000,
-    "valueLabel": "2000+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "事件・事故"
    },
    {
+    "term": "地震速報",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "バディスポーツ幼児園",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
     "term": "東国原英夫",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "政治・社会"
    },
    {
@@ -2667,31 +2661,25 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "コストコ ケーキ",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "天皇杯 決勝 チケット",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
    }
   ],
   "JP-09": [
    {
     "term": "地震",
-    "value": 1000,
-    "valueLabel": "1000+",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "地震速報",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "事件・事故"
    },
    {
     "term": "東国原英夫",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "政治・社会"
    },
    {
@@ -2735,20 +2723,32 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "その他"
-   },
-   {
-    "term": "有馬記念 結果",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
    }
   ],
   "JP-10": [
    {
-    "term": "地震",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "バディスポーツ幼児園",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "地震速報",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "事件・事故"
+   },
+   {
+    "term": "地震",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "東国原英夫",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "政治・社会"
    },
    {
     "term": "アイナジエンド",
@@ -2785,233 +2785,59 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "住吉りをん",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "再放送",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
-   },
-   {
-    "term": "手 が クリーム パン",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "その他"
    }
   ],
   "JP-11": [
    {
-    "term": "クリスタル・パレス 対 アーセナル",
+    "term": "植松聖",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "玉川徹",
     "value": 100,
     "valueLabel": "100+",
-    "genre": "スポーツ"
+    "genre": "政治・社会"
    },
    {
-    "term": "マンu 対 ノッティンガム・フォレスト",
+    "term": "平本蓮",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "vivant チンギス",
-    "value": 1000,
-    "valueLabel": "1000+",
+    "term": "お笑い芸人",
+    "value": 2000,
+    "valueLabel": "2000+",
     "genre": "エンタメ"
    },
    {
-    "term": "入院",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "草間彌生",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "峯岸みなみ",
+    "term": "セゾンカード 不正アクセス",
     "value": 500,
     "valueLabel": "500+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "カルディ ウォーカー 福袋",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
-   },
-   {
-    "term": "大泉洋",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "島村嬉唄",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "鍵山優真",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   }
-  ],
-  "JP-12": [
-   {
-    "term": "クリスタル・パレス 対 アーセナル",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "マンu 対 ノッティンガム・フォレスト",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "vivant チンギス",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "入院",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "島村嬉唄",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "草間彌生",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "峯岸みなみ",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "カルディ ウォーカー 福袋",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "紅白歌合戦出場歌手",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "大泉洋",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   }
-  ],
-  "JP-13": [
-   {
-    "term": "カルディ エコバッグ",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
-   },
-   {
-    "term": "クリスタル・パレス 対 アーセナル",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "溝口勇児",
-    "value": 100,
-    "valueLabel": "100+",
     "genre": "経済・テック"
    },
    {
-    "term": "じゃああんたが作ってみろよ",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "man utd vs nottm forest",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "sixtones mステ",
+    "term": "韓国ドラマ",
     "value": 100,
     "valueLabel": "100+",
     "genre": "エンタメ"
    },
    {
-    "term": "マンu 対 ノッティンガム・フォレスト",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "堀大輔",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "ヤフーニュース",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "その他"
    },
    {
-    "term": "チェルシー",
+    "term": "ローカル路線バス乗り継ぎの旅",
     "value": 200,
     "valueLabel": "200+",
     "genre": "エンタメ"
-   },
-   {
-    "term": "coventry vs chelsea",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   }
-  ],
-  "JP-14": [
-   {
-    "term": "路線",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
    },
    {
     "term": "クリスタル・パレス 対 アーセナル",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "じゃああんたが作ってみろよ",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "マンu 対 ノッティンガム・フォレスト",
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
@@ -3021,49 +2847,217 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
-   },
+   }
+  ],
+  "JP-12": [
    {
-    "term": "vivant チンギス",
+    "term": "お笑い芸人",
     "value": 2000,
     "valueLabel": "2000+",
     "genre": "エンタメ"
    },
    {
-    "term": "堀大輔",
+    "term": "レガレイラ 引退",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "平本蓮",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "郵便局",
     "value": 100,
     "valueLabel": "100+",
     "genre": "その他"
    },
    {
-    "term": "入院",
+    "term": "停電",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "年金",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "セゾンカード 不正アクセス",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "倉科 カナ",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "千葉百音",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "ローカル路線バス乗り継ぎの旅",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   }
+  ],
+  "JP-13": [
+   {
+    "term": "滝川クリステル",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "植松聖",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "関文部科学大臣",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "政治・社会"
+   },
+   {
+    "term": "死刑執行",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "政治・社会"
+   },
+   {
+    "term": "ベネッセ",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "グアム",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "国際"
+   },
+   {
+    "term": "玉川徹",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "政治・社会"
+   },
+   {
+    "term": "週間天気予報",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "レガレイラ 引退",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "ピーチ・ジョン/コットンmixロゴノンワイヤーブラ",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   }
+  ],
+  "JP-14": [
+   {
+    "term": "玉川徹",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "政治・社会"
+   },
+   {
+    "term": "今年イチバン聴いた歌",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "レガレイラ 引退",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "スキー",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "ピーチ・ジョン/コットンmixロゴノンワイヤーブラ",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "平本蓮",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "日刊スポーツ",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "郵便局",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
+    "term": "anthropic",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "辻元清美",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
+   }
+  ],
+  "JP-15": [
+   {
+    "term": "千葉百音",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "プレミアリーグ",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "バディスポーツ幼児園",
     "value": 500,
     "valueLabel": "500+",
     "genre": "エンタメ"
    },
    {
-    "term": "草間彌生",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "阿部慎之助",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   }
-  ],
-  "JP-15": [
-   {
-    "term": "バディスポーツ幼児園",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
     "term": "東国原英夫",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "政治・社会"
    },
    {
@@ -3101,21 +3095,15 @@
     "value": 500,
     "valueLabel": "500+",
     "genre": "事件・事故"
-   },
-   {
-    "term": "鹿島 対 横浜fc",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "有馬記念 結果",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
    }
   ],
   "JP-16": [
+   {
+    "term": "東国原英夫",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
+   },
    {
     "term": "アイナジエンド",
     "value": 200,
@@ -3177,19 +3165,13 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "経済・テック"
-   },
-   {
-    "term": "天気",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "事件・事故"
    }
   ],
   "JP-18": [
    {
     "term": "明日の天気",
-    "value": 1000,
-    "valueLabel": "1000+",
+    "value": 2000,
+    "valueLabel": "2000+",
     "genre": "エンタメ"
    },
    {
@@ -3211,10 +3193,10 @@
     "genre": "スポーツ"
    },
    {
-    "term": "有馬記念 2026",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
+    "term": "jra",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
    }
   ],
   "JP-19": [
@@ -3245,9 +3227,65 @@
   ],
   "JP-20": [
    {
-    "term": "東国原英夫",
+    "term": "バディスポーツ幼児園",
     "value": 100,
     "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "東京大賞典",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "東国原英夫",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "政治・社会"
+   },
+   {
+    "term": "アイナジエンド",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "紀平梨花",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "デカキン 有馬記念",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "有馬記念 結果",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "ウィンターカップ 2026",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "jra",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "経済・テック"
+   }
+  ],
+  "JP-21": [
+   {
+    "term": "東国原英夫",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "政治・社会"
    },
    {
@@ -3269,12 +3307,6 @@
     "genre": "スポーツ"
    },
    {
-    "term": "ウィンターカップ 2026",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
     "term": "jra",
     "value": 2000,
     "valueLabel": "2000+",
@@ -3285,89 +3317,21 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "活動 休止",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "再放送",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
-   },
-   {
-    "term": "住吉りをん",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   }
-  ],
-  "JP-21": [
-   {
-    "term": "アイナジエンド",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "紀平梨花",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "有馬記念 結果",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "東海北陸道 通行止め",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "事件・事故"
-   },
-   {
-    "term": "jra",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "有馬記念 オッズ",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "住吉りをん",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "手 が クリーム パン",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "その他"
-   },
-   {
-    "term": "高速道路情報",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "weather",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
    }
   ],
   "JP-22": [
+   {
+    "term": "高校サッカー選手権",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "住吉りをん",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
    {
     "term": "今村聖奈",
     "value": 100,
@@ -3381,9 +3345,9 @@
     "genre": "エンタメ"
    },
    {
-    "term": "宮崎県知事選挙",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "東国原英夫",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "政治・社会"
    },
    {
@@ -3412,86 +3376,80 @@
    },
    {
     "term": "紀平梨花",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "島田麻央",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "佐久間大介",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
    }
   ],
   "JP-23": [
    {
-    "term": "ローカル路線バス乗り継ぎの旅",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "マンu 対 ノッティンガム・フォレスト",
+    "term": "レガレイラ 引退",
     "value": 200,
     "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "平本蓮",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
-    "term": "vivant チンギス",
-    "value": 1000,
-    "valueLabel": "1000+",
+    "term": "お笑い芸人",
+    "value": 2000,
+    "valueLabel": "2000+",
     "genre": "エンタメ"
    },
    {
-    "term": "入院",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
+    "term": "高校サッカー選手権",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
    },
    {
-    "term": "島村嬉唄",
+    "term": "韓国ドラマ",
     "value": 100,
     "valueLabel": "100+",
     "genre": "エンタメ"
    },
    {
-    "term": "草間彌生",
+    "term": "セゾンカード 不正アクセス",
     "value": 200,
     "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "よしもと",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "エンタメ"
    },
    {
-    "term": "カルディ ウォーカー 福袋",
+    "term": "カルディ エコバッグ",
     "value": 200,
     "valueLabel": "200+",
     "genre": "その他"
    },
    {
-    "term": "紅白歌合戦出場歌手",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
+    "term": "クリスタル・パレス 対 アーセナル",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
    },
    {
-    "term": "バディスポーツ幼児園",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "韓国 株価 暴落",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "国際"
+    "term": "千葉百音",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
    }
   ],
   "JP-24": [
+   {
+    "term": "東国原英夫",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "政治・社会"
+   },
    {
     "term": "アイナジエンド",
     "value": 200,
@@ -3506,8 +3464,8 @@
    },
    {
     "term": "東京大賞典",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "事件・事故"
    },
    {
@@ -3524,8 +3482,8 @@
    },
    {
     "term": "手 が クリーム パン",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "その他"
    },
    {
@@ -3533,12 +3491,6 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "再放送",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
    }
   ],
   "JP-25": [
@@ -3555,15 +3507,9 @@
     "genre": "エンタメ"
    },
    {
-    "term": "島田麻央",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
     "term": "東京大賞典",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "事件・事故"
    },
    {
@@ -3583,25 +3529,13 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "再放送",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "手 が クリーム パン",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
    }
   ],
   "JP-26": [
    {
     "term": "バディスポーツ幼児園",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "エンタメ"
    },
    {
@@ -3612,8 +3546,8 @@
    },
    {
     "term": "東国原英夫",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "政治・社会"
    },
    {
@@ -3641,6 +3575,12 @@
     "genre": "スポーツ"
    },
    {
+    "term": "ウインターカップ2026",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "事件・事故"
+   },
+   {
     "term": "東京大賞典",
     "value": 1000,
     "valueLabel": "1000+",
@@ -3651,85 +3591,109 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "その他"
-   },
-   {
-    "term": "競馬結果",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
    }
   ],
   "JP-27": [
    {
-    "term": "クリスタル・パレス 対 アーセナル",
+    "term": "植松聖",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "佐川急便",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "江本 孟紀",
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
    },
    {
-    "term": "マンu 対 ノッティンガム・フォレスト",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "vivant チンギス",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "ローカル路線バス乗り継ぎの旅",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "入院",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "草間彌生",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "よしもと",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "辻元清美",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "政治・社会"
-   },
-   {
-    "term": "カルディ ウォーカー 福袋",
+    "term": "郵便局",
     "value": 200,
     "valueLabel": "200+",
     "genre": "その他"
    },
    {
-    "term": "出川ガール",
+    "term": "週間天気予報",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "お笑い芸人",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "レガレイラ 引退",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "平本蓮",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "韓国ドラマ",
     "value": 200,
     "valueLabel": "200+",
     "genre": "エンタメ"
+   },
+   {
+    "term": "セゾンカード 不正アクセス",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "経済・テック"
    }
   ],
   "JP-28": [
    {
-    "term": "vivant チンギス",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "郵便局",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "千葉百音",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "カルディ エコバッグ",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
+    "term": "年金",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "韓国ドラマ",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "エンタメ"
    },
    {
     "term": "入院",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "峯岸みなみ",
     "value": 100,
     "valueLabel": "100+",
     "genre": "エンタメ"
@@ -3742,8 +3706,8 @@
    },
    {
     "term": "バディスポーツ幼児園",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "エンタメ"
    },
    {
@@ -3751,39 +3715,15 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "その他"
-   },
-   {
-    "term": "東国原英夫",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "政治・社会"
-   },
-   {
-    "term": "アイナジエンド",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "宇野昌磨",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "番組表",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "コストコ ケーキ",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "経済・テック"
    }
   ],
   "JP-29": [
+   {
+    "term": "東国原英夫",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
+   },
    {
     "term": "紀平梨花",
     "value": 100,
@@ -3849,15 +3789,15 @@
     "genre": "スポーツ"
    },
    {
+    "term": "競馬",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
     "term": "有馬記念 オッズ",
     "value": 200,
     "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "有馬記念 2026",
-    "value": 1000,
-    "valueLabel": "1000+",
     "genre": "スポーツ"
    }
   ],
@@ -3885,15 +3825,15 @@
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "隠岐汽船",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "経済・テック"
    }
   ],
   "JP-33": [
+   {
+    "term": "東国原英夫",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
+   },
    {
     "term": "アイナジエンド",
     "value": 200,
@@ -3911,6 +3851,12 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
+   },
+   {
+    "term": "デカキン 有馬記念",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
    },
    {
     "term": "有馬記念 結果",
@@ -3935,27 +3881,15 @@
     "value": 2000,
     "valueLabel": "2000+",
     "genre": "経済・テック"
-   },
-   {
-    "term": "有馬記念 オッズ",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "再放送",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
-   },
-   {
-    "term": "住吉りをん",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
    }
   ],
   "JP-34": [
+   {
+    "term": "バディスポーツ幼児園",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
    {
     "term": "東国原英夫",
     "value": 500,
@@ -4009,15 +3943,15 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "エンタメ"
-   },
-   {
-    "term": "東京大賞典",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "事件・事故"
    }
   ],
   "JP-35": [
+   {
+    "term": "東国原英夫",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
+   },
    {
     "term": "アイナジエンド",
     "value": 200,
@@ -4047,12 +3981,6 @@
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "高速道路情報",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "経済・テック"
    }
   ],
   "JP-36": [
@@ -4069,10 +3997,10 @@
     "genre": "スポーツ"
    },
    {
-    "term": "有馬記念 2026",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
+    "term": "jra",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
    }
   ],
   "JP-37": [
@@ -4087,15 +4015,15 @@
     "value": 500,
     "valueLabel": "500+",
     "genre": "経済・テック"
-   },
-   {
-    "term": "有馬記念 オッズ",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
    }
   ],
   "JP-38": [
+   {
+    "term": "東国原英夫",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
+   },
    {
     "term": "アイナジエンド",
     "value": 200,
@@ -4119,24 +4047,6 @@
     "value": 500,
     "valueLabel": "500+",
     "genre": "経済・テック"
-   },
-   {
-    "term": "再放送",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "有馬記念 オッズ",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "高速道路 通行止め",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "事件・事故"
    }
   ],
   "JP-39": [
@@ -4145,6 +4055,12 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
+   },
+   {
+    "term": "競馬",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
    },
    {
     "term": "有馬記念 オッズ",
@@ -4157,19 +4073,37 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "事件・事故"
-   },
-   {
-    "term": "jra",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "経済・テック"
    }
   ],
   "JP-40": [
    {
-    "term": "バディスポーツ幼児園",
+    "term": "カルディ エコバッグ",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "マンu 対 ノッティンガム・フォレスト",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "韓国 株価 暴落",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "国際"
+   },
+   {
+    "term": "コベントリー 対 チェルシー",
     "value": 200,
     "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "バディスポーツ幼児園",
+    "value": 2000,
+    "valueLabel": "2000+",
     "genre": "エンタメ"
    },
    {
@@ -4177,6 +4111,18 @@
     "value": 100,
     "valueLabel": "100+",
     "genre": "エンタメ"
+   },
+   {
+    "term": "東国原英夫",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "政治・社会"
+   },
+   {
+    "term": "福津市議会議員選挙",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "政治・社会"
    },
    {
     "term": "アイナジエンド",
@@ -4189,42 +4135,6 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "宮崎県知事選挙",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "政治・社会"
-   },
-   {
-    "term": "紀平梨花",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "コストコ ケーキ",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "島田麻央",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "地震情報",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "事件・事故"
-   },
-   {
-    "term": "佐久間大介",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
    }
   ],
   "JP-41": [
@@ -4251,15 +4161,15 @@
     "value": 500,
     "valueLabel": "500+",
     "genre": "経済・テック"
-   },
-   {
-    "term": "高速道路情報",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "経済・テック"
    }
   ],
   "JP-42": [
+   {
+    "term": "有馬記念 結果",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
    {
     "term": "有馬記念 オッズ",
     "value": 100,
@@ -4271,25 +4181,25 @@
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "有馬記念",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "スポーツ"
    }
   ],
   "JP-43": [
    {
+    "term": "熊本県",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "事件・事故"
+   },
+   {
     "term": "火災",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "事件・事故"
    },
    {
     "term": "東国原英夫",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "政治・社会"
    },
    {
@@ -4317,23 +4227,23 @@
     "genre": "スポーツ"
    },
    {
-    "term": "手 が クリーム パン",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "その他"
+    "term": "ニュース",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "事件・事故"
    },
    {
-    "term": "jra",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "経済・テック"
+    "term": "競馬",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "その他"
    }
   ],
   "JP-44": [
    {
-    "term": "宮崎県知事選挙",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "東国原英夫",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "政治・社会"
    },
    {
@@ -4359,12 +4269,6 @@
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "競馬",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "その他"
    }
   ],
   "JP-45": [
@@ -4393,22 +4297,16 @@
     "genre": "スポーツ"
    },
    {
+    "term": "競馬",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
     "term": "有馬記念 オッズ",
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "手 が クリーム パン",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "jra",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "経済・テック"
    }
   ],
   "JP-46": [
@@ -4420,8 +4318,8 @@
    },
    {
     "term": "宮崎県知事選挙",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "政治・社会"
    },
    {
@@ -4445,6 +4343,12 @@
   ],
   "JP-47": [
    {
+    "term": "東国原英夫",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "政治・社会"
+   },
+   {
     "term": "weather tomorrow",
     "value": 100,
     "valueLabel": "100+",
@@ -4463,515 +4367,509 @@
     "genre": "スポーツ"
    },
    {
+    "term": "競馬",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "その他"
+   },
+   {
     "term": "手 が クリーム パン",
     "value": 100,
     "valueLabel": "100+",
     "genre": "その他"
-   },
-   {
-    "term": "jra",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "有馬記念 オッズ",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
    }
   ],
   "GB": [
    {
-    "term": "arsenal f.c. standings",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "その他"
-   },
-   {
-    "term": "cliff booth movie",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "raiders vs titans",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "drew allar",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "will howard",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "new years eve events near me",
+    "term": "sam altman",
     "value": 100,
     "valueLabel": "100+",
     "genre": "その他"
    },
    {
-    "term": "chiefs vs 49ers",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "spurs vs hawks",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "madueke",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "pokemon winds",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "snow forecast uk",
-    "value": 1000,
-    "valueLabel": "1000+",
+    "term": "emily blunt",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "magic vs bucks",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "glasgow news",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "その他"
+   },
+   {
+    "term": "the good the bad and the ugly",
+    "value": 2000,
+    "valueLabel": "2000+",
     "genre": "経済・テック"
    },
    {
-    "term": "eze",
+    "term": "iranian embassy siege",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "その他"
+   },
+   {
+    "term": "heat vs hornets",
     "value": 200,
     "valueLabel": "200+",
-    "genre": "その他"
+    "genre": "スポーツ"
+   },
+   {
+    "term": "martin keown",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
    }
   ],
   "CA": [
    {
-    "term": "drew allar",
+    "term": "timberwolves vs warriors",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "aaron rodgers",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "nfl mvp odds",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "スポーツ"
    },
    {
-    "term": "artificial movie",
+    "term": "leonardo dicaprio",
     "value": 200,
     "valueLabel": "200+",
     "genre": "エンタメ"
    },
    {
-    "term": "49ers vs chiefs",
+    "term": "best movies of 2026",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "denosh bennett",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "jaguars vs cowboys",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "bruins vs devils",
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
-    "term": "winter storm warnings snow gusts",
-    "value": 10000,
-    "valueLabel": "10000+",
-    "genre": "事件・事故"
-   },
-   {
-    "term": "tgl",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "montreal canadiens dylan larkin",
-    "value": 20000,
-    "valueLabel": "20000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "titans vs raiders",
+    "term": "dylan hryckowian",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "toronto marlies",
+    "term": "pacers vs nuggets",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "avalanche vs ducks",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   }
+  ],
+  "AU": [
+   {
+    "term": "harry potter audience score tie",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "josh hazlewood",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "2026 house price drop",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "ukraine",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "国際"
+   },
+   {
+    "term": "pistons vs trail blazers",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "military thriller",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "nine network producer tim cleary",
+    "value": 5000,
+    "valueLabel": "5000+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "ravindra",
     "value": 100,
     "valueLabel": "100+",
     "genre": "スポーツ"
    },
    {
-    "term": "american dream",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "事件・事故"
+    "term": "rachin ravindra",
+    "value": 10000,
+    "valueLabel": "10000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "the bold and the beautiful",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
    }
   ],
-  "AU": [
+  "IN": [
    {
-    "term": "belarus",
+    "term": "today weather",
+    "value": 20000,
+    "valueLabel": "20000+",
+    "genre": "その他"
+   },
+   {
+    "term": "കെ ജയകുമാര്",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "その他"
+   },
+   {
+    "term": "உதயநிதி ஸ்டாலின்",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "delhi weather today",
+    "value": 20000,
+    "valueLabel": "20000+",
+    "genre": "その他"
+   },
+   {
+    "term": "ప్రపంచ రికార్డు",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "రిషబ్ పంత్",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
+    "term": "2026",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
+    "term": "वेदर",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "ಭಾರತೀಯ ಕ್ರಿಕೆಟ್ ತಂಡ",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "पवन सिंह",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "エンタメ"
+   }
+  ],
+  "IE": [
+   {
+    "term": "the good the bad and the ugly",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "ransom",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
+    "term": "myhome.ie fraudulent emails warning",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "その他"
+   },
+   {
+    "term": "sinn féin",
     "value": 100,
     "valueLabel": "100+",
     "genre": "国際"
    },
    {
-    "term": "sylvester stallone",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "cyclone qld",
+    "term": "luke littler",
     "value": 2000,
     "valueLabel": "2000+",
     "genre": "スポーツ"
    },
    {
+    "term": "rob cross",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
     "term": "chiefs vs 49ers",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "falcons vs buccaneers",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "rockets vs thunder",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "interest rate",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "karl stefanovic",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "国際"
-   },
-   {
-    "term": "dolphins vs chargers",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "sydney hobart tracker",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   }
-  ],
-  "IN": [
-   {
-    "term": "wwe",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "king movie worldwide collection",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "harry potter and the philosopher's stone 2026",
-    "value": 5000,
-    "valueLabel": "5000+",
-    "genre": "歴史・文化"
-   },
-   {
-    "term": "mammootty",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "breaking bad",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "japan smfg yes bank",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "経済・テック"
-   },
-   {
-    "term": "aditya dhar",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "+82",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "事件・事故"
-   },
-   {
-    "term": "irandu vaanam box office collection",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "fox",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "政治・社会"
-   }
-  ],
-  "IE": [
-   {
-    "term": "joey carbery",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "tadhg beirne",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "sports",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "british royal family",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "vodafone data breach",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "その他"
-   },
-   {
-    "term": "saints vs cardinals",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "darts tonight",
     "value": 1000,
     "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
-    "term": "sydney martin",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "sydney martin coronation street",
+    "value": 2000,
+    "valueLabel": "2000+",
     "genre": "エンタメ"
    },
    {
-    "term": "belarus",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "国際"
+    "term": "vodafone uk cyber attack",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "その他"
    },
    {
-    "term": "jets vs patriots",
-    "value": 500,
-    "valueLabel": "500+",
+    "term": "premier league games",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
    }
   ],
   "NZ": [
    {
-    "term": "rockets vs thunder",
+    "term": "music festival cancelled",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "red bull racing",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "liam lawson racing bulls season",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "knicks vs nets",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "michael rae",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "nascar",
+    "term": "lawsuit",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "その他"
+   },
+   {
+    "term": "beau greaves",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "chiefs vs 49ers",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "crystal palace f.c. vs arsenal f.c. standings",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "rockets vs thunder",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   }
+  ],
+  "SG": [
+   {
+    "term": "singapore labour rules 2027",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "その他"
+   },
+   {
+    "term": "taiwan",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "国際"
+   },
+   {
+    "term": "drug",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "経済・テック"
+   },
+   {
+    "term": "singapore weather",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "その他"
+   },
+   {
+    "term": "weather",
+    "value": 20000,
+    "valueLabel": "20000+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "天气",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "事件・事故"
+   },
+   {
+    "term": "epl results",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "google",
     "value": 100,
     "valueLabel": "100+",
     "genre": "経済・テック"
    },
    {
-    "term": "money",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "政治・社会"
-   },
-   {
-    "term": "british royal family",
+    "term": "weather forecast",
     "value": 200,
     "valueLabel": "200+",
     "genre": "その他"
    },
    {
-    "term": "musician",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "エンタメ"
-   },
-   {
-    "term": "ukraine",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "国際"
-   },
-   {
-    "term": "dunedin",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "その他"
-   },
-   {
-    "term": "palace vs arsenal",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "al-nassr vs al wasl",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "frank ocean",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "エンタメ"
-   }
-  ],
-  "SG": [
-   {
-    "term": "premier league games",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "palace vs arsenal",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "曼联 - 诺丁汉森林",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "cunha",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
-   },
-   {
-    "term": "coventry city fc vs chelsea f.c. standings",
-    "value": 5000,
-    "valueLabel": "5000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "maybank cyber attack",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "その他"
-   },
-   {
-    "term": "joão pedro",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "man utd vs nottm forest",
+    "term": "crystal palace f.c. vs arsenal f.c. standings",
     "value": 10000,
     "valueLabel": "10000+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "al-nassr vs al wasl",
-    "value": 2000,
-    "valueLabel": "2000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "dubai international airport",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
    }
   ],
   "PH": [
    {
-    "term": "rockets vs thunder",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "nlex pba",
-    "value": 20000,
-    "valueLabel": "20000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "manchester united f.c. vs nottingham forest standings",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "palace vs arsenal",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "bongbong marcos",
-    "value": 1000,
-    "valueLabel": "1000+",
-    "genre": "国際"
-   },
-   {
-    "term": "mark ruffalo",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "grant williams",
+    "value": 100,
+    "valueLabel": "100+",
     "genre": "エンタメ"
    },
    {
-    "term": "al-nassr vs al wasl",
+    "term": "nuggets vs pacers",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "fuel prices",
+    "term": "paul reed",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "bomb cyclone",
     "value": 200,
     "valueLabel": "200+",
-    "genre": "その他"
+    "genre": "事件・事故"
    },
    {
-    "term": "sydney airport",
-    "value": 500,
-    "valueLabel": "500+",
-    "genre": "その他"
+    "term": "julius randle",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
    },
    {
-    "term": "india vs sri lanka",
+    "term": "pistons vs trail blazers",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "kevin porter jr.",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "brandon miller",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "spurs vs hawks",
+    "value": 2000,
+    "valueLabel": "2000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "bub carrington",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
@@ -4979,28 +4877,52 @@
   ],
   "ZA": [
    {
-    "term": "rockets vs thunder",
+    "term": "chiefs vs 49ers",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "difaâ el jadidi vs rs berkane",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
-    "term": "arsenal f.c. standings",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "その他"
+    "term": "pl",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "rockets vs thunder",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
    },
    {
     "term": "jets vs patriots",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
     "term": "munster vs leinster",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "スポーツ"
+   },
+   {
+    "term": "max dowman",
+    "value": 500,
+    "valueLabel": "500+",
+    "genre": "スポーツ"
+   },
+   {
+    "term": "frank ocean songs",
+    "value": 1000,
+    "valueLabel": "1000+",
+    "genre": "エンタメ"
    },
    {
     "term": "ulster vs connacht",
@@ -5010,58 +4932,40 @@
    },
    {
     "term": "ravens vs browns",
-    "value": 200,
-    "valueLabel": "200+",
+    "value": 500,
+    "valueLabel": "500+",
     "genre": "スポーツ"
-   },
-   {
-    "term": "wydad ac",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "gent vs antwerp",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "palace vs arsenal",
-    "value": 50000,
-    "valueLabel": "50000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "huawei",
-    "value": 100,
-    "valueLabel": "100+",
-    "genre": "経済・テック"
    }
   ],
   "NG": [
    {
-    "term": "premier league standings",
+    "term": "pl",
+    "value": 200,
+    "valueLabel": "200+",
+    "genre": "エンタメ"
+   },
+   {
+    "term": "rockets vs thunder",
     "value": 500,
     "valueLabel": "500+",
     "genre": "スポーツ"
    },
    {
-    "term": "rockets vs thunder",
-    "value": 200,
-    "valueLabel": "200+",
+    "term": "premier league standings",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "スポーツ"
    },
    {
-    "term": "arsenal f.c. standings",
+    "term": "makinde 2027 free electricity proposal",
     "value": 500,
     "valueLabel": "500+",
     "genre": "その他"
    },
    {
     "term": "wesley fofana",
-    "value": 100,
-    "valueLabel": "100+",
+    "value": 200,
+    "valueLabel": "200+",
     "genre": "スポーツ"
    },
    {
@@ -5071,10 +4975,16 @@
     "genre": "スポーツ"
    },
    {
-    "term": "man utd table",
+    "term": "bruno fernandes",
     "value": 200,
     "valueLabel": "200+",
     "genre": "スポーツ"
+   },
+   {
+    "term": "african democratic congress",
+    "value": 100,
+    "valueLabel": "100+",
+    "genre": "国際"
    },
    {
     "term": "public holiday in december 2026",
@@ -5084,433 +4994,13 @@
    },
    {
     "term": "entrepreneurship",
-    "value": 500,
-    "valueLabel": "500+",
+    "value": 1000,
+    "valueLabel": "1000+",
     "genre": "その他"
-   },
-   {
-    "term": "palace vs arsenal",
-    "value": 100000,
-    "valueLabel": "100000+",
-    "genre": "スポーツ"
-   },
-   {
-    "term": "nigeria oil gas reforms 2026",
-    "value": 200,
-    "valueLabel": "200+",
-    "genre": "政治・社会"
    }
   ]
  },
  "genreCache": {
-  "en\tbrentford f.c. vs newcastle united f.c. standings": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tman city vs hull city standings": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tchristchurch weather": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tuniqlo final fantasy shirts": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tcode in anime pixel legends": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tavengers doomsday cast": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tdortmund fc": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tinclement weather": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tpower station": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tpyramids fc": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tmduduzi shabalala": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\trb leipzig vs borussia dortmund": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\treal madrid fee manchester united": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tfc barcelona vs real sociedad lineups": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tnorwich city vs wolverhampton wanderers f.c. standings": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tcasado comments vinicius mbappe bellingham": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tcash app": [
-   "経済・テック",
-   "2026-12-19"
-  ],
-  "ja\tサッカー": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "ja\t天氣": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "ja\t今井春花": [
-   "その他",
-   "2026-12-19"
-  ],
-  "ja\t生活費": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "ja\t날씨": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "ja\tジェラール・マルティン": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\ttrail blazers vs hornets": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tfc barcelona vs real sociedad standings": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\ttro": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tfox one": [
-   "経済・テック",
-   "2026-12-19"
-  ],
-  "en\teli stowers": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\twhy is there nfl games today": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\teagles qb": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\taew worlds end 2026": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\twinter storm": [
-   "事件・事故",
-   "2026-12-19"
-  ],
-  "ja\t自動車 税 改正": [
-   "その他",
-   "2026-12-19"
-  ],
-  "ja\tラリーガ": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "ja\t寺脇康文": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "ja\tブルーインパルス 三重県 今日": [
-   "その他",
-   "2026-12-19"
-  ],
-  "ja\t高校駅伝": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tliv tyler": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tdune 1": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tmillie bobby brown": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tlanisha cole": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tdevin haney": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\theidi klum": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tmancunian unity": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tjohn wayne airport": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tclassement fc barcelone – real sociedad": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tmaddux madsen": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tnordik spa": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tzach charbonnet injury": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tfrench cup": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tgerard martín": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tnfl games today": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tun secretary general": [
-   "国際",
-   "2026-12-19"
-  ],
-  "en\tsaskatoon police service": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tsecret weight loss medication use": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\traphinha": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tearthshot prize": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tmolly picklum": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tweather gold coast": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tjohn paul getty iii": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tindia vs sri lanka odi": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\ttexas vs boise state": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tmatthew mcconaughey": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\thaney vs paro": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tpakistani drama dar e nijaat episode 40": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tdominik livaković": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\trodri": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\twill thor return in avengers secret wars": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tbarcelona vs": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tbarca vs real sociedad": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tbarca match": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tbarca": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\trobert downey jr": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\teagles vs seahawks": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tkate o connor": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tdwayne johnson": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tluke littler": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tjimmy van schie": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tsuranne jones": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tlacey turner": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tkatie taylor": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tnz herald": [
-   "歴史・文化",
-   "2026-12-19"
-  ],
-  "en\tjetboat": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tsaint-pierre milizac vs psg": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tliam lawson": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\twine": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tliverpool f.c. vs tottenham standings": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tchina joint military training rules": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tmarvel avengers doomsday post credits": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tleeds united f.c. vs fulham f.c. standings": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\texit": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\tb": [
-   "政治・社会",
-   "2026-12-19"
-  ],
-  "en\troma": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tsimba": [
-   "その他",
-   "2026-12-19"
-  ],
-  "en\tutrecht fc": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tclima para amanhã": [
-   "エンタメ",
-   "2026-12-19"
-  ],
-  "en\trb leipzig vs borussia dortmund standings": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tutrecht vs heerenveen": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tfc utrecht": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\théctor fort": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tbasel vs zurich": [
-   "スポーツ",
-   "2026-12-19"
-  ],
-  "en\tbasel fc": [
-   "スポーツ",
-   "2026-12-19"
-  ],
   "en\ttaser": [
    "エンタメ",
    "2026-12-19"
@@ -5881,10 +5371,6 @@
   ],
   "en\tkim kardashian": [
    "エンタメ",
-   "2026-12-20"
-  ],
-  "en\tsuper bowl 2027": [
-   "スポーツ",
    "2026-12-20"
   ],
   "en\tsatya nadella": [
@@ -11536,10 +11022,6 @@
    "2026-12-23"
   ],
   "en\taj dybantsa": [
-   "スポーツ",
-   "2026-12-23"
-  ],
-  "en\tryan fitzpatrick": [
    "スポーツ",
    "2026-12-23"
   ],
@@ -19111,10 +18593,6 @@
    "エンタメ",
    "2026-12-27"
   ],
-  "ja\t中島みゆき": [
-   "エンタメ",
-   "2026-12-27"
-  ],
   "ja\t京都サンガf.c.": [
    "スポーツ",
    "2026-12-27"
@@ -19123,36 +18601,8 @@
    "エンタメ",
    "2026-12-27"
   ],
-  "ja\t中井亜美": [
-   "スポーツ",
-   "2026-12-27"
-  ],
   "en\tnoah jupe": [
    "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t有賀さつき": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t住吉りをん": [
-   "スポーツ",
-   "2026-12-27"
-  ],
-  "ja\t本木雅弘": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t阿部翔太": [
-   "スポーツ",
-   "2026-12-27"
-  ],
-  "ja\t岩田剛典": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t知野直人": [
-   "スポーツ",
    "2026-12-27"
   ],
   "en\tzac efron": [
@@ -19163,18 +18613,6 @@
    "政治・社会",
    "2026-12-27"
   ],
-  "en\tAh_Meng": [
-   "その他",
-   "2026-12-27"
-  ],
-  "ja\t小栗忠順": [
-   "歴史・文化",
-   "2026-12-27"
-  ],
-  "ja\tM!LK": [
-   "エンタメ",
-   "2026-12-27"
-  ],
   "ja\tEBiDAN": [
    "エンタメ",
    "2026-12-27"
@@ -19183,15 +18621,7 @@
    "エンタメ",
    "2026-12-27"
   ],
-  "ja\tミュージックステーション": [
-   "エンタメ",
-   "2026-12-27"
-  ],
   "ja\t永山絢斗": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\tタモリ": [
    "エンタメ",
    "2026-12-27"
   ],
@@ -19203,51 +18633,7 @@
    "歴史・文化",
    "2026-12-27"
   ],
-  "en\tDeaths_in_2026": [
-   "その他",
-   "2026-12-27"
-  ],
-  "en\t.xxx": [
-   "その他",
-   "2026-12-27"
-  ],
-  "en\tAvengers:_Doomsday": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tDune:_Part_Three": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t東郷青児": [
-   "歴史・文化",
-   "2026-12-27"
-  ],
-  "en\tXXX:_Return_of_Xander_Cage": [
-   "エンタメ",
-   "2026-12-27"
-  ],
   "en\tXXX:_State_of_the_Union": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\tクリント・イーストウッド": [
-   "国際",
-   "2026-12-27"
-  ],
-  "en\tClint_Eastwood": [
-   "国際",
-   "2026-12-27"
-  ],
-  "en\tThe_Further_Mis-Adventures_of_Cliff_Booth": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tKing_(2026_film)": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tWerwulf": [
    "エンタメ",
    "2026-12-27"
   ],
@@ -19260,10 +18646,6 @@
    "2026-12-27"
   ],
   "ja\tホーム・アローン3": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t草薙和輝": [
    "エンタメ",
    "2026-12-27"
   ],
@@ -19315,10 +18697,6 @@
    "エンタメ",
    "2026-12-27"
   ],
-  "en\tHarry_Potter_(TV_series)": [
-   "エンタメ",
-   "2026-12-27"
-  ],
   "en\tSaturday_night_special": [
    "その他",
    "2026-12-27"
@@ -19336,14 +18714,6 @@
    "2026-12-27"
   ],
   "en\tThat's_Not_Me_(The_Beach_Boys_song)": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tNational_Payments_Corporation_of_India": [
-   "経済・テック",
-   "2026-12-27"
-  ],
-  "en\tBel_Powley": [
    "エンタメ",
    "2026-12-27"
   ],
@@ -19825,94 +19195,6 @@
   ],
   "en\tcriminal minds": [
    "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\tDr.コトー診療所_(テレビドラマ)": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t和田圭": [
-   "政治・社会",
-   "2026-12-27"
-  ],
-  "ja\t森香澄": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\tDr.コトー診療所": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\tおせんころがし殺人事件": [
-   "事件・事故",
-   "2026-12-27"
-  ],
-  "ja\tマイケル・ジャクソン": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t横田一_(1957年生のジャーナリスト)": [
-   "政治・社会",
-   "2026-12-27"
-  ],
-  "ja\tアナタハンの女王事件": [
-   "その他",
-   "2026-12-27"
-  ],
-  "ja\t前田公輝": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "ja\t範田紗々": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tBoxing_Day": [
-   "その他",
-   "2026-12-27"
-  ],
-  "en\tAakasamlo_Oka_Tara": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tArabella_Stanton": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tJohn_Lithgow": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tZakk_Wylde": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tDominic_McLaughlin": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tIrandu_Vaanam": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tJanet_McTeer": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tNick_Frost": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tPaapa_Essiedu": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tJumanji:_Open_World": [
-   "エンタメ",
-   "2026-12-27"
-  ],
-  "en\tUSS_Hershel_\"Woody\"_Williams": [
-   "その他",
    "2026-12-27"
   ],
   "ja\t島田麻央": [
@@ -21102,29 +20384,645 @@
   "en\tnigeria oil gas reforms 2026": [
    "政治・社会",
    "2026-12-27"
+  ],
+  "en\tsuper bowl 2027": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tryan fitzpatrick": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\t中島みゆき": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t中井亜美": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\t有賀さつき": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t住吉りをん": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\t本木雅弘": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t阿部翔太": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\t岩田剛典": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t知野直人": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tAh_Meng": [
+   "その他",
+   "2026-12-28"
+  ],
+  "ja\t小栗忠順": [
+   "歴史・文化",
+   "2026-12-28"
+  ],
+  "ja\tM!LK": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tミュージックステーション": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tタモリ": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tDeaths_in_2026": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\t.xxx": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tAvengers:_Doomsday": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tDune:_Part_Three": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t東郷青児": [
+   "歴史・文化",
+   "2026-12-28"
+  ],
+  "en\tXXX:_Return_of_Xander_Cage": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tクリント・イーストウッド": [
+   "国際",
+   "2026-12-28"
+  ],
+  "en\tClint_Eastwood": [
+   "国際",
+   "2026-12-28"
+  ],
+  "en\tThe_Further_Mis-Adventures_of_Cliff_Booth": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tKing_(2026_film)": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tWerwulf": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t草薙和輝": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tHarry_Potter_(TV_series)": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tNational_Payments_Corporation_of_India": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "en\tBel_Powley": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tDr.コトー診療所_(テレビドラマ)": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t和田圭": [
+   "政治・社会",
+   "2026-12-28"
+  ],
+  "ja\t森香澄": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tDr.コトー診療所": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tおせんころがし殺人事件": [
+   "事件・事故",
+   "2026-12-28"
+  ],
+  "ja\tマイケル・ジャクソン": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t横田一_(1957年生のジャーナリスト)": [
+   "政治・社会",
+   "2026-12-28"
+  ],
+  "ja\tアナタハンの女王事件": [
+   "その他",
+   "2026-12-28"
+  ],
+  "ja\t前田公輝": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t範田紗々": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tBoxing_Day": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tAakasamlo_Oka_Tara": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tArabella_Stanton": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tJohn_Lithgow": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tZakk_Wylde": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tDominic_McLaughlin": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tIrandu_Vaanam": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tJanet_McTeer": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tNick_Frost": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tPaapa_Essiedu": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tJumanji:_Open_World": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tUSS_Hershel_\"Woody\"_Williams": [
+   "その他",
+   "2026-12-28"
+  ],
+  "ja\t武田": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t小川直也": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\tビアードパパ 福袋": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t植松聖": [
+   "事件・事故",
+   "2026-12-28"
+  ],
+  "ja\t関文部科学大臣": [
+   "政治・社会",
+   "2026-12-28"
+  ],
+  "ja\t死刑執行": [
+   "政治・社会",
+   "2026-12-28"
+  ],
+  "ja\t死刑": [
+   "その他",
+   "2026-12-28"
+  ],
+  "ja\tニュース速報": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tニチレイ": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "ja\tコストコ年末年始おすすめ": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\told farmer's almanac": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "en\tbyd stock": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "en\tspacex investment news": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "en\traiders nfl standings": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\ttitans nfl standings": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tjalen brunson": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\thow many episodes in the first season of harry potter": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\twho plays football tonight": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\t年金": [
+   "その他",
+   "2026-12-28"
+  ],
+  "ja\t台湾有事": [
+   "国際",
+   "2026-12-28"
+  ],
+  "ja\t平本蓮": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\tお笑い芸人": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tセゾンカード 不正アクセス": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "ja\tヤフーニュース": [
+   "その他",
+   "2026-12-28"
+  ],
+  "ja\tレガレイラ 引退": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "ja\t滝川クリステル": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tベネッセ": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "ja\tグアム": [
+   "国際",
+   "2026-12-28"
+  ],
+  "ja\t週間天気予報": [
+   "その他",
+   "2026-12-28"
+  ],
+  "ja\tピーチ・ジョン/コットンmixロゴノンワイヤーブラ": [
+   "その他",
+   "2026-12-28"
+  ],
+  "ja\t今年イチバン聴いた歌": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "ja\tプレミアリーグ": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\t佐川急便": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "ja\t江本 孟紀": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\tコベントリー 対 チェルシー": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "ja\t福津市議会議員選挙": [
+   "政治・社会",
+   "2026-12-28"
+  ],
+  "ja\t熊本県": [
+   "事件・事故",
+   "2026-12-28"
+  ],
+  "en\tsam altman": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tspurs vs hawks": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\temily blunt": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tmagic vs bucks": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tglasgow news": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tthe good the bad and the ugly": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "en\tiranian embassy siege": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\theat vs hornets": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tmartin keown": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\ttimberwolves vs warriors": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tnfl mvp odds": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tleonardo dicaprio": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tbest movies of 2026": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tdenosh bennett": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tjaguars vs cowboys": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tbruins vs devils": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tdylan hryckowian": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tpacers vs nuggets": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tavalanche vs ducks": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tharry potter audience score tie": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tjosh hazlewood": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\t2026 house price drop": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "en\tpistons vs trail blazers": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tmilitary thriller": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tnine network producer tim cleary": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\travindra": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tthe bold and the beautiful": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tകെ ജയകുമാര്": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tஉதயநிதி ஸ்டாலின்": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tdelhi weather today": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tప్రపంచ రికార్డు": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tరిషబ్ పంత్": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\t2026": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tवेदर": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tಭಾರತೀಯ ಕ್ರಿಕೆಟ್ ತಂಡ": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tपवन सिंह": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\transom": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tmyhome.ie fraudulent emails warning": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tsinn féin": [
+   "国際",
+   "2026-12-28"
+  ],
+  "en\tsydney martin coronation street": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tvodafone uk cyber attack": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tmusic festival cancelled": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tred bull racing": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tliam lawson racing bulls season": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tknicks vs nets": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tcrystal palace f.c. vs arsenal f.c. standings": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tsingapore labour rules 2027": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\ttaiwan": [
+   "国際",
+   "2026-12-28"
+  ],
+  "en\tdrug": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "en\tsingapore weather": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tepl results": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tgoogle": [
+   "経済・テック",
+   "2026-12-28"
+  ],
+  "en\tgrant williams": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tnuggets vs pacers": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tpaul reed": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tbomb cyclone": [
+   "事件・事故",
+   "2026-12-28"
+  ],
+  "en\tjulius randle": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tbrandon miller": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tbub carrington": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tdifaâ el jadidi vs rs berkane": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tpl": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tmax dowman": [
+   "スポーツ",
+   "2026-12-28"
+  ],
+  "en\tfrank ocean songs": [
+   "エンタメ",
+   "2026-12-28"
+  ],
+  "en\tmakinde 2027 free electricity proposal": [
+   "その他",
+   "2026-12-28"
+  ],
+  "en\tafrican democratic congress": [
+   "国際",
+   "2026-12-28"
   ]
  },
  "gSeen": {
-  "google_jp\t韓国ドラマ": "2026-12-28T05:57+09:00",
-  "google_jp\tngoại hạng anh": "2026-12-28T05:57+09:00",
-  "google_jp\tめざましテレビ": "2026-12-28T05:57+09:00",
-  "google_jp\t大納会": "2026-12-28T05:57+09:00",
-  "google_jp\t福岡 県議会 蔵内 勇夫": "2026-12-28T05:57+09:00",
-  "google_jp\t日刊スポーツ": "2026-12-28T05:57+09:00",
-  "google_jp\tpalace vs arsenal": "2026-12-28T05:57+09:00",
-  "google_jp\tカルディ エコバッグ": "2026-12-28T05:57+09:00",
-  "google_jp\tローカル路線バス乗り継ぎの旅": "2026-12-28T05:57+09:00",
-  "google_jp\tニケ ドロシー": "2026-12-28T05:57+09:00",
-  "google_us\tallar": "2026-12-28T05:57+09:00",
-  "google_us\tnfl draft order 2027": "2026-12-28T05:57+09:00",
-  "google_us\tne patriots": "2026-12-28T05:57+09:00",
-  "google_us\tpittsburgh steelers quarterback": "2026-12-28T05:57+09:00",
-  "google_us\tcupertino": "2026-12-28T05:57+09:00",
-  "google_us\tbehren morton": "2026-12-28T05:57+09:00",
-  "google_us\tasante samuel": "2026-12-28T05:57+09:00",
-  "google_us\tkai havertz": "2026-12-28T05:57+09:00",
-  "google_us\tsteelers coach": "2026-12-28T05:57+09:00",
-  "google_us\tdolphins game today": "2026-12-28T05:57+09:00"
+  "google_jp\t武田": "2026-12-28T09:51+09:00",
+  "google_jp\t小川直也": "2026-12-28T09:51+09:00",
+  "google_jp\tビアードパパ 福袋": "2026-12-28T09:51+09:00",
+  "google_jp\t植松聖": "2026-12-28T09:51+09:00",
+  "google_jp\t関文部科学大臣": "2026-12-28T09:51+09:00",
+  "google_jp\t死刑執行": "2026-12-28T09:51+09:00",
+  "google_jp\t死刑": "2026-12-28T09:51+09:00",
+  "google_jp\tニュース速報": "2026-12-28T09:51+09:00",
+  "google_jp\tニチレイ": "2026-12-28T09:51+09:00",
+  "google_jp\tコストコ年末年始おすすめ": "2026-12-28T09:51+09:00",
+  "google_us\told farmer's almanac": "2026-12-28T09:51+09:00",
+  "google_us\tbyd stock": "2026-12-28T09:51+09:00",
+  "google_us\tryan fitzpatrick": "2026-12-28T09:51+09:00",
+  "google_us\tspacex investment news": "2026-12-28T09:51+09:00",
+  "google_us\traiders nfl standings": "2026-12-28T09:51+09:00",
+  "google_us\ttitans nfl standings": "2026-12-28T09:51+09:00",
+  "google_us\tsuper bowl 2027": "2026-12-28T09:51+09:00",
+  "google_us\tjalen brunson": "2026-12-28T09:51+09:00",
+  "google_us\thow many episodes in the first season of harry potter": "2026-12-28T09:51+09:00",
+  "google_us\twho plays football tonight": "2026-12-28T09:51+09:00"
  },
  "xFetchedAt": null
 }
