@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.27-30';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-2';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -422,7 +422,8 @@ const REAL={
   ds:'新横浜駅屋内地図オープンデータ',url:'https://www.geospatial.jp/ckan/dataset?q=%E5%B1%8B%E5%86%85%E5%9C%B0%E5%9B%B3',note:'2018年作成のデータで、現在の構内と異なる場合があります。ホーム・線路・番線・目印は OpenStreetMap によります。'}};
 /*OSMREAL*/Object.assign(REAL,{"shibuya":{"file":"st/shibuya.json","osm":"st/osm_shibuya.json","name":["渋谷駅","Shibuya","涩谷站","시부야역"],"def":["",""],"osmOnly":1,"lazy":1},"ikebukuro":{"file":"st/ikebukuro.json","osm":"st/osm_ikebukuro.json","name":["池袋駅","Ikebukuro","池袋站","이케부쿠로역"],"def":["",""],"osmOnly":1,"lazy":1},"shinagawa":{"file":"st/shinagawa.json","osm":"st/osm_shinagawa.json","name":["品川駅","Shinagawa","品川站","시나가와역"],"def":["",""],"osmOnly":1,"lazy":1},"yokohama":{"file":"st/yokohama.json","osm":"st/osm_yokohama.json","name":["横浜駅","Yokohama","横滨站","요코하마역"],"def":["",""],"osmOnly":1,"lazy":1},"ueno":{"file":"st/ueno.json","osm":"st/osm_ueno.json","name":["上野駅","Ueno","上野站","우에노역"],"def":["",""],"osmOnly":1,"lazy":1},"osaka":{"file":"st/osaka.json","osm":"st/osm_osaka.json","name":["大阪駅・梅田","Osaka / Umeda","大阪站・梅田","오사카역·우메다"],"def":["",""],"osmOnly":1,"lazy":1},"nagoya":{"file":"st/nagoya.json","osm":"st/osm_nagoya.json","name":["名古屋駅","Nagoya","名古屋站","나고야역"],"def":["",""],"osmOnly":1,"lazy":1},"kyoto":{"file":"st/kyoto.json","osm":"st/osm_kyoto.json","name":["京都駅","Kyoto","京都站","교토역"],"def":["",""],"osmOnly":1,"lazy":1},"akihabara":{"file":"st/akihabara.json","osm":"st/osm_akihabara.json","name":["秋葉原駅","Akihabara","秋叶原站","아키하바라역"],"def":["",""],"osmOnly":1,"lazy":1},"shimbashi":{"file":"st/shimbashi.json","osm":"st/osm_shimbashi.json","name":["新橋駅","Shimbashi","新桥站","신바시역"],"def":["",""],"osmOnly":1,"lazy":1},"hamamatsucho":{"file":"st/hamamatsucho.json","osm":"st/osm_hamamatsucho.json","name":["浜松町駅","Hamamatsucho","滨松町站","하마마쓰초역"],"def":["",""],"osmOnly":1,"lazy":1},"yurakucho":{"file":"st/yurakucho.json","osm":"st/osm_yurakucho.json","name":["有楽町駅","Yurakucho","有乐町站","유라쿠초역"],"def":["",""],"osmOnly":1,"lazy":1},"omiya":{"file":"st/omiya.json","osm":"st/osm_omiya.json","name":["大宮駅","Omiya","大宫站","오미야역"],"def":["",""],"osmOnly":1,"lazy":1},"chiba":{"file":"st/chiba.json","osm":"st/osm_chiba.json","name":["千葉駅","Chiba","千叶站","지바역"],"def":["",""],"osmOnly":1,"lazy":1},"tachikawa":{"file":"st/tachikawa.json","osm":"st/osm_tachikawa.json","name":["立川駅","Tachikawa","立川站","다치카와역"],"def":["",""],"osmOnly":1,"lazy":1},"kichijoji":{"file":"st/kichijoji.json","osm":"st/osm_kichijoji.json","name":["吉祥寺駅","Kichijoji","吉祥寺站","기치조지역"],"def":["",""],"osmOnly":1,"lazy":1},"nakano":{"file":"st/nakano.json","osm":"st/osm_nakano.json","name":["中野駅","Nakano","中野站","나카노역"],"def":["",""],"osmOnly":1,"lazy":1},"kitasenju":{"file":"st/kitasenju.json","osm":"st/osm_kitasenju.json","name":["北千住駅","Kita-Senju","北千住站","기타센주역"],"def":["",""],"osmOnly":1,"lazy":1},"kawasaki":{"file":"st/kawasaki.json","osm":"st/osm_kawasaki.json","name":["川崎駅","Kawasaki","川崎站","가와사키역"],"def":["",""],"osmOnly":1,"lazy":1},"otemachi":{"file":"st/otemachi.json","osm":"st/osm_otemachi.json","name":["大手町駅","Otemachi","大手町站","오테마치역"],"def":["",""],"osmOnly":1,"lazy":1},"shinosaka":{"file":"st/shinosaka.json","osm":"st/osm_shinosaka.json","name":["新大阪駅","Shin-Osaka","新大阪站","신오사카역"],"def":["",""],"osmOnly":1,"lazy":1},"tennoji":{"file":"st/tennoji.json","osm":"st/osm_tennoji.json","name":["天王寺駅","Tennoji","天王寺站","덴노지역"],"def":["",""],"osmOnly":1,"lazy":1},"namba":{"file":"st/namba.json","osm":"st/osm_namba.json","name":["難波駅","Namba","难波站","난바역"],"def":["",""],"osmOnly":1,"lazy":1},"sannomiya":{"file":"st/sannomiya.json","osm":"st/osm_sannomiya.json","name":["三宮駅","Sannomiya","三宫站","산노미야역"],"def":["",""],"osmOnly":1,"lazy":1},"hakata":{"file":"st/hakata.json","osm":"st/osm_hakata.json","name":["博多駅","Hakata","博多站","하카타역"],"def":["",""],"osmOnly":1,"lazy":1},"sapporo":{"file":"st/sapporo.json","osm":"st/osm_sapporo.json","name":["札幌駅","Sapporo","札幌站","삿포로역"],"def":["",""],"osmOnly":1,"lazy":1},"sendai":{"file":"st/sendai.json","osm":"st/osm_sendai.json","name":["仙台駅","Sendai","仙台站","센다이역"],"def":["",""],"osmOnly":1,"lazy":1},"kanayama":{"file":"st/kanayama.json","osm":"st/osm_kanayama.json","name":["金山駅","Kanayama","金山站","가나야마역"],"def":["",""],"osmOnly":1,"lazy":1}});/*OSMREAL_END*/
 const compass=(dx,dz)=>Math.abs(dx)>Math.abs(dz)?(dx<-8?'w':dx>8?'e':''):(dz<-8?'n':dz>8?'s':'');
-const flNames=f=>f===0?LANGS.map(l=>T[l].out):!Number.isInteger(f)?LANGS.map(l=>T[l].mid):f>0?[`${f}階`,`${f}F`,`${f}层`,`${f}층`]:[`地下${-f}階`,`B${-f}`,`地下${-f}层`,`지하 ${-f}층`];
+let FLN={};   // per-station names of half levels that are real floors (東京 -4.5 = 総武線の地下4階)
+const flNames=f=>FLN[f]?FLN[f]:f===0?LANGS.map(l=>T[l].out):!Number.isInteger(f)?LANGS.map(l=>T[l].mid):f>0?[`${f}階`,`${f}F`,`${f}层`,`${f}층`]:[`地下${-f}階`,`B${-f}`,`地下${-f}层`,`지하 ${-f}층`];
 // Keep every station's data in memory (and in the browser when allowed), so it still works underground once the page is open
 const DATA={};
 function getData(f){if(DATA[f])return DATA[f];
@@ -447,6 +448,7 @@ function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
 }
 async function defReal(id){
   const C=REAL[id],D=await getData(C.file),O=C.osm?await getData(C.osm).catch(()=>null):null,BLD=await getData('st/bld_'+id+'.json').catch(()=>null);
+  FLN=D.fln||{};
   // 東京・新宿: PLATEAU などから求めた各階の実際の標高で描く（conn/plateau_heights.py）。1階を0、差を lev.k 倍。
   if(D.lev){const e=Object.entries(D.lev.e).map(([f,v])=>[+f,v]).sort((a,b)=>a[0]-b[0]),k=D.lev.k||1,e1=D.lev.e['1']??0;
     const el=f=>{const x=e.find(q=>q[0]===f);if(x)return x[1];let lo=null,hi=null;for(const q of e){if(q[0]<f)lo=q;else if(q[0]>f&&!hi)hi=q}
@@ -462,11 +464,11 @@ async function defReal(id){
   const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;if(p.x)n.wcx=p.x;return}if(n.nm)return;if(seen.has(p.ja)&&p.src!=='osm')return;if(p.src==='osm'&&(seen.has(p.ja)||/地図データに無い/.test(p.ja))){n.nodest=1;n.nolab=1}seen.add(p.ja);   /* a gate OSM adds (conn/osm_gates.py) keeps its name for the steps even when it repeats one, but is no label or destination then */
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1});
   if(O)addOsm(O);
-  finish();markGates(D.gl||[],D.tg,D.fx,D.tgin,D.fxa);fixNames();
+  finish();markGates(D.gl||[],D.tg,D.fx,D.tgin,D.fxa);(D.tgx||[]).forEach(k=>{if(N['t'+k])N['t'+k].tx=1});fixNames();
   if(D.tga)for(const k in D.tga)if(N['t'+k])N['t'+k].fa=D.tga[k];if(D.parea)for(const k in D.parea)if(N['s'+k])N['s'+k].fa=D.parea[k];   // fare areas (conn/fare_edges.py)
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
   const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[],decks:O.decks||[],bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[]}:{...D,bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[]};
-  const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)).sort((a,b)=>a-b);
+  const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)||FLN[f]).sort((a,b)=>a-b);
   return {real:true,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate',...(O?['plat']:[]),...(E.some(e=>e.est)?['est']:[]),'estw','shop','wc'],
     attr:C.osmOnly?'© OpenStreetMap contributors（ODbL）':`${MLIT}／「${C.ds}」（国土交通省）を加工して作成`+(O?'／ホーム・線路・店舗 © OpenStreetMap contributors':''),
     attrs:C.osmOnly?`駅の通路・階段・エスカレーター・エレベーター・ホーム・番線・線路・改札・出口・店舗・目印: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.file}">${C.file}</a>・<a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図から自動で作っているため、階の数え方や通路のつながりが現地と違う場合があります。ホームへの階段が地図に無い所は、近くの通路から推定でつないでいます。`:`${MLIT}<br>「${C.ds}」（国土交通省）（<a href="${C.url}">${C.url.includes('mlit-indoor')?C.url:'G空間情報センター'}</a>）を加工して作成。${C.note}`+
@@ -509,11 +511,22 @@ function gateAt(r,i){const e=r.ES[i];if(e.gx){const g=String(e.gx).replace('~','
 
 // ---------- routing ----------
 function route(s,g,m,oneway=true){
+  // from or to a gate whose other end is not its own company's platform, the trip normally stands on the gate's outer side
+  // (routeCore). But when walking inside from that gate reaches the goal through transfer gates (乗換改札, D.tgx) only, that is
+  // the real way (東京 丸の内地下北口→東北新幹線: in through the JR gate, then 東北新幹線 北のりかえ口; the outer side went up to
+  // the street, 584 m)
+  const r1=routeCore(s,g,m,oneway,false);
+  if(!((N[s+'o']&&N[s].fa)||(N[g]&&N[g+'o']&&N[g].fa)))return r1;
+  const r2=routeCore(s,g,m,oneway,true);if(!r2)return r1;
+  const gs=r2.ES.map((e,i)=>e.fx?'FX':e.gx?String(e.gx).replace('~',''):null).filter(x=>x&&x!==s&&x!==g);
+  if(gs.length&&gs.every(x=>x!=='FX'&&N[x]&&N[x].tx)&&(!r1||r2.raw<r1.raw))return r2;
+  return r1}
+function routeCore(s,g,m,oneway=true,inner=false){
   // a trip from or to a gate that knows its fare areas (D.tga) is on the gate's inside only when the other end is a platform of
   // that area. Otherwise the person stands on its outer side: no walk through the paid area out of another gate (新宿 JR 南改札
   // →丸ノ内線 left by JR 西改札)
   const s0=s,g0=g,own=(a,b)=>N[a].fa&&N[b]&&N[b].k==='plat'&&N[b].fa!==undefined&&N[a].fa.includes(N[b].fa);
-  if(N[s+'o']&&N[s].fa&&!own(s,g))s=s+'o';if(N[g]&&N[g+'o']&&N[g].fa&&!own(g,s0))g=g+'o';
+  if(!inner){if(N[s+'o']&&N[s].fa&&!own(s,g))s=s+'o';if(N[g]&&N[g+'o']&&N[g].fa&&!own(g,s0))g=g+'o'}
   const ok=ALLOW[m].split(' '),dist={[s]:0},prev={},done=new Set(),hp=[[0,s]];
   // a trip with a platform at one end passes the fare line once, whichever gate: GATEP only steers between gates. A trip between
   // two points outside the platforms (gate→exit, exit→gate…) should not cut through the paid area: each pass costs GATEO there
@@ -528,7 +541,7 @@ function route(s,g,m,oneway=true){
   if(P[0]!==s0)P[0]=s0;if(goal===g&&g!==g0)P[P.length-1]=g0;   // the outer copy stands on the gate's own spot
   // the gate weight steers the search only; it is not walking time
   let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=gw(e)+xg;const v=P[i+1];if(GATEN&&i+1<P.length-1&&N[v].tg&&!N[v].tgs)gp+=GATEP+xg});
-  return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),goal};
+  return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),goal,raw:dist[goal]||0};
 }
 const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
 const label=id=>isSp(id)?SPN(id):nm(N[id]);
@@ -799,12 +812,14 @@ function flights(){const out=[];for(const e of E){if(!['stairs','esc','elev'].in
 function cutOpenings(D,F){
   // every stair/escalator cuts the slabs it passes through: the cut-outs of one level are merged and subtracted from each
   // floor, walkway, platform and deck piece there (polygon difference, so a cut may run across piece edges or overlap another)
-  const floors=(D.floors||[]).map(s=>({...s})),spaces=(D.spaces||[]).map(s=>s.n?{...s,c:'est'}:{...s}),decks=(D.decks||[]).map(s=>({...s}));
+  const floors=(D.floors||[]).map(s=>({...s})),spaces=(D.spaces||[]).map(s=>s.n&&s.n!==3?{...s,c:'est'}:{...s})   /* n:3 = floor inside the plan outline (net_fill), drawn as floor */,decks=(D.decks||[]).map(s=>({...s}));
   const cuts={};let n=0;const PC=window.polygonClipping;
   const LV=[...new Set([...floors,...spaces,...decks].map(s=>s.o))];
+  // the opening starts where the flight is a head height below the slab: 2.7 m where floors are drawn at their real heights
+  // (東京・新宿, about 5 m a floor: with 4.5 m a long shallow flight such as 東京 八重洲中央口の C・D階段 opened the whole 1F above it)
   for(const g of F){if(g.e.t==='elev'||g.sym)continue;const y0=Y(g.low.f);
     for(const f of LV){const yf=Y(f);if(!(yf>y0+0.5&&yf<=y0+g.H+0.01))continue;
-      const t0=g.k>1?0:Math.max(0,(yf-4.5-y0)/g.H),t1=g.k>1?1:Math.min(1,(yf+0.3-y0)/g.H),a=g.R*t0,b=Math.min(g.R*t1,g.R-0.25);if(b-a<0.6)continue;
+      const t0=g.k>1?0:Math.max(0,(yf-(window.__FOLD?2.7:4.5)-y0)/g.H),t1=g.k>1?1:Math.min(1,(yf+0.3-y0)/g.H),a=g.R*t0,b=Math.min(g.R*t1,g.R-0.25);if(b-a<0.6)continue;
       const hw=g.w/2+0.25,rc=[[a,-hw],[b,-hw],[b,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);(cuts[f]=cuts[f]||[]).push([[...rc,rc[0]]])}}
   const ring=a=>{const r=[];for(let i=0;i+1<a.length;i+=2)r.push([a[i],a[i+1]]);if(r.length&&(r[0][0]!==r[r.length-1][0]||r[0][1]!==r[r.length-1][1]))r.push(r[0]);return r};
   const flat=r=>r.slice(0,-1).flat().map(v=>Math.round(v*100)/100);
@@ -842,6 +857,7 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
     for(const e of lowE){const A=N[e.a],B=N[e.b];if(Math.max(A.f,B.f)>=f)continue;if(segD(x,z,A.x,A.z,B.x,B.z)<1.2+0.65)return false}
     for(const g of F){if(Y(g.low.f)>=Y(f))continue;const hw=g.w/2+0.65;if(g.e.t==='elev'){if(Math.hypot(x-g.low.x,z-g.low.z)<1.9)return false;continue}
       const u=(x-g.x)*g.s+(z-g.z)*g.c,q=(x-g.x)*g.c-(z-g.z)*g.s;if(u>-0.65&&u<g.R+0.65&&Math.abs(q)<hw)return false}
+    for(const r of (D.rails||[])){if(r[0]>=f||r[0]<gnd)continue;for(let i=1;i+3<r.length;i+=2)if(segD(x,z,r[i],r[i+1],r[i+2],r[i+3])<2.3)return false}   /* nor on a track of a lower level (点検 12.28: 東京 中央線の柱が3番線の線路に) */
     return true};
   window.__piers=[];window.__pierDrop=0;
   for(const d of D.decks||[]){const f=d.o,top=Y(f)-1.33,ring=a=>{const v=[];for(let i=0;i<a.length;i+=2)v.push(new THREE.Vector2(a[i],-a[i+1]));return v};
@@ -867,7 +883,7 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
       P.push(ax,y0,az,cx,y0,cz,cx,yt,cz,ax,y0,az,cx,yt,cz,ax,yt,az);for(let k=0;k<6;k++)Nn.push(nx,0,nz);BL[b[2]].push(ax,yt,az,cx,yt,cz,ax,y0+0.05,az,cx,y0+0.05,cz);/* no vertical corner lines: they ran through the station's floors */if(b[2]===1)for(let j=1;j<lv;j++){const yj=y0+j*LH;BL[1].push(ax,yj,az,cx,yj,cz)}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));BG[b[2]].push(g)}
   for(const k of [0,1]){if(!BG[k].length)continue;const op=k?0.14:0.1,m=new THREE.Mesh(mergeGeos(BG[k]),new THREE.MeshLambertMaterial({color:k?(TH.light?0xe9b97a:0xb07a3e):(TH.light?0xdfe4e8:0x56616b),transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.userData={f:'bld',o:op};m.renderOrder=8;world.add(m);
-    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.35:0.09}));ln.userData={f:'bld',o:k?0.35:0.09}   /* the buildings stay a hint; the station is what stands out */;world.add(ln)}
+    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.35:0.09,depthWrite:false}));ln.userData={f:'bld',o:k?0.35:0.09}   /* the buildings stay a hint; the station is what stands out */;world.add(ln)}
   // names of the station buildings and the biggest landmarks, always facing the camera at a fixed screen size
   const seenN=new Set(),uniq=([i,nm])=>{if(seenN.has(nm)||nm.length>22)return false;seenN.add(nm);return true},byA=[...(D.bldN||[])].filter(([i])=>D.bld[i]).sort((a,b)=>b[2]-a[2]).filter(uniq),pick=[...byA.filter(([i])=>D.bld[i][2]===1).slice(0,3),...byA.filter(([i])=>D.bld[i][2]!==1).slice(0,6)];
   for(const [i,nm] of pick){const b=D.bld[i],stB=b[2]===1;let cx=0,cz=0,n=0;for(let k=3;k+1<b.length;k+=2){cx+=b[k];cz+=b[k+1];n++}cx/=n;cz/=n;
@@ -1079,7 +1095,7 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const PHONE=matchMedia('(max-width:860px)');
 let ST=[],SK=-1,TOT='',U0=0,U1=1,FOC=null,LMK=null,FF=null,ACT=null;
-const shortFl=f=>ST_ID==='minato'?['B1','1F','2F'][f]:!Number.isInteger(f)?'M':f>0?`${f}F`:f<0?`B${-f}`:'GL';
+const shortFl=f=>ST_ID==='minato'?['B1','1F','2F'][f]:FLN[f]?(FLN[f][4]||FLN[f][1]):!Number.isInteger(f)?'M':f>0?`${f}F`:f<0?`B${-f}`:'GL';
 function kindOf(n){return n.wc&&!n.nm?'wc':n.k==='gate'?'gate':n.k==='plat'?'plat':n.k==='shop'?'shop':'fac'}
 const wcFeat=n=>n&&n.wcx?Object.keys(WCF[L]).filter(k=>n.wcx[k]).map(k=>WCF[L][k]).join('・'):'';
 function placeRow(id,nmEl,flEl){if(!id){$(nmEl).textContent=T[L].pickPh;$(flEl).textContent='';if(nmEl==='nto')$('wto').hidden=true;return}const t=T[L],g=isSp(id)?cur&&N[cur.goal]:N[id],w=wcFeat(g),we=nmEl==='nto'&&$('wto');
@@ -1339,7 +1355,7 @@ async function loadStation(id,fresh){
   YMAP=REAL[id]&&!REAL[id].osmOnly?YM_MLIT:null;
   // 東京: 在来線・新幹線ホームは2階（1階の1つ上）、中央線ホームはその上の高架で半階ほど高い（conn/tokyo_levels.py）
   if(id==='tokyo')YMAP=f=>f>=3?f-1.5:YM_MLIT(f);
-  try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
+  FLN={};try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
   ST_ID=id;S.stn=id;
   const xs=Object.values(N).map(n=>n.x),zs=Object.values(N).map(n=>n.z);DEF.bbox=[Math.min(...xs)-6,Math.min(...zs),Math.max(...xs),Math.max(...zs)];
   S.from=null;S.to=null;

@@ -312,15 +312,15 @@
     // a few steps on one floor (a 'stairs' link whose ends are on the same level): draw the nosings across the way
     // so the short flight is visible (yellow edge lines every 0.3 m over the link, 2.4 m wide)
     for (const e of list(E)) {
-      if (!e||e.t!=='stairs') continue;
+      if (!e||(e.t!=='stairs'&&e.t!=='esc')) continue;   // an escalator on one floor (a moving ramp in the data) gets the same marks, grey
       const a=N[e.a],b=N[e.b];
       if (!a||!b||a.f!==b.f||![a.x,a.z,b.x,b.z].every(valid)) continue;
       const f=floor(a.f), L=Math.hypot(b.x-a.x,b.z-a.z);
-      if (!f||L<0.6||L>12) continue;
-      const ux=(b.x-a.x)/L, uz=(b.z-a.z)/L, px=-uz*1.2, pz=ux*1.2, n=Math.max(3,Math.min(12,Math.round(L/0.6)));
+      if (!f||L<0.6||L>25) continue;   // up to 25 m (scan 12.28: flights on one floor up to 18 m drew nothing)
+      const ux=(b.x-a.x)/L, uz=(b.z-a.z)/L, w=e.t==='esc'?0.6:1.2, px=-uz*w, pz=ux*w, n=Math.max(3,Math.min(30,Math.round(L/0.6)));
       for (let i=0;i<=n;i++) {
         const t=L*(0.15+0.7*i/n), cx=a.x+ux*t, cz=a.z+uz*t;
-        line(f,new T.Vector2(cx-px,cz-pz),new T.Vector2(cx+px,cz+pz),f.y+.03,0xf2c200,.95);
+        line(f,new T.Vector2(cx-px,cz-pz),new T.Vector2(cx+px,cz+pz),f.y+.03,e.t==='esc'?0xb9c3cc:0xf2c200,.95);
       }
       for (const sd of [-1,1]) line(f,new T.Vector2(a.x+ux*L*.15+sd*px,a.z+uz*L*.15+sd*pz),new T.Vector2(a.x+ux*L*.85+sd*px,a.z+uz*L*.85+sd*pz),f.y+.03,0xd2d7d5,.9);
     }
