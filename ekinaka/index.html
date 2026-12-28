@@ -323,7 +323,7 @@ body.lbl-off #labels .lb{display:none!important}body.lbl-off #leads{display:none
 </div>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="look/polygon-clipping.min.js"></script><script src="look/eki-surface.js"></script><script src="look/eki-platform.js"></script><script src="look/eki-parts.js"></script>
+<script src="look/polygon-clipping.min.js"></script><script src="look/eki-surface.js"></script><script src="look/eki-platform.js"></script><script src="look/eki-parts.js"></script><script src="look/eki-town.js"></script>
 <script>
 {
 const H=5;
@@ -398,7 +398,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-20';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-21';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -957,7 +957,7 @@ function buildTokyo(D){
   if(D.geoV===2&&window.EKI_SURFACE&&window.EKI_PLATFORM&&window.EKI_PARTS){
     const F=flights(),D3=cutOpenings(D,F);window.__F=F;window.__D3=D3;if(D3.spaces&&D3.spaces.some(s=>s.dn))setTimeout(vtags,0);   /* the tags were written before the named decks were known */
     const c={THREE,D:D3,N,E,Y,P3,TH,WH,PH:1,phone:Math.min(innerWidth,innerHeight)<600};
-    [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));connectWorld(D3,F);exitMarks();return}
+    [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));connectWorld(D3,F);{const n0=world.children.length;exitMarks();world.children.slice(n0).forEach(o=>o.userData.town=1)}return}
   const V2=D.geoV===2,THK2=V2?{plat:1.0,walk:0.25,shop:0.12,other:0.25,wc:0.12,elev:0.12,stairs:0.3,esc:0.3}:THK;
   const addMesh=(g,f,col,op,y,ro=1,extra={})=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,transparent:true,opacity:op,...extra}));m.rotation.x=-Math.PI/2;m.position.y=y;m.userData={f,o:op};m.renderOrder=ro;world.add(m);return m};
   const addLines=(arr,f,col,op,y)=>{if(!arr.length)return;const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));ln.position.y=y;ln.userData={f,o:op};world.add(ln)};
@@ -1040,7 +1040,9 @@ function exitMarks(){const P=[],Q=[],col=0xf2c230;
   const put=(x,y,z,a,b,c,dx,dz,f,mt)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),mt);o.position.set(x,y,z);o.rotation.y=Math.atan2(dx,dz);o.name='exit frames';o.userData={f,o:1};world.add(o)};
   for(const [x,y,z,a,b,c,dx,dz,f] of P)put(x,y,z,a,b,c,dx,dz,f,m.clone());
   for(const [x,y,z,a,b,c,dx,dz,f,cl] of Q)put(x,y,z,a,b,c,dx,dz,f,new THREE.MeshLambertMaterial({color:cl}))}
-function build(){freeWorld();world.clear();DEF.build();
+let TOWN=null;const TOWN_ST=['nakano'];   /* roofs, station buildings and the town (点検側の案 yane_an_2): one station at a time, after its pictures are checked */
+function townBuild(){if(!window.EKI_TOWN)return;if(!TOWN_ST.includes(ST_ID)){EKI_TOWN.clear();return}scene.add(EKI_TOWN.group);const id=ST_ID,go=t=>{if(id===ST_ID)EKI_TOWN.build(t,Y,H*S.gap)};if(TOWN&&TOWN.id===id){go(TOWN.t);return}EKI_TOWN.clear();getData('st/town_'+id+'.json').catch(()=>null).then(t=>{TOWN={id,t};go(t)})}
+function build(){freeWorld();world.clear();DEF.build();townBuild();
   const b=DEF.bbox,sz=Math.ceil(Math.max(b[2]-b[0],b[3]-b[1])*1.4/10)*10,g=new THREE.GridHelper(sz,Math.round(sz/(isReal()?20:4)),TH.grid[0],TH.grid[1]);
   g.material.transparent=true;g.material.opacity=0.5;g.material.depthWrite=false;g.position.set((b[0]+b[2])/2,Y(Math.min(...DEF.floors))-(isReal()?4:2.5),(b[1]+b[3])/2);world.add(g);
     drawRoute()}
@@ -1135,11 +1137,12 @@ function vtags(){FT.forEach(o=>o.el.remove());FT=[];const t=T[L],seen=[];
 const v3=new THREE.Vector3();
 const LEADS=document.createElementNS('http://www.w3.org/2000/svg','svg');LEADS.id='leads';
 let LV=0,LKEY='';const bumpL=()=>{LV++;labs.forEach(o=>o.el._w=0);VC.forEach(o=>o.el._w=0)};
-function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isReal()?4:3.2;{const fr=cam.position.distanceTo(ctl.target)>140&&!cur;if(LB.classList.contains('far')!==fr){LB.classList.toggle('far',fr);labs.forEach(o=>o.el._w=0)}}
+function placeLabels(){const eye=window.EKI_TOWN&&!cur?EKI_TOWN.eye(cam,Y,DEF.floors):null;   /* standing in the station: only the names around you */
+  const w=stage.clientWidth,h=stage.clientHeight,lift=isReal()?4:3.2;{const fr=cam.position.distanceTo(ctl.target)>140&&!cur;if(LB.classList.contains('far')!==fr){LB.classList.toggle('far',fr);labs.forEach(o=>o.el._w=0)}}
   const key=LV+'|'+w+'|'+h+'|'+cam.matrixWorld.elements.map(v=>v.toFixed(3)).join(',')+'|'+cam.projectionMatrix.elements[9].toFixed(4);if(key===LKEY)return;LKEY=key;
   labs.forEach(o=>{const isE=o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal)||(cur&&RGS.has(o.id));const gp=cur&&o.id===S.to&&o.n.k==='plat'&&cur.goal!==o.id&&N[cur.goal]&&N[cur.goal].f===o.n.f?N[cur.goal]:o.n;   /* a platform reached anywhere on it: its name stands where the route arrives (点検 12.28: 着いた所の名札が画面の外) */
     v3.set(gp.x,Y(o.n.f)+(isE?6.5*RS:o.n.k==='gate'?2:lift),gp.z+(ST_ID==='minato'&&o.n.f===1&&o.n.k!=='gate'&&o.n.k!=='plat'&&!isE?2:0)).project(cam);
-    const vis=v3.z<1&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1&&(!o.n.minor||isE)&&(FF!==null?(o.n.f===FF||isE):!ACT||ACT.has(o.n.f)||o.id===LMK);o.el.style.display=vis?'':'none';
+    const vis=v3.z<1&&(!eye||isE||(o.n.f===eye.f&&Math.hypot(o.n.x-cam.position.x,o.n.z-cam.position.z)<40))&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1&&(!o.n.minor||isE)&&(FF!==null?(o.n.f===FF||isE):!ACT||ACT.has(o.n.f)||o.id===LMK);o.el.style.display=vis?'':'none';
     o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
   // 「いまここ」 on the white ball of the step in view (点検 12.28: 今の場所が分からない)
   {let el=$('herel');if(!el){el=document.createElement('div');el.id='herel';el.className='lb vt here';LB.appendChild(el)}el.textContent=T[L].here||'いまここ';
@@ -1553,6 +1556,9 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   const sh=(SK<0?(PHONE.matches&&!SIDE.matches?sheet.offsetHeight:0):($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight);cam.setViewOffset(stage.clientWidth,stage.clientHeight,30,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
   // many floors (Shinjuku): the floor list scrolls so the turn buttons under it stay above the bottom panel
   {const sb=SK<0?(PHONE.matches&&!SIDE.matches&&!sheet.classList.contains('hid')?sheet.offsetHeight:0):$('nav').offsetHeight,rest=$('fls').parentNode.offsetHeight-$('fls').offsetHeight,mh=Math.max(120,stage.clientHeight-sb-rest-24)+'px';if($('fls').style.maxHeight!==mh)$('fls').style.maxHeight=mh}
+  if(window.EKI_TOWN){const u=EKI_TOWN.tick(cam,ctl,world,hemi);let el=$('townest');   /* what is guessed in the roofs and the town says so on screen */
+    if(!el){el=document.createElement('div');el.id='townest';el.className='attr';el.style.cssText='top:40px;opacity:.9';stage.appendChild(el)}
+    const on=u>.5;if(el.hidden===on||(on&&el._l!==L)){el.hidden=!on;el._l=L;if(on)el.textContent={ja:'⚠ 屋根・柱・天井・看板・発車標・道幅・架線の高さは推定（OpenStreetMap から）',en:'⚠ Roofs, pillars, ceilings, signs, departure boards, road widths and wire heights are estimated (from OpenStreetMap)',zh:'⚠ 屋顶・柱子・天花板・标牌・发车显示屏・道路宽度・架线高度为推测（来自 OpenStreetMap）',ko:'⚠ 지붕・기둥・천장・간판・발차 안내판・도로 폭・가선 높이는 추정（OpenStreetMap 기반）'}[L]||''}}
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
