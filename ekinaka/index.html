@@ -398,7 +398,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-19';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-20';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -1009,8 +1009,13 @@ function buildTokyo(D){
     const LG={},LL={},seenL=new Set();
     E.forEach(e=>{const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f||!['stairs','esc','elev'].includes(e.t))return;
       for(const n of [A,B]){const k=n.f+'|'+Math.round(n.x)+'|'+Math.round(n.z);if(seenL.has(k)||onFloor(n.x,n.z,n.f))continue;seenL.add(k);
-        const g=new THREE.BoxGeometry(3.4,0.25,3.4);g.translate(n.x,Y(n.f)-0.125,n.z);(LG[n.f]=LG[n.f]||[]).push(g);
-        const h=1.7;(LL[n.f]=LL[n.f]||[]).push(n.x-h,0,n.z-h,n.x+h,0,n.z-h,n.x+h,0,n.z-h,n.x+h,0,n.z+h,n.x+h,0,n.z+h,n.x-h,0,n.z+h,n.x-h,0,n.z+h,n.x-h,0,n.z-h)}});
+        let cx=n.x,cz=n.z;
+        /* a landing between floors lies beyond the flight that comes up to it, not over its top steps (scan 12.29 秋葉原: the lower
+           flight ran 1.3–1.8 m under the slab) */
+        if(!Number.isInteger(n.f)){const lo=E.find(q=>(q.a===n.id||q.b===n.id)&&['stairs','esc'].includes(q.t)&&(()=>{const o=N[q.a===n.id?q.b:q.a];return o&&Y(o.f)<Y(n.f)})());
+          if(lo){const o=N[lo.a===n.id?lo.b:lo.a],dx=n.x-o.x,dz=n.z-o.z,l=Math.hypot(dx,dz)||1;cx+=dx/l*1.7;cz+=dz/l*1.7}}
+        const g=new THREE.BoxGeometry(3.4,0.25,3.4);g.translate(cx,Y(n.f)-0.125,cz);(LG[n.f]=LG[n.f]||[]).push(g);
+        const h=1.7;(LL[n.f]=LL[n.f]||[]).push(cx-h,0,cz-h,cx+h,0,cz-h,cx+h,0,cz-h,cx+h,0,cz+h,cx+h,0,cz+h,cx-h,0,cz+h,cx-h,0,cz+h,cx-h,0,cz-h)}});
     for(const f in LG){const m=new THREE.Mesh(mergeGeos(LG[f]),new THREE.MeshLambertMaterial({color:TH.walk,transparent:true,opacity:0.97}));m.userData={f:+f,o:0.97};world.add(m);
       const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(LL[f],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:TH.line2,transparent:true,opacity:0.6}));ln.position.y=Y(+f)+0.02;ln.userData={f:+f,o:0.6};world.add(ln)}
     window.__landings=seenL.size}
@@ -1105,6 +1110,12 @@ function makeLabels(){LB.innerHTML='';LB.appendChild(LEADS);labs=[];fls=[];
 // a lift lists its floors. Shown only on the floor picked with the floor buttons, and during the steps near the step in view
 let FT=[];
 const vpl=r=>L==='ja'?PLN.ja(r).replace(/ホーム$/,''):PLN[L](r);
+/* a flight to a landing between floors (秋葉原 和泉橋南 1.5階) is tagged with where the next flight goes, not 「中間階」 */
+function beyondMid(P,Q){let prev=P,cur=Q;for(let k=0;k<4&&cur&&!Number.isInteger(cur.f);k++){const up=Y(cur.f)>Y(prev.f);let nx=null;
+  const seen=new Set([cur.id]),st=[cur];while(st.length&&!nx){const c=st.pop();for(const e of E){if(e.a!==c.id&&e.b!==c.id)continue;const o=N[e.a===c.id?e.b:e.a];if(!o||seen.has(o.id))continue;
+    if(o.f===c.f&&e.t==='walk'&&Math.hypot(o.x-cur.x,o.z-cur.z)<12){seen.add(o.id);st.push(o);continue}
+    if(o.f!==c.f&&(e.t==='stairs'||e.t==='esc')&&(Y(o.f)>Y(c.f))===up&&o.id!==prev.id){nx=[c,o];break}}}
+  if(!nx)break;prev=nx[0];cur=nx[1]}return cur||Q}
 function vdest(n){if(n.k==='plat'&&n.pref&&n.pref.length)return vpl(n.pref);let b=null,bd=12;for(const k in N){const q=N[k];if(q.k!=='plat'||!q.pref||!q.pref.length||q.f!==n.f)continue;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<bd){bd=d;b=q}}return b?vpl(b.pref):flAt(n.f,n.x,n.z)}
 // a walk that ends at a point with no name of its own: the nearest named thing on that floor (15 m), else the floor name
 // (点検 12.28: 「3階 まで」 196 steps in 難波)
@@ -1116,7 +1127,7 @@ function vtags(){FT.forEach(o=>o.el.remove());FT=[];const t=T[L],seen=[];
       if(e.t==='elev'){const fs=new Set([P.f]),st=[P.id];while(st.length){const id=st.pop();for(const x of (ADJ[id]||[])){const o=x.e?x:x;const ee=o.e||o;if(!ee||ee.t!=='elev')continue;const m=ee.a===id?ee.b:ee.a;if(N[m]&&!fs.has(N[m].f)&&!st.includes(m)){fs.add(N[m].f);st.push(m)}}}
         if(fs.size<2)fs.add(Q.f);txt='EV '+[...fs].sort((a,b)=>a-b).map(f=>{const z=zoneAt(f,P.x,P.z);return z?z.dn[4]:shortFl(f)}).join('・')}
       else{const up=Y(Q.f)>Y(P.f);if(e.t==='esc'&&((e.dir===1&&P!==B)||(e.dir===2&&P!==A)))continue;   /* an escalator is tagged only where you get on */
-        txt=(up?'↑ ':'↓ ')+vdest(Q)}
+        txt=(up?'↑ ':'↓ ')+vdest(beyondMid(P,Q))}
       if(seen.some(o=>o.f===P.f&&o.txt===txt&&Math.hypot(o.x-P.x,o.z-P.z)<20))continue;seen.push({f:P.f,txt,x:P.x,z:P.z});
       const el=document.createElement('div');el.className='lb vt vtag '+e.t;el.textContent=txt;el.style.display='none';LB.appendChild(el);
       FT.push({el,f:P.f,n:P,p:new THREE.Vector3(P.x,Y(P.f)+1.6*RS,P.z)})}}}
