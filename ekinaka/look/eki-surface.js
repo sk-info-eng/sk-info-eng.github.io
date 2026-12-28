@@ -182,7 +182,8 @@
     }
     const walk=day?0xdad8d0:0xaaa9a5;
     const palette={
-      base:day?0xcacac5:0x999da0,out:day?0xb9bcbd:0x5d6368,walk,landing:walk,est:day?0xe3d3a8:0x8c8168,
+      base:day?0xcacac5:0x999da0,out:day?0xb9bcbd:0x5d6368,walk,landing:walk,est:day?0xd6d2c4:0x9d9a90,   /* estimated floor: close to the walkway colour (点検 12.29: the brown hid tracks and walks); its dashed rim marks it */
+      
       shop:day?0xdab990:0xb49070,other:day?0xbac5c7:0x8c99a3,
       wc:day?0xb6dce6:0x81afc3,stairs:day?0xa6aaac:0x797f87,
       esc:day?0x9fa7aa:0x747f84,elev:day?0xa2adb6:0x798894
@@ -251,6 +252,10 @@
       // outside the station (out:1, conn/outdoor.py): a flat street surface, no fascia and no slab under it
       const k=s.out?'out':base?'base':['walk','shop','other','wc','esc','stairs','elev','est'].includes(s.c)?s.c:'other';
       solid(f,rings,k);
+      if (k==='est') for (const q of rings) for (let i=0;i<q.length;i++) {   // dashed rim, 1 m on / 0.8 m off
+        const a=q[i], c=q[(i+1)%q.length], d=a.distanceTo(c);
+        for (let t=0;t<d;t+=1.8) line(f,a.clone().lerp(c,t/d),a.clone().lerp(c,Math.min(1,(t+1)/d)),f.y+.05,day?0xa8842e:0xd9b45a,.8);
+      }
     }
     for (const c of list(D.cols)) {
       if (!Array.isArray(c)) continue;
