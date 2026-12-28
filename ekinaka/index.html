@@ -52,6 +52,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 #leads{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}#leads line{stroke-width:1.8;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #000a)}
 .lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:12px;line-height:1.2;padding:4px 8px;border-radius:6px;background:var(--lb);color:var(--ink);border:1px solid var(--lbb);box-shadow:0 1px 0 #0006;pointer-events:auto;font-family:inherit}
 .lb.gate{background:var(--exit);color:#111;border-color:#ffe766;font-weight:700}
+.lb.exitl{background:#14181d;color:#ffe766;border:1.5px solid #ffe766;font-weight:700}.lb.exitl::before{content:'⇱ ';font-weight:400}   /* exits apart from gates (点検 12.28 「改札と出口が同じ黄色」) */
 .wf{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:1px}.wf[hidden]{display:none}
 .lb.platl{background:#eef3f8;color:#0d1b2a;border:2px solid #0d1b2a;font-weight:800;padding:2px 8px 3px;border-radius:8px;display:flex;align-items:baseline;gap:3px;z-index:1;box-shadow:0 2px 8px #000a}
 .lb.platl.s,.lb.platl.g{background:var(--route);color:#fff;border-color:#fff}.lb.platl.s small,.lb.platl.g small{color:#fff}.lb.platl.s .pe,.lb.platl.g .pe{color:#fff}
@@ -67,6 +68,8 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .lb.dim{opacity:.85;font-size:11px;padding:2px 6px;background:var(--lb);color:var(--mut)}
 .lb.dim.gate{background:var(--dgate);color:var(--dgatei);border-color:color-mix(in srgb,var(--dgatei) 30%,transparent)}
 .lb.dim.lm,.lb.lm{display:block;opacity:1;font-size:13px;padding:4px 8px;box-shadow:0 0 0 3px var(--route);z-index:2}
+.lb.vtag{font-size:11px;padding:2px 7px;opacity:.92}
+.lb.vt.here{background:#fff;color:#111;font-size:11px;padding:2px 8px}.lb.here::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
 .lb.vt{pointer-events:none;color:#fff;border:0;font-weight:700;font-size:12px;padding:4px 9px;border-radius:20px;transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 0 3px #0005,0 4px 14px #000a}
 .lb.vt.stairs{background:var(--st);color:#111}.lb.vt.esc{background:var(--es);color:#111}.lb.vt.elev{background:var(--ev)}
 .attr{position:absolute;left:10px;top:10px;font-size:11px;line-height:1.3;color:var(--mut);background:var(--glass);padding:3px 8px;border-radius:6px;pointer-events:none;max-width:calc(100% - 80px);z-index:4}
@@ -77,7 +80,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .fls button{position:relative;min-width:44px;min-height:32px;border:0;border-radius:8px;background:none;color:var(--mut);font-size:12.5px;font-weight:700;padding:0 8px}
 .fls button.on{color:var(--ink)}
 .fls button.on::after{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--route)}
-.fls button.cur{background:var(--ink);color:var(--bg)}
+.fls button.cur{background:var(--ink);color:var(--bg)}.fls button.all{font-size:11px}
 .fls button.cur::after{background:var(--route)}
 .rb{width:44px;height:40px;border-radius:12px;border:1px solid var(--glassb);background:var(--glass);display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .turn{display:grid;gap:6px}.turn .rb{height:36px}
@@ -109,7 +112,7 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .more{display:flex;flex-direction:column;gap:14px}
 .trains{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.trains[hidden],.trkey[hidden]{display:none}
 .trh{display:flex;align-items:center;gap:8px}.trh b{font-size:15px}.beta{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 5px}
-.lk{margin-left:auto;background:none;border:0;color:var(--route);font:inherit;font-size:13px;cursor:pointer;padding:4px}
+.lk{margin-left:auto;background:none;border:0;color:var(--route);font:inherit;font-size:13px;cursor:pointer;padding:4px}.lk.mut{color:var(--mut);font-size:14px}
 .trkey{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.trkey input{flex:1 1 160px;min-width:0;font:inherit;font-size:16px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .trkey button{font:inherit;font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.trkey small{flex-basis:100%;color:var(--mut);font-size:12px;line-height:1.4}
 .trains #trf{font-size:11.5px;line-height:1.45;color:var(--mut);margin:0}
@@ -191,6 +194,14 @@ label.f{display:block;font-size:13px;color:var(--mut)}
   .lb.dim,.lb.fl{display:none}.lb{font-size:12px}.lb.vt{font-size:13px}
   .pl{min-height:46px}.sum b{font-size:24px}
 }
+/* small phones (点検 12.28 320×568: 「新宿…」「駅を変え…」 cut): smaller title, the label button shows its icon only */
+@media(max-width:360px){header{gap:6px;padding:0 8px}.stn h1{font-size:15px}.stn small{font-size:11px}#lblt{display:none}#lblb{padding:0 6px}select.lsel{font-size:12px;padding:0 4px}.fls button{min-height:28px;font-size:12px}}
+/* phones held sideways (点検 12.28 844×390: the sheet covered 6割 of the map and the rotate / fit buttons): the sheet goes to the side */
+@media(max-width:860px) and (max-height:500px) and (orientation:landscape){
+  .sheet{left:auto;right:0;top:0;bottom:0;width:min(340px,44%);max-height:none;border-radius:0;border-top:0;border-left:1px solid var(--glassb);padding-bottom:calc(8px + env(safe-area-inset-bottom));overflow-y:auto}
+  .sheet.hid{left:auto;right:10px;top:auto;width:auto;transform:none;border-radius:20px}
+  .stage{right:min(340px,44%)}body.nav-on .stage,.app:has(.sheet.hid) .stage{right:0}
+}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.sheet.open .more{animation:none}.toast{transition:none}}
 
@@ -211,6 +222,7 @@ label.f{display:block;font-size:13px;color:var(--mut)}
 .ib{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--ctlb);background:var(--ctl);display:grid;place-items:center;margin-left:auto}
 .ib svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ib+select.lsel{margin-left:0}.ib+.ib{margin-left:0}
+#mode{flex-wrap:wrap}#mode button{white-space:nowrap}   /* PC: 「階段を使わな/い」 broke mid-word */
 #lblb{width:auto;padding:0 8px;gap:4px;display:flex;align-items:center;font-size:12px;color:var(--ink);white-space:nowrap}#lblb[data-m=off],#lblb[data-m=dim]{border-color:var(--route)}
 #lblm{position:absolute;top:calc(100% + 4px);right:max(2vw,14px);z-index:60;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;border:1px solid var(--glassb);background:var(--card);box-shadow:0 10px 30px #000a;min-width:170px}
 #lblm[hidden]{display:none}#lblm b{font-size:12px;color:var(--mut);padding:4px 10px}
@@ -343,49 +355,49 @@ ja:{ttl:n=>`${n} 立体ナビ`,note:'試作です',hint:'1本指で移動・2本
  m:{fast:'いちばん早い',nostairs:'階段を使わない',bf:'車いす・ベビーカー'},play:'全体を見る',reset:'視点を戻す',gap:'フロアの間隔',swap:'入れ替え',
  g:{gate:'改札・出口',plat:'ホーム',shop:'店・飲食',fac:'施設'},sp:'出発',gp:'到着',nwc:'いちばん近いトイレ',
  k:{stairs:'階段',esc:'エスカレーター',elev:'エレベーター'},ic:{stairs:'階',esc:'エ',elev:'EV',gate:'改',walk:'歩',start:'発',end:'着'},
- leg:{route:'ルート',stairs:'階段',esc:'エスカレーター',elev:'エレベーター',gate:'改札・出口',plat:'ホーム',shop:'店舗',wc:'トイレ',est:'推定の階段',estw:'推定の通路（位置は目安）'},
+ leg:{route:'ルート',stairs:'階段',esc:'エスカレーター',elev:'エレベーター',gate:'改札',exit:'出口',plat:'ホーム',shop:'店舗',wc:'トイレ',est:'推定の階段',estw:'推定の通路（位置は目安）'},
  dirs:{N:'北口方面へ',S:'南口方面へ',W:'丸の内側へ',E:'八重洲側へ',n:'北へ',s:'南へ',e:'東へ',w:'西へ','':''},
  start:n=>`${n} を出発`,walk:(d,m)=>`${d}約${m}m 歩く`,ahead:m=>`そのまま約${m}m 歩く`,toward:(n,m)=>`${n}の方へ約${m}m 歩く`,upto:x=>`${x} まで`,
  vert:(k,f,up)=>`${k}で${f}へ${up?'上がる':'下りる'}`,flat:k=>`少しの${k}を通る`,gate:n=>`${n}を通る`,gateE:n=>`⚠ ${n} の辺りで改札を通ります（つながりは推定）`,gateU:'⚠ この先で改札を通ります（位置は目安。改札の表示に沿って進んでください）',gateA:n=>`⚠ この先で${n}の改札を通ります（位置は目安。改札の表示に沿って進んでください）`,end:n=>`到着：${n}`,
  time:s=>s<60?`約${s}秒`:`約${Math.floor(s/60)}分${s%60?String(s%60).padStart(2,'0')+'秒':''}`,
- meta:(m,v)=>`歩く距離 約${m}m · 上下移動 ${v}回`,same:'出発と到着が同じです',none:'この条件では行けません',noEv:'地図データにエレベーター・エスカレーターの情報が足りないため、この条件では案内できません。駅の案内表示や係員に確かめてください',all:'ルート全体',pick:'どの駅を案内しますか？',pq:'駅名で探す（しんじゅく / Shinjuku）',chg:'駅を変える ▾',ready:'案内できます',soon:'準備中',soonMsg:n=>`${n}は構内データを準備中です。「案内できます」の駅を選んでください。`,nohit:'見つかりません',tapnext:'› を押すと1ステップずつ案内します',prev:'前へ',next:'次へ',loading:'構内データを読み込み中…',lerr:'データを読み込めませんでした',mid:'中間階',out:'地上（屋外）',
+ meta:(m,v)=>`歩く距離 約${m}m · 上下移動 ${v}回`,same:'出発と到着が同じです',none:'この条件では行けません',noEv:'地図データにエレベーター・エスカレーターの情報が足りないため、この条件では案内できません。駅の案内表示や係員に確かめてください',all:'ルート全体',pick:'どの駅を案内しますか？',pq:'駅名で探す（しんじゅく / Shinjuku）',chg:'駅を変える ▾',ready:'案内できます',soon:'準備中',soonMsg:n=>`${n}は構内データを準備中です。「案内できます」の駅を選んでください。`,nohitP:'見つかりません。改札の名前の一部（例: 中央、南口）や番線の数字（例: 3番線）で探せます',nohit:'見つかりません',tapnext:'› を押すと1ステップずつ案内します',prev:'前へ',next:'次へ',loading:'構内データを読み込み中…',here:'いまここ',allFl:'全階',lerr:'データを読み込めませんでした',mid:'中間階',out:'地上（屋外）',
  sides:{R:'右に曲がって',L:'左に曲がって',r:'斜め右へ',l:'斜め左へ',U:'引き返して'},turn:(d,m)=>`${d}約${m}m`,lm:n=>`目印：${n}`},
 en:{ttl:n=>`${n} 3D Guide`,note:'Prototype',hint:'One finger to move · twist two fingers to turn, pinch to zoom, slide up/down to tilt (or use the turn buttons)',from:'From',to:'To',mode:'Route preference',
  m:{fast:'Fastest',nostairs:'No stairs',bf:'Step-free'},play:'Whole route',reset:'Reset view',gap:'Floor spacing',swap:'Swap',
  g:{gate:'Gates & exits',plat:'Platforms',shop:'Shops & food',fac:'Facilities'},sp:'From',gp:'To',nwc:'Nearest restroom',
  k:{stairs:'stairs',esc:'escalator',elev:'elevator'},ic:{stairs:'ST',esc:'ES',elev:'EV',gate:'G',walk:'→',start:'A',end:'B'},
- leg:{route:'Route',stairs:'Stairs',esc:'Escalator',elev:'Elevator',gate:'Gates & exits',plat:'Platforms',shop:'Shops',wc:'Restrooms',est:'Estimated stairs',estw:'Estimated walkway (position approximate)'},
+ leg:{route:'Route',stairs:'Stairs',esc:'Escalator',elev:'Elevator',gate:'Ticket gates',exit:'Exits',plat:'Platforms',shop:'Shops',wc:'Restrooms',est:'Estimated stairs',estw:'Estimated walkway (position approximate)'},
  dirs:{N:'toward North Gate ',S:'toward South Gate ',W:'toward the Marunouchi side ',E:'toward the Yaesu side ',n:'north ',s:'south ',e:'east ',w:'west ','':''},
  start:n=>`Start at ${n}`,walk:(d,m)=>`Walk ${d}about ${m} m`,ahead:m=>`Keep going about ${m} m`,toward:(n,m)=>`Walk toward ${n}, about ${m} m`,upto:x=>`to ${x}`,
  vert:(k,f,up)=>`Take the ${k} ${up?'up':'down'} to ${f}`,flat:k=>`Pass a few ${k==='stairs'?'steps':k}`,gate:n=>`Go through ${n}`,gateE:n=>`⚠ You pass the gates around ${n} (link estimated)`,gateU:'⚠ You pass a ticket gate ahead (position approximate: follow the gate signs)',gateA:n=>`⚠ You pass the ${n} gates ahead (position approximate: follow the gate signs)`,end:n=>`Arrive: ${n}`,
  time:s=>s<60?`about ${s} s`:`about ${Math.floor(s/60)} min${s%60?' '+(s%60)+' s':''}`,
- meta:(m,v)=>`Walking about ${m} m · ${v} level change${v===1?'':'s'}`,same:'Start and destination are the same',none:'No route with this preference',noEv:'The map data lacks the elevators or escalators needed for this preference, so no route can be shown. Please check the station signs or ask staff.',all:'Whole route',pick:'Which station do you need?',pq:'Search stations (e.g. Shinjuku)',chg:'Change station ▾',ready:'Available',soon:'Coming soon',soonMsg:n=>`${n} is not ready yet. Pick a station marked Available.`,nohit:'No matching station',tapnext:'Tap › to go step by step',prev:'Previous',next:'Next',loading:'Loading station data…',lerr:'Could not load station data',mid:'Mezzanine',out:'Street level',
+ meta:(m,v)=>`Walking about ${m} m · ${v} level change${v===1?'':'s'}`,same:'Start and destination are the same',none:'No route with this preference',noEv:'The map data lacks the elevators or escalators needed for this preference, so no route can be shown. Please check the station signs or ask staff.',all:'Whole route',pick:'Which station do you need?',pq:'Search stations (e.g. Shinjuku)',chg:'Change station ▾',ready:'Available',soon:'Coming soon',soonMsg:n=>`${n} is not ready yet. Pick a station marked Available.`,nohitP:'Nothing found. Try part of a gate name (e.g. Central, South) or a track number (e.g. 3)',nohit:'No matching station',tapnext:'Tap › to go step by step',prev:'Previous',next:'Next',loading:'Loading station data…',here:'You are here',allFl:'All',lerr:'Could not load station data',mid:'Mezzanine',out:'Street level',
  sides:{R:'Turn right, ',L:'Turn left, ',r:'Bear right, ',l:'Bear left, ',U:'Turn back, '},turn:(d,m)=>`${d}walk about ${m} m`,lm:n=>`Look for: ${n}`},
 zh:{ttl:n=>`${n} 3D导航`,note:'试用版',hint:'单指移动・双指扭转旋转、张合缩放、上下滑动倾斜（也可用右侧旋转按钮）',from:'出发',to:'到达',mode:'路线条件',
  m:{fast:'最快',nostairs:'不走楼梯',bf:'轮椅・婴儿车'},play:'查看全程',reset:'重置视角',gap:'楼层间距',swap:'交换',
  g:{gate:'检票口・出口',plat:'站台',shop:'商店・餐饮',fac:'设施'},sp:'出发',gp:'到达',nwc:'最近的洗手间',
  k:{stairs:'楼梯',esc:'自动扶梯',elev:'电梯'},ic:{stairs:'梯',esc:'扶',elev:'EV',gate:'检',walk:'→',start:'起',end:'终'},
- leg:{route:'路线',stairs:'楼梯',esc:'自动扶梯',elev:'电梯',gate:'检票口・出口',plat:'站台',shop:'商店',wc:'洗手间',est:'推测的楼梯',estw:'推测的通道（位置为大致）'},
+ leg:{route:'路线',stairs:'楼梯',esc:'自动扶梯',elev:'电梯',gate:'检票口',exit:'出口',plat:'站台',shop:'商店',wc:'洗手间',est:'推测的楼梯',estw:'推测的通道（位置为大致）'},
  dirs:{N:'往北口方向',S:'往南口方向',W:'往丸之内一侧',E:'往八重洲一侧',n:'往北',s:'往南',e:'往东',w:'往西','':''},
  start:n=>`从 ${n} 出发`,walk:(d,m)=>`${d}步行约${m}米`,ahead:m=>`继续直行约${m}米`,toward:(n,m)=>`朝${n}方向步行约${m}米`,upto:x=>`至 ${x}`,
  vert:(k,f,up)=>`${k==='楼梯'?'走':'乘'}${k}${up?'上':'下'}到${f}`,flat:k=>`经过一小段${k}`,gate:n=>`通过 ${n}`,gateE:n=>`⚠ 在${n}附近通过检票口（连接为推测）`,gateU:'⚠ 前方将通过检票口（位置为大致，请按检票口标识前行）',gateA:n=>`⚠ 前方将通过${n}的检票口（位置为大致，请按检票口标识前行）`,end:n=>`到达：${n}`,
  time:s=>s<60?`约${s}秒`:`约${Math.floor(s/60)}分${s%60?(s%60)+'秒':''}`,
- meta:(m,v)=>`步行约${m}米 · 上下楼${v}次`,same:'出发地和目的地相同',none:'此条件下无法到达',noEv:'地图数据中缺少所需的电梯或扶梯信息，无法按此条件导航。请查看车站指示或询问工作人员。',all:'全程',pick:'要导航哪个车站？',pq:'搜索车站（例：Shinjuku / 新宿）',chg:'切换车站 ▾',ready:'可导航',soon:'准备中',soonMsg:n=>`${n}的站内数据正在准备中。请选择标有“可导航”的车站。`,nohit:'未找到车站',tapnext:'按 › 逐步查看导航',prev:'上一步',next:'下一步',loading:'正在加载站内数据…',lerr:'无法加载数据',mid:'中间层',out:'地面（室外）',
+ meta:(m,v)=>`步行约${m}米 · 上下楼${v}次`,same:'出发地和目的地相同',none:'此条件下无法到达',noEv:'地图数据中缺少所需的电梯或扶梯信息，无法按此条件导航。请查看车站指示或询问工作人员。',all:'全程',pick:'要导航哪个车站？',pq:'搜索车站（例：Shinjuku / 新宿）',chg:'切换车站 ▾',ready:'可导航',soon:'准备中',soonMsg:n=>`${n}的站内数据正在准备中。请选择标有“可导航”的车站。`,nohitP:'未找到。可输入检票口名称的一部分或站台号码（例：3）',nohit:'未找到车站',tapnext:'按 › 逐步查看导航',prev:'上一步',next:'下一步',loading:'正在加载站内数据…',here:'当前位置',allFl:'全部',lerr:'无法加载数据',mid:'中间层',out:'地面（室外）',
  sides:{R:'右转，',L:'左转，',r:'向右前方，',l:'向左前方，',U:'掉头，'},turn:(d,m)=>`${d}步行约${m}米`,lm:n=>`标志：${n}`},
-ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동 · 두 손가락을 돌리면 회전, 벌리면 확대, 위아래로 기울기 (오른쪽 회전 버튼도 가능)',from:'출발',to:'도착',mode:'경로 조건',
+ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 · 두 손가락을 돌리면 회전, 벌리면 확대, 위아래로 기울기 (오른쪽 회전 버튼도 가능)',from:'출발',to:'도착',mode:'경로 조건',
  m:{fast:'가장 빠른 길',nostairs:'계단 없이',bf:'휠체어·유모차'},play:'전체 경로',reset:'시점 초기화',gap:'층 간격',swap:'바꾸기',
  g:{gate:'개찰구·출구',plat:'승강장',shop:'상점·음식',fac:'시설'},sp:'출발',gp:'도착',nwc:'가장 가까운 화장실',
  k:{stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터'},ic:{stairs:'계',esc:'에',elev:'EV',gate:'개',walk:'→',start:'출',end:'도'},
- leg:{route:'경로',stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터',gate:'개찰구·출구',plat:'승강장',shop:'상점',wc:'화장실',est:'추정 계단',estw:'추정 통로(위치는 대략)'},
+ leg:{route:'경로',stairs:'계단',esc:'에스컬레이터',elev:'엘리베이터',gate:'개찰구',exit:'출구',plat:'승강장',shop:'상점',wc:'화장실',est:'추정 계단',estw:'추정 통로(위치는 대략)'},
  dirs:{N:'북쪽 개찰구 방향으로 ',S:'남쪽 개찰구 방향으로 ',W:'마루노우치 쪽으로 ',E:'야에스 쪽으로 ',n:'북쪽으로 ',s:'남쪽으로 ',e:'동쪽으로 ',w:'서쪽으로 ','':''},
  start:n=>`${n}에서 출발`,walk:(d,m)=>`${d}약 ${m}m 걷기`,ahead:m=>`그대로 약 ${m}m 걷기`,toward:(n,m)=>`${n} 쪽으로 약 ${m}m 걷기`,upto:x=>`${x}까지`,
  vert:(k,f,up)=>`${k}${k==='계단'?'으로':'로'} ${f}까지 ${up?'올라가기':'내려가기'}`,flat:k=>`짧은 ${k} 지나기`,gate:n=>`${n} 통과`,gateE:n=>`⚠ ${n} 근처에서 개찰구를 통과합니다（연결은 추정）`,gateU:'⚠ 앞에서 개찰구를 통과합니다（위치는 대략. 개찰구 안내를 따라가세요）',gateA:n=>`⚠ 앞에서 ${n} 개찰구를 통과합니다（위치는 대략. 개찰구 안내를 따라가세요）`,end:n=>`도착: ${n}`,
  time:s=>s<60?`약 ${s}초`:`약 ${Math.floor(s/60)}분${s%60?' '+(s%60)+'초':''}`,
- meta:(m,v)=>`도보 약 ${m}m · 층 이동 ${v}회`,same:'출발지와 도착지가 같습니다',none:'이 조건으로는 갈 수 없습니다',noEv:'지도 데이터에 필요한 엘리베이터·에스컬레이터 정보가 없어 이 조건으로는 안내할 수 없습니다. 역 안내판이나 직원에게 확인해 주세요.',all:'전체 경로',pick:'어느 역을 안내할까요?',pq:'역 이름 검색 (예: Shinjuku / 신주쿠)',chg:'역 변경 ▾',ready:'이용 가능',soon:'준비 중',soonMsg:n=>`${n}은(는) 아직 준비 중입니다. '이용 가능' 표시가 있는 역을 선택하세요.`,nohit:'검색 결과 없음',tapnext:'›를 누르면 한 단계씩 안내합니다',prev:'이전',next:'다음',loading:'역 구내 데이터를 불러오는 중…',lerr:'데이터를 불러오지 못했습니다',mid:'중간층',out:'지상(실외)',
+ meta:(m,v)=>`도보 약 ${m}m · 층 이동 ${v}회`,same:'출발지와 도착지가 같습니다',none:'이 조건으로는 갈 수 없습니다',noEv:'지도 데이터에 필요한 엘리베이터·에스컬레이터 정보가 없어 이 조건으로는 안내할 수 없습니다. 역 안내판이나 직원에게 확인해 주세요.',all:'전체 경로',pick:'어느 역을 안내할까요?',pq:'역 이름 검색 (예: Shinjuku / 신주쿠)',chg:'역 변경 ▾',ready:'이용 가능',soon:'준비 중',soonMsg:n=>`${n}은(는) 아직 준비 중입니다. '이용 가능' 표시가 있는 역을 선택하세요.`,nohitP:'결과가 없습니다. 개찰구 이름 일부나 승강장 번호(예: 3)로 찾아 보세요',nohit:'검색 결과 없음',tapnext:'›를 누르면 한 단계씩 안내합니다',prev:'이전',next:'다음',loading:'역 구내 데이터를 불러오는 중…',here:'현재 위치',allFl:'전체',lerr:'데이터를 불러오지 못했습니다',mid:'중간층',out:'지상(실외)',
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-10';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-11';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -438,10 +450,12 @@ function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
   O.links.forEach(([a,b,d,t,g,es])=>{const A=N[id(a)],B=N[id(b)];if(!A||!B)return;E.push({a:A.id,b:B.id,t,g:g||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(A.x-B.x,A.z-B.z))})});
   O.pois.forEach((p,i)=>{
     if(p.k==='plat'){if(p.show&&!p.ok&&!p.dup){const n=N['s'+p.n];if(n&&!n.nm){n.nm=['ja','en','zh','ko'].map((l,j)=>p.ln[j]);n.k='note';n.nodest=1}return}if(!p.ok||p.dup)return;const n=N['s'+p.n];if(!n||n.nm)return;const r=p.ref||[];n.nm=['ja','en','zh','ko'].map((l,j)=>(p.ln?p.ln[j]+' ':'')+PLN[l](r));n.k='plat';n.pref=r;n.pln=p.ln||null;if(p.est){n.est=1;E.forEach(e=>{if(e.a===n.id||e.b===n.id)e.est=1})}return}
-    const m=N['t'+p.m];if(!m)return;const k='q'+i,n={id:k,f:m.f,x:p.x,z:p.z,a:m.a,minor:1};N[k]=n;
-    E.push({a:k,b:m.id,t:'walk',g:0,h:Math.max(0.5,Math.hypot(p.x-m.x,p.z-m.z))});
+    // a shop on a floor the map does not have (conn/shop_floor.py: nf, the old point m0): guided to the nearest point, with the floor in its name
+    const m=N['t'+(p.nf&&p.m0!=null?p.m0:p.m)];if(!m)return;const k='q'+i,n={id:k,f:m.f,x:p.nf?m.x:p.x,z:p.nf?m.z:p.z,a:m.a,minor:1};N[k]=n;   /* nf: the shop stands at the point it is guided to (秋葉原 しゃぶ葉: a 23 m line over the street, 点検 -11) */
+    E.push({a:k,b:m.id,t:'walk',g:0,h:Math.max(0.5,Math.hypot(n.x-m.x,n.z-m.z))});
     if(p.k==='locker'){n.lock=1;return}
-    const ja=String(p.ja),en=String(p.en||p.ja);n.nm=[ja,en,String(p.zh||en),String(p.ko||en)];n.k='shop'});
+    const ja=String(p.ja),en=String(p.en||p.ja);n.nm=[ja,en,String(p.zh||en),String(p.ko||en)];n.k='shop';
+    if(p.nf){const f=p.f,J=f>0?f+'階':'地下'+(-f)+'階',G=f>0?f+'F':'B'+(-f)+'F';n.nfl=f;n.nm=[`${n.nm[0]}（${J}・地図に無い階）`,`${n.nm[1]} (${G}, not on the map)`,`${n.nm[2]}（${G}・地图上没有此楼层）`,`${n.nm[3]} (${G}·지도에 없는 층)`]}});
   // a shop standing on a platform is joined to a point of that platform: the data's nearest point can be on the next platform,
   // across the tracks (点検 12.28 中野: 3・4番線の t237 → 5・6番線の NewDays, the trip 3・4→5・6 walked over two tracks)
   {const PL=(O.spaces||[]).filter(q=>q.c==='plat');for(const e of E){const k=e.a[0]==='q'?e.a:null;if(!k)continue;const n=N[k],m=N[e.b];const sp=PL.filter(q=>q.o===n.f&&inSp(n.x,n.z,q));if(!sp.length||sp.some(q=>inSp(m.x,m.z,q)))continue;
@@ -449,7 +463,7 @@ function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
     if(best){e.b=best.id;e.h=Math.max(0.5,bd)}}}
   // landmarks (monuments, statues, the Silver Bell): a destination joined to the nearest walkway on its floor
   (O.marks||[]).forEach((m,i)=>{let best=null,bd=1e9;for(const k in N){const q=N[k];if(q.f!==m.f||q.minor||q.mark)continue;const d=Math.hypot(q.x-m.x,q.z-m.z);if(d<bd){bd=d;best=q}}
-    if(!best||bd>60)return;const k='m'+i;N[k]={id:k,f:m.f,x:m.x,z:m.z,a:best.a,nm:[m.ja,m.en,m.ja,m.en],k:'fac',mark:m.t};E.push({a:k,b:best.id,t:'walk',g:0,h:Math.max(0.5,bd)})});
+    if(!best||bd>60)return;const k='m'+i;N[k]={id:k,f:m.f,x:m.x,z:m.z,a:best.a,nm:[m.ja,m.en,m.zh||m.en,m.ko||m.en],k:'fac',mark:m.t};E.push({a:k,b:best.id,t:'walk',g:0,h:Math.max(0.5,bd)})});
 }
 async function defReal(id){
   const C=REAL[id],D=await getData(C.file),O=C.osm?await getData(C.osm).catch(()=>null):null,BLD=await getData('st/bld_'+id+'.json').catch(()=>null);
@@ -474,7 +488,7 @@ async function defReal(id){
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
   const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[],decks:O.decks||[],bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[]}:{...D,bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[]};
   const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)||FLN[f]).sort((a,b)=>a-b);
-  return {real:true,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate',...(O?['plat']:[]),...(E.some(e=>e.est)?['est']:[]),'estw','shop','wc'],
+  return {real:true,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate','exit',...(O?['plat']:[]),...(E.some(e=>e.est)?['est']:[]),'estw','shop','wc'],
     attr:C.osmOnly?'© OpenStreetMap contributors（ODbL）':`${MLIT}／「${C.ds}」（国土交通省）を加工して作成`+(O?'／ホーム・線路・店舗 © OpenStreetMap contributors':''),
     attrs:C.osmOnly?`駅の通路・階段・エスカレーター・エレベーター・ホーム・番線・線路・改札・出口・店舗・目印: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.file}">${C.file}</a>・<a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図から自動で作っているため、階の数え方や通路のつながりが現地と違う場合があります。ホームへの階段が地図に無い所は、近くの通路から推定でつないでいます。`:`${MLIT}<br>「${C.ds}」（国土交通省）（<a href="${C.url}">${C.url.includes('mlit-indoor')?C.url:'G空間情報センター'}</a>）を加工して作成。${C.note}`+
       (O?`<br>ホーム・番線・線路・目印（モニュメント）・店舗・コインロッカー: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図のため、閉店や工事で現地と違う場合があります。`:'')+
@@ -614,22 +628,23 @@ function steps(r){
   r.ES.forEach((e,i)=>{const A=N[P[i]],B=N[P[i+1]];
     const gx=TK?gateAt(r,i):null;
     if(gx==='FX'){if(rs!==null)walkRun(rs,i,t.leg.gate);rs=null;out.push({ic:'gate',t:e.fxa?t.gateA(e.fxa[li()]||e.fxa[1]):t.gateU,u:AREA[B.a][li()],i});if(e.t==='walk'){walk+=e.h;return}}
-    else if(gx&&(e.t==='walk'||e.gxe||e.gx)){if(rs!==null)walkRun(rs,i,nm(N[gx]));rs=null;out.push({ic:'gate',t:e.gxe?t.gateE(nm(N[gx])):t.gate(nm(N[gx])),u:AREA[B.a][li()],i});if(e.t==='walk'){walk+=e.h;return}}
+    else if(gx&&(e.t==='walk'||e.gxe||e.gx)){if(rs!==null)walkRun(rs,i,nm(N[gx]));rs=null;out.push({ic:'gate',t:e.gxe?t.gateE(nm(N[gx])):t.gate(nm(N[gx])),u:AREA[B.a][li()],i,g:gx});if(e.t==='walk'){walk+=e.h;return}}
     if(e.t==='walk'){if(rs===null)rs=i;walk+=e.h;return}
-    if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nm(A));out.push({ic:'gate',t:t.gate(nm(A)),u:AREA[B.a][li()],i});walk+=e.h;return}
+    if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nmNear(A));out.push({ic:'gate',t:t.gate(nm(A)),u:AREA[B.a][li()],i,g:P[i]});walk+=e.h;return}
     const lastS=out[out.length-1],gap=rs===null?0:runLen(rs,i),cont=gap<10&&lastS.ic===e.t&&lastS.f0!==undefined;
     if(rs!==null)walkRun(rs,i,t.k[e.t]);
     if(cont){lastS.j=i;lastS.f1=B.f}else out.push({ic:e.t,i,j:i,f0:A.f,f1:B.f});
   });
-  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,isSp(S.to)?SPN(S.to):(N[S.to]&&N[S.to].k==='plat'&&last.id!==S.to)?nm(N[S.to]):nm(last));   /* a trip ends on any point of the platform: that point has no name of its own (点検 12.28: 「地下4階の方へ」「3階 まで」) */
-  out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],flName(s.f1),up)}
+  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,isSp(S.to)?SPN(S.to):(N[S.to]&&N[S.to].k==='plat'&&last.id!==S.to)?nm(N[S.to]):nmNear(last));   /* a trip ends on any point of the platform: that point has no name of its own (点検 12.28: 「地下4階の方へ」「3階 まで」) */
+  out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;   /* a flight that lands at a platform is named by it: 「3・4番線 まで」, not 「3階 まで」 (点検 12.28) */
+    const en=N[P[Math.min(P.length-1,s.j+1)]],dn=en?vdest(en):flName(s.f1);s.dn=dn;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],dn,up)}
     let es=0;for(let q=s.i;q<=s.j;q++)if(r.ES[q]&&r.ES[q].est)es=1;s.est=es;s.u=flName(s.f1)+(es?' · ⚠ '+t.west:'');s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
   out.push({ic:'end',t:t.end(isSp(S.to)?SPN(S.to):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last)),u:AREA[last.a][li()],i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
 }
 
 // ---------- extra strings ----------
 const T2={
-ja:{about:'このアプリについて: 道順は2018〜2020年時点の公開データから作った目安で、今の構内と違う場合があります。現地の案内表示や係員の案内を優先し、歩きながらの操作は避けてください。案内の誤りによって生じた損害について、作者は責任を負いかねます。設定やトークンはこの端末の中だけに保存し、作者には送られません。文字の表示のために Google Fonts へ、次の電車の表示のために公共交通オープンデータセンターへ接続します。',tr:{t:'次の電車',k:'トークン設定',ph:'ODPTのアクセストークン',save:'この端末に保存',del:'削除',note:'トークンはこの端末の中だけに保存し、公共交通オープンデータセンター(api.odpt.org)への問い合わせにだけ使います。チャットには貼らないでください。',min:m=>m<1?'まもなく':`${m}分後`,to:d=>`${d}行`,none:'このあとの電車は今日はありません',nod:'この駅の時刻表は、今の設定では取得できませんでした',miss:o=>`時刻表の公開がない会社: ${o}（各社の公式アプリで確認してください）`,at:(d,off)=>`時刻表の取得: ${d}${off?'（圏外のため保存済みのデータ）':''}`,bad:'トークンが無効です。設定し直してください',err:'時刻表を取得できませんでした',pub:'トークン未設定のため都営地下鉄だけ表示しています',load:'時刻表を取得中…',src:'時刻表: 公共交通オープンデータセンター（ODPT）経由で各事業者が提供するデータ。正確さ・最新であることは保証されません。表示内容について各交通事業者へ直接問い合わせないでください。都営地下鉄: 東京都交通局（CC BY 4.0）'},nlock:'いちばん近いコインロッカー',go:'案内を開始',nwca:'いちばん近い多機能トイレ',nev:'いちばん近いエレベーター',gbf:'バリアフリー',wstep:'段差あり',west:'推定の階段（地図データに無いか、位置が不確か）。現地の案内表示で確認してください',westw:'この通路は推定です',wslope:'急な坂あり',skin:'デザイン',skins:{mapdark:'地図アプリ風（ダーク）',day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・ホーム・店・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
+ja:{about:'このアプリについて: 道順は2018〜2020年時点の公開データから作った目安で、今の構内と違う場合があります。現地の案内表示や係員の案内を優先し、歩きながらの操作は避けてください。案内の誤りによって生じた損害について、作者は責任を負いかねます。設定やトークンはこの端末の中だけに保存し、作者には送られません。文字の表示のために Google Fonts へ、次の電車の表示のために公共交通オープンデータセンターへ接続します。',tr:{t:'次の電車',k:'時刻表の設定',ph:'ODPTのアクセストークン',save:'この端末に保存',del:'削除',note:'トークンはこの端末の中だけに保存し、公共交通オープンデータセンター(api.odpt.org)への問い合わせにだけ使います。チャットには貼らないでください。',min:m=>m<1?'まもなく':`${m}分後`,to:d=>`${d}行`,none:'このあとの電車は今日はありません',nod:'この駅の時刻表は表示できません',miss:o=>`時刻表の公開がない会社: ${o}（各社の公式アプリで確認してください）`,at:(d,off)=>`時刻表の取得: ${d}${off?'（圏外のため保存済みのデータ）':''}`,bad:'トークンが無効です。設定し直してください',err:'時刻表を取得できませんでした',pub:'都営地下鉄の時刻だけ表示しています',load:'時刻表を取得中…',src:'時刻表: 公共交通オープンデータセンター（ODPT）経由で各事業者が提供するデータ。正確さ・最新であることは保証されません。表示内容について各交通事業者へ直接問い合わせないでください。都営地下鉄: 東京都交通局（CC BY 4.0）'},nlock:'いちばん近いコインロッカー',go:'案内を開始',nwca:'いちばん近い多機能トイレ',nev:'いちばん近いエレベーター',gbf:'バリアフリー',wstep:'段差あり',west:'推定の階段（地図データに無いか、位置が不確か）。現地の案内表示で確認してください',westw:'この通路は推定です',wslope:'急な坂あり',skin:'デザイン',skins:{mapdark:'地図アプリ風（ダーク）',day:'地図アプリ風',sign:'駅サイン風',night:'夜景風'},ver:v=>`バージョン ${v}`,exit:'案内を終了',pfrom:'出発地を選ぶ',pto:'目的地を選ぶ',pq2:'改札・ホーム・店・施設を探す',all:'すべて',more:'ルートの詳細',less:'閉じる',over:'全体を見る',brand:'エキナカ案内屋',tag:'駅の中の道順を、立体でひと目で。',nwcSub:'歩いていちばん近い所',arrive:'到着です',stepn:(a,b)=>`ステップ ${a} / ${b}`},
 en:{about:'About this app: routes are a guide built from open data dated 2018–2020 and may differ from the station today. Follow the signs and staff on site, and do not use the app while walking. The author accepts no liability for losses caused by errors in the guidance. Settings and your token are stored only on this device and are never sent to the author. The app connects to Google Fonts to display text and to the Open Data Center for Public Transportation for next-train times.',tr:{t:'Next trains',k:'Set token',ph:'ODPT access token',save:'Save on this device',del:'Remove',note:'The token stays on this device only and is sent only to the Open Data Center for Public Transportation (api.odpt.org).',min:m=>m<1?'now':`in ${m} min`,to:d=>`for ${d}`,none:'No more trains today',nod:'No timetable for this station with the current settings',miss:o=>`No open timetable: ${o} (check the operator's own app)`,at:(d,off)=>`Timetable fetched ${d}${off?' (offline, saved copy)':''}`,bad:'The token was rejected. Please set it again',err:'Could not load the timetable',pub:'No token set, so only Toei Subway is shown',load:'Loading timetable…',src:'Timetables: data from each operator via the Open Data Center for Public Transportation (ODPT); accuracy is not guaranteed. Please do not contact the operators about what this app shows. Toei Subway: Bureau of Transportation, Tokyo Metropolitan Government (CC BY 4.0)'},nlock:'Nearest coin lockers',go:'Start',nwca:'Nearest accessible restroom',nev:'Nearest elevator',gbf:'Accessibility',wstep:'step on the way',west:'Estimated stairs (missing from the map data or position uncertain). Check the signs on site',westw:'This walkway is estimated',wslope:'steep slope',skin:'Design',skins:{mapdark:'Map app (dark)',day:'Map app',sign:'Station sign',night:'Night'},ver:v=>`Version ${v}`,exit:'End guidance',pfrom:'Choose start',pto:'Choose destination',pq2:'Search gates, platforms, shops',all:'All',more:'Route details',less:'Close',over:'Whole route',brand:'Ekinaka Guide',tag:'Your way through the station, in 3D at a glance.',nwcSub:'Closest on foot',arrive:'You have arrived',stepn:(a,b)=>`Step ${a} of ${b}`},
 zh:{about:'关于本应用: 路线基于2018〜2020年的公开数据，仅供参考，可能与车站现状不同。请以现场指示牌和工作人员的指引为准，请勿边走边操作。对于因导航错误造成的损失，作者概不负责。设置和令牌只保存在本设备，不会发送给作者。为显示文字会连接 Google Fonts，为显示下一班车会连接公共交通开放数据中心。',tr:{t:'下一班车',k:'设置令牌',ph:'ODPT 访问令牌',save:'保存在本设备',del:'删除',note:'令牌只保存在本设备，只发送到 api.odpt.org。',min:m=>m<1?'即将发车':`${m}分钟后`,to:d=>`开往${d}`,none:'今天已无后续列车',nod:'当前设置无法获取本站时刻表',miss:o=>`未公开时刻表: ${o}（请查看各公司官方应用）`,at:(d,off)=>`时刻表获取于 ${d}${off?'（离线，使用已保存数据）':''}`,bad:'令牌无效，请重新设置',err:'无法获取时刻表',pub:'未设置令牌，仅显示都营地铁',load:'正在获取时刻表…',src:'时刻表: 经由公共交通开放数据中心（ODPT）由各运营商提供，不保证准确。请勿就本应用的显示内容直接联系各交通运营商。都营地铁: 东京都交通局（CC BY 4.0）'},nlock:'最近的投币储物柜',go:'开始导航',nwca:'最近的无障碍洗手间',nev:'最近的电梯',gbf:'无障碍',wstep:'有台阶',west:'推测的楼梯（地图数据中没有或位置不确定）。请以现场指示为准',westw:'此通道为推测',wslope:'有陡坡',skin:'设计',skins:{mapdark:'地图应用风（深色）',day:'地图应用风',sign:'车站标识风',night:'夜景风'},ver:v=>`版本 ${v}`,exit:'结束导航',pfrom:'选择出发地',pto:'选择目的地',pq2:'搜索检票口・站台・商店',all:'全部',more:'路线详情',less:'收起',over:'查看全程',brand:'站内导览',tag:'站内路线，3D一目了然。',nwcSub:'步行最近',arrive:'已到达',stepn:(a,b)=>`第 ${a} / ${b} 步`},
 ko:{about:'이 앱에 대해: 경로는 2018〜2020년 시점의 공개 데이터로 만든 참고용이며 현재 역 구내와 다를 수 있습니다. 현장의 안내 표지와 직원의 안내를 우선하고, 걸으면서 조작하지 마십시오. 안내 오류로 인한 손해에 대해 작성자는 책임을 지지 않습니다. 설정과 토큰은 이 기기에만 저장되며 작성자에게 전송되지 않습니다. 글자 표시를 위해 Google Fonts에, 다음 열차 표시를 위해 공공교통 오픈데이터센터에 접속합니다.',tr:{t:'다음 열차',k:'토큰 설정',ph:'ODPT 액세스 토큰',save:'이 기기에 저장',del:'삭제',note:'토큰은 이 기기에만 저장되며 api.odpt.org 에만 전송됩니다.',min:m=>m<1?'곧 출발':`${m}분 후`,to:d=>`${d}행`,none:'오늘은 더 이상 열차가 없습니다',nod:'현재 설정으로는 이 역의 시간표를 가져올 수 없습니다',miss:o=>`시간표 미공개: ${o} (각 회사 공식 앱에서 확인)`,at:(d,off)=>`시간표 취득: ${d}${off?' (오프라인, 저장된 데이터)':''}`,bad:'토큰이 유효하지 않습니다. 다시 설정해 주세요',err:'시간표를 가져오지 못했습니다',pub:'토큰이 없어 도에이 지하철만 표시합니다',load:'시간표 불러오는 중…',src:'시간표: 공공교통 오픈데이터센터(ODPT)를 통해 각 사업자가 제공한 데이터. 정확성은 보장되지 않습니다. 표시 내용에 대해 각 교통 사업자에게 직접 문의하지 마십시오. 도에이 지하철: 도쿄도 교통국 (CC BY 4.0)'},nlock:'가장 가까운 코인 로커',go:'안내 시작',nwca:'가장 가까운 다목적 화장실',nev:'가장 가까운 엘리베이터',gbf:'배리어프리',wstep:'단차 있음',west:'추정 계단(지도 데이터에 없거나 위치가 불확실). 현장 안내를 확인하세요',westw:'이 통로는 추정입니다',wslope:'급경사 있음',skin:'디자인',skins:{mapdark:'지도 앱 스타일 (다크)',day:'지도 앱 스타일',sign:'역 표지판 스타일',night:'야경 스타일'},ver:v=>`버전 ${v}`,exit:'안내 종료',pfrom:'출발지 선택',pto:'목적지 선택',pq2:'개찰구·승강장·상점 검색',all:'전체',more:'경로 자세히',less:'닫기',over:'전체 경로',brand:'역내 길안내',tag:'역 안의 길을 3D로 한눈에.',nwcSub:'걸어서 가장 가까운 곳',arrive:'도착했습니다',stepn:(a,b)=>`${b}단계 중 ${a}`}};
@@ -637,16 +652,16 @@ LANGS.forEach(l=>Object.assign(T[l],T2[l]));
 
 // ---------- labels mode & station info strings ----------
 const T3={
-ja:{lbl:{on:'ラベル: 表示',dim:'ラベル: 半透明',off:'ラベル: 非表示'},pickPh:'タップして選ぶ',noSel:'出発と到着を選ぶとルートが出ます',clr:'選択を解除',sHide:'仕舞う',sShow:'出発・到着を表示',si:'駅の情報',siL:'乗り入れ路線',siN:'この地図に入っているもの',siF:{gate:'改札・出口',wc:'トイレ',wca:'多機能トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',lock:'コインロッカー',fl:'階'},
+ja:{lbl:{on:'ラベル: 表示',dim:'ラベル: 半透明',off:'ラベル: 非表示'},pickPh:'選んでください',noSel:'出発と到着を選ぶとルートが出ます',clr:'選択を解除',sHide:'仕舞う',sShow:'出発・到着を表示',si:'駅の情報',siL:'乗り入れ路線',siN:'この地図に入っているもの',siF:{gate:'改札・出口',wc:'トイレ',wca:'多機能トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',lock:'コインロッカー',fl:'階'},
   siG:{gate:'改札・出口',wc:'トイレ',ev:'エレベーター',plat:'ホーム',shop:'店・飲食',fac:'その他の施設'},go2:'ここへ行く',ev:'エレベーター',wc:'トイレ',wca:'多機能トイレ',
   siNote:'路線は2026年12月時点の主なもの。設備の数はこのアプリの地図データ（国交省の屋内地図など）に入っている分だけで、実際の駅とは違う場合があります。最新の情報は駅の案内表示や各社の公式サイトで確認してください。'},
-en:{lbl:{on:'Labels: shown',dim:'Labels: faded',off:'Labels: hidden'},pickPh:'Tap to choose',noSel:'Choose a start and a goal to see the route',clr:'Clear',sHide:'Hide',sShow:'Show route panel',si:'Station info',siL:'Lines',siN:'In this map',siF:{gate:'Gates & exits',wc:'Restrooms',wca:'Accessible WC',ev:'Elevators',plat:'Platforms',shop:'Shops & food',lock:'Coin lockers',fl:'Floors'},
+en:{lbl:{on:'Labels: shown',dim:'Labels: faded',off:'Labels: hidden'},pickPh:'Choose',noSel:'Choose a start and a goal to see the route',clr:'Clear',sHide:'Hide',sShow:'Show route panel',si:'Station info',siL:'Lines',siN:'In this map',siF:{gate:'Gates & exits',wc:'Restrooms',wca:'Accessible WC',ev:'Elevators',plat:'Platforms',shop:'Shops & food',lock:'Coin lockers',fl:'Floors'},
   siG:{gate:'Gates & exits',wc:'Restrooms',ev:'Elevators',plat:'Platforms',shop:'Shops & food',fac:'Other facilities'},go2:'Go here',ev:'Elevator',wc:'Restroom',wca:'Accessible restroom',
   siNote:'Main lines as of December 2026. Facility counts only cover what is in this app\'s map data (MLIT indoor maps etc.) and may differ from the real station. Check station signs and the operators\' official sites for the latest information.'},
-zh:{lbl:{on:'标签: 显示',dim:'标签: 半透明',off:'标签: 隐藏'},pickPh:'点击选择',noSel:'选择出发和到达后显示路线',clr:'清除选择',sHide:'收起',sShow:'显示出发・到达',si:'车站信息',siL:'线路',siN:'本地图收录的设施',siF:{gate:'检票口・出口',wc:'洗手间',wca:'无障碍洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',lock:'投币储物柜',fl:'楼层'},
+zh:{lbl:{on:'标签: 显示',dim:'标签: 半透明',off:'标签: 隐藏'},pickPh:'请选择',noSel:'选择出发和到达后显示路线',clr:'清除选择',sHide:'收起',sShow:'显示出发・到达',si:'车站信息',siL:'线路',siN:'本地图收录的设施',siF:{gate:'检票口・出口',wc:'洗手间',wca:'无障碍洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',lock:'投币储物柜',fl:'楼层'},
   siG:{gate:'检票口・出口',wc:'洗手间',ev:'电梯',plat:'站台',shop:'商店・餐饮',fac:'其他设施'},go2:'去这里',ev:'电梯',wc:'洗手间',wca:'无障碍洗手间',
   siNote:'线路为2026年12月时的主要线路。设施数量仅为本应用地图数据（国土交通省室内地图等）中收录的部分，可能与实际不同。最新信息请以车站标识和各公司官网为准。'},
-ko:{lbl:{on:'라벨: 표시',dim:'라벨: 반투명',off:'라벨: 숨김'},pickPh:'눌러서 선택',noSel:'출발과 도착을 고르면 경로가 나옵니다',clr:'선택 해제',sHide:'접기',sShow:'출발·도착 표시',si:'역 정보',siL:'노선',siN:'이 지도에 있는 시설',siF:{gate:'개찰구·출구',wc:'화장실',wca:'다기능 화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',lock:'코인 로커',fl:'층'},
+ko:{lbl:{on:'라벨: 표시',dim:'라벨: 반투명',off:'라벨: 숨김'},pickPh:'선택하세요',noSel:'출발과 도착을 고르면 경로가 나옵니다',clr:'선택 해제',sHide:'접기',sShow:'출발·도착 표시',si:'역 정보',siL:'노선',siN:'이 지도에 있는 시설',siF:{gate:'개찰구·출구',wc:'화장실',wca:'다기능 화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',lock:'코인 로커',fl:'층'},
   siG:{gate:'개찰구·출구',wc:'화장실',ev:'엘리베이터',plat:'승강장',shop:'상점·음식',fac:'기타 시설'},go2:'여기로 가기',ev:'엘리베이터',wc:'화장실',wca:'다기능 화장실',
   siNote:'노선은 2026년 12월 기준 주요 노선입니다. 시설 수는 이 앱의 지도 데이터(국토교통성 실내 지도 등)에 있는 것만이며 실제 역과 다를 수 있습니다. 최신 정보는 역 안내 표시와 각 회사 공식 사이트에서 확인하세요.'}};
 LANGS.forEach(l=>Object.assign(T[l],T3[l]));
@@ -1018,7 +1033,7 @@ function drawRoute(){
   const n=Math.min(260,Math.floor(clen/(5*RS)));for(let i=0;i<n;i++){const c=new THREE.Mesh(cg,cm);c.renderOrder=6;routeG.add(c);CHEV.push(c)}
   const t=T[L];
   ST.forEach((s,k)=>{if(!t.k[s.ic]||!s.arrow)return;const A=N[cur.P[s.i]],B=N[cur.P[s.j+1]],el=document.createElement('div');el.className='lb vt '+s.ic;
-    el.textContent=(s.est?'⚠ ':'')+s.arrow+t.k[s.ic]+' → '+flName(s.f1);if(s.est)el.style.background='#e08a00';LB.appendChild(el);VC.push({el,k,p:P3(A).add(P3(B)).multiplyScalar(0.5).add(new THREE.Vector3(0,2.5*RS,0))})});
+    el.textContent=(s.est?'⚠ ':'')+s.arrow+t.k[s.ic]+' → '+(s.dn||flName(s.f1));if(s.est)el.style.background='#e08a00';LB.appendChild(el);VC.push({el,k,p:P3(A).add(P3(B)).multiplyScalar(0.5).add(new THREE.Vector3(0,2.5*RS,0))})});
   tt=0;placeMarker();
 }
 function setDraw(u){const e=u>=1?1:1-Math.pow(1-u,3);[TUBE,GLOW].forEach((m,i)=>{m.geometry.setDrawRange(0,Math.floor(DRAW.n[i]*e/3)*3)})}
@@ -1028,11 +1043,11 @@ function flowChevrons(dt){if(!CHEV.length)return;FLOW+=dt*7*RS;const lo=SK<0?0:U
 function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,FMIN=fl?Math.min(...[...fl].filter(f=>DEF.floors.includes(f))):0,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
   // overview with nothing chosen: a street level with neither platforms nor ticket gates (Namba 1F, bright pavements)
   // is drawn lighter so the station itself stands out
-  let FG=null;if(!only&&!cur){const ks=Object.values(N).filter(n=>n.k==='plat'||(n.k==='gate'&&!n.exit&&/改札|Gate/.test((n.nm||[''])[0])));if(ks.length&&!ks.some(n=>n.f===1)&&DEF.floors.includes(1))FG=1}
+  let FG=null;if(!only&&!cur){const ks=Object.values(N).filter(n=>n.k==='plat'||(n.k==='gate'&&!n.exit&&/改札|Gate/.test((n.nm||[''])[0])));FG=new Set([0,1].filter(f=>ks.length&&!ks.some(n=>n.f===f)&&DEF.floors.includes(f)));if(!FG.size)FG=null}   /* the street (東京 0階 地上（屋外）) too: 点検 12.28 外の道が駅より目立つ */
   world.children.forEach(o=>{const u=o.userData;if(u.f===undefined||u.f===null)return;
     const vin=S2=>u.fl&&S2.has(u.fl[0])&&S2.has(u.fl[1]);
     const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:u.fl&&(only.has(u.fl[0])||only.has(u.fl[1]))?0.75:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;
-    else if(FG!==null&&u.f===FG)a=0.4;
+    else if(FG!==null&&FG.has(u.f))a=0.4;
     else if(cur)a=u.f==='vall'?(vin(fl)?0.3:0.04):u.f==='v'?(ed.has(u.e)?1:0.2):!fl.has(u.f)?(TK?0.07:0.18):u.f>FMIN?0.3:1;
     // a flight going up from the chosen floor into a hidden one: only its lowest 3 m are drawn, so it rises out of the floor
     // instead of hanging in the air. Not while a route is shown: the flights the route takes stay whole.
@@ -1049,19 +1064,46 @@ function placeMarker(){if(!curve)return;const p=at(tt);marker.position.copy(p);h
 const LB=$('labels');let labs=[],fls=[];
 function makeLabels(){LB.innerHTML='';LB.appendChild(LEADS);labs=[];fls=[];
   const evs=[];for(const id in N){const n=N[id];if(!n.ev||n.nm||n.wc)continue;if(evs.some(m=>m.f===n.f&&Math.hypot(m.x-n.x,m.z-n.z)<10))continue;evs.push(n);n.evl=1}
-  for(const id in N){const n=N[id];if((!n.nm&&!n.wc&&!n.evl)||n.nolab)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':n.k==='plat'?' platl':'')+(n.wc?' wcl':'')+(n.evl?' evl':'');b.type='button';
+  for(const id in N){const n=N[id];if((!n.nm&&!n.wc&&!n.evl)||n.nolab)continue;const b=document.createElement('button');b.className='lb'+(n.k==='gate'?' gate':n.k==='plat'?' platl':n.k==='exit'?' exitl':'')+(n.wc?' wcl':'')+(n.evl?' evl':'');b.type='button';
     b.addEventListener('click',()=>{if(n.nodest)return;const to=n.wc&&!n.nm?(n.wcAcc?'WCA':'WC'):n.evl?'EV':id;if(to===S.to)return;S.to=to;update()});LB.appendChild(b);labs.push({el:b,n,id})}
-  fls=DEF.floors.map(f=>{const d=document.createElement('div');d.className='lb fl';LB.appendChild(d);return {el:d,f}})}
+  fls=DEF.floors.map(f=>{const d=document.createElement('div');d.className='lb fl';LB.appendChild(d);return {el:d,f}});vtags()}
+// where each stair, escalator and lift goes, written at its mouth (点検 12.28 「上下のつながりが5駅とも分からない」): 「↑ 3・4番線」「↓ 地下1階」,
+// a lift lists its floors. Shown only on the floor picked with the floor buttons, and during the steps near the step in view
+let FT=[];
+const vpl=r=>L==='ja'?PLN.ja(r).replace(/ホーム$/,''):PLN[L](r);
+function vdest(n){if(n.k==='plat'&&n.pref&&n.pref.length)return vpl(n.pref);let b=null,bd=12;for(const k in N){const q=N[k];if(q.k!=='plat'||!q.pref||!q.pref.length||q.f!==n.f)continue;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<bd){bd=d;b=q}}return b?vpl(b.pref):flName(n.f)}
+// a walk that ends at a point with no name of its own: the nearest named thing on that floor (15 m), else the floor name
+// (点検 12.28: 「3階 まで」 196 steps in 難波)
+function nmNear(n){if(!n)return '';if(n.nm)return nm(n);let b=null,bd=15;for(const k in N){const q=N[k];if(!q.nm||q.f!==n.f||q.nodest&&q.k!=='plat')continue;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<bd){bd=d;b=q}}
+  if(b)return b.k==='plat'&&b.pref&&b.pref.length?vpl(b.pref):nm(b);return nm(n)}
+function vtags(){FT.forEach(o=>o.el.remove());FT=[];const t=T[L],seen=[];
+  for(const e of E){if(!['stairs','esc','elev'].includes(e.t))continue;const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f)continue;
+    for(const [P,Q] of [[A,B],[B,A]]){let txt;
+      if(e.t==='elev'){const fs=new Set([P.f]),st=[P.id];while(st.length){const id=st.pop();for(const x of (ADJ[id]||[])){const o=x.e?x:x;const ee=o.e||o;if(!ee||ee.t!=='elev')continue;const m=ee.a===id?ee.b:ee.a;if(N[m]&&!fs.has(N[m].f)&&!st.includes(m)){fs.add(N[m].f);st.push(m)}}}
+        if(fs.size<2)fs.add(Q.f);txt='EV '+[...fs].sort((a,b)=>a-b).map(f=>shortFl(f)).join('・')}
+      else{const up=Y(Q.f)>Y(P.f);if(e.t==='esc'&&((e.dir===1&&P!==B)||(e.dir===2&&P!==A)))continue;   /* an escalator is tagged only where you get on */
+        txt=(up?'↑ ':'↓ ')+vdest(Q)}
+      if(seen.some(o=>o.f===P.f&&o.txt===txt&&Math.hypot(o.x-P.x,o.z-P.z)<20))continue;seen.push({f:P.f,txt,x:P.x,z:P.z});
+      const el=document.createElement('div');el.className='lb vt vtag '+e.t;el.textContent=txt;el.style.display='none';LB.appendChild(el);
+      FT.push({el,f:P.f,n:P,p:new THREE.Vector3(P.x,Y(P.f)+1.6*RS,P.z)})}}}
+
 const v3=new THREE.Vector3();
 const LEADS=document.createElementNS('http://www.w3.org/2000/svg','svg');LEADS.id='leads';
 let LV=0,LKEY='';const bumpL=()=>{LV++;labs.forEach(o=>o.el._w=0);VC.forEach(o=>o.el._w=0)};
 function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isReal()?4:3.2;{const fr=cam.position.distanceTo(ctl.target)>140&&!cur;if(LB.classList.contains('far')!==fr){LB.classList.toggle('far',fr);labs.forEach(o=>o.el._w=0)}}
   const key=LV+'|'+w+'|'+h+'|'+cam.matrixWorld.elements.map(v=>v.toFixed(3)).join(',')+'|'+cam.projectionMatrix.elements[9].toFixed(4);if(key===LKEY)return;LKEY=key;
-  labs.forEach(o=>{const isE=o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal);v3.set(o.n.x,Y(o.n.f)+(isE?6.5*RS:o.n.k==='gate'?2:lift),o.n.z+(ST_ID==='minato'&&o.n.f===1&&o.n.k!=='gate'&&o.n.k!=='plat'&&!isE?2:0)).project(cam);
+  labs.forEach(o=>{const isE=o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal)||(cur&&RGS.has(o.id));const gp=cur&&o.id===S.to&&o.n.k==='plat'&&cur.goal!==o.id&&N[cur.goal]&&N[cur.goal].f===o.n.f?N[cur.goal]:o.n;   /* a platform reached anywhere on it: its name stands where the route arrives (点検 12.28: 着いた所の名札が画面の外) */
+    v3.set(gp.x,Y(o.n.f)+(isE?6.5*RS:o.n.k==='gate'?2:lift),gp.z+(ST_ID==='minato'&&o.n.f===1&&o.n.k!=='gate'&&o.n.k!=='plat'&&!isE?2:0)).project(cam);
     const vis=v3.z<1&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1&&(!o.n.minor||isE)&&(FF!==null?(o.n.f===FF||isE):!ACT||ACT.has(o.n.f)||o.id===LMK);o.el.style.display=vis?'':'none';
     o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
+  // 「いまここ」 on the white ball of the step in view (点検 12.28: 今の場所が分からない)
+  {let el=$('herel');if(!el){el=document.createElement('div');el.id='herel';el.className='lb vt here';LB.appendChild(el)}el.textContent=T[L].here||'いまここ';
+    const on=SK>=0&&marker&&marker.visible;if(on){v3.copy(marker.position).add(new THREE.Vector3(0,2.2*RS,0)).project(cam)}const vis=on&&v3.z<1;el.style.display=vis?'':'none';if(vis){el.style.left=((v3.x+1)/2*w)+'px';el.style.top=((1-v3.y)/2*h)+'px'}}
+  {const sn=SK>=0&&cur&&ST[SK]?N[cur.P[ST[SK].i]]:null;let k3=0;
+    FT.forEach(o=>{let on=FF!==null?o.f===FF:false;if(!on&&sn&&o.f===sn.f&&Math.hypot(o.n.x-sn.x,o.n.z-sn.z)<30&&!cur.P.includes(o.n.id)&&k3<3){on=true;k3++}
+      v3.copy(o.p).project(cam);on=on&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;o.el.style.display=on?'':'none';if(on){o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'}})}
   VC.forEach(o=>{v3.copy(o.p).project(cam);const on=(SK<0||SK===o.k)&&FF===null;o.el.style.display=on&&v3.z<1?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
-  const isEnd=o=>o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal);   /* the landmark of a step is named on the card; on the map it gives way to start and goal */
+  const isEnd=o=>o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal)||(cur&&RGS.has(o.id));   /* the landmark of a step is named on the card; on the map it gives way to start and goal */
   const pri=labs.filter(isEnd).map(o=>o.el),vcs=VC.map(o=>o.el),rk=o=>{const t=(o.n.nm||[''])[0];return o.n.k==='gate'&&/改札|Gate/.test(t)?3+(/^JR/.test(t)?0.5:0)-(t.length>12?0.4:0):o.n.k==='plat'?2:o.n.k==='gate'?1:0},rest=labs.filter(o=>!isEnd(o)).sort((a,b)=>rk(b)-rk(a)).map(o=>o.el);
   const placed=[],ov=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+3&&b.y<a.y+a.h+3;
   const meas=el=>{if(!el._w){const d=el.style.display;el.style.display='';el._w=el.offsetWidth||1;el._h=el.offsetHeight;el._hid=getComputedStyle(el).display==='none';el.style.display=d}};const rect=el=>{meas(el);const W=el._w,Hh=el._h,x=parseFloat(el.style.left)-W/2,y=parseFloat(el.style.top)-(el.classList.contains('vt')?Hh/2:Hh);return {x,y,w:W,h:Hh}};
@@ -1087,6 +1129,10 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
     el.style.left=(ax+best.dx)+'px';el.style.top=(ay+best.dy)+'px';placed.push(best.r);
     if(best.dx||best.dy){const r=best.r,ex=Math.max(r.x+6,Math.min(r.x+r.w-6,ax)),ey=Math.max(r.y,Math.min(r.y+r.h,ay));
       const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor);lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`}});
+  /* 「いまここ」 never sits on a name, a button or the screen edge (点検 12.28 -11: 67 overlaps): shift it up or down, else leave it out */
+  {const el=$('herel');if(el&&el.style.display!=='none'){el._w=0;meas(el);const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top);let ok=null;
+    for(const dy of [0,-24,24,-48,48]){const r={x:ax-el._w/2,y:ay+dy-el._h/2,w:el._w,h:el._h};if(r.x<4||r.x+r.w>w-RAILW||r.y<top0||r.y+r.h>h-4||placed.some(q=>ov(r,q))||OB.some(q=>ov(r,q)))continue;ok=[dy,r];break}
+    if(ok){el.style.top=(ay+ok[0])+'px';placed.push(ok[1])}else el.style.display='none'}}
   LEADS.innerHTML=lines;
   /* gates and platforms come first and look for a free spot nearby before giving up; landmarks such as statues
      only show once you are close */
@@ -1100,12 +1146,18 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
     if(key&&!cur){for(const [dx,dy] of [[0,-28],[0,28],[-90,0],[90,0],[0,-56],[0,56],[-90,-28],[90,-28],[-90,28],[90,28]]){const q={x:r.x+dx,y:r.y+dy,w:r.w,h:r.h};if(!bad(q)){const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top);el.style.left=(ax+dx)+'px';el.style.top=(ay+dy)+'px';placed.push(q);
       const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor),ex=Math.max(q.x+6,Math.min(q.x+q.w-6,ax)),ey=Math.max(q.y,Math.min(q.y+q.h,ay));lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`;cnt[kk]++;return}}}
     el.style.display='none'});
+  // stair / lift tags come last: only where they fit, platforms first, at most 8 (新宿 B1 drew 60 on top of each other)
+  {let nT=0;FT.filter(o=>o.el.style.display!=='none').sort((a,b)=>(b.el.textContent.includes('番線')||/Platform|站台|승강장/.test(b.el.textContent))-(a.el.textContent.includes('番線')||/Platform|站台|승강장/.test(a.el.textContent))).forEach(o=>{
+    const el=o.el;if(nT>=8){el.style.display='none';return}meas(el);const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top),r={x:ax-el._w/2,y:ay-el._h/2,w:el._w,h:el._h};
+    let q=r;if(bad(q)){q=null;for(const [dx,dy] of [[0,-26],[0,26],[-85,0],[85,0],[-85,-26],[85,-26],[0,-52],[0,52]]){const c={x:r.x+dx,y:r.y+dy,w:r.w,h:r.h};if(!bad(c)){q=c;break}}}
+    if(!q){el.style.display='none';return}placed.push(q);nT++;if(q!==r){el.style.left=(q.x+q.w/2)+'px';el.style.top=(q.y+q.h/2)+'px';const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor);
+      lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${(q.x+q.w/2).toFixed(1)}" y2="${(q.y+q.h/2).toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3" fill="${c}"/>`}})}
   LEADS.innerHTML=lines;
   const bx=DEF.bbox||[-46,0];fls.forEach(o=>{v3.set(bx[0],Y(o.f),ST_ID==='minato'&&o.f===0?10:0).project(cam);o.el.style.display=FF===null||FF===o.f?'':'none';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'})}
 
 // ---------- UI ----------
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const PHONE=matchMedia('(max-width:860px)');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const PHONE=matchMedia('(max-width:860px)');const SIDE=matchMedia('(max-width:860px) and (max-height:500px) and (orientation:landscape)');
 let ST=[],SK=-1,TOT='',U0=0,U1=1,FOC=null,LMK=null,FF=null,ACT=null;
 const shortFl=f=>ST_ID==='minato'?['B1','1F','2F'][f]:FLN[f]?(FLN[f][4]||FLN[f][1]):!Number.isInteger(f)?'M':f>0?`${f}F`:f<0?`B${-f}`:'GL';
 function kindOf(n){return n.wc&&!n.nm?'wc':n.k==='gate'?'gate':n.k==='plat'?'plat':n.k==='shop'?'shop':'fac'}
@@ -1119,7 +1171,7 @@ const WCF={ja:{ost:'オストメイト',bed:'介助用ベッド',baby:'おむつ
 function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(typeof bumpL==='function')bumpL();
   $('ph').textContent=t.pick;$('pbrand').textContent=t.brand;$('ptag').textContent=t.tag;$('pq').placeholder=t.pq;$('pq').setAttribute('aria-label',t.pq);$('chg').textContent=t.chg;if(!$('pick').hidden)plist();
   $('ttl').textContent=t.ttl(DEF?(DEF.name[li()]??DEF.name[1]):'');$('lfrom').textContent=t.from;$('lto').textContent=t.to;
-  {const r=t.tr,k=!!odKey();$('trt').textContent=r.t;$('trbeta').textContent=t.note.replace(/です$/,'');$('trk').textContent=k?r.k+' ✓':r.k;$('trin').placeholder=r.ph;$('trin').setAttribute('aria-label',r.ph);$('trsave').textContent=r.save;$('trdel').textContent=r.del;$('trdel').hidden=!k;$('trnote').textContent=r.note;if(typeof renderTrains==='function'&&TRD)renderTrains()}
+  {const r=t.tr,k=!!odKey();$('trt').textContent=r.t;$('trbeta').textContent=t.note.replace(/です$/,'');$('trk').textContent=k?r.k+' ✓':'⚙';$('trk').title=r.k;$('trk').setAttribute('aria-label',r.k);$('trk').classList.toggle('mut',!k);$('trin').placeholder=r.ph;$('trin').setAttribute('aria-label',r.ph);$('trsave').textContent=r.save;$('trdel').textContent=r.del;$('trdel').hidden=!k;$('trnote').textContent=r.note;if(typeof renderTrains==='function'&&TRD)renderTrains()}
   $('lgap').textContent=t.gap;$('go').textContent=t.go;$('swap').setAttribute('aria-label',t.swap);$('home').setAttribute('aria-label',t.over);$('home').title=t.over;
   $('exit').setAttribute('aria-label',t.exit);$('exit').title=t.exit;$('prev').textContent='‹ '+t.prev;$('next').textContent=t.next+' ›';$('ppx').setAttribute('aria-label',t.less);
   $('grab').setAttribute('aria-label',$('sheet').classList.contains('open')?t.less:t.more);
@@ -1127,19 +1179,31 @@ function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(type
   $('lsel').value=L;$('psel').value=L;setHid($('sheet').classList.contains('hid'));$('sib').setAttribute('aria-label',t.si);$('sib').title=t.si;$('six').setAttribute('aria-label',t.less);if($('lblb'))lblApply();if(!$('si').hidden)siRender();
   ['skins','skins2'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>{b.textContent=t.skins[b.dataset.k];b.setAttribute('aria-pressed',b.dataset.k===S.skin)}));
   $('lskin').textContent=t.skin;$('lskin2').textContent=t.skin;$('ver').textContent=t.ver(VER);$('ver2').textContent=t.ver(VER);$('about').textContent=t.about;
-  const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',plat:'#8a9098',est:'#ffb020',estw:'#8c8168',shop:'#8a6440',wc:'var(--wc)'};
+  const LC={route:'var(--route)',stairs:'var(--st)',esc:'var(--es)',elev:'var(--ev)',gate:'var(--exit)',exit:'#14181d;box-shadow:inset 0 0 0 2px #ffe766',plat:'#8a9098',est:'#ffb020',estw:'#8c8168',shop:'#8a6440',wc:'var(--wc)'};
   if(DEF){$('leg').innerHTML=DEF.legend.map(k=>`<span><i style="background:${LC[k]}"></i>${t.leg[k]}</span>`).join('');
     $('attr').hidden=!DEF.attr;$('attr').classList.remove('open');if(!$('attr')._t){$('attr')._t=1;$('attr').addEventListener('click',e=>{const t=e.currentTarget;t.classList.toggle('open');clearTimeout(t._c);if(t.classList.contains('open'))t._c=setTimeout(()=>t.classList.remove('open'),6000)})}   /* one line; a tap shows the whole credit */$('attr').textContent=(DEF.osmOnly?'出典：© OpenStreetMap contributors（ODbL）':'出典：国土交通省 高精度測位社会プロジェクト（加工して作成）'+(DEF.osm?'／© OpenStreetMap contributors':''))+(DEF.exs||'');$('attrs').hidden=!DEF.attr;if(DEF.attrs)$('attrs').innerHTML=DEF.attrs+(DEF.exh||'');
     gateShorts();const PDUP={};labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref&&o.n.pref.length){const k=o.n.pref.join('・');PDUP[k]=(PDUP[k]||0)+1}});
-    labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'',ab=r.length&&PDUP[r.join('・')]>1?lineAbbr(o.n.pln?o.n.pln[0]:''):'';o.el.innerHTML=(ab?`<i class="pi">${esc(ab)}</i>`:'')+(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<b class="pn pnw">${esc(T[L].leg.plat)}</b>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);o.el.style.borderLeft=`6px solid ${lineInk(o.n.pln?o.n.pln[0]:'')}`;return}if(o.n.nm&&o.n.k==='gate'){gateLab(o);return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
+    labs.forEach(o=>{if(o.n.k==='plat'&&o.n.pref){const r=o.n.pref,ln=o.n.pln?o.n.pln[li()]:'',ab=r.length&&PDUP[r.join('・')]>1?lineAbbr(o.n.pln?o.n.pln[0]:'',o.n.pln?o.n.pln[li()]:''):'';o.el.innerHTML=(ab?`<i class="pi">${esc(ab)}</i>`:'')+(r.length?`<b class="pn">${esc(r.join(L==='en'?'/':'・'))}</b><span class="pu">${L==='ja'?'番線':L==='zh'?'号站台':L==='ko'?'번':'Plat.'}</span>`:`<b class="pn pnw">${esc(T[L].leg.plat)}</b>`)+(ln?`<small>${esc(ln)}</small>`:'')+(o.n.est?'<i class="pe">⚠</i>':'');o.el.title=nm(o.n);o.el.style.borderLeft=`6px solid ${lineInk(o.n.pln?o.n.pln[0]:'')}`;return}if(o.n.nm&&o.n.k==='gate'){gateLab(o);return}o.el.textContent=o.n.nm?nm(o.n):o.n.evl?'EV':o.n.wcAcc?'♿ WC':'WC'});fls.forEach(o=>o.el.textContent=flName(o.f));
     placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');rail()}}
 // two cards with the same numbers (Tokyo: Keiyo 1・2 and Marunouchi 1・2, both red): a short line name before the number
-function lineAbbr(ln){let t=String(ln||'').replace(/^(JR|東京メトロ|都営|南海|近鉄|阪神|京王|小田急|西武|東武|つくばエクスプレス)\s*/,'').replace(/[（(].*$/,'').replace(/線.*$/,'').trim();
+// the tag on platforms that share a number: in the reader's language (点検 12.28: 「京葉」「総武」 on the English screen)
+function lineAbbr(ln,lx){if(lx&&L!=='ja'){let t=String(lx).replace(/^(JR|Tokyo Metro|Toei|Nankai|Kintetsu|Hanshin|Keio|Odakyu|东京地铁|东京Metro|都营|南海|近铁|阪神|京王|小田急|도쿄메트로|도에이|난카이|긴테쓰|한신|게이오|오다큐)\s*/i,'').replace(/[（(].*$/,'').trim();
+    if(L==='en'){t=t.split(/[\s\/&,-]+/)[0]||t;return t.length>8?t.slice(0,7)+'.':t}
+    if(L==='zh'){t=t.replace(/[线線].*$/,'');return /^丸之内/.test(t)?'丸':t.slice(0,2)}
+    t=t.split(/[\s\/·・]+/)[0].replace(/선$/,'').replace(/쾌속$/,'');return t.length>5?t.slice(0,4):t}
+  return lineAbbrJ(ln)}
+function lineAbbrJ(ln){let t=String(ln||'').replace(/^(JR|東京メトロ|都営|南海|近鉄|阪神|京王|小田急|西武|東武|つくばエクスプレス)\s*/,'').replace(/[（(].*$/,'').replace(/線.*$/,'').trim();
   if(/^丸ノ内/.test(t))return '丸';if(/^大江戸/.test(t))return '大江戸';return t.slice(0,2)}
 // a gate's card: the full name close up; from far away only the part that tells it apart ("中央改札" of
 // "丸ノ内線 中央改札"), so cut names do not turn into identical cards. A subway entrance says the way down is not mapped.
 const DOWN_T={ja:'地下は未収録',en:'way down not mapped',zh:'地下未收录',ko:'지하 미수록'};
-function gateShort(s){let t=s.replace(/[（(][^）)]*未収録[^）)]*[）)]/g,'').replace(/^つくばエクスプレス\s*/,'TX ').trim();const w=t.split(/[\s　]+/).filter(Boolean);
+function gateShort(s){
+  // a name with no Japanese (English, and gates the data names only in English): the brackets go, then a leading line word if it
+  // is still long. The word rule below cut 「Central Gate)」「Ticket Transfer …」 out of the middle (点検 12.28 英・中・韓)
+  if(!/[\u3040-\u30ff]/.test(s)&&/[A-Za-z]/.test(s)){let e=s.replace(/\s*[（(][^（）()]*([（(][^（）()]*[）)])?[^（）()]*[）)]/g,'').trim();if(e.length>24)e=e.replace(/^(JR|Marunouchi Line|Shinkansen|Tohoku Shinkansen|Tsukuba Express|Keio|Odakyu|Nankai)\s+/,'');return e||s}
+  // gates the data names only by where they are, 「改札（八重洲中央口の北 約10m）」: the label read 「改札（八重洲中…」 (点検 12.28 4種類のデザイン)
+  {const m=s.match(/^改札[（(](.+?)の(北西|北東|南西|南東|北|南|東|西)\s*約\d+m[）)]$/);if(m)return `${m[1]} ${m[2]}側`}
+  let t=s.replace(/[（(][^）)]*未収録[^）)]*[）)]/g,'').replace(/^つくばエクスプレス\s*/,'TX ').trim();const w=t.split(/[\s　]+/).filter(Boolean);
   if(w.length>1){let k=w.findIndex((x,i)=>i>0&&/改札|口|Gate|Exit/.test(x));if(k>0&&/改札|口|Gate|Exit/.test(w[w.length-1])&&!/^(改札|出口|Gate|Exit)/.test(w[w.length-1]))k=w.length-1;if(k>0){const g=/^(改札|出口|Gate|Exit)/.test(w[k])?k-1:k;
     // keep the word before a bare "改札"/"出口" ("日本橋口 改札"); a line name is shortened ("丸ノ内線" -> "丸ノ内")
     t=w.slice(g).join(' ');if(g<k&&g>=0)t=t.replace(/^(.+?)線\s/,'$1 ')}}return t}
@@ -1147,15 +1211,19 @@ function gateShort(s){let t=s.replace(/[（(][^）)]*未収録[^）)]*[）)]/g,'
 let GSHORT={};function gateShorts(){GSHORT={};const c={},q=s=>s.replace(/^(JR|東京メトロ|都営|東武|京王|小田急|西武|南海|近鉄|つくばエクスプレス|TX)\s*/,'');
   const ab=w=>({'つくばエクスプレス':'TX','東京メトロ':'メトロ'}[w]||w.replace(/線$/,''));
   const L1=labs.filter(o=>o.n.nm&&o.n.k==='gate').map(o=>{const full=nm(o.n),sh=gateShort(full);c[sh]=(c[sh]||0)+1;return [o.id,full,sh]});
-  for(const [id,full,sh] of L1){let t=sh;if(c[sh]>1||/^(改札|出口|Gate|Exit)$/.test(sh)){const w=full.split(/[\s　]+/).filter(Boolean);t=w.length>1&&!sh.startsWith(w[0])?ab(w[0])+' '+sh:full}GSHORT[id]=t}}
+  for(const [id,full,sh] of L1){let t=sh;if(c[sh]>1||/^(改札|出口|Gate|Exit|Ticket gate|检票口|出口|개찰구|출구)$/i.test(sh)){const w=full.split(/[\s　]+/).filter(Boolean);t=w.length>1&&!sh.startsWith(w[0])?ab(w[0])+' '+sh:full}GSHORT[id]=t}}
 function gateLab(o){const full=nm(o.n),sh=GSHORT[o.id]||gateShort(full);o.el.innerHTML=(sh!==full?`<span class="lfull">${esc(full)}</span><span class="lshort">${esc(sh)}</span>`:esc(full))+(o.n.down?`<small class="ldown">${esc(DOWN_T[L]||DOWN_T.en)}</small>`:'')}
 // the colour of a platform's line on its name card, so two cards with the same numbers can be told apart
 function lineInk(ln){ln=String(ln||'');const K=[['山手','#80c241'],['京浜東北','#00b2e5'],['中央・総武','#ffd400'],['総武快速','#007ac0'],['総武','#ffd400'],['中央本線','#f15a22'],['中央線','#f15a22'],['中央','#f15a22'],['東海道新幹線','#1a5ea8'],['新幹線','#00905f'],['東海道','#f68b1e'],['横須賀','#007ac0'],['京葉','#c9242f'],['埼京','#00ac9a'],['湘南新宿','#e21f26'],['丸ノ内','#e60012'],['東西','#009bbf'],['日比谷','#9caeb7'],['銀座','#f39700'],['大江戸','#b6007a'],['都営新宿','#6cbb5a'],['京王','#dd0077'],['小田急','#0d82c7'],['西武','#00a0de'],['つくば','#2e3192'],['南海本線','#00a051'],['高野','#0067b0'],['南海','#00a051'],['近鉄','#d50032'],['阪神','#0067b0']];
   for(const [k,c] of K)if(ln.includes(k))return c;let h=0;for(const ch of ln)h=(h*31+ch.charCodeAt(0))%360;return ln?`hsl(${h},60%,45%)`:'#0d1b2a'}
 function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):new Set(),act=SK>=0&&cur?new Set(cur.P.slice(ST[SK].i,stepEnd(SK)+1).map(id=>N[id].f)):null;
-  $('fls').innerHTML=[...DEF.floors].sort((a,b)=>b-a).map(f=>`<button data-f="${f}" class="${used.has(f)?'on':''} ${FF===f||(FF===null&&act&&act.has(f)&&act.size===1)?'cur':''}" aria-pressed="${FF===f}" title="${esc(flName(f))}">${shortFl(f)}</button>`).join('');
-  $('fls').setAttribute('aria-label','Floors')}
-function update(){const t=T[L];save();FF=null;document.body.classList.toggle('bfm',S.mode==='bf');texts();if(!DEF)return;setTimeout(bumpL,0);
+  // an 「全階」 button lit while every floor is shown (点検 12.28 「今どの階か分からない、階のボタンがどれも光らない」)
+  $('fls').innerHTML=`<button data-f="all" class="${FF===null?'cur all':'all'}" aria-pressed="${FF===null}" title="${esc(T[L].allFl||'全階')}">${esc(T[L].allFl||'全階')}</button>`+[...DEF.floors].sort((a,b)=>b-a).map(f=>`<button data-f="${f}" class="${used.has(f)?'on':''} ${FF===f||(FF===null&&act&&act.has(f)&&act.size===1)?'cur':''}" aria-pressed="${FF===f}" title="${esc(flName(f))}">${shortFl(f)}</button>`).join('');
+  $('fls').setAttribute('aria-label','Floors');
+  // the floor list scrolls itself to the floor in use (点検 12.28: 横向きのスマホで3つ半しか見えず、どの階か分からない)
+  {const c=$('fls').querySelector('.cur')||$('fls').querySelector('.on');if(c){const L0=$('fls'),t=c.offsetTop-(L0.clientHeight-c.offsetHeight)/2;if(t<L0.scrollTop||t>L0.scrollTop+L0.clientHeight-c.offsetHeight*1.5||L0.scrollTop===0)L0.scrollTop=Math.max(0,t)}}}
+let RGS=new Set();
+function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.body.classList.toggle('bfm',S.mode==='bf');texts();if(!DEF)return;setTimeout(bumpL,0);
   if(!N[S.from])S.from=null;if(S.to&&!N[S.to]&&!isSp(S.to))S.to=null;$('clr').hidden=!S.from&&!S.to;$('clr').setAttribute('aria-label',t.clr);$('clr').title=t.clr;
   labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to;o.el.classList.toggle('dim',!!(S.from&&S.to)&&S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp:isG?t.gp:''});
   ST=[];const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
@@ -1163,18 +1231,25 @@ function update(){const t=T[L];save();FF=null;document.body.classList.toggle('bf
   if(S.from===S.to)return fail(t.same);
   cur=route(S.from,S.to,S.mode);if(!cur)return fail(S.mode==='fast'?t.none:t.noEv);
   if(isSp(S.to))labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
-  const st=steps(cur);ST=st.out;const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
+  const st=steps(cur);ST=st.out;
+  /* the gates the route passes keep their names on the map, on a phone too, where every other name hides (点検 12.28 スマホ:
+     改札を通る歩の 9割で改札の名札が出ていなかった) */
+  RGS=new Set();for(const s of ST)if(s.ic==='gate'&&s.g){const gq=N[s.g]||N[String(s.g).replace(/o$/,'')];let o=labs.find(o=>o.id===s.g||o.id+'o'===s.g);if(!o&&gq){let bd=20;for(const l of labs)if(l.n.k==='gate'&&l.n.f===gq.f){const d=Math.hypot(l.n.x-gq.x,l.n.z-gq.z);if(d<bd){bd=d;o=l}}}if(o)RGS.add(o.id)}   /* a gate with no name tag of its own (OSM 改札機, n.nolab): the named gate beside it */
+  labs.forEach(o=>{const on=RGS.has(o.id)&&!o.el.classList.contains('s')&&!o.el.classList.contains('g');o.el.classList.toggle('rg',on);if(on)o.el.classList.remove('dim')});const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
   $('strip').innerHTML=st.out.map(s=>`<span class="ic ${s.ic}">${icon(s)}</span>`).join('<span class="ar">›</span>');
   $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}</div></span></li>`).join('');
   placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');
   drawRoute();goStep(-1)}
-$('clr').addEventListener('click',()=>{S.from=null;S.to=null;update();goStep(-1)});
+$('clr').addEventListener('click',()=>{S.from=null;S.to=null;update();goStep(-1);if(history.state&&history.state.ekr)history.back()});
+// the phone's back button: leaves the steps first, then the route, before it leaves the app (点検 12.28: no pushState)
+function routeHist(){if(S.from&&S.to&&!(history.state&&history.state.ekr))try{history.pushState({ekr:1},'')}catch(e){}}
+addEventListener('popstate',()=>{if(SK>=0&&S.from&&S.to){goStep(-1);try{history.pushState({ekr:1},'')}catch(e){}}else if(S.from||S.to){S.from=null;S.to=null;update();goStep(-1)}});
 $('swap').addEventListener('click',()=>{if(isSp(S.to)&&cur)S.to=cur.goal;[S.from,S.to]=[S.to,S.from];update()});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;update()});
 ['skins','skins2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.skin)return;S.skin=b.dataset.k;S.skinV=2;TH=SKINS[S.skin];
   document.documentElement.dataset.skin=S.skin;hemi.color.set(TH.hemi[0]);hemi.groundColor.set(TH.hemi[1]);hemi.intensity=TH.hemi[2];sun.intensity=TH.sun;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}}update()}));
-['lsel','psel'].forEach(id=>$(id).addEventListener('change',e=>{L=e.target.value;update();if(!$('pp').hidden)ppList()}));
+['lsel','psel'].forEach(id=>$(id).addEventListener('change',e=>{L=e.target.value;if(DEF)vtags();update();if(!$('pp').hidden)ppList()}));
 $('gap').value=S.gap;$('gap').addEventListener('input',()=>{S.gap=+$('gap').value;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}goStep(SK)}save()});
 // sheet open/close (tap or drag the handle)
 const sheet=$('sheet');let sy=null;
@@ -1193,19 +1268,30 @@ $('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(!x[5]){$('pmsg').textContent=T[L].soonMsg(stnName(x));return}$('pick').hidden=true;if(x[0]!==ST_ID)loadStation(x[0],true)});
 // place picker (start / destination)
 let PPW='to',PPG='all';
-function ppList(){const t=T[L],q=$('ppq').value.trim().toLowerCase(),cats=['all','bf','gate','plat','shop','fac'];
+// search words: full-width letters and digits as half-width, readings and other names, and platform numbers matched as numbers
+// (点検 12.28: 「1番線」 found nothing because the names are 「1・2番線ホーム」, 「３番線」 nothing, 「しんかんせん」「東口」「コンビニ」 nothing)
+const SPKW={EV:'elevator lift エレベーター えれべーたー ev 电梯 엘리베이터',WCA:'wc toilet restroom トイレ といれ 多機能 多目的 バリアフリー 洗手间 화장실',WC:'wc toilet restroom トイレ といれ 洗手间 화장실',LOCK:'locker ロッカー ろっかー コインロッカー 储物柜 물품보관함'};
+const QALIAS=[[/しんかんせん/g,'新幹線'],[/やえす/g,'八重洲'],[/まるのうち/g,'丸の内'],[/みなみぐち/g,'南口'],[/きたぐち/g,'北口'],[/ひがしぐち/g,'東口'],[/にしぐち/g,'西口'],[/やまのて/g,'山手'],[/ちゅうおう/g,'中央'],[/そうぶ/g,'総武'],[/けいよう/g,'京葉'],[/おだきゅう/g,'小田急'],[/けいおう/g,'京王'],[/かいさつ/g,'改札'],[/ほーむ/g,'ホーム'],[/でぐち/g,'出口'],[/ニューデイズ|にゅーでいず/g,'newdays'],[/ファミマ/g,'ファミリーマート'],[/スタバ/g,'スターバックス'],[/マック|マクド/g,'マクドナルド']];
+const QSET={'地下鉄':['メトロ','都営','地下鉄','丸ノ内','日比谷','東西線','大江戸','銀座','半蔵門','御堂筋','千日前','四つ橋','subway','metro'],'コンビニ':['newdays','ファミリーマート','セブン','ローソン','キオスク','kiosk'],'東口':['東口','東改札','東側'],'西口':['西口','西改札','西側'],'南口':['南口','南改札'],'北口':['北口','北改札']};
+function qMatch(n,q){if(!q)return true;const vs=n.nm.map(v=>String(v).normalize('NFKC').toLowerCase());
+  const m=q.match(/^(\d+)\s*(番線|番|ばんせん|番のりば|号站台|번\s*승강장|号线|track|platform)?$/i)||q.match(/^(?:track|platform)\s*(\d+)$/i);
+  if(m&&n.k==='plat'){const r=(n.pref||[]).map(String);if(r.length)return r.includes(m[1]);return vs.some(v=>new RegExp('(^|[^0-9])'+m[1]+'([^0-9]|$)').test(v))}
+  if(m&&/^\d+$/.test(q)&&n.k!=='plat')return vs.some(v=>v.includes(q));
+  if(QSET[q])return QSET[q].some(w=>vs.some(v=>v.includes(w.toLowerCase())));
+  return vs.some(v=>v.includes(q))}
+function ppList(){const t=T[L],q=QALIAS.reduce((v,[re,w])=>v.replace(re,w),$('ppq').value.trim().normalize('NFKC').toLowerCase()),cats=['all','bf','gate','plat','shop','fac'];
   const items=[];for(const id in N){const n=N[id];if(n.nm&&!n.nodest)items.push({id,n,k:kindOf(n)})}
   const has=k=>items.some(x=>x.k===k);
   const spAv={EV:Object.values(N).some(n=>n.ev),WCA:Object.values(N).some(n=>n.wc&&n.wcAcc),WC:Object.values(N).some(n=>n.wc),LOCK:Object.values(N).some(n=>n.lock)};
   $('ppg').innerHTML=cats.filter(c=>c==='all'||(c==='bf'?PPW==='to'&&(spAv.EV||spAv.WCA):has(c))).map(c=>`<button data-g="${c}" aria-pressed="${PPG===c}">${c==='all'?t.all:c==='bf'?t.gbf:t.g[c]}</button>`).join('');
-  let list=PPG==='bf'?[]:items.filter(x=>(PPG==='all'||x.k===PPG)&&(!q||x.n.nm.some(v=>String(v).toLowerCase().includes(q))));
+  let list=PPG==='bf'?[]:items.filter(x=>(PPG==='all'||x.k===PPG)&&qMatch(x.n,q));
   // gates first, then platforms, then the rest (点検 12.28 新宿: the list began with shops on 4F, the platforms far down)
   const kr={gate:0,plat:1};list.sort((a,b)=>(kr[a.k]??2)-(kr[b.k]??2)||b.n.f-a.n.f||nm(a.n).localeCompare(nm(b.n),HTML_LANG[L]));
   const cur0=PPW==='from'?S.from:S.to;
-  let html='';if(PPW==='to'&&(PPG==='all'||PPG==='bf'||PPG==='fac'))[['EV','elev',ICP.elev],['WCA','wc',ICP.wc],['WC','wc',ICP.wc],['LOCK','fac',ICP.lock]].forEach(([id,cl,ic])=>{if(!spAv[id]||(PPG==='fac'&&id==='EV')||(PPG==='bf'&&id==='LOCK'))return;const nmS=SPN(id);if(q&&!nmS.toLowerCase().includes(q)&&!('wc toilet トイレ elevator エレベーター locker ロッカー'.includes(q)))return;
+  let html='';if(PPW==='to'&&(PPG==='all'||PPG==='bf'||PPG==='fac'))[['EV','elev',ICP.elev],['WCA','wc',ICP.wc],['WC','wc',ICP.wc],['LOCK','fac',ICP.lock]].forEach(([id,cl,ic])=>{if(!spAv[id]||(PPG==='fac'&&id==='EV')||(PPG==='bf'&&id==='LOCK'))return;const nmS=SPN(id);if(q&&!nmS.toLowerCase().includes(q)&&!(SPKW[id]||'').includes(q))return;   /* each special item has its own words: 「トイレ」 listed the nearest lift first (点検 12.28) */
     html+=`<li><button data-id="${id}" class="${cur0===id?'sel':''}"><span class="ic ${cl}">${SV(ic)}</span><span><b>${esc(nmS)}</b><span class="fb">${esc(t.nwcSub)}</span></span><span></span></button></li>`});
   html+=list.map(x=>`<li><button data-id="${x.id}" class="${cur0===x.id?'sel':''}"><span class="ic ${x.k}">${SV(ICP[x.k]||ICP.fac)}</span><b>${esc(nm(x.n))}</b><span class="fb">${esc(flName(x.n.f))}</span></button></li>`).join('');
-  $('ppl').innerHTML=html||`<li class="fb">${t.nohit}</li>`}
+  $('ppl').innerHTML=html||`<li class="fb">${t.nohitP||t.nohit}</li>`}
 function openPP(w){PPW=w;PPG='all';$('ppq').value='';$('ppt').textContent=w==='from'?T[L].pfrom:T[L].pto;$('ppq').placeholder=T[L].pq2;$('ppq').setAttribute('aria-label',T[L].pq2);$('pp').hidden=false;ppList();$('pp').scrollTop=0}
 $('bfrom').addEventListener('click',()=>openPP('from'));$('bto').addEventListener('click',()=>openPP('to'));
 $('ppx').addEventListener('click',()=>{$('pp').hidden=true});$('ppq').addEventListener('input',ppList);
@@ -1214,7 +1300,7 @@ $('ppl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pp').hidden)$('pp').hidden=true;else if(SK>=0)goStep(-1)}
   if(!$('pp').hidden||!$('pick').hidden||e.target.closest('input,select'))return;if(SK>=0&&e.key==='ArrowRight')goStep(Math.min(ST.length-1,SK+1));if(SK>=0&&e.key==='ArrowLeft')goStep(Math.max(0,SK-1))});
 // floors rail
-$('fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DEF)return;const f=+b.dataset.f;
+$('fls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DEF)return;if(b.dataset.f==='all'){if(FF!==null){bumpL();FF=null;goStep(SK);if(!curve)dim();rail()}b.blur();return}const f=+b.dataset.f;
   bumpL();if(FF===f){FF=null;goStep(SK);if(!curve)dim();rail();b.blur();return}FF=f;dim(new Set([f]));
   const idx=cur?cur.P.map((id,i)=>N[id].f===f?i:-1).filter(i=>i>=0):[];
   if(idx.length)frame(idx[0],idx[idx.length-1],RS>1?40*RS:36,null);
@@ -1250,14 +1336,14 @@ function navCard(){const t=T[L],on=SK>=0&&ST.length>0;$('nav').hidden=!on;docume
 function viewDir(){return (cam.aspect<0.9?new THREE.Vector3(0.5,0.75,0.75):new THREE.Vector3(0.45,0.62,0.75)).normalize()}
 function frame(a,b,minD,dir,extra=[],k=1.3){const pts=[...CP.slice(a,b+1),...extra];if(!pts.length)return;const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
   // keep the route clear of the bottom panel on phones: aim a little below the centre
-  const ph=(SK<0?(PHONE.matches?sheet.offsetHeight:0):$('nav').offsetHeight)/stage.clientHeight;
+  const ph=(SK<0?(PHONE.matches&&!SIDE.matches?sheet.offsetHeight:0):$('nav').offsetHeight)/stage.clientHeight;
   // fit every point on screen from the chosen viewing direction, leaving room for the panel below and the floor buttons at the side
   const back=(dir||cam.position.clone().sub(ctl.target)).clone().normalize(),rt=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),back).normalize(),up=new THREE.Vector3().crossVectors(back,rt);
   const tv=Math.tan(cam.fov*Math.PI/360),tV=tv*(1-ph)*0.78,tH=tv*cam.aspect*Math.max(0.5,(stage.clientWidth-64)/stage.clientWidth)*0.8;let need=0;
   for(const p of pts){const q=p.clone().sub(c),x=Math.abs(q.dot(rt)),y=Math.abs(q.dot(up)),z=q.dot(back);need=Math.max(need,x/tH+z,y/tV+z)}
   FOC={t:c,d:Math.max(minD,need*k/1.05,sz*0.6),dir,sh:ph}}
 function stepEnd(k){const s=ST[k];if(s.ic==='start'||s.ic==='end')return s.i;if(s.e!==undefined)return s.e;if(s.j!==undefined)return s.j+1;return ST[k+1]?ST[k+1].i:s.i}
-function goStep(k){SK=k;FF=null;navCard();bumpL();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();
+function goStep(k){SK=k;FF=null;if(S.sk!==k){S.sk=k;save()}navCard();bumpL();document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));rail();
   // no route line (cleared): still reset the step state, or the gate/platform labels stay hidden; back to the whole station view
   if(!curve){if(k<0){ACT=null;LMK=null;labs.forEach(o=>o.el.classList.remove('lm'));PINS.forEach(p=>p.visible=true);dim();if(!S.from&&!S.to)home()}return}
   if(SEG){routeG.remove(SEG);SEG=null}TUBE.material.opacity=k<0?1:0.35;GLOW.visible=k<0;marker.visible=halo.visible=k>=0;
@@ -1343,6 +1429,8 @@ const NOTT=new Set(['JR-East','JR-Central','Odakyu','Keio','Tokyu','Sotetsu','Se
 const OPN={TokyoMetro:['東京メトロ','Tokyo Metro'],Toei:['都営地下鉄','Toei Subway'],'JR-East':['JR東日本','JR East'],'JR-Central':['JR東海','JR Central'],Odakyu:['小田急','Odakyu'],Keio:['京王','Keio'],Seibu:['西武','Seibu'],Tokyu:['東急','Tokyu'],Sotetsu:['相鉄','Sotetsu'],YokohamaMunicipal:['横浜市営地下鉄','Yokohama Subway']};
 const TTY={Local:null,Rapid:['快速','Rapid'],Express:['急行','Express'],LimitedExpress:['特急','Ltd. Exp.'],SemiExpress:['準急','Semi Exp.'],CommuterRapid:['通勤快速','Comm. Rapid'],RapidExpress:['快速急行','Rapid Exp.'],CommuterExpress:['通勤急行','Comm. Exp.']};
 function renderTrains(){const t=T[L].tr,box=$('trl'),now=new Date(),ja=L==='ja',lg=ja?'ja':'en';if(!TRD){return}
+  /* no token and nothing in the public data (東京: 点検 12.28 「今の設定では取得できませんでした」と「トークン設定」が初めての人に見えていた): no box at all */
+  if(TRD.pub&&!TRD.lines.length){$('trains').hidden=true;return}$('trains').hidden=false;
   const cals=svcDay(now),mins=now.getHours()*60+now.getMinutes()+(now.getHours()<3?1440:0);let html='';
   TRD.lines.forEach(l=>l.dirs.forEach(d=>{const ck=cals.find(c=>d.cal[c])||Object.keys(d.cal)[0];const list=(d.cal[ck]||[]).map(([tm,ds,ty])=>{const [h,m]=tm.split(':').map(Number);let v=h*60+m;if(h<3)v+=1440;return {v,tm,ds,ty}}).filter(x=>x.v>=mins).sort((a,b)=>a.v-b.v).slice(0,2);
     const dp=list.length?list.map((x,i)=>{const ty=TTY[x.ty];return `<span><b>${x.tm}</b> ${x.ds&&x.ds[lg]?esc(t.to(x.ds[lg])):''}${ty?' '+esc(ty[ja?0:1]):''}${i===0?`<em>${esc(t.min(x.v-mins))}</em>`:''}</span>`}).join(' ・ '):esc(t.none);
@@ -1356,7 +1444,7 @@ async function loadTrains(force){const id=ST_ID,t=T[L].tr;$('trains').hidden=!OD
   if(!force&&saved&&Date.now()-saved.at<6*3600e3)return;
   try{const d=await fetchTrains(id);if(id!==ST_ID)return;TRD=d;try{localStorage.setItem(ck,JSON.stringify(d))}catch(e){}renderTrains()}
   catch(e){if(id!==ST_ID)return;if(e==='bad'){$('trl').innerHTML=`<p class="fb">${esc(t.bad)}</p>`;return}
-    if(saved){TRD=saved;TRD.off=true;renderTrains()}else $('trl').innerHTML=`<p class="fb">${esc(t.err)}</p>`}}
+    if(saved){TRD=saved;TRD.off=true;renderTrains()}else if(!odKey())$('trains').hidden=true;else $('trl').innerHTML=`<p class="fb">${esc(t.err)}</p>`}}
 $('trk').addEventListener('click',()=>{const f=$('trform');f.hidden=!f.hidden;$('trin').value='';if(!f.hidden)$('trin').focus()});
 $('trform').addEventListener('submit',e=>{e.preventDefault();const v=$('trin').value.trim();if(!v)return;try{localStorage.setItem('ekodpt',v)}catch(x){}$('trin').value='';$('trform').hidden=true;texts();loadTrains(true)});
 $('trdel').addEventListener('click',()=>{try{localStorage.removeItem('ekodpt');Object.keys(localStorage).filter(k=>k.startsWith('ektt:')&&k.endsWith(':k')).forEach(k=>localStorage.removeItem(k))}catch(x){}$('trin').value='';$('trform').hidden=true;texts();loadTrains(true)});
@@ -1379,8 +1467,11 @@ async function loadStation(id,fresh){
   FLN={};try{DEF=REAL[id]?await defReal(id):defMinato()}catch(err){$('sum').innerHTML=`<span class="err">${T[L].lerr}</span>`;if(id!=='minato')return loadStation('minato',true);return}
   ST_ID=id;S.stn=id;
   const xs=Object.values(N).map(n=>n.x),zs=Object.values(N).map(n=>n.z);DEF.bbox=[Math.min(...xs)-6,Math.min(...zs),Math.max(...xs),Math.max(...zs)];
-  S.from=null;S.to=null;
-  makeLabels();cur=null;ST=[];SK=-1;build();home();update();let seen=0;try{seen=+localStorage.getItem('ekhint')||0;localStorage.setItem('ekhint',seen+1)}catch(e){}if(seen<2)toast(T[L].hint);loadTrains(false)}
+  // reloading keeps the route and the step it was on (点検 12.28: 読み込み直しで出発・到着・何歩目かが全部消えた)
+  const keep=fresh?null:{f:S.from,t:S.to,k:S.sk};S.from=null;S.to=null;S.sk=-1;
+  makeLabels();cur=null;ST=[];SK=-1;build();home();
+  if(keep&&keep.f&&N[keep.f]&&keep.t&&(N[keep.t]||isSp(keep.t))){S.from=keep.f;S.to=keep.t}
+  update();if(keep&&S.to&&keep.k>=0&&ST.length)goStep(Math.min(keep.k,ST.length-1));let seen=0;try{seen=+localStorage.getItem('ekhint')||0;localStorage.setItem('ekhint',seen+1)}catch(e){}if(seen<2)toast(T[L].hint);loadTrains(false)}
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(curve)goStep(SK)});ro.observe(stage);
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
@@ -1397,9 +1488,9 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(halo&&halo.visible)halo.scale.setScalar((marker?marker.scale.x:1)*(1+0.15*Math.sin(now/250)));
   ctl.update();
   // shift the picture up so the route sits above the bottom panel on phones
-  const sh=(SK<0?(PHONE.matches?sheet.offsetHeight:0):($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight);cam.setViewOffset(stage.clientWidth,stage.clientHeight,30,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
+  const sh=(SK<0?(PHONE.matches&&!SIDE.matches?sheet.offsetHeight:0):($('nav').offsetHeight+10))/Math.max(1,stage.clientHeight);cam.setViewOffset(stage.clientWidth,stage.clientHeight,30,sh*stage.clientHeight*0.5,stage.clientWidth,stage.clientHeight);
   // many floors (Shinjuku): the floor list scrolls so the turn buttons under it stay above the bottom panel
-  {const sb=SK<0?(PHONE.matches&&!sheet.classList.contains('hid')?sheet.offsetHeight:0):$('nav').offsetHeight,rest=$('fls').parentNode.offsetHeight-$('fls').offsetHeight,mh=Math.max(120,stage.clientHeight-sb-rest-24)+'px';if($('fls').style.maxHeight!==mh)$('fls').style.maxHeight=mh}
+  {const sb=SK<0?(PHONE.matches&&!SIDE.matches&&!sheet.classList.contains('hid')?sheet.offsetHeight:0):$('nav').offsetHeight,rest=$('fls').parentNode.offsetHeight-$('fls').offsetHeight,mh=Math.max(120,stage.clientHeight-sb-rest-24)+'px';if($('fls').style.maxHeight!==mh)$('fls').style.maxHeight=mh}
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
