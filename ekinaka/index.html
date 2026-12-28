@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-7';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-8';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -442,6 +442,11 @@ function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
     E.push({a:k,b:m.id,t:'walk',g:0,h:Math.max(0.5,Math.hypot(p.x-m.x,p.z-m.z))});
     if(p.k==='locker'){n.lock=1;return}
     const ja=String(p.ja),en=String(p.en||p.ja);n.nm=[ja,en,String(p.zh||en),String(p.ko||en)];n.k='shop'});
+  // a shop standing on a platform is joined to a point of that platform: the data's nearest point can be on the next platform,
+  // across the tracks (点検 12.28 中野: 3・4番線の t237 → 5・6番線の NewDays, the trip 3・4→5・6 walked over two tracks)
+  {const PL=(O.spaces||[]).filter(q=>q.c==='plat');for(const e of E){const k=e.a[0]==='q'?e.a:null;if(!k)continue;const n=N[k],m=N[e.b];const sp=PL.filter(q=>q.o===n.f&&inSp(n.x,n.z,q));if(!sp.length||sp.some(q=>inSp(m.x,m.z,q)))continue;
+    let best=null,bd=1e9;for(const j in N){const q=N[j];if(q.f!==n.f||q.minor||q.mark||j[0]==='q'||!sp.some(x=>inSp(q.x,q.z,x)))continue;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<bd){bd=d;best=q}}
+    if(best){e.b=best.id;e.h=Math.max(0.5,bd)}}}
   // landmarks (monuments, statues, the Silver Bell): a destination joined to the nearest walkway on its floor
   (O.marks||[]).forEach((m,i)=>{let best=null,bd=1e9;for(const k in N){const q=N[k];if(q.f!==m.f||q.minor||q.mark)continue;const d=Math.hypot(q.x-m.x,q.z-m.z);if(d<bd){bd=d;best=q}}
     if(!best||bd>60)return;const k='m'+i;N[k]={id:k,f:m.f,x:m.x,z:m.z,a:best.a,nm:[m.ja,m.en,m.ja,m.en],k:'fac',mark:m.t};E.push({a:k,b:best.id,t:'walk',g:0,h:Math.max(0.5,bd)})});
@@ -525,7 +530,9 @@ function route(s,g,m,oneway=true){
 // 「引き返して約80m」 after a stair at the platform end (点検 12.28: 東京250・秋葉原52・新宿34組)
 var PSET={};function platSet(g){if(!N[g]||N[g].k!=='plat')return null;if(PSET[g]!==undefined)return PSET[g];const n=N[g],D3=window.__D3;
   const sp=D3?(D3.spaces||[]).filter(q=>q.c==='plat'&&q.o===n.f&&inSp(n.x,n.z,q)):[];if(!sp.length)return PSET[g]=null;
-  const r=new Set();for(const k in N){const q=N[k];if(q&&q.f===n.f&&!q.tg&&q.k!=='gate'&&Number.isFinite(q.x)&&sp.some(x=>inSp(q.x,q.z,x)))r.add(k)}return PSET[g]=r}
+  const oth=(D3.spaces||[]).filter(q=>q.c==='plat'&&q.o===n.f&&!sp.includes(q)&&Object.values(N).some(o=>o.k==='plat'&&o.id!==g&&o.f===n.f&&inSp(o.x,o.z,q)));
+  /* only walkway points: no shop, locker or landmark (中野 3・4→5・6 arrived at a shop across the tracks), and none that lies in another platform's outline too (新宿 小田急 8・9 and 10 overlap: the trip started inside its goal and found no way) */
+  const r=new Set();for(const k in N){const q=N[k];if(q&&q.f===n.f&&!q.tg&&q.k!=='gate'&&!q.minor&&!q.mark&&!q.nm&&k[0]!=='q'&&k[0]!=='m'&&Number.isFinite(q.x)&&sp.some(x=>inSp(q.x,q.z,x))&&!oth.some(x=>inSp(q.x,q.z,x)))r.add(k)}return PSET[g]=r}
 function routeCore(s,g,m,oneway=true,inner=false){
   // a trip from or to a gate that knows its fare areas (D.tga) is on the gate's inside only when the other end is a platform of
   // that area. Otherwise the person stands on its outer side: no walk through the paid area out of another gate (新宿 JR 南改札
@@ -536,7 +543,7 @@ function routeCore(s,g,m,oneway=true,inner=false){
   // a trip with a platform at one end passes the fare line once, whichever gate: GATEP only steers between gates. A trip between
   // two points outside the platforms (gate→exit, exit→gate…) should not cut through the paid area: each pass costs GATEO there
   const xg=(N[s]&&N[s].k==='plat')||(N[g]&&N[g].k==='plat')?0:GATEO-GATEP;
-  const isGoal=g==='WC'?(k=>N[k].wc&&(m!=='bf'||N[k].wcAcc!==false)):g==='WCA'?(k=>N[k].wc&&N[k].wcAcc):g==='EV'?(k=>N[k].ev):g==='LOCK'?(k=>N[k].lock):(()=>{const ps=platSet(g);return ps?(k=>k===g||ps.has(k)):(k=>k===g)})();let goal=null;
+  const isGoal=g==='WC'?(k=>N[k].wc&&(m!=='bf'||N[k].wcAcc!==false)):g==='WCA'?(k=>N[k].wc&&N[k].wcAcc):g==='EV'?(k=>N[k].ev):g==='LOCK'?(k=>N[k].lock):(()=>{const ps=platSet(g);return ps?(k=>k===g||(ps.has(k)&&k!==s)):(k=>k===g)})();let goal=null;
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
