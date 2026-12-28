@@ -897,6 +897,17 @@
     }
     if (all) {
       for (const w of list(D.gl)) gates(w,floor,phone);
+      // ticket machines: [f,x0,z0,x1,z1,count], a row of cabinets along x0,z0 -> x1,z1 (json tvm)
+      for (const t of list(D.tvm)) {
+        if (!Array.isArray(t) || t.length<6 || !t.slice(1,6).every(valid)) continue;
+        const g=floor(t[0]); if (!g) continue;
+        const dx=t[3]-t[1], dz=t[4]-t[2], l=Math.hypot(dx,dz)||1, c=dx/l, sn=-dz/l, n=Math.max(1,Math.min(20,t[5]|0));
+        for (let k=0;k<n;k++) {
+          const u=(k+0.5)/n, b=g.solid.frame(t[1]+dx*u,g.y,t[2]+dz*u,sn,c), w=Math.min(0.78,l/n-0.04);
+          b.box(0,0.85,0,w,1.7,0.62,0x2e4f7a);
+          b.box(0,1.12,0.32,w*0.7,0.42,0.02,0x9cc7ea);
+        }
+      }
       for (const m of marks) {
         const g=floor(m.f);
         if (g) landmark(g.solid.frame(m.x,g.y,m.z),m,sheet,phone);

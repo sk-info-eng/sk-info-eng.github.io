@@ -397,7 +397,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-14';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-15';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -407,6 +407,10 @@ const save=()=>{try{localStorage.setItem('ekinaka3d',JSON.stringify({...S,lang:L
 // ---------- station model (filled by loadStation) ----------
 let ST_ID=null,DEF=null,N={},E=[],ADJ={},AREA={};
 const flName=f=>DEF.fl(f);
+/* a floor named by place: a deck or bridge on the platforms' level is called by its own name, not by the level (json spaces dn, 中野) */
+const zoneAt=(f,x,z)=>Number.isFinite(x)?((window.__D3||{}).spaces||[]).find(s=>s.dn&&s.o===f&&s.p&&[[0,0],[2,0],[-2,0],[0,2],[0,-2]].some(([u,v])=>inSp(x+u,z+v,s))):null;   /* 2 m round: a stair mouth is cut out of the deck */
+const arN=n=>{const z_=n&&zoneAt(n.f,n.x,n.z);return z_?z_.dn[li()]||z_.dn[0]:AREA[n.a][li()]};   /* a named deck says its name, else the floor */
+const flAt=(f,x,z)=>{const s=zoneAt(f,x,z);return s?s.dn[li()]||s.dn[0]:flName(f)};
 const nm=n=>n.nm?(n.nm[li()]??n.nm[1]):n.wc&&T[L].wc?(n.wcAcc?T[L].wca:T[L].wc):n.evl&&T[L].ev?T[L].ev:(AREA[n.a][li()]??AREA[n.a][1]);
 function cost(e){return e.t==='walk'?e.h/1.3:e.t==='gate'?8+e.h/1.3:e.t==='stairs'?e.d/0.5:e.t==='esc'?e.d/0.6+4:40+e.v}
 function finish(){ADJ={};for(const k in N)ADJ[k]=[];E.forEach(e=>{if(e.t==='elev'){N[e.a].ev=1;N[e.b].ev=1}});
@@ -432,7 +436,7 @@ const REAL={
   ds:'新宿駅周辺屋内地図オープンデータ（令和2年度更新版）',url:'https://www.geospatial.jp/ckan/dataset?q=%E5%B1%8B%E5%86%85%E5%9C%B0%E5%9B%B3',note:'令和2年度時点のデータで、現在の構内と異なる場合があります。ホーム・線路・番線・目印は OpenStreetMap によります。'},
  shinyokohama:{file:'shinyokohama.json',osm:'osm_shinyokohama.json',name:['新横浜駅','Shin-Yokohama','新横滨站','신요코하마역'],def:['新幹線のりば（東口）','地下鉄 JR連絡改札口'],defO:['地下鉄 JR連絡改札口','東海道新幹線 3・4番線ホーム'],
   ds:'新横浜駅屋内地図オープンデータ',url:'https://www.geospatial.jp/ckan/dataset?q=%E5%B1%8B%E5%86%85%E5%9C%B0%E5%9B%B3',note:'2018年作成のデータで、現在の構内と異なる場合があります。ホーム・線路・番線・目印は OpenStreetMap によります。'}};
-/*OSMREAL*/Object.assign(REAL,{"shibuya":{"file":"st/shibuya.json","osm":"st/osm_shibuya.json","name":["渋谷駅","Shibuya","涩谷站","시부야역"],"def":["",""],"osmOnly":1,"lazy":1},"ikebukuro":{"file":"st/ikebukuro.json","osm":"st/osm_ikebukuro.json","name":["池袋駅","Ikebukuro","池袋站","이케부쿠로역"],"def":["",""],"osmOnly":1,"lazy":1},"shinagawa":{"file":"st/shinagawa.json","osm":"st/osm_shinagawa.json","name":["品川駅","Shinagawa","品川站","시나가와역"],"def":["",""],"osmOnly":1,"lazy":1},"yokohama":{"file":"st/yokohama.json","osm":"st/osm_yokohama.json","name":["横浜駅","Yokohama","横滨站","요코하마역"],"def":["",""],"osmOnly":1,"lazy":1},"ueno":{"file":"st/ueno.json","osm":"st/osm_ueno.json","name":["上野駅","Ueno","上野站","우에노역"],"def":["",""],"osmOnly":1,"lazy":1},"osaka":{"file":"st/osaka.json","osm":"st/osm_osaka.json","name":["大阪駅・梅田","Osaka / Umeda","大阪站・梅田","오사카역·우메다"],"def":["",""],"osmOnly":1,"lazy":1},"nagoya":{"file":"st/nagoya.json","osm":"st/osm_nagoya.json","name":["名古屋駅","Nagoya","名古屋站","나고야역"],"def":["",""],"osmOnly":1,"lazy":1},"kyoto":{"file":"st/kyoto.json","osm":"st/osm_kyoto.json","name":["京都駅","Kyoto","京都站","교토역"],"def":["",""],"osmOnly":1,"lazy":1},"akihabara":{"file":"st/akihabara.json","osm":"st/osm_akihabara.json","name":["秋葉原駅","Akihabara","秋叶原站","아키하바라역"],"def":["",""],"osmOnly":1,"lazy":1},"shimbashi":{"file":"st/shimbashi.json","osm":"st/osm_shimbashi.json","name":["新橋駅","Shimbashi","新桥站","신바시역"],"def":["",""],"osmOnly":1,"lazy":1},"hamamatsucho":{"file":"st/hamamatsucho.json","osm":"st/osm_hamamatsucho.json","name":["浜松町駅","Hamamatsucho","滨松町站","하마마쓰초역"],"def":["",""],"osmOnly":1,"lazy":1},"yurakucho":{"file":"st/yurakucho.json","osm":"st/osm_yurakucho.json","name":["有楽町駅","Yurakucho","有乐町站","유라쿠초역"],"def":["",""],"osmOnly":1,"lazy":1},"omiya":{"file":"st/omiya.json","osm":"st/osm_omiya.json","name":["大宮駅","Omiya","大宫站","오미야역"],"def":["",""],"osmOnly":1,"lazy":1},"chiba":{"file":"st/chiba.json","osm":"st/osm_chiba.json","name":["千葉駅","Chiba","千叶站","지바역"],"def":["",""],"osmOnly":1,"lazy":1},"tachikawa":{"file":"st/tachikawa.json","osm":"st/osm_tachikawa.json","name":["立川駅","Tachikawa","立川站","다치카와역"],"def":["",""],"osmOnly":1,"lazy":1},"kichijoji":{"file":"st/kichijoji.json","osm":"st/osm_kichijoji.json","name":["吉祥寺駅","Kichijoji","吉祥寺站","기치조지역"],"def":["",""],"osmOnly":1,"lazy":1},"nakano":{"across":0.5,"lm":["中野サンプラザ","中野マルイ","サンモール中野","中野セントラルパーク サウス","中野郵便局"],"file":"st/nakano.json","osm":"st/osm_nakano.json","name":["中野駅","Nakano","中野站","나카노역"],"def":["",""],"osmOnly":1,"lazy":1},"kitasenju":{"file":"st/kitasenju.json","osm":"st/osm_kitasenju.json","name":["北千住駅","Kita-Senju","北千住站","기타센주역"],"def":["",""],"osmOnly":1,"lazy":1},"kawasaki":{"file":"st/kawasaki.json","osm":"st/osm_kawasaki.json","name":["川崎駅","Kawasaki","川崎站","가와사키역"],"def":["",""],"osmOnly":1,"lazy":1},"otemachi":{"file":"st/otemachi.json","osm":"st/osm_otemachi.json","name":["大手町駅","Otemachi","大手町站","오테마치역"],"def":["",""],"osmOnly":1,"lazy":1},"shinosaka":{"file":"st/shinosaka.json","osm":"st/osm_shinosaka.json","name":["新大阪駅","Shin-Osaka","新大阪站","신오사카역"],"def":["",""],"osmOnly":1,"lazy":1},"tennoji":{"file":"st/tennoji.json","osm":"st/osm_tennoji.json","name":["天王寺駅","Tennoji","天王寺站","덴노지역"],"def":["",""],"osmOnly":1,"lazy":1},"namba":{"file":"st/namba.json","osm":"st/osm_namba.json","name":["難波駅","Namba","难波站","난바역"],"def":["",""],"osmOnly":1,"lazy":1},"sannomiya":{"file":"st/sannomiya.json","osm":"st/osm_sannomiya.json","name":["三宮駅","Sannomiya","三宫站","산노미야역"],"def":["",""],"osmOnly":1,"lazy":1},"hakata":{"file":"st/hakata.json","osm":"st/osm_hakata.json","name":["博多駅","Hakata","博多站","하카타역"],"def":["",""],"osmOnly":1,"lazy":1},"sapporo":{"file":"st/sapporo.json","osm":"st/osm_sapporo.json","name":["札幌駅","Sapporo","札幌站","삿포로역"],"def":["",""],"osmOnly":1,"lazy":1},"sendai":{"file":"st/sendai.json","osm":"st/osm_sendai.json","name":["仙台駅","Sendai","仙台站","센다이역"],"def":["",""],"osmOnly":1,"lazy":1},"kanayama":{"file":"st/kanayama.json","osm":"st/osm_kanayama.json","name":["金山駅","Kanayama","金山站","가나야마역"],"def":["",""],"osmOnly":1,"lazy":1}});/*OSMREAL_END*/
+/*OSMREAL*/Object.assign(REAL,{"shibuya":{"file":"st/shibuya.json","osm":"st/osm_shibuya.json","name":["渋谷駅","Shibuya","涩谷站","시부야역"],"def":["",""],"osmOnly":1,"lazy":1},"ikebukuro":{"file":"st/ikebukuro.json","osm":"st/osm_ikebukuro.json","name":["池袋駅","Ikebukuro","池袋站","이케부쿠로역"],"def":["",""],"osmOnly":1,"lazy":1},"shinagawa":{"file":"st/shinagawa.json","osm":"st/osm_shinagawa.json","name":["品川駅","Shinagawa","品川站","시나가와역"],"def":["",""],"osmOnly":1,"lazy":1},"yokohama":{"file":"st/yokohama.json","osm":"st/osm_yokohama.json","name":["横浜駅","Yokohama","横滨站","요코하마역"],"def":["",""],"osmOnly":1,"lazy":1},"ueno":{"file":"st/ueno.json","osm":"st/osm_ueno.json","name":["上野駅","Ueno","上野站","우에노역"],"def":["",""],"osmOnly":1,"lazy":1},"osaka":{"file":"st/osaka.json","osm":"st/osm_osaka.json","name":["大阪駅・梅田","Osaka / Umeda","大阪站・梅田","오사카역·우메다"],"def":["",""],"osmOnly":1,"lazy":1},"nagoya":{"file":"st/nagoya.json","osm":"st/osm_nagoya.json","name":["名古屋駅","Nagoya","名古屋站","나고야역"],"def":["",""],"osmOnly":1,"lazy":1},"kyoto":{"file":"st/kyoto.json","osm":"st/osm_kyoto.json","name":["京都駅","Kyoto","京都站","교토역"],"def":["",""],"osmOnly":1,"lazy":1},"akihabara":{"file":"st/akihabara.json","osm":"st/osm_akihabara.json","name":["秋葉原駅","Akihabara","秋叶原站","아키하바라역"],"def":["",""],"osmOnly":1,"lazy":1},"shimbashi":{"file":"st/shimbashi.json","osm":"st/osm_shimbashi.json","name":["新橋駅","Shimbashi","新桥站","신바시역"],"def":["",""],"osmOnly":1,"lazy":1},"hamamatsucho":{"file":"st/hamamatsucho.json","osm":"st/osm_hamamatsucho.json","name":["浜松町駅","Hamamatsucho","滨松町站","하마마쓰초역"],"def":["",""],"osmOnly":1,"lazy":1},"yurakucho":{"file":"st/yurakucho.json","osm":"st/osm_yurakucho.json","name":["有楽町駅","Yurakucho","有乐町站","유라쿠초역"],"def":["",""],"osmOnly":1,"lazy":1},"omiya":{"file":"st/omiya.json","osm":"st/osm_omiya.json","name":["大宮駅","Omiya","大宫站","오미야역"],"def":["",""],"osmOnly":1,"lazy":1},"chiba":{"file":"st/chiba.json","osm":"st/osm_chiba.json","name":["千葉駅","Chiba","千叶站","지바역"],"def":["",""],"osmOnly":1,"lazy":1},"tachikawa":{"file":"st/tachikawa.json","osm":"st/osm_tachikawa.json","name":["立川駅","Tachikawa","立川站","다치카와역"],"def":["",""],"osmOnly":1,"lazy":1},"kichijoji":{"file":"st/kichijoji.json","osm":"st/osm_kichijoji.json","name":["吉祥寺駅","Kichijoji","吉祥寺站","기치조지역"],"def":["",""],"osmOnly":1,"lazy":1},"nakano":{"across":0.62,"acx":-25,"lm":["中野サンプラザ|中野サンプラザ（閉館）","中野マルイ","サンモール中野","中野セントラルパーク サウス","中野郵便局"],"file":"st/nakano.json","osm":"st/osm_nakano.json","name":["中野駅","Nakano","中野站","나카노역"],"def":["",""],"osmOnly":1,"lazy":1},"kitasenju":{"file":"st/kitasenju.json","osm":"st/osm_kitasenju.json","name":["北千住駅","Kita-Senju","北千住站","기타센주역"],"def":["",""],"osmOnly":1,"lazy":1},"kawasaki":{"file":"st/kawasaki.json","osm":"st/osm_kawasaki.json","name":["川崎駅","Kawasaki","川崎站","가와사키역"],"def":["",""],"osmOnly":1,"lazy":1},"otemachi":{"file":"st/otemachi.json","osm":"st/osm_otemachi.json","name":["大手町駅","Otemachi","大手町站","오테마치역"],"def":["",""],"osmOnly":1,"lazy":1},"shinosaka":{"file":"st/shinosaka.json","osm":"st/osm_shinosaka.json","name":["新大阪駅","Shin-Osaka","新大阪站","신오사카역"],"def":["",""],"osmOnly":1,"lazy":1},"tennoji":{"file":"st/tennoji.json","osm":"st/osm_tennoji.json","name":["天王寺駅","Tennoji","天王寺站","덴노지역"],"def":["",""],"osmOnly":1,"lazy":1},"namba":{"file":"st/namba.json","osm":"st/osm_namba.json","name":["難波駅","Namba","难波站","난바역"],"def":["",""],"osmOnly":1,"lazy":1},"sannomiya":{"file":"st/sannomiya.json","osm":"st/osm_sannomiya.json","name":["三宮駅","Sannomiya","三宫站","산노미야역"],"def":["",""],"osmOnly":1,"lazy":1},"hakata":{"file":"st/hakata.json","osm":"st/osm_hakata.json","name":["博多駅","Hakata","博多站","하카타역"],"def":["",""],"osmOnly":1,"lazy":1},"sapporo":{"file":"st/sapporo.json","osm":"st/osm_sapporo.json","name":["札幌駅","Sapporo","札幌站","삿포로역"],"def":["",""],"osmOnly":1,"lazy":1},"sendai":{"file":"st/sendai.json","osm":"st/osm_sendai.json","name":["仙台駅","Sendai","仙台站","센다이역"],"def":["",""],"osmOnly":1,"lazy":1},"kanayama":{"file":"st/kanayama.json","osm":"st/osm_kanayama.json","name":["金山駅","Kanayama","金山站","가나야마역"],"def":["",""],"osmOnly":1,"lazy":1}});/*OSMREAL_END*/
 const compass=(dx,dz)=>Math.abs(dx)>Math.abs(dz)?(dx<-8?'w':dx>8?'e':''):(dz<-8?'n':dz>8?'s':'');
 let FLN={};   // per-station names of half levels that are real floors (東京 -4.5 = 総武線の地下4階)
 const flNames=f=>FLN[f]?FLN[f]:f===0?LANGS.map(l=>T[l].out):!Number.isInteger(f)?LANGS.map(l=>T[l].mid):f>0?[`${f}階`,`${f}F`,`${f}层`,`${f}층`]:[`地下${-f}階`,`B${-f}`,`地下${-f}层`,`지하 ${-f}층`];
@@ -488,7 +492,7 @@ async function defReal(id){
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
   const D2=O?{...D,spaces:D.spaces.concat(O.spaces),rails:O.rails||[],tact:O.tact||[],marks:O.marks||[],decks:O.decks||[],bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[],lm:C.lm||[]}:{...D,bld:BLD&&BLD.b||[],bldN:BLD&&BLD.n||[],lm:C.lm||[]};
   const floors=[...new Set(D2.spaces.map(s=>s.o))].filter(f=>Number.isInteger(f)||FLN[f]).sort((a,b)=>a-b);
-  return {real:true,across:C.across||0,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate','exit',...(O?['plat']:[]),...(E.some(e=>e.est)?['est']:[]),'estw','shop','wc'],
+  return {real:true,across:C.across||0,acx:C.acx||0,osmOnly:!!C.osmOnly,name:C.name,floors,fl:f=>flNames(f)[li()],def:(O&&C.defO?C.defO:C.def).map(def),nearestWc:true,dir:C.dir||compass,build:()=>buildTokyo(D2),osm:!!O,legend:['route','stairs','esc','elev','gate','exit',...(O?['plat']:[]),...(E.some(e=>e.est)?['est']:[]),'estw','shop','wc'],
     attr:C.osmOnly?'© OpenStreetMap contributors（ODbL）':`${MLIT}／「${C.ds}」（国土交通省）を加工して作成`+(O?'／ホーム・線路・店舗 © OpenStreetMap contributors':''),
     attrs:C.osmOnly?`駅の通路・階段・エスカレーター・エレベーター・ホーム・番線・線路・改札・出口・店舗・目印: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.file}">${C.file}</a>・<a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図から自動で作っているため、階の数え方や通路のつながりが現地と違う場合があります。ホームへの階段が地図に無い所は、近くの通路から推定でつないでいます。`:`${MLIT}<br>「${C.ds}」（国土交通省）（<a href="${C.url}">${C.url.includes('mlit-indoor')?C.url:'G空間情報センター'}</a>）を加工して作成。${C.note}`+
       (O?`<br>ホーム・番線・線路・目印（モニュメント）・店舗・コインロッカー: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL。加工データ <a href="${C.osm}">${C.osm}</a> も ODbL で提供）。誰でも編集できる地図のため、閉店や工事で現地と違う場合があります。`:'')+
@@ -572,7 +576,7 @@ function routeCore(s,g,m,oneway=true,inner=false){
 const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
 const label=id=>isSp(id)?SPN(id):nm(N[id]);
 function steps(r){
-  const t=T[L],TK=isReal(),P=r.P,out=[{ic:'start',t:t.start(label(S.from)),u:AREA[N[P[0]].a][li()],i:0}];let walk=0,vc=0,rs=null;
+  const t=T[L],TK=isReal(),P=r.P,out=[{ic:'start',t:t.start(label(S.from)),u:arN(N[P[0]]),i:0}];let walk=0,vc=0,rs=null;
   const LMS=Object.values(N).filter(n=>(n.nm||n.wc)&&!n.minor),rnd=m=>Math.max(5,m<50?Math.round(m/5)*5:Math.round(m/10)*10);
   const landmark=(k,next)=>{const n=N[P[k]],RR=TK?30:10;let best=null,bd=RR;
     for(const c of LMS){if(c.f!==n.f||c.id===S.from||c.id===r.goal||c.id===S.to||(c.k==='plat'&&((N[r.goal]&&N[r.goal].k==='plat')||(N[S.to]&&N[S.to].k==='plat'))))continue   /* trips now end on any point of the platform (platSet), so r.goal can be a stair head there: go by S.to too */;const d=Math.hypot(c.x-n.x,c.z-n.z);if(d<bd){bd=d;best=c}}
@@ -624,13 +628,13 @@ function steps(r){
         else if(lm&&N[lm.id]&&Math.hypot(N[lm.id].x-A.x,N[lm.id].z-A.z)>Math.hypot(N[lm.id].x-B.x,N[lm.id].z-B.z)+3){tx=t.toward(lm.name,m);lmIn=true}
         else if(last&&next)tx=t.toward(next,m);   // one straight walk to the stairs, gate… it ends at
         else tx=t.walk(t.dirs[dc],m)}let fg=0;for(let q=g.s;q<g.e;q++)fg|=(r.ES[q].g||0)|(r.ES[q].est?8:0);const warn=(fg&1?' · '+t.wstep:'')+(fg&2?' · '+t.wslope:'')+(fg&8?' · ⚠ '+t.westw:'');
-      out.push({ic:'walk',t:tx,u:AREA[B.a][li()]+(last?' · '+t.upto(next):'')+warn+(lm&&!lmIn?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:(sd&&!sd.amb?sd.c:g.turn)||'S'})})};   // the card's arrow follows the words
+      out.push({ic:'walk',t:tx,u:arN(B)+(last?' · '+t.upto(next):'')+warn+(lm&&!lmIn?' · '+t.lm(lm.name):''),i:g.s,e:g.e,lm,tn:(sd&&!sd.amb?sd.c:g.turn)||'S'})})};   // the card's arrow follows the words
   r.ES.forEach((e,i)=>{const A=N[P[i]],B=N[P[i+1]];
     const gx=TK?gateAt(r,i):null;
-    if(gx==='FX'){if(rs!==null)walkRun(rs,i,t.leg.gate);rs=null;out.push({ic:'gate',t:e.fxa?t.gateA(e.fxa[li()]||e.fxa[1]):t.gateU,u:AREA[B.a][li()],i});if(e.t==='walk'){walk+=e.h;return}}
-    else if(gx&&(e.t==='walk'||e.gxe||e.gx)){if(rs!==null)walkRun(rs,i,nm(N[gx]));rs=null;out.push({ic:'gate',t:e.gxe?t.gateE(nm(N[gx])):t.gate(nm(N[gx])),u:AREA[B.a][li()],i,g:gx});if(e.t==='walk'){walk+=e.h;return}}
+    if(gx==='FX'){if(rs!==null)walkRun(rs,i,t.leg.gate);rs=null;out.push({ic:'gate',t:e.fxa?t.gateA(e.fxa[li()]||e.fxa[1]):t.gateU,u:arN(B),i});if(e.t==='walk'){walk+=e.h;return}}
+    else if(gx&&(e.t==='walk'||e.gxe||e.gx)){if(rs!==null)walkRun(rs,i,nm(N[gx]));rs=null;out.push({ic:'gate',t:e.gxe?t.gateE(nm(N[gx])):t.gate(nm(N[gx])),u:arN(B),i,g:gx});if(e.t==='walk'){walk+=e.h;return}}
     if(e.t==='walk'){if(rs===null)rs=i;walk+=e.h;return}
-    if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nmNear(A));out.push({ic:'gate',t:t.gate(nm(A)),u:AREA[B.a][li()],i,g:P[i]});walk+=e.h;return}
+    if(e.t==='gate'){if(rs!==null)walkRun(rs,i,nmNear(A));out.push({ic:'gate',t:t.gate(nm(A)),u:arN(B),i,g:P[i]});walk+=e.h;return}
     const lastS=out[out.length-1],gap=rs===null?0:runLen(rs,i),cont=gap<10&&lastS.ic===e.t&&lastS.f0!==undefined;
     if(rs!==null)walkRun(rs,i,t.k[e.t]);
     if(cont){lastS.j=i;lastS.f1=B.f}else out.push({ic:e.t,i,j:i,f0:A.f,f1:B.f});
@@ -638,8 +642,8 @@ function steps(r){
   const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,isSp(S.to)?SPN(S.to):(N[S.to]&&N[S.to].k==='plat'&&last.id!==S.to)?nm(N[S.to]):nmNear(last));   /* a trip ends on any point of the platform: that point has no name of its own (点検 12.28: 「地下4階の方へ」「3階 まで」) */
   out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;   /* a flight that lands at a platform is named by it: 「3・4番線 まで」, not 「3階 まで」 (点検 12.28) */
     const en=N[P[Math.min(P.length-1,s.j+1)]],dn=en?vdest(en):flName(s.f1);s.dn=dn;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],dn,up)}
-    let es=0;for(let q=s.i;q<=s.j;q++)if(r.ES[q]&&r.ES[q].est)es=1;s.est=es;s.u=flName(s.f1)+(es?' · ⚠ '+t.west:'');s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
-  out.push({ic:'end',t:t.end(isSp(S.to)?SPN(S.to):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last)),u:AREA[last.a][li()],i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
+    let es=0;for(let q=s.i;q<=s.j;q++)if(r.ES[q]&&r.ES[q].est)es=1;s.est=es;s.u=(en?flAt(s.f1,en.x,en.z):flName(s.f1))+(es?' · ⚠ '+t.west:'');s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
+  out.push({ic:'end',t:t.end(isSp(S.to)?SPN(S.to):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last)),u:arN(last),i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
 }
 
 // ---------- extra strings ----------
@@ -693,7 +697,7 @@ function siRender(){if(!DEF)return;const t=T[L],i=li(),F=t.siF,lines=SLINES[ST_I
   all.forEach(({id,n})=>{if(n.wc)grp.wc.push({id,n,to:n.nm?id:id});if(n.evl)grp.ev.push({id,n});if(n.nm&&!n.wc){const k=kindOf(n);(grp[k]||grp.fac).push({id,n})}});
   const lock=all.filter(x=>x.n.lock).length,wca=grp.wc.filter(x=>x.n.wcAcc).length;
   const lab=x=>x.n.wc&&!x.n.nm?(x.n.wcAcc?t.wca:t.wc):x.n.evl&&!x.n.nm?t.ev:nm(x.n);
-  const sub=x=>flName(x.n.f)+(x.n.wc?(wcFeat(x.n)?' · '+wcFeat(x.n):''):'');
+  const sub=x=>flAt(x.n.f,x.n.x,x.n.z)+(x.n.wc?(wcFeat(x.n)?' · '+wcFeat(x.n):''):'');
   let h='';
   if(lines)h+=`<p class="yomi">${esc(lines.yomi)}</p><div class="sec"><h3>${esc(t.siL)}</h3><div class="lines">`+lines.g.map(([op,ls])=>`<div><span class="op">${esc(op[i])}</span><div class="ln">${ls.map(l=>`<span>${esc(l[i])}</span>`).join('')}</div></div>`).join('')+`</div></div>`;
   const nums=[['fl',DEF.floors.length],['gate',grp.gate.length],['wc',grp.wc.length],['wca',wca],['ev',grp.ev.length],['plat',grp.plat.length],['shop',grp.shop.length],['lock',lock]].filter(([k,v])=>v||k==='gate'||k==='wc');
@@ -864,7 +868,7 @@ function cutOpenings(D,F){
   const fl1=cutAll(floors),sp1=cutAll(spaces),dk1=cutAll(decks);
   // stray fragments (data kept, only not drawn): floor pieces under 10 m² with no walkway point on them, track pieces under 20 m
   const area=p=>{let a=0;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)a+=(p[j]+p[i])*(p[j+1]-p[i+1]);return Math.abs(a/2)};
-  const NL=Object.values(N),keep=s=>s.c==='plat'||area(s.p||[])>=10||NL.some(q=>q.f===s.o&&Math.hypot(q.x-s.p[0],q.z-s.p[1])<12&&inSp(q.x,q.z,s));
+  const NL=Object.values(N),keep=s=>s.c==='plat'||s.seam||area(s.p||[])>=10||NL.some(q=>q.f===s.o&&Math.hypot(q.x-s.p[0],q.z-s.p[1])<12&&inSp(q.x,q.z,s));
   const rl=r=>{let l=0;for(let i=1;i+3<r.length;i+=2)l+=Math.hypot(r[i+2]-r[i],r[i+3]-r[i+1]);return l};
   const R0=D.rails||[],ends=R0.map(r=>[[r[1],r[2]],[r[r.length-2],r[r.length-1]]]),joined=i=>ends[i].some(([x,z])=>R0.some((r,j)=>j!==i&&r[0]===R0[i][0]&&ends[j].some(([u,w])=>Math.hypot(u-x,w-z)<3)));
   const sp2=sp1.filter(keep),fl2=fl1.filter(keep),rails=R0.filter((r,i)=>rl(r)>=20||joined(i));
@@ -940,8 +944,8 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
   for(const k of [0,1]){if(!BG[k].length)continue;const op=k?0.14:0.1,m=new THREE.Mesh(mergeGeos(BG[k]),new THREE.MeshLambertMaterial({color:k?(TH.light?0xe9b97a:0xb07a3e):(TH.light?0xdfe4e8:0x56616b),transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));m.userData={f:'bld',o:op};m.renderOrder=8;world.add(m);
     const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(BL[k],3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:k?0xffc988:(TH.light?0x8b96a0:0x8d99a5),transparent:true,opacity:k?0.35:0.09,depthWrite:false}));ln.userData={f:'bld',o:k?0.35:0.09}   /* the buildings stay a hint; the station is what stands out */;world.add(ln)}
   // names of the station buildings and the biggest landmarks, always facing the camera at a fixed screen size
-  const seenN=new Set(),uniq=([i,nm])=>{if(seenN.has(nm)||nm.length>22)return false;seenN.add(nm);return true},byA=[...(D.bldN||[])].filter(([i])=>D.bld[i]).sort((a,b)=>b[2]-a[2]).filter(uniq),LM=(D.lm||[]).map(nm=>byA.find(x=>x[1]===nm)).filter(Boolean),pick=[...byA.filter(([i])=>D.bld[i][2]===1).slice(0,3),...LM,...byA.filter(([i])=>D.bld[i][2]!==1&&!LM.includes(byA.find(y=>y[0]===i))).slice(0,Math.max(2,6-LM.length))];   /* lm: landmarks people know by the station (named in the station's config, buildings from OSM/PLATEAU) */
-  for(const [i,nm] of pick){const b=D.bld[i],stB=b[2]===1;let cx=0,cz=0,n=0;for(let k=3;k+1<b.length;k+=2){cx+=b[k];cz+=b[k+1];n++}cx/=n;cz/=n;
+  const seenN=new Set(),uniq=([i,nm])=>{if(seenN.has(nm)||nm.length>22)return false;seenN.add(nm);return true},byA=[...(D.bldN||[])].filter(([i])=>D.bld[i]).sort((a,b)=>b[2]-a[2]).filter(uniq),LMD={},LM=(D.lm||[]).map(v=>{const [k,d]=v.split('|');if(d)LMD[k]=d;return byA.find(x=>x[1]===k)}).filter(Boolean),pick=[...byA.filter(([i])=>D.bld[i][2]===1).slice(0,3),...LM,...byA.filter(([i])=>D.bld[i][2]!==1&&!LM.includes(byA.find(y=>y[0]===i))).slice(0,Math.max(2,6-LM.length))];   /* lm: landmarks people know by the station (named in the station's config, buildings from OSM/PLATEAU) */
+  for(const [i,nm0] of pick){const nm=LMD[nm0]||nm0,b=D.bld[i],stB=b[2]===1;let cx=0,cz=0,n=0;for(let k=3;k+1<b.length;k+=2){cx+=b[k];cz+=b[k+1];n++}cx/=n;cz/=n;
     const cv=document.createElement('canvas'),g=cv.getContext('2d'),fs=30;g.font=`700 ${fs}px sans-serif`;const w=Math.ceil(g.measureText(nm).width)+28;cv.width=w;cv.height=fs+18;
     g.fillStyle=stB?'rgba(120,80,30,.88)':'rgba(30,38,46,.82)';g.beginPath();g.roundRect?g.roundRect(0,0,w,cv.height,10):g.rect(0,0,w,cv.height);g.fill();g.fillStyle=stB?'#ffe2b0':'#e8eef3';g.font=`700 ${fs}px sans-serif`;g.textBaseline='middle';g.fillText(nm,14,cv.height/2+1);
     const tx=new THREE.CanvasTexture(cv),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false,sizeAttenuation:false,opacity:stB?1:0.85}));const sc=0.00036;sp.scale.set(w*sc,cv.height*sc,1);
@@ -950,7 +954,8 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
 function buildTokyo(D){
   // stations with full plan data (geoV:2) are drawn by the look/ modules (floors, walls, platforms, tracks, stairs, gates, landmarks)
   if(D.geoV===2&&window.EKI_SURFACE&&window.EKI_PLATFORM&&window.EKI_PARTS){
-    const F=flights(),D3=cutOpenings(D,F);window.__F=F;window.__D3=D3;const c={THREE,D:D3,N,E,Y,P3,TH,WH,PH:1,phone:Math.min(innerWidth,innerHeight)<600};
+    const F=flights(),D3=cutOpenings(D,F);window.__F=F;window.__D3=D3;if(D3.spaces&&D3.spaces.some(s=>s.dn))setTimeout(vtags,0);   /* the tags were written before the named decks were known */
+    const c={THREE,D:D3,N,E,Y,P3,TH,WH,PH:1,phone:Math.min(innerWidth,innerHeight)<600};
     [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));connectWorld(D3,F);exitMarks();return}
   const V2=D.geoV===2,THK2=V2?{plat:1.0,walk:0.25,shop:0.12,other:0.25,wc:0.12,elev:0.12,stairs:0.3,esc:0.3}:THK;
   const addMesh=(g,f,col,op,y,ro=1,extra={})=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,transparent:true,opacity:op,...extra}));m.rotation.x=-Math.PI/2;m.position.y=y;m.userData={f,o:op};m.renderOrder=ro;world.add(m);return m};
@@ -1099,7 +1104,7 @@ function makeLabels(){LB.innerHTML='';LB.appendChild(LEADS);labs=[];fls=[];
 // a lift lists its floors. Shown only on the floor picked with the floor buttons, and during the steps near the step in view
 let FT=[];
 const vpl=r=>L==='ja'?PLN.ja(r).replace(/ホーム$/,''):PLN[L](r);
-function vdest(n){if(n.k==='plat'&&n.pref&&n.pref.length)return vpl(n.pref);let b=null,bd=12;for(const k in N){const q=N[k];if(q.k!=='plat'||!q.pref||!q.pref.length||q.f!==n.f)continue;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<bd){bd=d;b=q}}return b?vpl(b.pref):flName(n.f)}
+function vdest(n){if(n.k==='plat'&&n.pref&&n.pref.length)return vpl(n.pref);let b=null,bd=12;for(const k in N){const q=N[k];if(q.k!=='plat'||!q.pref||!q.pref.length||q.f!==n.f)continue;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<bd){bd=d;b=q}}return b?vpl(b.pref):flAt(n.f,n.x,n.z)}
 // a walk that ends at a point with no name of its own: the nearest named thing on that floor (15 m), else the floor name
 // (点検 12.28: 「3階 まで」 196 steps in 難波)
 function nmNear(n){if(!n)return '';if(n.nm)return nm(n);let b=null,bd=15;for(const k in N){const q=N[k];if(!q.nm||q.f!==n.f||q.nodest&&q.k!=='plat')continue;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<bd){bd=d;b=q}}
@@ -1108,7 +1113,7 @@ function vtags(){FT.forEach(o=>o.el.remove());FT=[];const t=T[L],seen=[];
   for(const e of E){if(!['stairs','esc','elev'].includes(e.t))continue;const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f)continue;
     for(const [P,Q] of [[A,B],[B,A]]){let txt;
       if(e.t==='elev'){const fs=new Set([P.f]),st=[P.id];while(st.length){const id=st.pop();for(const x of (ADJ[id]||[])){const o=x.e?x:x;const ee=o.e||o;if(!ee||ee.t!=='elev')continue;const m=ee.a===id?ee.b:ee.a;if(N[m]&&!fs.has(N[m].f)&&!st.includes(m)){fs.add(N[m].f);st.push(m)}}}
-        if(fs.size<2)fs.add(Q.f);txt='EV '+[...fs].sort((a,b)=>a-b).map(f=>shortFl(f)).join('・')}
+        if(fs.size<2)fs.add(Q.f);txt='EV '+[...fs].sort((a,b)=>a-b).map(f=>{const z=zoneAt(f,P.x,P.z);return z?z.dn[4]:shortFl(f)}).join('・')}
       else{const up=Y(Q.f)>Y(P.f);if(e.t==='esc'&&((e.dir===1&&P!==B)||(e.dir===2&&P!==A)))continue;   /* an escalator is tagged only where you get on */
         txt=(up?'↑ ':'↓ ')+vdest(Q)}
       if(seen.some(o=>o.f===P.f&&o.txt===txt&&Math.hypot(o.x-P.x,o.z-P.z)<20))continue;seen.push({f:P.f,txt,x:P.x,z:P.z});
@@ -1193,7 +1198,7 @@ const wcFeat=n=>n&&n.wcx?Object.keys(WCF[L]).filter(k=>n.wcx[k]).map(k=>WCF[L][k
 function placeRow(id,nmEl,flEl){if(!id){$(nmEl).textContent=T[L].pickPh;$(flEl).textContent='';if(nmEl==='nto')$('wto').hidden=true;return}const t=T[L],g=isSp(id)?cur&&N[cur.goal]:N[id],w=wcFeat(g),we=nmEl==='nto'&&$('wto');
   if(we){we.textContent=w;we.hidden=!w}
   if(isSp(id)){$(nmEl).textContent=SPN(id);$(flEl).textContent=g?flName(g.f):'';return}
-  $(nmEl).textContent=g?nm(g):'—';$(flEl).textContent=g?flName(g.f):''}
+  $(nmEl).textContent=g?nm(g):'—';$(flEl).textContent=g?flAt(g.f,g.x,g.z):''}
 const WCF={ja:{ost:'オストメイト',bed:'介助用ベッド',baby:'おむつ交換台',chair:'ベビーチェア'},en:{ost:'Ostomate',bed:'Adult changing bed',baby:'Baby changing',chair:'Baby seat'},
   zh:{ost:'造口人设施',bed:'护理床',baby:'换尿布台',chair:'婴儿座椅'},ko:{ost:'오스토메이트',bed:'성인용 침대',baby:'기저귀 교환대',chair:'유아 의자'}};
 function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(typeof bumpL==='function')bumpL();
@@ -1318,7 +1323,7 @@ function ppList(){const t=T[L],q=QALIAS.reduce((v,[re,w])=>v.replace(re,w),$('pp
   const cur0=PPW==='from'?S.from:S.to;
   let html='';if(PPW==='to'&&(PPG==='all'||PPG==='bf'||PPG==='fac'))[['EV','elev',ICP.elev],['WCA','wc',ICP.wc],['WC','wc',ICP.wc],['LOCK','fac',ICP.lock]].forEach(([id,cl,ic])=>{if(!spAv[id]||(PPG==='fac'&&id==='EV')||(PPG==='bf'&&id==='LOCK'))return;const nmS=SPN(id);if(q&&!nmS.toLowerCase().includes(q)&&!(SPKW[id]||'').includes(q))return;   /* each special item has its own words: 「トイレ」 listed the nearest lift first (点検 12.28) */
     html+=`<li><button data-id="${id}" class="${cur0===id?'sel':''}"><span class="ic ${cl}">${SV(ic)}</span><span><b>${esc(nmS)}</b><span class="fb">${esc(t.nwcSub)}</span></span><span></span></button></li>`});
-  html+=list.map(x=>`<li><button data-id="${x.id}" class="${cur0===x.id?'sel':''}"><span class="ic ${x.k}">${SV(ICP[x.k]||ICP.fac)}</span><b>${esc(nm(x.n))}</b><span class="fb">${esc(flName(x.n.f))}</span></button></li>`).join('');
+  html+=list.map(x=>`<li><button data-id="${x.id}" class="${cur0===x.id?'sel':''}"><span class="ic ${x.k}">${SV(ICP[x.k]||ICP.fac)}</span><b>${esc(nm(x.n))}</b><span class="fb">${esc(flAt(x.n.f,x.n.x,x.n.z))}</span></button></li>`).join('');
   $('ppl').innerHTML=html||`<li class="fb">${t.nohitP||t.nohit}</li>`}
 function openPP(w){PPW=w;PPG='all';$('ppq').value='';$('ppt').textContent=w==='from'?T[L].pfrom:T[L].pto;$('ppq').placeholder=T[L].pq2;$('ppq').setAttribute('aria-label',T[L].pq2);$('pp').hidden=false;ppList();$('pp').scrollTop=0}
 $('bfrom').addEventListener('click',()=>openPP('from'));$('bto').addEventListener('click',()=>openPP('to'));
@@ -1420,7 +1425,7 @@ function home(){
   if(P.length>=3){let mx=0,mz=0;P.forEach(n=>{mx+=n.x;mz+=n.z});mx/=P.length;mz/=P.length;let sxx=0,szz=0,sxz=0;P.forEach(n=>{const dx=n.x-mx,dz=n.z-mz;sxx+=dx*dx;szz+=dz*dz;sxz+=dx*dz});
     const an=0.5*Math.atan2(2*sxz,sxx-szz),ux=Math.cos(an),uz=Math.sin(an),u=P.map(n=>(n.x-mx)*ux+(n.z-mz)*uz).sort((a,b)=>a-b),v=P.map(n=>-(n.x-mx)*uz+(n.z-mz)*ux).sort((a,b)=>a-b);
     const L=Math.max(40,(u[u.length-1]-u[0])*1.12+40),W=Math.max(30,(v[v.length-1]-v[0])*1.1+36),cu=(u[0]+u[u.length-1])/2,cv=(v[0]+v[v.length-1])/2;
-    const cx=mx+cu*ux-cv*uz,cz=mz+cu*uz+cv*ux,r=stage.getBoundingClientRect(),asp=Math.max(0.3,r.width/Math.max(1,r.height)),tv=Math.tan(cam.fov*Math.PI/360),el=0.8;
+    const ax_=(stage.clientWidth<stage.clientHeight)&&DEF&&DEF.acx||0,cx=mx+cu*ux-cv*uz+ax_,cz=mz+cu*uz+cv*ux,r=stage.getBoundingClientRect(),asp=Math.max(0.3,r.width/Math.max(1,r.height)),tv=Math.tan(cam.fov*Math.PI/360),el=0.8;
     const sheet=$('sheet'),sh=sheet&&getComputedStyle(sheet).display!=='none'?Math.min(0.5,sheet.getBoundingClientRect().height/Math.max(1,r.height)):0;
     let hx,hz,d;if(asp>=1||(DEF&&DEF.across)){const Lw=asp<1?L*DEF.across:L;hx=-uz;hz=ux;d=Math.max(Lw/2/(tv*asp),W*Math.cos(el)/2/tv/(1-sh))}else{hx=ux;hz=uz;d=Math.max(W/2/(tv*asp),L*Math.sin(el)*0.55/tv/(1-sh))}
     if(Math.abs(hx)<0.3?hz<0:hx<0){hx=-hx;hz=-hz}   /* from the east, the side the platform numbers read from; tracks running east-west: from the south (north at the top; a tiny hx flipped it) */
