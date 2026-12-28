@@ -398,7 +398,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-16';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-17';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -1172,12 +1172,21 @@ function placeLabels(){const w=stage.clientWidth,h=stage.clientHeight,lift=isRea
      only show once you are close */
   const far=cam.position.distanceTo(ctl.target)>140,few=far&&!cur&&w<600,capK={g:7,p:10,o:3},cnt={g:0,p:0,o:0};   /* a phone seen from afar keeps the main gates and platforms only */
   const bad=r=>placed.some(p=>ov(r,p))||OB.some(p=>ov(r,p))||r.x<2||r.x+r.w>w-RAILW||r.y<top0||r.y+r.h>h-2;
+  /* platform names keep the order of their platforms on the screen (点検 12.28-16: moved to a free spot, 「5・6番線」 sat above 「7・8番線」) */
+  const GRIDP=window.__GRIDP||(window.__GRIDP=(()=>{const g=[];for(let x=-250;x<=250;x+=25)for(let y=-132;y<=132;y+=12)g.push([x,y]);return g.sort((a,b)=>Math.hypot(a[0],a[1]*2)-Math.hypot(b[0],b[1]*2))})());   /* platform names must show: a wide grid of spots, near first */
+  const PO=[],TD=(()=>{const k=ST_ID;if(window.__TD&&window.__TD.k===k)return window.__TD;let n=0,mx=0,mz=0;const V=[];for(const sp of ((window.__D3||{}).spaces||[]))if(sp.c==='plat'&&sp.p)for(let i=0;i+1<sp.p.length;i+=2)V.push([sp.p[i],sp.p[i+1]]);
+    V.forEach(([x,z])=>{mx+=x;mz+=z;n++});if(!n)return window.__TD={k,x:1,z:0};mx/=n;mz/=n;let a=0,b=0,c=0;V.forEach(([x,z])=>{a+=(x-mx)**2;b+=(z-mz)**2;c+=(x-mx)*(z-mz)});const th=0.5*Math.atan2(2*c,a-b);return window.__TD={k,x:Math.cos(th),z:Math.sin(th)}})(),
+    scr=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return [(v.x+1)/2*w,(1-v.y)/2*h]},
+    ordOK=(el,q)=>{const n=el._nd;if(!n||!el.classList.contains('platl'))return true;const cx=q.x+q.w/2,cy=q.y+q.h/2;
+    return PO.every(o=>{const m=o.n,dx=n.x-m.x,dz=n.z-m.z,al=dx*TD.x+dz*TD.z,ax=dx-al*TD.x,az=dz-al*TD.z;if(Math.hypot(ax,az)<3)return true;
+      const y=Y(m.f),p0=scr(m.x,y,m.z),p1=scr(m.x+ax,y,m.z+az),sx=p1[0]-p0[0],sy=p1[1]-p0[1];return (cx-o.cx)*sx+(cy-o.cy)*sy>8*Math.hypot(sx,sy)})},   /* the names keep the platforms' order across the tracks (点検 12.28-16: 「5・6番線」 sat above 「7・8番線」) */
+    addPO=(el,q)=>{if(el.classList.contains('platl')&&el._nd)PO.push({n:el._nd,cx:q.x+q.w/2,cy:q.y+q.h/2})};labs.forEach(o=>{o.el._nd=o.n});
   rest.forEach(el=>{if(el.style.display==='none')return;const key=el.classList.contains('platl')||el.classList.contains('gate');
     if(far&&!key&&!el.classList.contains('wcl')&&!el.classList.contains('evl')){el.style.display='none';return}
     const kk=el.classList.contains('platl')?'p':el.classList.contains('gate')&&/改札|Gate/.test(el.textContent)?'g':'o';if(few&&cnt[kk]>=capK[kk]){el.style.display='none';return}
     const r=rect(el);if(!r.w){return}
-    if(!bad(r)){placed.push(r);cnt[kk]++;return}
-    if(key&&!cur){for(const [dx,dy] of [[0,-28],[0,28],[-90,0],[90,0],[0,-56],[0,56],[-90,-28],[90,-28],[-90,28],[90,28],[-140,0],[140,0],[0,-84],[0,84],[-140,-28],[140,-28],[-140,28],[140,28]]){   /* farther spots too: on a phone 「1・2番線」 found none of the near ones free (点検 15) */const q={x:r.x+dx,y:r.y+dy,w:r.w,h:r.h};if(!bad(q)){const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top);el.style.left=(ax+dx)+'px';el.style.top=(ay+dy)+'px';placed.push(q);
+    if(!bad(r)&&ordOK(el,r)){placed.push(r);addPO(el,r);cnt[kk]++;return}
+    if(key&&!cur){for(const [dx,dy] of [[0,-28],[0,28],[-90,0],[90,0],[0,-56],[0,56],[-90,-28],[90,-28],[-90,28],[90,28],[-140,0],[140,0],[0,-84],[0,84],[-140,-28],[140,-28],[-140,28],[140,28],...(el.classList.contains('platl')?GRIDP:[])]){   /* a platform name also slides sideways along its own row, which keeps the order */   /* farther spots too: on a phone 「1・2番線」 found none of the near ones free (点検 15) */const q={x:r.x+dx,y:r.y+dy,w:r.w,h:r.h};if(!bad(q)&&ordOK(el,q)){addPO(el,q);const ax=parseFloat(el.style.left),ay=parseFloat(el.style.top);el.style.left=(ax+dx)+'px';el.style.top=(ay+dy)+'px';placed.push(q);
       const c=el._bg||(el._bg=getComputedStyle(el).backgroundColor),ex=Math.max(q.x+6,Math.min(q.x+q.w-6,ax)),ey=Math.max(q.y,Math.min(q.y+q.h,ay));lines+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.2" fill="${c}"/>`;cnt[kk]++;return}}}
     el.style.display='none'});
   // stair / lift tags come last: only where they fit, platforms first, at most 8 (新宿 B1 drew 60 on top of each other)
