@@ -385,7 +385,7 @@ ko:{ttl:n=>`${n} 3D 길안내`,note:'시험판',hint:'한 손가락으로 이동
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-9';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-10';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -493,7 +493,7 @@ const isReal=()=>!!(DEF&&DEF.real);
 const GATEP=60;
 // one fare-line pass costs the same everywhere: a mapped gate, a guessed line (minimum cut) and a crossing with no gate in the
 // map. With less for a guess, routes went round a mapped gate through a guessed line (秋葉原 TX→6番線)
-const gw=e=>GATEP,GATEO=400;let GATEN=0;   // passing a gate's node counts only where the data says which side is paid (D.fx): in older data a gate node also relays walks inside the gates
+const gw=e=>GATEP,GATEO=400,GATEW=200;   /* GATEW: a restroom inside the gates first, but not one 200 m+ further (点検 12.28: 京葉線 1・2 → 664m) */let GATEN=0;   // passing a gate's node counts only where the data says which side is paid (D.fx): in older data a gate node also relays walks inside the gates
 function markGates(GL,tg,fx,tgin,fxa){const TG=tg?tg.map(i=>N['t'+i]).filter(Boolean):Object.values(N).filter(n=>n.k==='gate'&&!n.exit&&n.nm&&/改札|Gate/i.test(n.nm[0]));TG.forEach(n=>n.tg=1);GATEN=fx?1:0;
   if(fx){const id=i=>i<0?'t'+(-i-1):'s'+i,FX=new Map(),FA=new Map();fx.forEach(([a,b,g,ge,gc,ar])=>{const v=(g>=0?('t'+g+(ge?'~':'')):'1')+(gc?'?':'');FX.set(id(a)+'|'+id(b),v);FX.set(id(b)+'|'+id(a),v);if(ar!==undefined&&fxa){FA.set(id(a)+'|'+id(b),fxa[ar]);FA.set(id(b)+'|'+id(a),fxa[ar])}});for(const e of E){let v=FX.get(e.a+'|'+e.b);if(v===undefined)continue;const guess=v.endsWith('?');v=v.replace('?','');if(v==='1'){e.fx=1;e.fxa=FA.get(e.a+'|'+e.b)}else{e.gx=v.replace('~','');if(v.endsWith('~'))e.gxe=1}if(guess)e.gq=1;e.c+=gw(e)}}   /* gq: a guessed fare line (minimum cut); fxa: the fare area an unknown crossing enters, said in the steps */
   // a gate whose inside neighbours are known (D.tgin): split it into its inside point and an outside copy joined by one
@@ -542,7 +542,7 @@ function routeCore(s,g,m,oneway=true,inner=false){
   const ok=ALLOW[m].split(' '),dist={[s]:0},prev={},done=new Set(),hp=[[0,s]];
   // a trip with a platform at one end passes the fare line once, whichever gate: GATEP only steers between gates. A trip between
   // two points outside the platforms (gate→exit, exit→gate…) should not cut through the paid area: each pass costs GATEO there
-  const xg=(g==='WC'||g==='WCA')||!((N[s]&&N[s].k==='plat')||(N[g]&&N[g].k==='plat'))?GATEO-GATEP:0;   /* the nearest restroom from a platform is one inside the gates where there is one (点検 12.28: 東京・新宿の全ホームで改札の外へ出ていた) */
+  const xg=(g==='WC'||g==='WCA')?GATEW-GATEP:!((N[s]&&N[s].k==='plat')||(N[g]&&N[g].k==='plat'))?GATEO-GATEP:0;   /* the nearest restroom from a platform is one inside the gates where there is one (点検 12.28: 東京・新宿の全ホームで改札の外へ出ていた) */
   const isGoal=g==='WC'?(k=>N[k].wc&&(m!=='bf'||N[k].wcAcc!==false)):g==='WCA'?(k=>N[k].wc&&N[k].wcAcc):g==='EV'?(k=>N[k].ev):g==='LOCK'?(k=>N[k].lock):(()=>{const ps=platSet(g),S0=N[s];return ps?(k=>k===g||(ps.has(k)&&k!==s&&!(S0&&N[k].f===S0.f&&Math.hypot(N[k].x-S0.x,N[k].z-S0.z)<15))):(k=>k===g)})()   /* a platform point next to the start is no arrival (点検 12.28 難波 1・2→0番線: 「2mで到着」) */;let goal=null;
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
