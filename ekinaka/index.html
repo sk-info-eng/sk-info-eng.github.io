@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-37';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-38';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -454,7 +454,8 @@ const preloadAll=()=>Object.values(REAL).filter(c=>!c.lazy).forEach(c=>{getData(
 const PLN={ja:r=>r.length?`${r.join('・')}番線ホーム`:'ホーム',en:r=>r.length?`Platform ${r.join('/')}`:'Platform',zh:r=>r.length?`${r.join('・')}号站台`:'站台',ko:r=>r.length?`${r.join('·')}번 승강장`:'승강장'};
 function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
   O.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=AREA[a]||flNames(f);N['s'+i]={id:'s'+i,f,x,z,a}});
-  O.links.forEach(([a,b,d,t,g,es])=>{const A=N[id(a)],B=N[id(b)];if(!A||!B)return;E.push({a:A.id,b:B.id,t,g:g||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(A.x-B.x,A.z-B.z))})});
+  O.links.forEach(([a,b,d,t,g,x,y])=>{const dir=y===undefined?0:x||0,es=y===undefined?x:y;   /* 7つの線は [..,g,向き,推定]、6つは [..,g,推定]（12.29 点検 tenken_36） */
+    const A=N[id(a)],B=N[id(b)];if(!A||!B)return;E.push({a:A.id,b:B.id,t,g:g||0,dir,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(A.x-B.x,A.z-B.z))})});
   O.pois.forEach((p,i)=>{
     if(p.k==='plat'){if(p.show&&!p.ok&&!p.dup){const n=N['s'+p.n];if(n&&!n.nm){n.nm=['ja','en','zh','ko'].map((l,j)=>p.ln[j]);n.k='note';n.nodest=1}return}if(!p.ok||p.dup)return;const n=N['s'+p.n];if(!n||n.nm)return;const r=p.ref||[];n.nm=['ja','en','zh','ko'].map((l,j)=>(p.ln?p.ln[j]+' ':'')+PLN[l](r));n.k='plat';n.pref=r;n.pln=p.ln||null;if(p.est){n.est=1;E.forEach(e=>{if(e.a===n.id||e.b===n.id)e.est=1})}return}
     // a shop on a floor the map does not have (conn/shop_floor.py: nf, the old point m0): guided to the nearest point, with the floor in its name
