@@ -79,10 +79,10 @@
     // Speckled stone, grout, brass-edged double carborundum strip.
     let seed = 314159;
     const rand = () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);
-    fill('#cbc8c0', 256, 168, 768, 104);
+    fill('#a5a198', 256, 168, 768, 104);
     for (let i = 0; i < 2200; i++)
-      fill(i%2 ? '#b6b1a8' : '#e2dfd6', 258+rand()*760, 170+rand()*98, rand()*3, 1.5);
-    for (let i = 1; i < 4; i++) fill('#918e86', 260+i*190, 168, 1.6, 104);
+      fill(i%2 ? '#938f86' : '#b9b5ab', 258+rand()*760, 170+rand()*98, rand()*3, 1.5);
+    for (let i = 1; i < 4; i++) fill('#77746c', 260+i*190, 168, 1.6, 104);
     fill('#8b7958', 256, 172, 768, 22);
     fill('#ebe0c0', 256, 174, 768, 18);
     for (const y of [175, 184]) fill('#343a3b', 256, y, 768, 7);

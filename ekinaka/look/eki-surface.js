@@ -182,7 +182,7 @@
     }
     const walk=day?0xdad8d0:0xaaa9a5;
     const palette={
-      base:D.estCorrV?(day?0x8d9298:0x343a42):(day?0xcacac5:0x999da0),   /* 12.29: where conn/est_corr.py laid estimated floors along the walks (東京・新宿), the building outline itself is darker: the shape of the floor there is not in the data, and the walkable passages stand out from it */
+      base:D.estCorrV?(day?0x8d9298:0x6f6e6a):(day?0xcacac5:0x999da0),   /* 12.29: where conn/est_corr.py laid estimated floors along the walks (東京・新宿), the building outline itself is darker: the shape of the floor there is not in the data, and the walkable passages stand out from it. 12.29 -53 点検 iro_1: night 343a42 → 6f6e6a (beside the passages it looked like black holes; still darker than them) */
       out:day?0xb9bcbd:0x5d6368,walk,landing:walk,est:day?0xd6d2c4:0x9d9a90,   /* estimated floor: close to the walkway colour (点検 12.29: the brown hid tracks and walks); its dashed rim marks it */
       
       shop:day?0xdab990:0xb49070,other:day?0xbac5c7:0x8c99a3,
@@ -300,6 +300,28 @@
     paths(D.curbs,true,.18);   // pavement kerbs (conn/outdoor.py --wallsonly)
     paths(D.treads,false);
 
+    const WALKN=new Set();for (const e of list(E)) if (e&&e.t==='walk') {WALKN.add(e.a);WALKN.add(e.b);}
+    const WSEG=list(E).filter(e=>e&&e.t==='walk'&&N[e.a]&&N[e.b]&&N[e.a].f===N[e.b].f).map(e=>[N[e.a],N[e.b]]);
+    function walkIn(f,poly,n0,ux,uz) {   // does a walk on floor f cross the polygon? (sampled every 0.3 m; a walk from the pad's own node n0 is left out unless it heads back over the flight (ux,uz: up the flight))
+      const inP=(px,pz)=>{let c=false;for(let i=0,j=poly.length-2;i<poly.length-1;j=i++){const [xi,zi]=poly[i],[xj,zj]=poly[j];if(((zi>pz)!==(zj>pz))&&px<(xj-xi)*(pz-zi)/(zj-zi)+xi)c=!c;}return c;};
+      for (const [a,b] of WSEG) { if (a.f!==f) continue; if (a===n0||b===n0) { const o=a===n0?b:a,vx=o.x-n0.x,vz=o.z-n0.z; if (vx*ux+vz*uz>-0.3*Math.hypot(vx,vz)) continue; } const L=Math.hypot(b.x-a.x,b.z-a.z),k=Math.max(1,Math.ceil(L/.3));
+        for (let i=0;i<=k;i++) if (inP(a.x+(b.x-a.x)*i/k,a.z+(b.z-a.z)*i/k)) return true; }
+      return false;
+    }
+    const FLS=list(E).filter(e=>e&&(e.t==='stairs'||e.t==='esc')&&N[e.a]&&N[e.b]&&N[e.a].f!==N[e.b].f);
+    function over(n,qx,qz) {   // does a flight pass under the 3.4 m pad at node n, between 0.3 m and 3.45 m below its floor?
+      const yn=Y(n.f);
+      for (const g of FLS) {
+        const a=N[g.a],b=N[g.b];if (a===n||b===n) continue;
+        const dx=b.x-a.x,dz=b.z-a.z,L2=dx*dx+dz*dz;if (L2<1) continue;
+        for (const [cx,cz] of [[0,0],[-1.7,-1.7],[1.7,-1.7],[1.7,1.7],[-1.7,1.7]]) {
+          const px=qx+cx,pz=qz+cz,t=((px-a.x)*dx+(pz-a.z)*dz)/L2;if (t<0||t>1) continue;
+          if (Math.hypot(a.x+dx*t-px,a.z+dz*t-pz)>1.3) continue;
+          const d=yn-(Y(a.f)+(Y(b.f)-Y(a.f))*t);if (d>0.3&&d<3.45) return true;
+        }
+      }
+      return false;
+    }
     const seen=new Set();
     for (const e of list(E)) {
       if (!e||!['stairs','esc','elev'].includes(e.t)) continue;
@@ -308,9 +330,25 @@
       for (const n of [a,b]) {
         const {x,z}=n, f=floor(n.f), key=[n.f,Math.round(x),Math.round(z)].join('|');
         if (!f||seen.has(key)||covered(f,x,z)) continue;
+        if (!WALKN.has(n.id)&&over(n,x,z)) continue;   // 12.29 -51: the pad of a dead end (no walk from it) would hang over another flight that runs below it (heads hit it: 東京 t60-t257 under the pad of s324). Where a walk starts there, the pad stays: it carries the walk
         seen.add(key);
-        const r=ring(T,[x-1.7,z-1.7,x+1.7,z-1.7,x+1.7,z+1.7,x-1.7,z+1.7],false);
-        if (r) solid(f,[r],'landing');
+        const sq=[[x-1.7,z-1.7],[x+1.7,z-1.7],[x+1.7,z+1.7],[x-1.7,z+1.7],[x-1.7,z-1.7]];
+        const o=n===a?b:a, PCL=window.polygonClipping;
+        let polys=[[sq]];
+        // 12.29 -51: at the top of a flight, the part of the pad over the flight's own last steps is left out (it hung 1.7 m back over them and heads hit it).
+        // Up to 0.5 m stays under the end so the end stands on it (less on a steep flight: at most 0.3 m below the pad). The rest of the pad stays: walks leave it to every side
+        if (e.t!=='elev'&&n.f>o.f&&PCL&&!FLS.some(g=>g!==e&&(g.a===n.id||g.b===n.id)&&N[g.a===n.id?g.b:g.a].f>n.f)) {   /* not where another flight goes on up from this end: its foot stands on the pad */
+          const L=Math.hypot(x-o.x,z-o.z);
+          if (L>1) {
+            const ux=(x-o.x)/L,uz=(z-o.z)/L,dh=Math.abs(Y(a.f)-Y(b.f))||1,back=Math.min(.5,.3*L/dh),hw=1.0;   /* the middle 2 m of the flight: walks leaving the pad beside the flight keep their floor */
+            const P=(l,q)=>[x+ux*l-uz*q,z+uz*l+ux*q],band=[P(-back,-hw),P(-2.6,-hw),P(-2.6,hw),P(-back,hw),P(-back,-hw)];
+            if (!walkIn(n.f,band,n,ux,uz)) try { polys=PCL.difference([sq],[band]); } catch (_) { polys=[[sq]]; }   /* 12.29 -53: not where a walk crosses the band (新宿 s520–s526: walks between three stair tops lost their floor) */
+          }
+        }
+        for (const pg of polys) {
+          const rs=pg.map((r,k)=>ring(T,r.slice(0,-1).flat(),k>0)).filter(Boolean);
+          if (rs.length) solid(f,rs,'landing');
+        }
       }
     }
     window.__landings=seen.size;

@@ -644,7 +644,7 @@
   }
 
   function signs(f,poly,art,phone) {
-    const y = f.y+.08+2.90, span = poly.hi-poly.lo;
+    const span = poly.hi-poly.lo;
     const count = Math.max(1,Math.round(span/40)), step = span/count;
     let facing = -1;   /* reads upright from the east, the side the map opens on */
     for (let i = 0; i < count; i++) {
@@ -655,7 +655,8 @@
         if (board) break;
       }
       if (board) {
-        const {point:P,w} = board, h = w/4;
+        const {point:P} = board, w = Math.min(board.w,3.6), h = w/4;
+        const y = f.y+Math.min(2.98,3.14-h/2);   /* the top stays under a 3.3 m ceiling, so the ceiling never cuts the letters */
         housing(f.metal,P,0,y,0,w+.10,h+.10,.19,0x29313b);
         for (const s of [-1,1]) {
           // Reverse the local horizontal axis for the rear face, never mirror text.
