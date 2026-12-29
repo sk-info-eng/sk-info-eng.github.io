@@ -398,7 +398,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-25';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-26';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -906,14 +906,16 @@ function cutOpenings(D,F){
     // a line whose two ends meet closes into a ring
     for(const w of add)if(w.length>7&&Math.hypot(w[1]-w[w.length-2],w[2]-w[w.length-1])<0.8)w.push(w[1],w[2]);
     walls=[...walls.slice(0,walls.length-(D.netW||0)),...add,...walls.slice(walls.length-(D.netW||0))];window.__openRails=add.length}
-  window.__openings=n;window.__CUTS=cuts;return {...D,floors:fl2,spaces:sp2,decks:dk1,rails,walls}}
+  window.__openings=n;window.__CUTS=cuts;return {...D,floors:fl2,spaces:sp2,decks:dk1,rails,walls,tact:cutAll(D.tact||[])}}   /* the yellow strips too: a strip drawn across a stair opening looked like a bar over the stairs (東京 中央線・新幹線ホーム) */
 function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad:{},deck:{},pier:{},tun:{}},put=(k,f,g)=>(G[k][f]=G[k][f]||[]).push(g);
   const LV={};for(const s of [...(D.floors||[]),...(D.spaces||[]),...(D.decks||[])])(LV[s.o]=LV[s.o]||[]).push(s);
   const covered=(x,z,f)=>[[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>(LV[f]||[]).some(s=>inSp(x+dx,z+dz,s)));
   // landings where a flight or a gate ends with nothing under it
+  const inCut=(x,z,f)=>((window.__CUTS||{})[f]||[]).some(c=>{const r=c[0];let h=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,zi]=r[i],[xj,zj]=r[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)h=!h}return h});
   let pads=0;const pad=(x,z,f,s,c,len)=>{const g=new THREE.BoxGeometry(3.6,0.3,len);g.rotateY(Math.atan2(s,c));g.translate(x,Y(f)-0.15,z);put('pad',f,g);pads++};
   for(const g of F){const ends=g.e.t==='elev'?[[g.low.x,g.low.z,g.low.f,0],[g.high.x,g.high.z,g.high.f,0]]:[[g.x,g.z,g.low.f,-1],[g.high.x,g.high.z,g.high.f,1]];
-    for(const [x,z,f,k] of ends)if(!covered(x,z,f))pad(x+g.s*k*1.6,z+g.c*k*1.6,f,g.s,g.c,g.e.t==='elev'?3.6:3.4)}
+    /* a flight end that sits inside another flight's opening would get a board hanging in the opening (東京 中央線1・2番線): no board there */
+    for(const [x,z,f,k] of ends)if(!covered(x,z,f)&&!inCut(x,z,f))pad(x+g.s*k*1.6,z+g.c*k*1.6,f,g.s,g.c,g.e.t==='elev'?3.6:3.4)}
   for(const id in N){const n=N[id];if(n.k==='gate'&&Number.isInteger(n.f)&&!covered(n.x,n.z,n.f))pad(n.x,n.z,n.f,0,1,4)}
   // decks under platforms and tracks
   const segD=(px,pz,ax,az,bx,bz)=>{const dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz,t=L?Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/L)):0;return Math.hypot(px-ax-t*dx,pz-az-t*dz)};
