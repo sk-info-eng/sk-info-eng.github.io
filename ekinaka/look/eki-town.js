@@ -29,9 +29,15 @@
     B.quad(p(a,-1,0),p(b,-1,0),p(b,1,0),p(a,1,0),[0,-1,0],k);B.quad(p(a,1,0),p(b,1,0),p(b,1,h),p(a,1,h),[nx*2/w,0,nz*2/w],k);B.quad(p(a,-1,0),p(b,-1,0),p(b,-1,h),p(a,-1,h),[-nx*2/w,0,-nz*2/w],k)}
   function paving(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,128,128);
     for(let i=0;i<4;i++)for(let j=0;j<4;j++){const v=236+((i*7+j*11+i*j*5)%5)*5;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(i*32,j*32,32,32)}
-    g.fillStyle='#fff';g.fillRect(34,34,28,28);g.strokeStyle='rgba(70,70,70,.42)';g.lineWidth=1.6;for(let i=0;i<4;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,128);g.moveTo(0,i*32);g.lineTo(128,i*32);g.stroke()}
+    g.fillStyle='#fff';g.fillRect(34,34,28,28);g.strokeStyle='rgba(70,70,70,.24)';g.lineWidth=1.6;for(let i=0;i<4;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,128);g.moveTo(0,i*32);g.lineTo(128,i*32);g.stroke()}
     const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
-  function windows(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,64,64);g.fillStyle='#74818b';g.fillRect(9,14,46,32);g.fillStyle='#8f9ba4';g.fillRect(9,14,46,6);
+  // four kinds of facade: small windows, long bands, glass, balconies
+  function windows(k){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),R=(f,...a)=>{g.fillStyle=f;g.fillRect(...a)};R('#fff',0,0,64,64);
+    if(k===4){R('#c9c5ba',0,0,64,64);R('#4b5a62',3,8,36,50);R('#7f929b',4,9,16,48);R('#6b7d86',21,9,17,48);R('#8d9da4',42,20,19,30);R('#e9dfc4',42,20,19,8);R('#b9553f',42,8,19,9);R('#5a4c40',3,56,36,3)}
+    else if(k===1){R('#5f6d78',0,16,64,27);R('#8595a1',0,16,64,7);R('#d8dad9',0,16,2,27);R('#d8dad9',31,16,2,27);R('#dcdcd8',0,46,64,2)}
+    else if(k===2){R('#7f97a8',0,0,64,64);R('#a3b8c5',0,4,64,20);R('#66808f',0,44,64,16);for(let i=0;i<4;i++)R('#d3dade',i*16,0,2,64);R('#d3dade',0,0,64,3)}
+    else if(k===3){R('#66727a',5,8,54,34);R('#c9ced0',31,8,2,34);R('#eceae5',0,34,64,20);R('#b9b8b2',0,54,64,3);R('#a9a9a4',0,34,64,2)}
+    else{R('#74818b',9,14,20,30);R('#74818b',35,14,20,30);R('#97a4ad',9,14,20,8);R('#97a4ad',35,14,20,8);R('#cfcfca',6,45,52,2)}
     const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t}
   function signs(S,Y){if(!S.length)return null;const uniq=[],at=s=>{const k=s.k+'|'+s.t+'|'+(s.t2||'')+'|'+(s.s||'')+'|'+Math.round(s.w/s.h);let i=uniq.findIndex(u=>u.key===k);if(i<0){i=uniq.length;uniq.push({key:k,s})}return i},idx=S.map(at),bak=S.map(s=>s.k==='plat'&&s.s?at(Object.assign({},s,{s:s.s==='l'?'r':'l'})):at(s));   /* the platform number stays on the track side of both faces */
     const n=uniq.length,cv=document.createElement('canvas'),rh=64;cv.width=1024;cv.height=THREE.MathUtils.ceilPowerOfTwo(Math.max(64,Math.ceil(n/2)*rh));const g=cv.getContext('2d'),UVR=[];
@@ -46,24 +52,32 @@
   function clear(){G.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});G.clear();built=null}
   root.EKI_TOWN={group:G,U,clear,
     eye(cam,Y,floors){if(!built||U.value<.6)return null;let f=null;for(const q of floors)if(Y(q)<=cam.position.y+.4&&(f===null||q>f))f=q;return f===null?null:{f}},
-    build(T,Y,gap){clear();if(!T)return;const S=gap/6.5,CE=Buf(),B=Buf(),L=Buf(),W=Buf(),h=(f,v)=>{if(typeof v==='number')return Y(f)+v;if(v[0]==='deck')return Y(v[1])-1.25;return Y(f)+v[0]+v[1]*S},lim=gap*.84;
+    build(T,Y,gap){clear();if(!T)return;const S=gap/6.5,CE=Buf(),B=Buf(),L=Buf(),W=[0,1,2,3,4].map(Buf),h=(f,v)=>{if(typeof v==='number')return Y(f)+v;if(v[0]==='deck')return Y(v[1])-1.25;return Y(f)+v[0]+v[1]*S},lim=gap*.84;
       for(const s of T.solid){const r=pts(s.p),H=(s.h||[]).map(pts);let a=h(s.f,s.a),b=h(s.f,s.b);if(s.k==='c'){const d=Math.max(0,a-Y(s.f)-lim);a-=d;b-=d}if(b<=a)continue;if(s.k==='c'){CE.face(r,H,a,-1,0xd4d4ce);CE.face(r,H,b,1,0x9b9d9c);continue}
         B.face(r,H,b,1,s.c);s.k==='r'?CE.face(r,H,a,-1,0xaeb4b5):B.face(r,H,a,-1,s.c);walls(B,r,a,b,s.c);H.forEach(q=>walls(B,q,a,b,s.c,true))}
       for(const b of T.box){const lamp=b[8]<0,y=Math.min(b[3],b[3]>2.5?lim-.1:9);box(lamp?L:B,b[0],Y(b[2])+y,b[1],b[4],b[5],b[6],b[7],lamp?0xffffff:b[8])}
       // platform roofs: low along the middle, rising to the edges, on steel frames
       for(const r of T.roof){const n=r.s.length/3,yc=Y(r.f)+3.5,ye=yc+.75,[ux,uz]=r.u,v=(i,s,y)=>[r.s[i*3]-uz*r.s[i*3+2]*s,y,r.s[i*3+1]+ux*r.s[i*3+2]*s];
-        for(let i=0;i<n;i++){const c=v(i,0,yc);for(const s of [-1,1]){const e=v(i,s,ye);bar(B,[c[0],c[1]-.24,c[2]],[e[0],e[1]-.2,e[2]],.16,.2,0x6b6359);
-            if(i+1<n){const c2=v(i+1,0,yc),e2=v(i+1,s,ye);B.quad(c,e,e2,c2,[0,-1,0],0xa39a8b);B.quad([c[0],c[1]+.12,c[2]],[e[0],e[1]+.12,e[2]],[e2[0],e2[1]+.12,e2[2]],[c2[0],c2[1]+.12,c2[2]],[0,1,0],0x8d9294);
-              B.quad(e,e2,[e2[0],e2[1]+.12,e2[2]],[e[0],e[1]+.12,e[2]],[-uz*s,0,ux*s],0x5b554d);
-              for(const k of [.33,.62,.95]){const y=yc+.75*k-.1;bar(B,v(i,s*k,y),v(i+1,s*k,y),.09,.1,0x766e63)}
-              if(i%2===0)bar(B,v(i,s*.62,yc+.2),v(i+1,s*.95,yc+.42),.07,.08,0x766e63)}}}}
+        for(let i=0;i<n;i++){const c=v(i,0,yc);for(const s of [-1,1]){const e=v(i,s,ye);bar(B,[c[0],c[1]-.24,c[2]],[e[0],e[1]-.2,e[2]],.18,.24,0x74797b);
+            if(i+1<n){const c2=v(i+1,0,yc),e2=v(i+1,s,ye);B.quad(c,e,e2,c2,[0,-1,0],0xa5a59d);B.quad([c[0],c[1]+.12,c[2]],[e[0],e[1]+.12,e[2]],[e2[0],e2[1]+.12,e2[2]],[c2[0],c2[1]+.12,c2[2]],[0,1,0],0x8d9294);
+              B.quad(e,e2,[e2[0],e2[1]+.12,e2[2]],[e[0],e[1]+.12,e[2]],[-uz*s,0,ux*s],0x6a6f71);
+              if(r.s[i*3+2]>1.2){const m=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t],y=yc+.75*.42-.22,a=v(i,s*.42,y),b=v(i+1,s*.42,y);bar(L,m(a,b,.22),m(a,b,.78),.2,.07,0xfffdeb);bar(B,m(a,b,.02),m(a,b,.98),.07,.05,0x8d9294)}   /* strip lights along the platform */
+              for(const k of [.33,.62,.95]){const y=yc+.75*k-.1;bar(B,v(i,s*k,y),v(i+1,s*k,y),.09,.1,0x868b8c)}
+              if(i%2===0)bar(B,v(i,s*.62,yc+.2),v(i+1,s*.95,yc+.42),.07,.08,0x868b8c)}}}}
+      const SB=Buf();for(const b of T.sb||[])box(SB,b[0],Y(b[2])+Math.min(b[3],lim),b[1],b[4],b[5],b[6],b[7],b[8]);if(SB.P.length){const o=SB.mesh(lit({},0,true));o.userData.open=1;G.add(o)}   /* shop signs go when their wall goes */
+      // roofed shopping street: a low vault on ribs, with a line of light down each side
+      for(const r of T.arc||[]){const n=r.s.length/3,[ux,uz]=r.u,y0=Y(r.f)+5.4,K=[-1,-.72,-.38,0,.38,.72,1],hh=k=>1.9*Math.sqrt(Math.max(0,1-k*k*.94)),v=(i,k,d)=>[r.s[i*3]-uz*r.s[i*3+2]*k,y0+hh(k)+(d||0),r.s[i*3+1]+ux*r.s[i*3+2]*k];
+        for(let i=0;i<n;i++){for(let q=0;q<6;q++){bar(B,v(i,K[q],-.16),v(i,K[q+1],-.16),.16,.16,0xaab0b0);if(i+1<n){const a=v(i,K[q]),b=v(i,K[q+1]),c=v(i+1,K[q+1]),d=v(i+1,K[q]);CE.quad(a,b,c,d,[0,-1,0],q===0||q===5?0xc3cbcd:0xe9ebe2);B.quad(a,b,c,d,[0,1,0],0xb9c0c0)}}
+          if(i+1<n)for(const k of [-.8,.8]){const a=v(i,k,-.3),b=v(i+1,k,-.3);bar(L,a,b,.16,.08,0xfffdeb)}}}
       for(const w of T.wire||[]){const y=Y(w[0])+4.05,v=[];for(let i=1;i+1<w.length;i+=2)v.push([w[i],y,w[i+1]]);for(let i=0;i+1<v.length;i++){bar(B,v[i],v[i+1],.035,.035,0x3b3d3e);bar(B,[v[i][0],y+.85,v[i][2]],[v[i+1][0],y+.85,v[i+1][2]],.035,.035,0x3b3d3e)}}
-      for(const b of T.bld){const r=pts(b.slice(2)),y0=Y(T.ground)-.9,y1=y0+Math.abs(b[0])*S;let yb=y0;if(b[0]<0){yb=Y(T.ground)+3.7;walls(B,r,y0,y0+1.4,0x8f8c86);walls(B,r,y0+1.4,yb-.65,0x64747c);walls(B,r,yb-.65,yb,[0xb7a68c,0x7f8f86,0xa98877,0x8c93a3,0xd0ccc0][Math.abs(Math.round(r[0][0]*7+r[0][1]*3))%5])}   /* shop fronts along the street, near the station */
-        walls(W,r,yb,y1,b[1],false,3.2);B.face(r,[],y1,1,0x9b9d9c)}
+      for(const b of T.bld){const r=pts(b.slice(2)),y0=Y(T.ground)-.9,y1=y0+Math.abs(b[0])*S;let yb=y0;if(b[0]<0){yb=Y(T.ground)+3.7;walls(B,r,y0,y0+1.05,0x8f8c86);walls(W[4],r,y0+1.05,yb-.65,0xffffff,false,3.6);walls(B,r,yb-.65,yb,[0xb7a68c,0x7f8f86,0xa98877,0x8c93a3,0xd0ccc0][Math.abs(Math.round(r[0][0]*7+r[0][1]*3))%5])}   /* shop fronts along the street, near the station */
+        walls(W[b[1]>>>24],r,yb,y1,b[1]&0xffffff,false,3.2);B.face(r,[],y1,1,0x9b9d9c)}
+      const SH=Buf();for(const b of T.box)if(b[3]===0&&b[5]>1.2&&b[4]<4&&b[8]>=0){const c=Math.cos(b[7]),q=Math.sin(b[7]),y=Y(b[2])+.012;for(const e of [.1,.24,.42]){const w=b[4]/2+e,d=b[6]/2+e,p=(u,v)=>[b[0]+u*c+v*q,y,b[1]-u*q+v*c];SH.quad(p(-w,-d),p(w,-d),p(w,d),p(-w,d),[0,1,0],0x1c2024)}}
+      if(SH.P.length){const o=SH.mesh(door(new THREE.MeshBasicMaterial({color:0x1c2024,transparent:true,opacity:.13,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6})));G.add(o)}
       G.add(B.mesh(lit()));
       if(CE.P.length)G.add(CE.mesh(door(new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))));
       if(L.P.length)G.add(L.mesh(door(new THREE.MeshBasicMaterial({vertexColors:true}))));
-      if(W.P.length){const o=W.mesh(lit({map:windows()},0,true));o.userData.open=1;G.add(o)}
+      W.forEach((w,k)=>{if(w.P.length){const o=w.mesh(lit({map:windows(k)},0,true));o.userData.open=1;G.add(o)}});
       const sg=signs(T.sign,Y);if(sg)G.add(sg);
       const [x0,z0,x1,z1]=T.bbox,gp=Buf(),y=Y(T.ground)+(T.gy===undefined?-1.28:T.gy),m=700;gp.face([[x0-m,z0-m],[x1+m,z0-m],[x1+m,z1+m],[x0-m,z1+m]],(T.gh||[]).map(pts),y,1,0x8b8f92);const gm=gp.mesh(lit());gm.userData.open=1;G.add(gm);
       if(T.land&&T.land.length){const LB=Buf();for(const q of T.land)LB.face(pts(q.p),(q.h||[]).map(pts),Y(q.f===undefined?T.ground:q.f)+q.y,1,q.c,q.c===0x5c6064||q.y>.06?0:q.f===undefined?3.2:2.2);const m=lit({map:paving(),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),o=LB.mesh(m);o.userData.open=1;G.add(o)}

@@ -398,7 +398,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-21';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-22';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -811,6 +811,10 @@ function buildTrack(D,addMesh,addLines){const PH=1.0,BG={},RG={},SL={},m4=new TH
   const TG={};(D.tact||[]).forEach(s=>(TG[s.o]=TG[s.o]||[]).push(ring2shape(s.p,s.h)));
   for(const f in TG){let g;try{g=new THREE.ExtrudeGeometry(TG[f],{depth:0.03,bevelEnabled:false,curveSegments:1})}catch(e){g=new THREE.ShapeGeometry(TG[f])}addMesh(g,+f,0xf2c21b,1,Y(+f)+0.13,1)}
   (D.marks||[]).forEach(m=>world.add(markModel(m)))}
+/* names of places with no point of the walk network on them (json areaN [{f,x,z,ja,en,zh,ko}], 難波 なんばウォーク on B1: 点検 地下1階に名札が無い) */
+function areaNames(D){for(const a of D.areaN||[]){const nm=a[L]||a.ja,cv=document.createElement('canvas'),g=cv.getContext('2d'),fs=30;g.font=`700 ${fs}px sans-serif`;const w=Math.ceil(g.measureText(nm).width)+28;cv.width=w;cv.height=fs+18;
+  g.fillStyle='rgba(30,38,46,.86)';g.beginPath();g.roundRect?g.roundRect(0,0,w,cv.height,10):g.rect(0,0,w,cv.height);g.fill();g.fillStyle='#e8eef3';g.font=`700 ${fs}px sans-serif`;g.textBaseline='middle';g.fillText(nm,14,cv.height/2+1);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false,sizeAttenuation:false}));const sc=0.00036;sp.scale.set(w*sc,cv.height*sc,1);sp.position.set(a.x,Y(a.f)+2.5,a.z);sp.renderOrder=20;sp.userData={f:a.f,o:1};world.add(sp)}}
 function markModel(m){const G=new THREE.Group(),y=Y(m.f),M=(c,o=1)=>new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:o}),add=(g,c,x,yy,z)=>{const o=new THREE.Mesh(g,M(c));o.position.set(m.x+x,y+yy,m.z+z);o.userData={o:1};G.add(o);return o};
   G.userData={f:m.f};
   if(m.t==='bell'){// the Silver Bell: a silver bell hanging in a frame on a round base
@@ -957,7 +961,7 @@ function buildTokyo(D){
   if(D.geoV===2&&window.EKI_SURFACE&&window.EKI_PLATFORM&&window.EKI_PARTS){
     const F=flights(),D3=cutOpenings(D,F);window.__F=F;window.__D3=D3;if(D3.spaces&&D3.spaces.some(s=>s.dn))setTimeout(vtags,0);   /* the tags were written before the named decks were known */
     const c={THREE,D:D3,N,E,Y,P3,TH,WH,PH:1,phone:Math.min(innerWidth,innerHeight)<600};
-    [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));connectWorld(D3,F);{const n0=world.children.length;exitMarks();world.children.slice(n0).forEach(o=>o.userData.town=1)}return}
+    [EKI_SURFACE,EKI_PLATFORM,EKI_PARTS].forEach(m=>m.build(c).forEach(o=>world.add(o)));connectWorld(D3,F);areaNames(D);{const n0=world.children.length;exitMarks();world.children.slice(n0).forEach(o=>o.userData.town=1)}return}
   const V2=D.geoV===2,THK2=V2?{plat:1.0,walk:0.25,shop:0.12,other:0.25,wc:0.12,elev:0.12,stairs:0.3,esc:0.3}:THK;
   const addMesh=(g,f,col,op,y,ro=1,extra={})=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,transparent:true,opacity:op,...extra}));m.rotation.x=-Math.PI/2;m.position.y=y;m.userData={f,o:op};m.renderOrder=ro;world.add(m);return m};
   const addLines=(arr,f,col,op,y)=>{if(!arr.length)return;const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));ln.position.y=y;ln.userData={f,o:op};world.add(ln)};
@@ -1558,7 +1562,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   {const sb=SK<0?(PHONE.matches&&!SIDE.matches&&!sheet.classList.contains('hid')?sheet.offsetHeight:0):$('nav').offsetHeight,rest=$('fls').parentNode.offsetHeight-$('fls').offsetHeight,mh=Math.max(120,stage.clientHeight-sb-rest-24)+'px';if($('fls').style.maxHeight!==mh)$('fls').style.maxHeight=mh}
   if(window.EKI_TOWN){const u=EKI_TOWN.tick(cam,ctl,world,hemi);let el=$('townest');   /* what is guessed in the roofs and the town says so on screen */
     if(!el){el=document.createElement('div');el.id='townest';el.className='attr';el.style.cssText='top:40px;opacity:.9';stage.appendChild(el)}
-    const on=u>.5;if(el.hidden===on||(on&&el._l!==L)){el.hidden=!on;el._l=L;if(on)el.textContent={ja:'⚠ 屋根・柱・天井・看板・発車標・道幅・架線の高さは推定（OpenStreetMap から）',en:'⚠ Roofs, pillars, ceilings, signs, departure boards, road widths and wire heights are estimated (from OpenStreetMap)',zh:'⚠ 屋顶・柱子・天花板・标牌・发车显示屏・道路宽度・架线高度为推测（来自 OpenStreetMap）',ko:'⚠ 지붕・기둥・천장・간판・발차 안내판・도로 폭・가선 높이는 추정（OpenStreetMap 기반）'}[L]||''}}
+    const on=u>.5;if(el.hidden===on||(on&&el._l!==L)){el.hidden=!on;el._l=L;if(on)el.textContent={ja:'⚠ 屋根・柱・天井・看板・発車標・道幅・架線の高さ、建物の窓と店の入口、袖看板、券売機、駅員の窓口、商店街の屋根と門は推定（OpenStreetMap から）',en:'⚠ Roofs, pillars, ceilings, signs, departure boards, road widths, wire heights, building windows and shop fronts, hanging signs, ticket machines, the ticket office and the shopping street roof and gate are estimated (from OpenStreetMap)',zh:'⚠ 屋顶・柱子・天花板・标牌・发车显示屏・道路宽度・架线高度、建筑窗户与店铺入口、侧挂招牌、售票机、人工售票窗口、商店街顶棚与门为推测（来自 OpenStreetMap）',ko:'⚠ 지붕・기둥・천장・간판・발차 안내판・도로 폭・가선 높이, 건물 창문과 가게 입구, 돌출 간판, 매표기, 역무원 창구, 상점가 지붕과 문은 추정（OpenStreetMap 기반）'}[L]||''}}
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
