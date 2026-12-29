@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-39';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-40';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -547,6 +547,7 @@ function route(s,g,m,oneway=true){
   const r1=routeCore(s,g,m,oneway,false);
   if(!((N[s+'o']&&N[s].fa)||(N[g]&&N[g+'o']&&N[g].fa)))return r1;
   const r2=routeCore(s,g,m,oneway,true);if(!r2)return r1;
+  if((N[s].tx||N[g].tx)&&(!r1||r2.cost<r1.cost))return r2;   /* 12.29 点検 shinjuku_38: 乗換口（tgx）へは改札の中の道を先に（段なしで乗換口→小田急 西口地下改札が改札の外を763m回った） */
   const gs=r2.ES.map((e,i)=>e.fx?'FX':e.gx?String(e.gx).replace('~',''):null).filter(x=>x&&x!==s&&x!==g);
   if(gs.length&&gs.every(x=>x!=='FX'&&N[x]&&N[x].tx)&&(!r1||r2.raw<r1.raw))return r2;
   return r1}
@@ -1331,7 +1332,7 @@ function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.b
   labs.forEach(o=>{const on=RGS.has(o.id)&&!o.el.classList.contains('s')&&!o.el.classList.contains('g');o.el.classList.toggle('rg',on);if(on)o.el.classList.remove('dim')});const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
   /* notes for a route that passes a place changed after the map data (D.rnote: box, floor, 4 languages; 新宿 西口地下の仮の通路 12.19〜) */
-  {const RN=(window.__D3&&__D3.rnote)||[],li=['ja','en','zh','ko'].indexOf(L);for(const q of RN){const Q=q.n?(q._s||(q._s=new Set(q.n.map(i=>'t'+i)))):null;if((Q?cur.P.filter(id=>Q.has(id)).length:cur.P.filter(id=>N[id]&&N[id].f===q.f&&N[id].x>=q.b[0]&&N[id].x<=q.b[2]&&N[id].z>=q.b[1]&&N[id].z<=q.b[3]).length)>=2)$('sum').innerHTML+=`<span class="rnote">⚠ ${esc(q.t[li<0?0:li])}</span>`}}
+  {const RN=(window.__D3&&__D3.rnote)||[],li=['ja','en','zh','ko'].indexOf(L);for(const q of RN){if(q.m&&!q.m.includes(S.mode))continue;   /* q.m: この道の種類の時だけ（12.29） */const Q=q.n?(q._s||(q._s=new Set(q.n.map(i=>'t'+i)))):q.s?(q._s||(q._s=new Set(q.s.map(i=>'s'+i)))):null;if((Q?cur.P.filter(id=>Q.has(id)).length:cur.P.filter(id=>N[id]&&N[id].f===q.f&&N[id].x>=q.b[0]&&N[id].x<=q.b[2]&&N[id].z>=q.b[1]&&N[id].z<=q.b[3]).length)>=2)$('sum').innerHTML+=`<span class="rnote">⚠ ${esc(q.t[li<0?0:li])}</span>`}}
   $('strip').innerHTML=st.out.map(s=>`<span class="ic ${s.ic}">${icon(s)}</span>`).join('<span class="ar">›</span>');
   $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}</div></span></li>`).join('');
   placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');
