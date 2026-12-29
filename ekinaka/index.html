@@ -398,7 +398,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-23';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-24';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -1562,7 +1562,9 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   {const sb=SK<0?(PHONE.matches&&!SIDE.matches&&!sheet.classList.contains('hid')?sheet.offsetHeight:0):$('nav').offsetHeight,rest=$('fls').parentNode.offsetHeight-$('fls').offsetHeight,mh=Math.max(120,stage.clientHeight-sb-rest-24)+'px';if($('fls').style.maxHeight!==mh)$('fls').style.maxHeight=mh}
   if(window.EKI_TOWN){const u=EKI_TOWN.tick(cam,ctl,world,hemi);let el=$('townest');   /* what is guessed in the roofs and the town says so on screen */
     if(!el){el=document.createElement('div');el.id='townest';el.className='attr';el.style.cssText='top:40px;opacity:.9';stage.appendChild(el)}
-    const on=u>.5;if(el.hidden===on||(on&&el._l!==L)){el.hidden=!on;el._l=L;if(on)el.textContent={ja:'⚠ 屋根・柱・天井・看板・発車標・道幅・架線の高さ、建物の窓と店の入口、袖看板、券売機、駅員の窓口、商店街の屋根と門は推定（OpenStreetMap から）',en:'⚠ Roofs, pillars, ceilings, signs, departure boards, road widths, wire heights, building windows and shop fronts, hanging signs, ticket machines, the ticket office and the shopping street roof and gate are estimated (from OpenStreetMap)',zh:'⚠ 屋顶・柱子・天花板・标牌・发车显示屏・道路宽度・架线高度、建筑窗户与店铺入口、侧挂招牌、售票机、人工售票窗口、商店街顶棚与门为推测（来自 OpenStreetMap）',ko:'⚠ 지붕・기둥・천장・간판・발차 안내판・도로 폭・가선 높이, 건물 창문과 가게 입구, 돌출 간판, 매표기, 역무원 창구, 상점가 지붕과 문은 추정（OpenStreetMap 기반）'}[L]||''}}
+    /* on a phone the full list wraps to 4 lines and hides the labels under it (WC at 中野北口): show a short line there, tap for the full list */
+    const on=u>.5,sh=innerWidth<600&&!el._full;if(!el._t){el._t=1;el.style.pointerEvents='auto';el.addEventListener('click',()=>{el._full=!el._full;el._l=null})}
+    if(el.hidden===on||(on&&el._l!==L+sh)){el.hidden=!on;el._l=L+sh;if(on)el.textContent=(sh?{ja:'⚠ 屋根・建物・看板・設備の形と細部は推定（OpenStreetMap から）▸',en:'⚠ Roofs, buildings, signs and fittings are estimated (from OpenStreetMap) ▸',zh:'⚠ 屋顶・建筑・标牌・设施的形状与细节为推测（来自 OpenStreetMap）▸',ko:'⚠ 지붕・건물・간판・설비의 형태와 세부는 추정（OpenStreetMap 기반）▸'}:{ja:'⚠ 屋根・柱・天井・看板・発車標・道幅・架線の高さ、建物の窓と店の入口、袖看板、券売機、駅員の窓口、商店街の屋根と門、エスカレーターの屋根、植え込み・柵・ベンチ・壁画、駅ビルの細部と高さは推定（OpenStreetMap から）',en:'⚠ Roofs, pillars, ceilings, signs, departure boards, road widths, wire heights, building windows and shop fronts, hanging signs, ticket machines, the ticket office, the shopping street roof and gate, escalator roofs, planters, fences, benches, murals and station building details and heights are estimated (from OpenStreetMap)',zh:'⚠ 屋顶・柱子・天花板・标牌・发车显示屏・道路宽度・架线高度、建筑窗户与店铺入口、侧挂招牌、售票机、人工售票窗口、商店街顶棚与门、扶梯顶棚、绿化带・栏杆・长椅・壁画、车站大楼的细节与高度为推测（来自 OpenStreetMap）',ko:'⚠ 지붕・기둥・천장・간판・발차 안내판・도로 폭・가선 높이, 건물 창문과 가게 입구, 돌출 간판, 매표기, 역무원 창구, 상점가 지붕과 문, 에스컬레이터 지붕, 화단・울타리・벤치・벽화, 역 빌딩의 세부와 높이는 추정（OpenStreetMap 기반）'})[L]||''}}
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
