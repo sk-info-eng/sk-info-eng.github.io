@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-35';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-36';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -491,6 +491,7 @@ async function defReal(id){
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1;if(p.gest)n.gest=1});
   if(O)addOsm(O);
   finish();markGates(D.gl||[],D.tg,D.fx,D.tgin,D.fxa);(D.tgx||[]).forEach(k=>{if(N['t'+k])N['t'+k].tx=1});fixNames();
+  window.__NSFT=O&&Array.isArray(O.nsfT)?O.nsfT:null;   /* 駅ごとの案内文（東京 新幹線14〜19番線のEV、12.29）。無い駅は t.noSf（新宿 小田急） */
   if(O&&O.nsf)O.nsf.forEach(i=>{if(N['s'+i])N['s'+i].nsf=1});   /* platforms with an elevator we cannot place (新宿 小田急 地下ホーム ⇔ 南口改札の中, 12.29): say so instead of 「行けません」 */
   if(D.tga)for(const k in D.tga)if(N['t'+k])N['t'+k].fa=D.tga[k];if(D.parea)for(const k in D.parea)if(N['s'+k])N['s'+k].fa=D.parea[k];   // fare areas (conn/fare_edges.py)
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
@@ -1320,7 +1321,7 @@ function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.b
   ST=[];const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
   if(!S.from||!S.to){fail(t.noSel);$('sum').innerHTML=`<span>${esc(t.noSel)}</span>`;placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');return}
   if(S.from===S.to)return fail(t.same);
-  cur=route(S.from,S.to,S.mode);if(!cur)return fail(S.mode==='fast'?t.none:(N[S.from]&&N[S.from].nsf||N[S.to]&&N[S.to].nsf)?t.noSf:t.noEv);
+  cur=route(S.from,S.to,S.mode);if(!cur)return fail(S.mode==='fast'?t.none:(N[S.from]&&N[S.from].nsf||N[S.to]&&N[S.to].nsf)?(window.__NSFT&&window.__NSFT[li()]||t.noSf):t.noEv);
   if(isSp(S.to))labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
   const st=steps(cur);ST=st.out;
   /* the gates the route passes keep their names on the map, on a phone too, where every other name hides (点検 12.28 スマホ:
