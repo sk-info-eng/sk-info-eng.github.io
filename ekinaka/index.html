@@ -254,7 +254,7 @@ body.lbl-off #labels .lb{display:none!important}body.lbl-off #leads{display:none
 #si li .go2{font-size:12.5px;color:var(--route);font-weight:700;white-space:nowrap}
 #si .note{font-size:12.5px;color:var(--mut);margin:0;line-height:1.5}
 @media(max-width:860px){.lb{pointer-events:none}body.bfm .lb.dim.evl{display:block}}
-.rnote{display:block;font-size:12px;color:#ffcf6b;margin-top:2px}
+.sum .rnote,.rnote{display:block;font-size:13px;color:#ffcf6b;margin-top:4px}#rn:empty{display:none}#nu .rnote,#steps .rnote{font-weight:700}
 </style>
 </head>
 <body>
@@ -307,7 +307,7 @@ body.lbl-off #labels .lb{display:none!important}body.lbl-off #leads{display:none
       <button class="sw" id="swap" aria-label="入れ替え">⇅</button><button class="sw" id="clr" aria-label="選択を解除" hidden>×</button>
     </div>
     <div class="chips" id="mode"><button data-m="fast" aria-pressed="true"></button><button data-m="nostairs" aria-pressed="false"></button><button data-m="bf" aria-pressed="false"></button></div>
-    <div class="go-row"><div class="sum" id="sum"></div><button class="go" id="go"></button></div>
+    <div class="go-row"><div class="sum" id="sum"></div><button class="go" id="go"></button></div><div id="rn"></div>
     <div class="more">
       <div class="strip" id="strip" aria-hidden="true"></div>
       <ol class="steps" id="steps"></ol>
@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-45';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-46';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -1322,7 +1322,7 @@ let RGS=new Set();
 function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.body.classList.toggle('bfm',S.mode==='bf');texts();if(!DEF)return;setTimeout(bumpL,0);
   if(!N[S.from])S.from=null;if(S.to&&!N[S.to]&&!isSp(S.to))S.to=null;$('clr').hidden=!S.from&&!S.to;$('clr').setAttribute('aria-label',t.clr);$('clr').title=t.clr;
   labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to;o.el.classList.toggle('dim',!!(S.from&&S.to)&&S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp:isG?t.gp:''});
-  ST=[];const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
+  ST=[];$('rn').innerHTML='';const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
   if(!S.from||!S.to){fail(t.noSel);$('sum').innerHTML=`<span>${esc(t.noSel)}</span>`;placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');return}
   if(S.from===S.to)return fail(t.same);
   cur=route(S.from,S.to,S.mode);if(!cur)return fail(S.mode==='fast'?t.none:(N[S.from]&&N[S.from].nsf||N[S.to]&&N[S.to].nsf)?(window.__NSFT&&window.__NSFT[li()]||t.noSf):t.noEv);
@@ -1334,9 +1334,10 @@ function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.b
   labs.forEach(o=>{const on=RGS.has(o.id)&&!o.el.classList.contains('s')&&!o.el.classList.contains('g');o.el.classList.toggle('rg',on);if(on)o.el.classList.remove('dim')});const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
   /* notes for a route that passes a place changed after the map data (D.rnote: box, floor, 4 languages; 新宿 西口地下の仮の通路 12.19〜) */
-  {const RN=(window.__D3&&__D3.rnote)||[],li=['ja','en','zh','ko'].indexOf(L);for(const q of RN){if(q.m&&!q.m.includes(S.mode))continue;   /* q.m: この道の種類の時だけ（12.29） */const Q=q.n?(q._s||(q._s=new Set(q.n.map(i=>'t'+i)))):q.s?(q._s||(q._s=new Set(q.s.map(i=>'s'+i)))):null;if((Q?cur.P.filter(id=>Q.has(id)).length:cur.P.filter(id=>N[id]&&N[id].f===q.f&&N[id].x>=q.b[0]&&N[id].x<=q.b[2]&&N[id].z>=q.b[1]&&N[id].z<=q.b[3]).length)>=(q.k||2)&&(q.via===undefined||cur.P.some(id=>N[id].f===q.via)))$('sum').innerHTML+=`<span class="rnote">⚠ ${esc(q.t[li<0?0:li])}</span>`}}
+  {const RN=(window.__D3&&__D3.rnote)||[],li=['ja','en','zh','ko'].indexOf(L),GS=new Set();for(const q of RN){if(q.m&&!q.m.includes(S.mode))continue;   /* q.m: この道の種類の時だけ（12.29） */if(q.g&&GS.has(q.g))continue;   /* q.g: 同じ所の注意は、先に当たった強い方だけ（12.30） */const Q=q.n?(q._s||(q._s=new Set(q.n.map(i=>'t'+i)))):q.s?(q._s||(q._s=new Set(q.s.map(i=>'s'+i)))):null;if((Q?cur.P.filter(id=>Q.has(id)).length:cur.P.filter(id=>N[id]&&N[id].f===q.f&&N[id].x>=q.b[0]&&N[id].x<=q.b[2]&&N[id].z>=q.b[1]&&N[id].z<=q.b[3]).length)>=(q.k||2)&&(q.via===undefined||cur.P.some(id=>N[id].f===q.via))&&(!q.to||(Q&&Q.has(S.to)))){if(q.g)GS.add(q.g);$('rn').innerHTML+=`<span class="rnote">⚠ ${esc(q.t[li<0?0:li])}</span>`;
+    if(q.s1&&Q)for(const s of ST){if(s.i===undefined)continue;const e=s.j!==undefined?s.j+1:s.e!==undefined?s.e:s.i;let c=0;for(let k=s.i;k<=e;k++)if(Q.has(cur.P[k]))c++;if(c>=(s.j===undefined?2:1))s.w='⚠ '+q.s1[li<0?0:li]}   /* q.s1: 閉鎖の所を通る手順のカードと一覧にも出す（12.30） */}}}
   $('strip').innerHTML=st.out.map(s=>`<span class="ic ${s.ic}">${icon(s)}</span>`).join('<span class="ar">›</span>');
-  $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}</div></span></li>`).join('');
+  $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}${s.w?`<span class="rnote">${esc(s.w)}</span>`:''}</div></span></li>`).join('');
   placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');
   drawRoute();goStep(-1)}
 $('clr').addEventListener('click',()=>{S.from=null;S.to=null;update();goStep(-1);if(history.state&&history.state.ekr)history.back()});
@@ -1428,7 +1429,7 @@ function navCard(){const t=T[L],on=SK>=0&&ST.length>0;$('nav').hidden=!on;docume
   if(!on)return;const s=ST[SK],last=SK===ST.length-1;
   $('prog').innerHTML=ST.map((_,k)=>`<i class="${k<SK?'d':k===SK?'c':''}"></i>`).join('');
   $('nic').className='ic '+s.ic;$('nic').innerHTML=icon(s);
-  $('nn').textContent=t.stepn(SK+1,ST.length);$('nt').textContent=last?t.arrive:s.t;$('nu').textContent=last?s.t.replace(/^[^:：]*[:：]\s*/,''):s.lm?s.u.replace(' · '+t.lm(s.lm.name),''):s.u;
+  $('nn').textContent=t.stepn(SK+1,ST.length);$('nt').textContent=last?t.arrive:s.t;$('nu').textContent=last?s.t.replace(/^[^:：]*[:：]\s*/,''):s.lm?s.u.replace(' · '+t.lm(s.lm.name),''):s.u;if(s.w&&!last)$('nu').innerHTML+=`<span class="rnote">${esc(s.w)}</span>`;
   $('nl').hidden=!s.lm;if(s.lm)$('nl').textContent=t.lm(s.lm.name);
   $('prev').disabled=SK<=0;$('next').textContent=last?t.exit:t.next+' ›'}
 function viewDir(){return (cam.aspect<0.9?new THREE.Vector3(0.5,0.75,0.75):new THREE.Vector3(0.45,0.62,0.75)).normalize()}
