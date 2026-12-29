@@ -398,7 +398,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-26';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-27';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -1046,7 +1046,7 @@ function exitMarks(){const P=[],Q=[],col=0xf2c230;
   const put=(x,y,z,a,b,c,dx,dz,f,mt)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),mt);o.position.set(x,y,z);o.rotation.y=Math.atan2(dx,dz);o.name='exit frames';o.userData={f,o:1};world.add(o)};
   for(const [x,y,z,a,b,c,dx,dz,f] of P)put(x,y,z,a,b,c,dx,dz,f,m.clone());
   for(const [x,y,z,a,b,c,dx,dz,f,cl] of Q)put(x,y,z,a,b,c,dx,dz,f,new THREE.MeshLambertMaterial({color:cl}))}
-let TOWN=null;const TOWN_ST=['nakano'];   /* roofs, station buildings and the town (点検側の案 yane_an_2): one station at a time, after its pictures are checked */
+let TOWN=null;const TOWN_ST=['tokyo','nakano'];   /* roofs, station buildings and the town (点検側の案 yane_an_2): one station at a time, after its pictures are checked */
 function townBuild(){if(!window.EKI_TOWN)return;if(!TOWN_ST.includes(ST_ID)){EKI_TOWN.clear();return}scene.add(EKI_TOWN.group);const id=ST_ID,go=t=>{if(id===ST_ID)EKI_TOWN.build(t,Y,H*S.gap)};if(TOWN&&TOWN.id===id){go(TOWN.t);return}EKI_TOWN.clear();getData('st/town_'+id+'.json').catch(()=>null).then(t=>{TOWN={id,t};go(t)})}
 function build(){freeWorld();world.clear();DEF.build();townBuild();
   const b=DEF.bbox,sz=Math.ceil(Math.max(b[2]-b[0],b[3]-b[1])*1.4/10)*10,g=new THREE.GridHelper(sz,Math.round(sz/(isReal()?20:4)),TH.grid[0],TH.grid[1]);
@@ -1146,9 +1146,11 @@ let LV=0,LKEY='';const bumpL=()=>{LV++;labs.forEach(o=>o.el._w=0);VC.forEach(o=>
 function placeLabels(){const eye=window.EKI_TOWN&&!cur?EKI_TOWN.eye(cam,Y,DEF.floors):null;   /* standing in the station: only the names around you */
   const w=stage.clientWidth,h=stage.clientHeight,lift=isReal()?4:3.2;{const fr=cam.position.distanceTo(ctl.target)>140&&!cur;if(LB.classList.contains('far')!==fr){LB.classList.toggle('far',fr);labs.forEach(o=>o.el._w=0)}}
   const key=LV+'|'+w+'|'+h+'|'+cam.matrixWorld.elements.map(v=>v.toFixed(3)).join(',')+'|'+cam.projectionMatrix.elements[9].toFixed(4);if(key===LKEY)return;LKEY=key;
+  /* ...and the five nearest gates and platforms in view, or there is nothing to walk towards */
+  const nearL=new Set(!eye?[]:labs.filter(o=>(o.n.k==='plat'||o.n.k==='gate')&&!o.n.minor&&Math.abs(o.n.f-eye.f)<=(o.n.k==='plat'?2:0)).map(o=>{v3.set(o.n.x,Y(o.n.f)+2,o.n.z).project(cam);return [o,Math.hypot(o.n.x-cam.position.x,o.n.z-cam.position.z),v3.z<1&&Math.abs(v3.x)<.95&&Math.abs(v3.y)<.95]}).filter(q=>q[2]&&q[1]<130).sort((a,b)=>a[1]-b[1]).slice(0,5).map(q=>q[0]));
   labs.forEach(o=>{const isE=o.id===S.from||o.id===S.to||(cur&&o.id===cur.goal)||(cur&&RGS.has(o.id));const gp=cur&&o.id===S.to&&o.n.k==='plat'&&cur.goal!==o.id&&N[cur.goal]&&N[cur.goal].f===o.n.f?N[cur.goal]:o.n;   /* a platform reached anywhere on it: its name stands where the route arrives (点検 12.28: 着いた所の名札が画面の外) */
     v3.set(gp.x,Y(o.n.f)+(isE?6.5*RS:o.n.k==='gate'?2:lift),gp.z+(ST_ID==='minato'&&o.n.f===1&&o.n.k!=='gate'&&o.n.k!=='plat'&&!isE?2:0)).project(cam);
-    const vis=v3.z<1&&(!eye||isE||(o.n.f===eye.f&&Math.hypot(o.n.x-cam.position.x,o.n.z-cam.position.z)<40))&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1&&(!o.n.minor||isE)&&(FF!==null?(o.n.f===FF||isE):!ACT||ACT.has(o.n.f)||o.id===LMK);o.el.style.display=vis?'':'none';
+    const vis=v3.z<1&&(!eye||isE||nearL.has(o)||(o.n.f===eye.f&&Math.hypot(o.n.x-cam.position.x,o.n.z-cam.position.z)<40))&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1&&(!o.n.minor||isE)&&(FF!==null?(o.n.f===FF||isE):!ACT||ACT.has(o.n.f)||o.id===LMK);o.el.style.display=vis?'':'none';
     o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px'});
   // 「いまここ」 on the white ball of the step in view (点検 12.28: 今の場所が分からない)
   {let el=$('herel');if(!el){el=document.createElement('div');el.id='herel';el.className='lb vt here';LB.appendChild(el)}el.textContent=T[L].here||'いまここ';
@@ -1566,7 +1568,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
     if(!el){el=document.createElement('div');el.id='townest';el.className='attr';el.style.cssText='top:40px;opacity:.9';stage.appendChild(el)}
     /* on a phone the full list wraps to 4 lines and hides the labels under it (WC at 中野北口): show a short line there, tap for the full list */
     const on=u>.5,sh=innerWidth<600&&!el._full;if(!el._t){el._t=1;el.style.pointerEvents='auto';el.addEventListener('click',()=>{el._full=!el._full;el._l=null})}
-    if(el.hidden===on||(on&&el._l!==L+sh)){el.hidden=!on;el._l=L+sh;if(on)el.textContent=(sh?{ja:'⚠ 屋根・建物・看板・設備の形と細部は推定（OpenStreetMap から）▸',en:'⚠ Roofs, buildings, signs and fittings are estimated (from OpenStreetMap) ▸',zh:'⚠ 屋顶・建筑・标牌・设施的形状与细节为推测（来自 OpenStreetMap）▸',ko:'⚠ 지붕・건물・간판・설비의 형태와 세부는 추정（OpenStreetMap 기반）▸'}:{ja:'⚠ 屋根・柱・天井・看板・発車標・道幅・架線の高さ、建物の窓と店の入口、袖看板、券売機、駅員の窓口、商店街の屋根と門、エスカレーターの屋根、植え込み・柵・ベンチ・壁画、駅ビルの細部と高さは推定（OpenStreetMap から）',en:'⚠ Roofs, pillars, ceilings, signs, departure boards, road widths, wire heights, building windows and shop fronts, hanging signs, ticket machines, the ticket office, the shopping street roof and gate, escalator roofs, planters, fences, benches, murals and station building details and heights are estimated (from OpenStreetMap)',zh:'⚠ 屋顶・柱子・天花板・标牌・发车显示屏・道路宽度・架线高度、建筑窗户与店铺入口、侧挂招牌、售票机、人工售票窗口、商店街顶棚与门、扶梯顶棚、绿化带・栏杆・长椅・壁画、车站大楼的细节与高度为推测（来自 OpenStreetMap）',ko:'⚠ 지붕・기둥・천장・간판・발차 안내판・도로 폭・가선 높이, 건물 창문과 가게 입구, 돌출 간판, 매표기, 역무원 창구, 상점가 지붕과 문, 에스컬레이터 지붕, 화단・울타리・벤치・벽화, 역 빌딩의 세부와 높이는 추정（OpenStreetMap 기반）'})[L]||''}}
+    if(el.hidden===on||(on&&el._l!==L+sh)){el.hidden=!on;el._l=L+sh;if(on)el.textContent=(sh?{ja:'⚠ 屋根・建物・看板・設備の形と細部は推定（OpenStreetMap から）▸',en:'⚠ Roofs, buildings, signs and fittings are estimated (from OpenStreetMap) ▸',zh:'⚠ 屋顶・建筑・标牌・设施的形状与细节为推测（来自 OpenStreetMap）▸',ko:'⚠ 지붕・건물・간판・설비의 형태와 세부는 추정（OpenStreetMap 기반）▸'}:{ja:'⚠ 屋根・柱・天井・看板・発車標・道幅・架線の高さ、建物の窓と店の入口、袖看板、券売機、駅員の窓口、商店街の屋根と門、エスカレーターの屋根、植え込み・柵・ベンチ・壁画、駅ビルの細部と高さは推定（OpenStreetMap から）',en:'⚠ Roofs, pillars, ceilings, signs, departure boards, road widths, wire heights, building windows and shop fronts, hanging signs, ticket machines, the ticket office, the shopping street roof and gate, escalator roofs, planters, fences, benches, murals and station building details and heights are estimated (from OpenStreetMap)',zh:'⚠ 屋顶・柱子・天花板・标牌・发车显示屏・道路宽度・架线高度、建筑窗户与店铺入口、侧挂招牌、售票机、人工售票窗口、商店街顶棚与门、扶梯顶棚、绿化带・栏杆・长椅・壁画、车站大楼的细节与高度为推测（来自 OpenStreetMap）',ko:'⚠ 지붕・기둥・천장・간판・발차 안내판・도로 폭・가선 높이, 건물 창문과 가게 입구, 돌출 간판, 매표기, 역무원 창구, 상점가 지붕과 문, 에스컬레이터 지붕, 화단・울타리・벤치・벽화, 역 빌딩의 세부와 높이는 추정（OpenStreetMap 기반）'})[L]+(ST_ID==='tokyo'&&!sh?({ja:'。駅の中の灯り・点字ブロックの道・店先の絵（実際の店ではない）・案内板の位置・穴のまわりの柵も推定',en:'. Inside the station, the lights, tactile paving paths, shop front pictures (not the real shops), sign positions and railings around openings are estimated too',zh:'。站内的灯光・盲道路线・店面图案（并非实际店铺）・指示牌位置・开口周围的栏杆也为推测',ko:'. 역 안의 조명・점자블록 경로・가게 앞 그림(실제 가게 아님)・안내판 위치・개구부 주변 난간도 추정'})[L]:'')||''}}
   R.render(scene,cam);if(DEF)placeLabels();requestAnimationFrame(loop)}
 texts();requestAnimationFrame(loop);
 const firstVisit=!S.stn;loadStation(S.stn&&STN.some(x=>x[0]===S.stn&&x[5])?S.stn:'shinyokohama',false);if(firstVisit)openPick();setTimeout(preloadAll,2500);
