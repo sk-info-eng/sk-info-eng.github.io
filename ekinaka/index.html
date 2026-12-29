@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-40';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-41';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -1257,7 +1257,7 @@ const wcFeat=n=>n&&n.wcx?Object.keys(WCF[L]).filter(k=>n.wcx[k]).map(k=>WCF[L][k
 function placeRow(id,nmEl,flEl){if(!id){$(nmEl).textContent=T[L].pickPh;$(flEl).textContent='';if(nmEl==='nto')$('wto').hidden=true;return}const t=T[L],g=isSp(id)?cur&&N[cur.goal]:N[id],w=wcFeat(g),we=nmEl==='nto'&&$('wto');
   if(we){we.textContent=w;we.hidden=!w}
   if(isSp(id)){$(nmEl).textContent=SPN(id);$(flEl).textContent=g?flName(g.f):'';return}
-  $(nmEl).textContent=g?nm(g):'—';$(flEl).textContent=g?flAt(g.f,g.x,g.z):''}
+  $(nmEl).textContent=g?nm(g):'—';$(flEl).textContent=g?flAt(g.f,g.x,g.z)+(g.tx?' · '+(TXI_T[L]||TXI_T.en):''):''}
 const WCF={ja:{ost:'オストメイト',bed:'介助用ベッド',baby:'おむつ交換台',chair:'ベビーチェア'},en:{ost:'Ostomate',bed:'Adult changing bed',baby:'Baby changing',chair:'Baby seat'},
   zh:{ost:'造口人设施',bed:'护理床',baby:'换尿布台',chair:'婴儿座椅'},ko:{ost:'오스토메이트',bed:'성인용 침대',baby:'기저귀 교환대',chair:'유아 의자'}};
 function texts(){const t=T[L];document.documentElement.lang=HTML_LANG[L];if(typeof bumpL==='function')bumpL();
@@ -1290,6 +1290,8 @@ function lineAbbrJ(ln){let t=String(ln||'').replace(/^(JR|東京メトロ|都営
 // "丸ノ内線 中央改札"), so cut names do not turn into identical cards. A subway entrance says the way down is not mapped.
 /* p.gest: a gate put where the source has no position (難波 四つ橋線 北改札, moved off the public passage 12.29) */
 const GEST_T={ja:'位置は推定',en:'location estimated',zh:'位置为推测',ko:'위치는 추정'};
+/* n.tx: a transfer gate (D.tgx) between two paid areas: reached only from inside the gates, never from the street (12.29 東京 中央のりかえ口) */
+const TXI_T={ja:'改札の中から',en:'from inside the gates',zh:'从检票口内',ko:'개찰구 안에서'};
 const DOWN_T={ja:'地下は未収録',en:'way down not mapped',zh:'地下未收录',ko:'지하 미수록'};
 function gateShort(s){
   // a name with no Japanese (English, and gates the data names only in English): the brackets go, then a leading line word if it
@@ -1306,7 +1308,7 @@ let GSHORT={};function gateShorts(){GSHORT={};const c={},q=s=>s.replace(/^(JR|�
   const ab=w=>({'つくばエクスプレス':'TX','東京メトロ':'メトロ'}[w]||w.replace(/線$/,''));
   const L1=labs.filter(o=>o.n.nm&&o.n.k==='gate').map(o=>{const full=nm(o.n),sh=gateShort(full);c[sh]=(c[sh]||0)+1;return [o.id,full,sh]});
   for(const [id,full,sh] of L1){let t=sh;if(c[sh]>1||/^(改札|出口|Gate|Exit|Ticket gate|检票口|出口|개찰구|출구)$/i.test(sh)){const w=full.split(/[\s　]+/).filter(Boolean);t=w.length>1&&!sh.startsWith(w[0])?ab(w[0])+' '+sh:full}GSHORT[id]=t}}
-function gateLab(o){const full=nm(o.n),sh=GSHORT[o.id]||gateShort(full);o.el.innerHTML=(sh!==full?`<span class="lfull">${esc(full)}</span><span class="lshort">${esc(sh)}</span>`:esc(full))+(o.n.down?`<small class="ldown">${esc(DOWN_T[L]||DOWN_T.en)}</small>`:'')+(o.n.gest?`<small class="ldown">⚠ ${esc(GEST_T[L]||GEST_T.en)}</small>`:'')}
+function gateLab(o){const full=nm(o.n),sh=GSHORT[o.id]||gateShort(full);o.el.innerHTML=(sh!==full?`<span class="lfull">${esc(full)}</span><span class="lshort">${esc(sh)}</span>`:esc(full))+(o.n.down?`<small class="ldown">${esc(DOWN_T[L]||DOWN_T.en)}</small>`:'')+(o.n.gest?`<small class="ldown">⚠ ${esc(GEST_T[L]||GEST_T.en)}</small>`:'')+(o.n.tx?`<small class="ldown">${esc(TXI_T[L]||TXI_T.en)}</small>`:'')}
 // the colour of a platform's line on its name card, so two cards with the same numbers can be told apart
 function lineInk(ln){ln=String(ln||'');const K=[['山手','#80c241'],['京浜東北','#00b2e5'],['中央・総武','#ffd400'],['総武快速','#007ac0'],['総武','#ffd400'],['中央本線','#f15a22'],['中央線','#f15a22'],['中央','#f15a22'],['東海道新幹線','#1a5ea8'],['新幹線','#00905f'],['東海道','#f68b1e'],['横須賀','#007ac0'],['京葉','#c9242f'],['埼京','#00ac9a'],['湘南新宿','#e21f26'],['丸ノ内','#e60012'],['東西','#009bbf'],['日比谷','#9caeb7'],['銀座','#f39700'],['大江戸','#b6007a'],['都営新宿','#6cbb5a'],['京王','#dd0077'],['小田急','#0d82c7'],['西武','#00a0de'],['つくば','#2e3192'],['南海本線','#00a051'],['高野','#0067b0'],['南海','#00a051'],['近鉄','#d50032'],['阪神','#0067b0']];
   for(const [k,c] of K)if(ln.includes(k))return c;let h=0;for(const ch of ln)h=(h*31+ch.charCodeAt(0))%360;return ln?`hsl(${h},60%,45%)`:'#0d1b2a'}
@@ -1386,7 +1388,7 @@ function ppList(){const t=T[L],q=QALIAS.reduce((v,[re,w])=>v.replace(re,w),$('pp
   const cur0=PPW==='from'?S.from:S.to;
   let html='';if(PPW==='to'&&(PPG==='all'||PPG==='bf'||PPG==='fac'))[['EV','elev',ICP.elev],['WCA','wc',ICP.wc],['WC','wc',ICP.wc],['LOCK','fac',ICP.lock]].forEach(([id,cl,ic])=>{if(!spAv[id]||(PPG==='fac'&&id==='EV')||(PPG==='bf'&&id==='LOCK'))return;const nmS=SPN(id);if(q&&!nmS.toLowerCase().includes(q)&&!(SPKW[id]||'').includes(q))return;   /* each special item has its own words: 「トイレ」 listed the nearest lift first (点検 12.28) */
     html+=`<li><button data-id="${id}" class="${cur0===id?'sel':''}"><span class="ic ${cl}">${SV(ic)}</span><span><b>${esc(nmS)}</b><span class="fb">${esc(t.nwcSub)}</span></span><span></span></button></li>`});
-  html+=list.map(x=>`<li><button data-id="${x.id}" class="${cur0===x.id?'sel':''}"><span class="ic ${x.k}">${SV(ICP[x.k]||ICP.fac)}</span><b>${esc(nm(x.n))}</b><span class="fb">${esc(flAt(x.n.f,x.n.x,x.n.z))}</span></button></li>`).join('');
+  html+=list.map(x=>`<li><button data-id="${x.id}" class="${cur0===x.id?'sel':''}"><span class="ic ${x.k}">${SV(ICP[x.k]||ICP.fac)}</span><b>${esc(nm(x.n))}</b><span class="fb">${esc(flAt(x.n.f,x.n.x,x.n.z)+(x.n.tx?' · '+(TXI_T[L]||TXI_T.en):''))}</span></button></li>`).join('');
   $('ppl').innerHTML=html||`<li class="fb">${t.nohitP||t.nohit}</li>`}
 function openPP(w){PPW=w;PPG='all';$('ppq').value='';$('ppt').textContent=w==='from'?T[L].pfrom:T[L].pto;$('ppq').placeholder=T[L].pq2;$('ppq').setAttribute('aria-label',T[L].pq2);$('pp').hidden=false;ppList();$('pp').scrollTop=0}
 $('bfrom').addEventListener('click',()=>openPP('from'));$('bto').addEventListener('click',()=>openPP('to'));

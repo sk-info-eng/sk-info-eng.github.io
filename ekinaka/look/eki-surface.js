@@ -182,7 +182,8 @@
     }
     const walk=day?0xdad8d0:0xaaa9a5;
     const palette={
-      base:day?0xcacac5:0x999da0,out:day?0xb9bcbd:0x5d6368,walk,landing:walk,est:day?0xd6d2c4:0x9d9a90,   /* estimated floor: close to the walkway colour (点検 12.29: the brown hid tracks and walks); its dashed rim marks it */
+      base:D.estCorrV?(day?0xaeb1ae:0x686d72):(day?0xcacac5:0x999da0),   /* 12.29: where conn/est_corr.py laid estimated floors along the walks (東京・新宿), the building outline itself is darker: the shape of the floor there is not in the data, and the walkable passages stand out from it */
+      out:day?0xb9bcbd:0x5d6368,walk,landing:walk,est:day?0xd6d2c4:0x9d9a90,   /* estimated floor: close to the walkway colour (点検 12.29: the brown hid tracks and walks); its dashed rim marks it */
       
       shop:day?0xdab990:0xb49070,other:day?0xbac5c7:0x8c99a3,
       wc:day?0xb6dce6:0x81afc3,stairs:day?0xa6aaac:0x797f87,
