@@ -165,13 +165,13 @@
   function build(ctx) {
     const {THREE:T,D={},N={},E,Y,TH={},phone=false}=ctx;
     const H=valid(ctx.WH)&&ctx.WH>0?ctx.WH:2.6;
-    const day=TH.light, floors=new Map(), out=[];
+    const day=TH.light, floors=new Map(), out=[];let MK=null;
     function floor(id) {
       if (!valid(id)) return null;
       if (!floors.has(id)) {
         const y=Y(id);
         if (!valid(y)) return null;
-        floors.set(id,{id,y,base:new Batch(),rooms:new Batch(),wall:new Batch(),
+        floors.set(id,{id,y,base:new Batch(),dark:new Batch(),rooms:new Batch(),wall:new Batch(),
           col:new Batch(),bounds:[],lines:[],colors:[]});
       }
       return floors.get(id);
@@ -182,7 +182,7 @@
     }
     const walk=day?0xdad8d0:0xaaa9a5;
     const palette={
-      base:D.estCorrV?(day?0xaeb1ae:0x686d72):(day?0xcacac5:0x999da0),   /* 12.29: where conn/est_corr.py laid estimated floors along the walks (東京・新宿), the building outline itself is darker: the shape of the floor there is not in the data, and the walkable passages stand out from it */
+      base:D.estCorrV?(day?0x8d9298:0x343a42):(day?0xcacac5:0x999da0),   /* 12.29: where conn/est_corr.py laid estimated floors along the walks (東京・新宿), the building outline itself is darker: the shape of the floor there is not in the data, and the walkable passages stand out from it */
       out:day?0xb9bcbd:0x5d6368,walk,landing:walk,est:day?0xd6d2c4:0x9d9a90,   /* estimated floor: close to the walkway colour (点検 12.29: the brown hid tracks and walks); its dashed rim marks it */
       
       shop:day?0xdab990:0xb49070,other:day?0xbac5c7:0x8c99a3,
@@ -194,7 +194,7 @@
       const depth=column?H:out?.04:base?1.2:(k==='esc'||k==='stairs')?.3:
         (k==='shop'||k==='wc'||k==='elev')?.12:.25;
       const top=f.y+(column?H:base?-.05:out?-.08:flat?0:.02+depth), bottom=top-depth;
-      const batch=column?f.col:base||flat?f.base:f.rooms;
+      const batch=column?f.col:base&&D.estCorrV?f.dark:base||flat?f.base:f.rooms;
       let faces;
       try { faces=T.ShapeUtils.triangulateShape(rings[0],rings.slice(1)); }
       catch (_) { return; }
@@ -348,6 +348,11 @@
         });
         add(new T.Mesh(batch.geometry(T),material),name,order);
       }
+      if (f.dark.i.length) add(new T.Mesh(f.dark.geometry(T),new T.MeshLambertMaterial({vertexColors:true,transparent:true,opacity:.97})),'concourse',0);   /* 名前は前と同じ concourse（床として扱う物は変えない。見た目だけ）。 形が資料に無い所: タイルの模様を付けない（床に見えないように） */
+      for (const [o,x,z,w] of list(D.mikan)) if (o===f.id) {   // [階,x,z,文字の幅m]
+        if (!MK) {MKC=document.createElement('canvas');MKC.width=512;MKC.height=128;MKD=day;MK=MK0=new T.CanvasTexture(MKC);relabel()}
+        const m=new T.Mesh(new T.PlaneGeometry(w,w/4),new T.MeshBasicMaterial({map:MK,transparent:true,opacity:.8,depthWrite:false}));m.rotation.x=-Math.PI/2;m.rotation.z=.3;m.position.set(x,f.y+.01,z);add(m,'no floor data text',.5);
+      }
       mesh(f.base,'stone','concourse',.97,0);
       mesh(f.rooms,'stone','room floors',.95,1);
       mesh(f.col,'column','column cladding',.9,2);
@@ -363,5 +368,9 @@
     }
     return out;
   }
-  window.EKI_SURFACE={build};
+  // 12.29 -48: 「形は未収録」の文字は4言語。言語を変えた時は index の言語の切り替えから relabel() で描き直す（地図は作り直さない）
+  let MKC=null,MKD=false,MK0=null;
+  const MKT={ja:'形は未収録',en:'Layout not mapped',zh:'形状未收录',ko:'형태 미수록'};
+  function relabel(){if(!MKC)return;const q=MKC.getContext('2d'),L0=(typeof L!=='undefined'&&MKT[L])?L:'ja';q.clearRect(0,0,512,128);q.font=(L0==='en'?'600 60px':'600 76px')+' sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillStyle=MKD?'#4a5058':'#aeb8c4';q.fillText(MKT[L0],256,66);if(MK0)MK0.needsUpdate=true}
+  window.EKI_SURFACE={build,relabel};
 })();

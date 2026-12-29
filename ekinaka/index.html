@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-47';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-48';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -580,7 +580,7 @@ function routeCore(s,g,m,oneway=true,inner=false){
   if(P[0]!==s0)P[0]=s0;if(goal===g&&g!==g0)P[P.length-1]=g0;   // the outer copy stands on the gate's own spot
   // the gate weight steers the search only; it is not walking time
   let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=gw(e)+xg;const v=P[i+1];if(GATEN&&i+1<P.length-1&&N[v].tg&&!N[v].tgs)gp+=GATEP+xg});
-  return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),goal,raw:dist[goal]||0};
+  return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),sec:ES.reduce((a,e)=>a+cost(e),0),goal,raw:dist[goal]||0};   /* sec: 画面に出す所要時間。道を選ぶための重み（改札60秒・エレベーター70秒・段の階ごと12秒・坂80秒など）を入れない（12.30） */
 }
 const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
 const label=id=>isSp(id)?SPN(id):nm(N[id]);
@@ -1088,6 +1088,10 @@ function drawRoute(){
   TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,segs,0.5*Math.min(RS,1.4),8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:dt}));TUBE.renderOrder=5;
   GLOW=new THREE.Mesh(new THREE.TubeGeometry(path,segs,1.0*Math.min(RS,1.4),8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,opacity:TH.light?0.16:0.18,blending:TH.light?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false,depthTest:dt}));GLOW.renderOrder=4;
   routeG.add(TUBE,GLOW);SEG=null;
+  /* 12.29 -48: 閉鎖中とみられる所（D.rnote の s1 付きの注意の点）を通る区間は、道の線の上に黄色の破線を重ねる（そこが閉鎖の所だと地図でも分かるように） */
+  {const RN=(window.__D3&&__D3.rnote)||[];for(const q of RN){if(!q.s1||!(q.n||q.s))continue;const Q=new Set(q.n?q.n.map(i=>'t'+i):q.s.map(i=>'s'+i));const bm=new THREE.MeshBasicMaterial({color:0xffcf6b,transparent:true,depthTest:dt}),w=0.75*Math.min(RS,1.4);
+    for(let i=0;i+1<pts.length;i++){if(!Q.has(cur.P[i])||!Q.has(cur.P[i+1]))continue;const A=pts[i],B=pts[i+1],L0=A.distanceTo(B);if(L0<0.5)continue;const dir=B.clone().sub(A).normalize(),dl=1.2*RS;
+      for(let d=dl*0.5;d+dl*0.5<=L0;d+=dl*2){const m=new THREE.Mesh(new THREE.BoxGeometry(w*1.6,w*1.6,dl),bm);m.position.copy(A).addScaledVector(dir,d+dl*0.5);m.lookAt(m.position.clone().add(dir));m.renderOrder=7;routeG.add(m)}}}}
   if(isReal())cur.ES.forEach(e=>{const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f||!['stairs','esc','elev'].includes(e.t))return;const O=vertGeo(e,{m:[],r:[],g:[],l:[]});
     const mk=(L,c,op)=>{if(!L.length)return;const m=new THREE.Mesh(mergeGeos(L),new THREE.MeshLambertMaterial({color:c,transparent:op<1,opacity:op}));m.renderOrder=3;routeG.add(m)};
     if(O.x)mk(O.x,EST_C,1);mk(O.m,TH[e.t],e.t==='elev'?0.45:1);mk(O.r,0x202326,1);mk(O.g,e.t==='elev'?TH.elev:0xdfe7ef,0.6);if(O.l.length){const l=new THREE.LineSegments(mergeLines(O.l),new THREE.LineBasicMaterial({color:TH.elev}));routeG.add(l)}});
@@ -1331,8 +1335,10 @@ function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.b
   /* the gates the route passes keep their names on the map, on a phone too, where every other name hides (点検 12.28 スマホ:
      改札を通る歩の 9割で改札の名札が出ていなかった) */
   RGS=new Set();for(const s of ST)if(s.ic==='gate'&&s.g){const gq=N[s.g]||N[String(s.g).replace(/o$/,'')];let o=labs.find(o=>o.id===s.g||o.id+'o'===s.g);if(!o&&gq){let bd=20;for(const l of labs)if(l.n.k==='gate'&&l.n.f===gq.f){const d=Math.hypot(l.n.x-gq.x,l.n.z-gq.z);if(d<bd){bd=d;o=l}}}if(o)RGS.add(o.id)}   /* a gate with no name tag of its own (OSM 改札機, n.nolab): the named gate beside it */
-  labs.forEach(o=>{const on=RGS.has(o.id)&&!o.el.classList.contains('s')&&!o.el.classList.contains('g');o.el.classList.toggle('rg',on);if(on)o.el.classList.remove('dim')});const sec=Math.round(cur.cost/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
+  labs.forEach(o=>{const on=RGS.has(o.id)&&!o.el.classList.contains('s')&&!o.el.classList.contains('g');o.el.classList.toggle('rg',on);if(on)o.el.classList.remove('dim')});const sec=Math.round(cur.sec/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
+  /* 12.30 jikan_47: 所要時間は歩く時間とEVの待ちだけ。車いすの坂（g&2）の重み80秒は時間に入れないので、坂を通る車いすの道では一文を出す（短く出しすぎを伝えるため） */
+  if(S.mode==='bf'&&cur.ES.some(e=>e.t==='walk'&&(e.g&2)))$('rn').innerHTML+=`<span class="rnote">⚠ ${esc(({ja:'坂でかかる時間は所要時間に含みません',en:'The time shown does not include extra time on slopes.',zh:'所需时间不包括坡道上多花的时间。',ko:'소요 시간에는 경사로에서 더 걸리는 시간이 포함되지 않습니다.'})[L]||'')}</span>`;
   /* notes for a route that passes a place changed after the map data (D.rnote: box, floor, 4 languages; 新宿 西口地下の仮の通路 12.19〜) */
   /* q.ae=[点,点]: 段なしの道で使わないことにした線。その線を使えたら q.d m（既定10）以上短くなる道の時だけ出す（回り道の理由の注意。12.29 東京 北のりかえ口の西の段） */
   const pathLen=P=>{let l=0;for(let i=0;i+1<P.length;i++){const A=N[P[i]],B=N[P[i+1]];l+=Math.hypot(A.x-B.x,A.z-B.z)}return l};
@@ -1351,7 +1357,7 @@ $('swap').addEventListener('click',()=>{if(isSp(S.to)&&cur)S.to=cur.goal;[S.from
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;update()});
 ['skins','skins2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.skin)return;S.skin=b.dataset.k;S.skinV=2;TH=SKINS[S.skin];
   document.documentElement.dataset.skin=S.skin;hemi.color.set(TH.hemi[0]);hemi.groundColor.set(TH.hemi[1]);hemi.intensity=TH.hemi[2];sun.intensity=TH.sun;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}}update()}));
-['lsel','psel'].forEach(id=>$(id).addEventListener('change',e=>{L=e.target.value;if(DEF)vtags();update();if(!$('pp').hidden)ppList()}));
+['lsel','psel'].forEach(id=>$(id).addEventListener('change',e=>{L=e.target.value;if(DEF)vtags();if(window.EKI_SURFACE&&EKI_SURFACE.relabel)EKI_SURFACE.relabel();   /* 12.29 -48: 床の「形は未収録」の文字も言語に合わせる */update();if(!$('pp').hidden)ppList()}));
 $('gap').value=S.gap;$('gap').addEventListener('input',()=>{S.gap=+$('gap').value;if(DEF){build();if(DRAW){DRAW.t=1;setDraw(1)}goStep(SK)}save()});
 // sheet open/close (tap or drag the handle)
 const sheet=$('sheet');let sy=null;
