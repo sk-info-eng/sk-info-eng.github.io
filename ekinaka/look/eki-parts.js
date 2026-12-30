@@ -865,7 +865,10 @@
       const ya=Y(A.f),yb=Y(B.f);
       if (!valid(ya) || !valid(yb) || Math.abs(ya-yb)<1e-4) continue;
       const low=ya<yb?A:B,high=low===A?B:A,H=Math.abs(yb-ya);
-      const g=group(low.f+'|'+high.f,{f:'vall',fl:[low.f,high.f]},Math.min(ya,yb));
+      /* 12.30 -68: a piece of a bent stair goes in the group of its whole stair (floors of its two ends), not one group per piece: the pieces' made-up
+         heights (fsplit) gave each piece its own mesh (東京 +43・新宿 +48 draw calls), and floor fading did not know them */
+      const l0=pc?(Y(RA.f)<Y(RB.f)?RA:RB):low, h0=pc?(l0===RA?RB:RA):high;
+      const g=group(l0.f+'|'+h0.f,{f:'vall',fl:[l0.f,h0.f]},Math.min(ya,yb));
       // Reproduce vertGeo's origin, minimum run, and near-vertical fallback.
       let x=low.x,z=low.z,s=0,c=1,R=0;
       if (e.t!=='elev') {
@@ -882,7 +885,7 @@
         if (Math.hypot(q[0]-lw0.x,q[1]-lw0.z)<0.3 && Math.hypot(q[2]-hw0.x,q[3]-hw0.z)<0.3) { fw=q[4]; fn=q[5]; break; } }
       if (pc&&fn) fn=Math.max(3,Math.round(fn*H/Math.abs(Y(RA.f)-Y(RB.f))));   /* a piece has its share of the steps */
       const wk=fw?Math.min(3,Math.max(0.45,fw/(e.t==='stairs'?2.4:1.3))):1;
-      const frame=[x,g.y-(e.t==='elev'?0:0.05),z,s,c,wk];
+      const frame=[x,Math.min(ya,yb)-(e.t==='elev'?0:0.05),z,s,c,wk];
       const col=TH[e.t] ?? (e.t==='stairs'?0xe28b35:e.t==='esc'?0x1cbba4:0x367bc9);
       if (e.est) estimate(g,frame,e.t,R,H,col);   // the orange dashes mark it as estimated; the flight itself is still drawn, so it does not hang as a bare line
       // The endpoints, width and pitch of the complete flight stay fixed.
