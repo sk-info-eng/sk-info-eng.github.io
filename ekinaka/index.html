@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-71';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-72';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -542,11 +542,18 @@ function gateAt(r,i){const e=r.ES[i];if(e.gx){const g=String(e.gx).replace('~','
 // ---------- routing ----------
 /* 12.30 -71: 改札の外へ出る線（改札機の無い運賃の境 fx か、乗換口 tgx ではない改札 gx） */
 const outX=e=>!!(e.fx||(e.gx&&!(N[String(e.gx).replace('~','')]||{}).tx));
-/* 両端が改札の中（ホームか乗換口）なのに、途中で外へ出て入り直す道（外へ出る線を2回通る）は、改札の中だけで着ける道があればそちらにする。
-   乗り換えの途中で出ると切符が使えなくなったり運賃が余分にかかったりする（東京 山手線5・6→東北新幹線 北のりかえ口が八重洲中央口で出て入り直した）。中だけの道が無い時はそのまま */
-function route(s,g,m,oneway=true){const r=route0(s,g,m,oneway);if(!r)return r;
+/* 12.30 -72: 出発・到着の改札内の区域（運賃の区域 fa）。ホームはその fa、乗換口はまわり40m（ほかの改札を越えない）の点の fa（両側） */
+var AREAC={};function endAreas(k){const n=N[k];if(!n)return [];if(n.k==='plat')return typeof n.fa==='number'?[n.fa]:[];if(AREAC[k])return AREAC[k];
+  const out=new Set(),d={[k]:0},q=[k];while(q.length){const u=q.shift();for(const e of ADJ[u]||[]){const v=e.a===u?e.b:e.a;if(d[v]!==undefined||!N[v])continue;const nd=d[u]+e.h;if(nd>40)continue;d[v]=nd;if(typeof N[v].fa==='number')out.add(N[v].fa);if(N[v].tg&&v!==k)continue;q.push(v)}}
+  return AREAC[k]=[...out]}
+/* 両端が改札の中（ホームか乗換口）の道:
+   ・出発でも到着でもない区域の改札内（別の新幹線・別の会社）を通り抜ける道は、通り抜けない道があればそちらにする（東京 山手線→東海道新幹線 中央のりかえ口が東北新幹線の中を通った。その切符が無い人は通れない）
+   ・途中で外へ出て入り直す道（外へ出る線を2回通る）は、改札の中だけで着ける道があればそちらにする（-71。切符が使えなくなったり運賃が余分にかかったりする）。中だけの道が無い時はそのまま */
+function route(s,g,m,oneway=true){let r=route0(s,g,m,oneway);if(!r)return r;
   const inE=k=>N[k]&&(N[k].k==='plat'||N[k].tx);if(!inE(s)||!inE(g))return r;
-  if(r.ES.filter(outX).length<2)return r;const r3=routeCore(s,g,m,oneway,true,true);return r3||r}
+  const A=new Set([...endAreas(s),...endAreas(g)]),third=q=>q.P.some(k=>typeof N[k].fa==='number'&&!A.has(N[k].fa));
+  if(A.size&&third(r)){const r2=routeCore(s,g,m,oneway,true,false,A);if(r2)r=r2}
+  if(r.ES.filter(outX).length<2)return r;const r3=routeCore(s,g,m,oneway,true,true,A.size?A:null);return r3||r}
 function route0(s,g,m,oneway=true){
   // from or to a gate whose other end is not its own company's platform, the trip normally stands on the gate's outer side
   // (routeCore). But when walking inside from that gate reaches the goal through transfer gates (乗換改札, D.tgx) only, that is
@@ -568,7 +575,7 @@ var PSET={};function platSet(g){if(!N[g]||N[g].k!=='plat')return null;if(PSET[g]
   const oth=(D3.spaces||[]).filter(q=>q.c==='plat'&&q.o===n.f&&!sp.includes(q)&&Object.values(N).some(o=>o.k==='plat'&&o.id!==g&&o.f===n.f&&inSp(o.x,o.z,q)));
   /* only walkway points: no shop, locker or landmark (中野 3・4→5・6 arrived at a shop across the tracks), and none that lies in another platform's outline too (新宿 小田急 8・9 and 10 overlap: the trip started inside its goal and found no way) */
   const r=new Set();for(const k in N){const q=N[k];if(q&&q.f===n.f&&!q.tg&&q.k!=='gate'&&!q.minor&&!q.mark&&!q.nm&&k[0]!=='q'&&k[0]!=='m'&&Number.isFinite(q.x)&&sp.some(x=>inSp(q.x,q.z,x))&&!oth.some(x=>inSp(q.x,q.z,x)))r.add(k)}return PSET[g]=r}
-function routeCore(s,g,m,oneway=true,inner=false,noOut=false){
+function routeCore(s,g,m,oneway=true,inner=false,noOut=false,keepA=null){
   // a trip from or to a gate that knows its fare areas (D.tga) is on the gate's inside only when the other end is a platform of
   // that area. Otherwise the person stands on its outer side: no walk through the paid area out of another gate (新宿 JR 南改札
   // →丸ノ内線 left by JR 西改札)
@@ -582,7 +589,7 @@ function routeCore(s,g,m,oneway=true,inner=false,noOut=false){
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
-    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(noOut&&outX(e))continue;if(m!=='fast'&&(e.g&16))continue;/* g&16 (12.29: was &4, but 東京の国交省の線に g=4 が148本あり段なしの道が切れた): whether this way has steps is not known (新宿 小田急10番線へ, 12.29): never in a step-free route */if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c-(evRide(prev[u]&&prev[u].e,e,prev[u]&&prev[u].u,v)?40+(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.30 -70: 同じEVで途中の階を通り抜ける時は待ちを2回数えない（東京 5・6番線のEV s1040-s1039-s1196 が2回待ちになり、段なしで山手線5・6→日本橋口が188m長い道へ） */+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(e.t==='elev'?(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.29: 階段を使わない時は 40（70 だと東京の5・6番線行きでESの道を約180m余分に歩かせた。5駅の全組で長くなる組0）*/+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!N[v].tgs&&!isGoal(v)?GATEP+xg:0)+((e.gx||e.fx)?(e.gx&&(e.gx===s||e.gx===g)?-gw(e):xg):0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
+    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(noOut&&outX(e))continue;if(m!=='fast'&&(e.g&16))continue;/* g&16 (12.29: was &4, but 東京の国交省の線に g=4 が148本あり段なしの道が切れた): whether this way has steps is not known (新宿 小田急10番線へ, 12.29): never in a step-free route */if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;if(keepA&&typeof N[v].fa==='number'&&!keepA.has(N[v].fa))continue;const nd=du+e.c-(evRide(prev[u]&&prev[u].e,e,prev[u]&&prev[u].u,v)?40+(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.30 -70: 同じEVで途中の階を通り抜ける時は待ちを2回数えない（東京 5・6番線のEV s1040-s1039-s1196 が2回待ちになり、段なしで山手線5・6→日本橋口が188m長い道へ） */+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(e.t==='elev'?(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.29: 階段を使わない時は 40（70 だと東京の5・6番線行きでESの道を約180m余分に歩かせた。5駅の全組で長くなる組0）*/+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!N[v].tgs&&!isGoal(v)?GATEP+xg:0)+((e.gx||e.fx)?(e.gx&&(e.gx===s||e.gx===g)?-gw(e):xg):0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
   // one-way escalators are never walked the wrong way: no route is better than a route that cannot be walked
   if(goal===null||goal===s)return null;const P=[goal],ES=[];let c=goal;while(c!==s){ES.unshift(prev[c].e);c=prev[c].u;P.unshift(c)}
   if(P[0]!==s0)P[0]=s0;if(goal===g&&g!==g0)P[P.length-1]=g0;   // the outer copy stands on the gate's own spot
@@ -1410,6 +1417,11 @@ function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.b
   const aeHit=q=>{if(S.mode==='fast')return false;const E=(ADJ[q.ae[0]]||[]).filter(e=>(e.a===q.ae[0]&&e.b===q.ae[1])||(e.a===q.ae[1]&&e.b===q.ae[0]));if(!E.length)return false;const G=E.map(e=>e.g);E.forEach(e=>e.g&=~16);let r2=null;try{r2=route(S.from,S.to,S.mode)}finally{E.forEach((e,k)=>e.g=G[k])}if(!r2)return false;/* その線だけを使えるようにした道が短くなるなら、遠回りの元はその線（改札の内外の点の分け方で P にその線が出ない事があるので、P では見ない） */return pathLen(cur.P)-pathLen(r2.P)>=(q.d||10)};
   {const RN=(window.__D3&&__D3.rnote)||[],li=['ja','en','zh','ko'].indexOf(L),GS=new Set();for(const q of RN){if(q.m&&!q.m.includes(S.mode))continue;   /* q.m: この道の種類の時だけ（12.29） */if(q.g&&GS.has(q.g))continue;   /* q.g: 同じ所の注意は、先に当たった強い方だけ（12.30） */const Q=q.n?(q._s||(q._s=new Set(q.n.map(i=>'t'+i)))):q.s?(q._s||(q._s=new Set(q.s.map(i=>'s'+i)))):null;if((q.ae?aeHit(q):(Q?cur.P.filter(id=>Q.has(id)).length:cur.P.filter(id=>N[id]&&N[id].f===q.f&&N[id].x>=q.b[0]&&N[id].x<=q.b[2]&&N[id].z>=q.b[1]&&N[id].z<=q.b[3]).length)>=(q.k||2))&&(q.via===undefined||cur.P.some(id=>N[id].f===q.via))&&(!q.to||(Q&&Q.has(S.to)))){if(q.g)GS.add(q.g);$('rn').innerHTML+=`<span class="rnote">⚠ ${esc(q.t[li<0?0:li])}</span>`;
     if(q.s1&&Q)for(const s of ST){if(s.i===undefined)continue;const e=s.j!==undefined?s.j+1:s.e!==undefined?s.e:s.i;let c=0;for(let k=s.i;k<=e;k++)if(Q.has(cur.P[k]))c++;if(c>=(s.j===undefined?2:1))s.w='⚠ '+q.s1[li<0?0:li]}   /* q.s1: 閉鎖の所を通る手順のカードと一覧にも出す（12.30） */}}}
+  /* 12.30 -72: 両端が改札の中なのに途中で一度改札を出て入り直す道（中だけの道が無い時）は、上の注意と、出る所の手順に一文（切符の扱いで困らないように） */
+  {const inE=k=>N[k]&&(N[k].k==='plat'||N[k].tx),P=cur.P,ox=cur.ES.map((e,i)=>outX(e)?i:-1).filter(i=>i>=0);if(ox.length>=2&&inE(P[0])&&inE(P[P.length-1])){const li=Math.max(0,['ja','en','zh','ko'].indexOf(L));
+    $('rn').innerHTML+=`<span class="rnote">⚠ ${esc(['途中で一度改札を出て、別の改札から入り直します。切符の扱いは駅で確かめてください','This route leaves the gates once and enters again through another gate. Check with station staff how your ticket is handled.','途中会先出一次检票口，再从另一个检票口进入。车票如何处理请向车站确认。','도중에 한 번 개찰구를 나와 다른 개찰구로 다시 들어갑니다. 승차권 처리는 역에서 확인하세요.'][li])}</span>`;
+    const k0=ox[0],w=['⚠ ここで一度改札を出ます（あとで入り直します）','⚠ You leave the gates here (and enter again later)','⚠ 在此先出检票口（之后再进入）','⚠ 여기서 한 번 개찰구를 나갑니다 (나중에 다시 들어갑니다)'][li];
+    const hit=q=>{if(q.i===undefined)return false;const e=q.j!==undefined?q.j:q.e!==undefined?q.e:q.i;return k0>=q.i&&k0<=e};const q0=ST.find(q=>q.ic==='gate'&&hit(q))||ST.find(hit);if(q0)q0.w=q0.w?q0.w+' / '+w:w}}
   $('strip').innerHTML=st.out.map(s=>`<span class="ic ${s.ic}">${icon(s)}</span>`).join('<span class="ar">›</span>');
   $('steps').innerHTML=st.out.map((s,k)=>`<li data-k="${k}"><span class="ic ${s.ic}">${icon(s)}</span><span><div class="t">${esc(s.t)}</div><div class="u">${esc(s.u)}${s.w?`<span class="rnote">${esc(s.w)}</span>`:''}</div></span></li>`).join('');
   placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');
