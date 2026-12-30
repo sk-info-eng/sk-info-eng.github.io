@@ -492,7 +492,7 @@
 
   // The ends of a gate have a small radius across the casing and a much
   // larger radius in side elevation, with a continuous dark reader bezel.
-  function cabinet(b,left,right,phone) {
+  function cabinet(b,left,right,phone,way) {
     const arc=phone?1:2;
     function outline(y,w,l,r) {
       const points=[];
@@ -520,14 +520,15 @@
     for (let i=1;i<prev.length-2;i+=2)
       b.quad(prev[0],prev[i],prev[i+1],prev[i+2],ink);
     for (const s of sides) {
+      const ok=!way || way===s;   // a two-way gate never tells either side 'no entry'; a one-way gate does on the wrong side
       // Inclined touch surface, card slot and reversible lane indicators.
       const screen=(w,y0,y1,z0,z1,c,uv)=>{
         b.quad([-s*w,y0,s*z0],[s*w,y0,s*z0],[s*w,y1,s*z1],[-s*w,y1,s*z1],c,uv);
       };
       screen(0.1,0.999,1.079,0.712,0.421,0x152332);
       screen(0.09,1.014,1.073,0.681,0.466,white,tile.ic);
-      b.face(0,0.822,0.76*s,0.149*s,0.148,white,s>0?tile.go:tile.stop);
-      b.top(0,1.064,0.28*s,0.136,0.14,white,s>0?tile.go:tile.stop);
+      b.face(0,0.822,0.76*s,0.149*s,0.148,white,ok?tile.go:tile.stop);
+      b.top(0,1.064,0.28*s,0.136,0.14,white,ok?tile.go:tile.stop);
       b.face(0,0.646,s*0.751,s*0.134,0.058,ink);
       b.face(0,0.646,s*0.759,s*0.114,0.014,0xffcc42);
       if (!phone) {
@@ -558,7 +559,7 @@
       b.quad([lip,.371,.032],[lip,.371,-.032],[lip,.769,-.032],[lip,.769,.032],0xd3454c);
     }
   }
-  function gates(w,getFloor,phone) {
+  function gates(w,getFloor,phone,oneway) {
     if (!Array.isArray(w) || w.length<5 || !valid(w[0])) return;
     const segments=[];
     let length=0;
@@ -578,6 +579,8 @@
     const wide=Math.min(1.166,length);
     const pitch=n===1?0:Math.min(0.89,(length-wide)/(n-1));
     const margin=(length-wide-(n-1)*pitch)/2;
+    const mx=(w[1]+w[w.length-2])/2, mz=(w[2]+w[w.length-1])/2;
+    const way=(list(oneway).find(q=>q[0]===w[0] && Math.hypot(q[1]-mx,q[2]-mz)<1)||[])[3]||0;   // D.gld: [floor,x,z,+1|-1], the side that may enter
     let j=0;
     for (let i=0;i<=n;i++) {
       const d=margin+(i?wide+(i-1)*pitch:0);
@@ -589,7 +592,7 @@
         if (l>1e-5) {c=a/l;s=z/l;}
       }
       const b=floor.solid.frame(seg.x+t*seg.c,floor.y,seg.z-t*seg.s,s,c);
-      cabinet(b,i?(i===1?wide:pitch)-0.266:0,i<n?(i?pitch:wide)-0.266:0,phone);
+      cabinet(b,i?(i===1?wide:pitch)-0.266:0,i<n?(i?pitch:wide)-0.266:0,phone,way);
     }
   }
 
@@ -896,7 +899,7 @@
       }
     }
     if (all) {
-      for (const w of list(D.gl)) gates(w,floor,phone);
+      for (const w of list(D.gl)) gates(w,floor,phone,D.gld);
       // ticket machines: [f,x0,z0,x1,z1,count], a row of cabinets along x0,z0 -> x1,z1 (json tvm)
       for (const t of list(D.tvm)) {
         if (!Array.isArray(t) || t.length<6 || !t.slice(1,6).every(valid)) continue;
