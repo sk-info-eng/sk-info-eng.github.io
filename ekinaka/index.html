@@ -402,7 +402,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-75';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-76';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -495,7 +495,7 @@ async function defReal(id){
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1;if(p.gest)n.gest=1});
   if(O)addOsm(O);
   finish();markGates((D.gl||[]).filter(w=>!(D.glV||[]).some(q=>q[0]===w[0]&&Math.hypot(q[1]-(w[1]+w[w.length-2])/2,q[2]-(w[2]+w[w.length-1])/2)<0.5)),/* 12.30 -56: D.glV rows (kaisatsu_2) are drawn only: the routes already pass those gates by D.tg/D.fx, and as gate lines they made 233 Tokyo routes longer */D.tg,D.fx,D.tgin,D.fxa);(D.tgx||[]).forEach(k=>{if(N['t'+k])N['t'+k].tx=1});(D.glEst||[]).forEach(([f,x,z])=>{let b=null,bd=20;for(const k in N){const n=N[k];if(n.k!=='gate'||n.f!==f)continue;const d=Math.hypot(n.x-x,n.z-z);if(d<bd){bd=d;b=n}}if(b)b.gwest=1});   /* 12.30 -57: the gate nearest an estimated-width row (within 20 m: 東京 丸の内中央口 has its row 17 m inside, where OSM says the paid area starts) says so on its tag */fixNames();
-  window.__NSFT=O&&Array.isArray(O.nsfT)?O.nsfT:null;window.__NSFFB=!(O&&O.nsfFb===0);   /* 難波の文は「改札を行き先にすると」なので、改札までの道を出した時は添えない（-75） */   /* 駅ごとの案内文（東京 新幹線14〜19番線のEV、12.29）。無い駅は t.noSf（新宿 小田急） */
+  window.__NSFT=O&&Array.isArray(O.nsfT)?O.nsfT:null;window.__NSFFB=!(O&&O.nsfFb===0);window.__NSFG=O&&O.nsfG||null;   /* 難波の文は「改札を行き先にすると」なので、改札までの道を出した時は添えない（-75） */   /* 駅ごとの案内文（東京 新幹線14〜19番線のEV、12.29）。無い駅は t.noSf（新宿 小田急） */
   if(O&&O.nsf)O.nsf.forEach(i=>{if(N['s'+i])N['s'+i].nsf=1});   /* platforms with an elevator we cannot place (新宿 小田急 地下ホーム ⇔ 南口改札の中, 12.29): say so instead of 「行けません」 */
   if(D.tga)for(const k in D.tga)if(N['t'+k])N['t'+k].fa=D.tga[k];if(D.parea)for(const k in D.parea)if(N['s'+k])N['s'+k].fa=D.parea[k];   // fare areas (conn/fare_edges.py)
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
@@ -665,7 +665,7 @@ function steps(r){
     if(rs!==null)walkRun(rs,i,t.k[e.t]);
     if(cont){lastS.j=i;lastS.f1=B.f}else out.push({ic:e.t,i,j:i,f0:A.f,f1:B.f});
   });
-  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,isSp(S.to)?SPN(S.to):(N[S.to]&&N[S.to].k==='plat'&&last.id!==S.to)?nm(N[S.to]):nmNear(last));   /* a trip ends on any point of the platform: that point has no name of its own (点検 12.28: 「地下4階の方へ」「3階 まで」) */
+  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,SFG&&SFG.to?sfName(SFG.to):isSp(S.to)?SPN(S.to):(N[S.to]&&N[S.to].k==='plat'&&last.id!==S.to)?nm(N[S.to]):nmNear(last));   /* a trip ends on any point of the platform: that point has no name of its own (点検 12.28: 「地下4階の方へ」「3階 まで」) */
   out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;   /* a flight that lands at a platform is named by it: 「3・4番線 まで」, not 「3階 まで」 (点検 12.28) */
     const en=N[P[Math.min(P.length-1,s.j+1)]],dn=en?vdest(en):flName(s.f1);s.dn=dn;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],dn,up)}
     let es=0;for(let q=s.i;q<=s.j;q++)if(r.ES[q]&&r.ES[q].est)es=r.ES[q].t==='elev'?2:1;s.est=es;s.u=(en?flAt(s.f1,en.x,en.z):flName(s.f1))+(es?' · ⚠ '+(es===2&&t.wev?t.wev:t.west):'');s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
@@ -919,7 +919,9 @@ function cutOpenings(D,F){
   // every stair/escalator cuts the slabs it passes through: the cut-outs of one level are merged and subtracted from each
   // floor, walkway, platform and deck piece there (polygon difference, so a cut may run across piece edges or overlap another)
   const floors=(D.floors||[]).map(s=>({...s})),spaces=(D.spaces||[]).map(s=>s.n&&s.n!==3?{...s,c:'est'}:{...s})   /* n:3 = floor inside the plan outline (net_fill), drawn as floor */,decks=(D.decks||[]).map(s=>({...s}));
-  const cuts={},cutsP={};let n=0;const PC=window.polygonClipping;
+  const ring=a=>{const r=[];for(let i=0;i+1<a.length;i+=2)r.push([a[i],a[i+1]]);if(r.length&&(r[0][0]!==r[r.length-1][0]||r[0][1]!==r[r.length-1][1]))r.push(r[0]);return r};
+  const bb=rs=>{let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const r of rs)for(const [x,z] of r){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}return [x0,z0,x1,z1]};
+  const cuts={},cutsP={},cutsF={};let n=0;const PC=window.polygonClipping;
   const LV=[...new Set([...floors,...spaces,...decks].map(s=>s.o))];
   // the opening starts where the flight is a head height below the slab: 3.45 m where floors are drawn at their real heights (12.29: the slab is drawn 1.2 m deep
   // under its surface (eki-surface base), so 2.7 m left 1.45 m of head room under it: heads hit it on 70 of 276 flights in 東京; 2.05 m now)
@@ -937,18 +939,19 @@ function cutOpenings(D,F){
       /* platforms keep the 2.7 m opening: they are drawn thin (no 1.2 m slab under them), and a longer opening cut the walkway lines on them */
       /* 12.29: where a wall stands across the longer part of the opening (between 3.45 m and 2.7 m), keep 2.7 m there: otherwise the wall is left standing over the hole */
       let h1=window.__FOLD?3.45:4.5;if(window.__FOLD&&g.k<=1){const ta=Math.max(0,(yf-3.45-y0)/g.H)*g.R,tb=Math.max(0,(yf-2.7-y0)/g.H)*g.R;if(tb-ta>0.05&&(wallIn(f,g,ta,tb,hw-0.05)||walkIn(f,g,ta,tb,hw-0.05)))h1=2.7}
-      for(const [C,h] of [[cuts,h1],[cutsP,window.__FOLD?2.7:4.5]]){const t0=g.k>1?0:Math.max(0,(yf-h-y0)/g.H),a=g.R*t0;if(b-a<0.6)continue;let bb=b;if((yf>y0+g.H+0.01||g.sub)&&walkIn(f,g,a,b,hw-0.05)){bb=a;while(bb+0.3<=b&&!walkIn(f,g,a,bb+0.3,hw-0.05))bb+=0.3;bb-=0.3;if(bb-a<0.6)continue}   /* 12.29 -53: a floor just above the top (the +0.6 above) is cut only up to 0.3 m short of where a walk of it crosses: the route went over the hole (新宿 1F s45–s49, 東京 1F s766–s769) */const rc=[[a,-hw],[bb,-hw],[bb,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);(C[f]=C[f]||[]).push([[...rc,rc[0]]])}}}
+      /* 12.31 点検: 壁や道の線があって 2.7 m に縮めた穴では、床の下の厚い板（1.2 m）の角が頭の高さ 1.45 m に残っていた。上に薄い床（spaces）が続いている所だけ、下の板は 3.45 m で切る（上から見た床と道の線はそのまま） */
+      if(h1===2.7&&g.k<=1&&PC){const ta=Math.max(0,(yf-3.45-y0)/g.H)*g.R,tb=Math.max(0,(yf-2.7-y0)/g.H)*g.R+0.05,rc=[[ta,-hw],[tb,-hw],[tb,hw],[ta,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]),r0=[...rc,rc[0]],bx=bb([r0]),wk=walkIn(f,g,ta,tb,hw-0.05);   /* 段の面は上に床が描かれないので、道の線が横切る所では切らない */
+        for(const s of spaces){if(s.o!==f||s.c==='plat'||!s.p||s.p.length<6||((s.c==='esc'||s.c==='stairs')&&wk))continue;const q=bb([ring(s.p)]);if(q[0]>bx[2]||q[2]<bx[0]||q[1]>bx[3]||q[3]<bx[1])continue;try{for(const pg of PC.intersection([r0],[ring(s.p),...(s.h||[]).map(ring)]))(cutsF[f]=cutsF[f]||[]).push(pg)}catch(e){}}}
+      for(const [C,h] of [[cuts,h1],[cutsF,h1],[cutsP,window.__FOLD?2.7:4.5]]){const t0=g.k>1?0:Math.max(0,(yf-h-y0)/g.H),a=g.R*t0;if(b-a<0.6)continue;let bb=b;if((yf>y0+g.H+0.01||g.sub)&&walkIn(f,g,a,b,hw-0.05)){bb=a;while(bb+0.3<=b&&!walkIn(f,g,a,bb+0.3,hw-0.05))bb+=0.3;bb-=0.3;if(bb-a<0.6)continue}   /* 12.29 -53: a floor just above the top (the +0.6 above) is cut only up to 0.3 m short of where a walk of it crosses: the route went over the hole (新宿 1F s45–s49, 東京 1F s766–s769) */const rc=[[a,-hw],[bb,-hw],[bb,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);(C[f]=C[f]||[]).push([[...rc,rc[0]]])}}}
   /* 12.30 -64: the flat landings of bent stairs (fsplit) open the slabs right above them (within head height) */
   for(const e of E){if(e.t!=='stairs')continue;const sp=fsplit(e);if(!sp)continue;const g0=F.find(g=>g.e===e);const hw=(g0?g0.w:2.6)/2+0.25;
     for(const pc of sp){if(!pc.flat||pc.skip)continue;const A=pc.A,B=pc.B,y0=Y(A.f),L=Math.hypot(B.x-A.x,B.z-A.z);if(L<0.05)continue;const s_=(B.x-A.x)/L,c_=(B.z-A.z)/L;
       const rc=[[-hw,-hw],[L+hw,-hw],[L+hw,hw],[-hw,hw]].map(([l,q])=>[A.x+s_*l+c_*q,A.z+c_*l-s_*q]);
       const gL={x:A.x,z:A.z,s:s_,c:c_};   /* not where a walk of that floor crosses the landing's opening (the route would be drawn over the hole) */
-      for(const f of LV){const yf=Y(f);if(yf>y0+0.5&&yf<=y0+3.45&&walkIn(f,gL,-hw,L+hw,hw-0.05))continue;if(yf>y0+0.5&&yf<=y0+3.45)(cuts[f]=cuts[f]||[]).push([[...rc,rc[0]]]);if(yf>y0+0.5&&yf<=y0+2.7)(cutsP[f]=cutsP[f]||[]).push([[...rc,rc[0]]])}}}
-  const ring=a=>{const r=[];for(let i=0;i+1<a.length;i+=2)r.push([a[i],a[i+1]]);if(r.length&&(r[0][0]!==r[r.length-1][0]||r[0][1]!==r[r.length-1][1]))r.push(r[0]);return r};
+      for(const f of LV){const yf=Y(f);if(yf>y0+0.5&&yf<=y0+3.45&&walkIn(f,gL,-hw,L+hw,hw-0.05))continue;if(yf>y0+0.5&&yf<=y0+3.45){(cuts[f]=cuts[f]||[]).push([[...rc,rc[0]]]);(cutsF[f]=cutsF[f]||[]).push([[...rc,rc[0]]])}if(yf>y0+0.5&&yf<=y0+2.7)(cutsP[f]=cutsP[f]||[]).push([[...rc,rc[0]]])}}}
   const flat=r=>r.slice(0,-1).flat().map(v=>Math.round(v*100)/100);
-  const bb=rs=>{let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const r of rs)for(const [x,z] of r){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}return [x0,z0,x1,z1]};
-  const cutAll=arr=>{if(!PC)return arr;const out=[];
-    for(const s of arr){const C=(s.c==='plat'?cutsP:cuts)[s.o];if(!C||!s.p||s.p.length<6){out.push(s);continue}const b=bb([ring(s.p)]);
+  const cutAll=(arr,CF)=>{if(!PC)return arr;const out=[];
+    for(const s of arr){const C=(s.c==='plat'?cutsP:CF||cuts)[s.o];if(!C||!s.p||s.p.length<6){out.push(s);continue}const b=bb([ring(s.p)]);
       const hit=C.filter(c=>{const q=bb(c);return q[0]<b[2]&&q[2]>b[0]&&q[1]<b[3]&&q[3]>b[1]});if(!hit.length){out.push(s);continue}
       try{let r;try{r=PC.difference([ring(s.p),...(s.h||[]).map(ring)],...hit)}catch(e1){
         // overlapping cut-outs can trip the clipper: take them off one at a time, skipping any that still fails
@@ -957,7 +960,7 @@ function cutOpenings(D,F){
         n++;for(const pg of r)out.push({...s,p:flat(pg[0]),h:pg.slice(1).map(flat)})}catch(e){out.push(s)}}
     return out};
   const polyA=pg=>pg.reduce((t,r,k)=>{let a=0;for(let i=1;i<r.length;i++)a+=r[i-1][0]*r[i][1]-r[i][0]*r[i-1][1];return t+(k?-1:1)*Math.abs(a/2)},0);
-  const fl1=cutAll(floors),sp1=cutAll(spaces),dk1=cutAll(decks);
+  const fl1=cutAll(floors,cutsF),sp1=cutAll(spaces),dk1=cutAll(decks);
   // stray fragments (data kept, only not drawn): floor pieces under 10 m² with no walkway point on them, track pieces under 20 m
   const area=p=>{let a=0;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)a+=(p[j]+p[i])*(p[j+1]-p[i+1]);return Math.abs(a/2)};
   const NL=Object.values(N),keep=s=>s.c==='plat'||s.seam||area(s.p||[])>=10||NL.some(q=>q.f===s.o&&Math.hypot(q.x-s.p[0],q.z-s.p[1])<12&&inSp(q.x,q.z,s));
@@ -1002,7 +1005,9 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
   let pads=0;const pad=(x,z,f,s,c,len)=>{const g=new THREE.BoxGeometry(3.6,0.3,len);g.rotateY(Math.atan2(s,c));g.translate(x,Y(f)-0.15,z);put('pad',f,g);pads++};
   for(const g of F){const ends=g.e.t==='elev'?[[g.low.x,g.low.z,g.low.f,0],[g.high.x,g.high.z,g.high.f,0]]:[[g.x,g.z,g.low.f,-1,g.low.v],[g.high.x,g.high.z,g.high.f,1,g.high.v]].filter(q=>!q[4]);
     /* a flight end that sits inside another flight's opening would get a board hanging in the opening (東京 中央線1・2番線): no board there */
-    for(const [x,z,f,k] of ends)if(!covered(x,z,f)&&!inCut(x,z,f))pad(x+g.s*k*1.6,z+g.c*k*1.6,f,g.s,g.c,g.e.t==='elev'?3.6:3.4)}
+    /* 12.31 点検: 上りの途中で次の段・エスカレーターへそのまま続く点には板を置かない（置くと手前の段の上に張り出し、頭が当たる。東京 地下1階 t606-t608-t447） */
+    const tsugi=(x,z,f,k)=>g.e.t!=='elev'&&F.some(q=>q!==g&&q.e.t!=='elev'&&(k>0?q.low.f===f&&Math.hypot(q.low.x-x,q.low.z-z)<0.3:q.high.f===f&&Math.hypot(q.high.x-x,q.high.z-z)<0.3));
+    for(const [x,z,f,k] of ends)if(!covered(x,z,f)&&!inCut(x,z,f)&&!tsugi(x,z,f,k))pad(x+g.s*k*1.6,z+g.c*k*1.6,f,g.s,g.c,g.e.t==='elev'?3.6:3.4)}
   for(const id in N){const n=N[id];if(n.k==='gate'&&Number.isInteger(n.f)&&!covered(n.x,n.z,n.f))pad(n.x,n.z,n.f,0,1,4)}
   // decks under platforms and tracks
   const segD=(px,pz,ax,az,bx,bz)=>{const dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz,t=L?Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/L)):0;return Math.hypot(px-ax-t*dx,pz-az-t*dz)};
@@ -1396,7 +1401,7 @@ function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):ne
   $('fls').setAttribute('aria-label','Floors');
   // the floor list scrolls itself to the floor in use (点検 12.28: 横向きのスマホで3つ半しか見えず、どの階か分からない)
   {const c=$('fls').querySelector('.cur')||$('fls').querySelector('.on');if(c){const L0=$('fls'),t=c.offsetTop-(L0.clientHeight-c.offsetHeight)/2;if(t<L0.scrollTop||t>L0.scrollTop+L0.clientHeight-c.offsetHeight*1.5||L0.scrollTop===0)L0.scrollTop=Math.max(0,t)}}}
-let RGS=new Set(),SFG=null;const GOWN={};
+let RGS=new Set(),SFG=null;const GOWN={},GCAN={};
 /* sfGate: a platform with no step-free way to any gate: the gates of its own line (the fast way from the platform crosses one gate line at most), and the
    step-free way from the other end to the nearest of them. {r, from, to}: from/to are the gate put in place of the platform */
 function sfGate(a,b,m){const isP=k=>N[k]&&N[k].k==='plat';if(!isP(a)&&!isP(b))return null;
@@ -1407,7 +1412,11 @@ function sfGate(a,b,m){const isP=k=>N[k]&&N[k].k==='plat';if(!isP(a)&&!isP(b))re
     const c2=c.filter(g=>{const q=N[g].nm?N[g].nm[0]:sfName(g);return ln.some(w=>q.includes(w))});   /* その路線の名前の付いた改札を先に */
     return GOWN[key]=[c2.length?c2:c,c2.length?[]:c]};
   let best=null,bl=1e18;
-  for(const pass of [0,1]){if(best)break;const A=isP(a)?own(a,true)[pass]:[a],B=isP(b)?own(b,false)[pass]:[b];   /* 2回目は名前の合う改札が無いホームだけ（あるのに段なしで行けない時に、別の路線の改札を勧めない） */
+  const sf=p=>window.__NSFG&&N[p].nsf?[window.__NSFG,[]]:null;   /* エレベーターのある改札が分かっているホームは、その改札だけへ（無い改札へ案内しないため） */
+  /* 両端がホームの時: 段なしで出られる方のホームはそのまま使い、だめな方だけを改札に替える（エレベーターのあるホームまで「分かりません」と言わないため）。どちらもだめな時だけ両方を替える */
+  const ck=(p,out)=>{const k=p+(out?'>':'<')+m;if(!(k in GCAN))GCAN[k]=TG.some(g=>out?route(p,g,m):route(g,p,m));return GCAN[k]};   /* -76: このホームから段なしで行ける改札が1つでもあるか */
+  const both=isP(a)&&isP(b),ra=isP(a)&&(!both||!ck(a,true)),rb=isP(b)&&(!both||!ck(b,false));if(!ra&&!rb)return null;   /* 両端がホームの時、替えるのは段なしでどの改札とも結べない方の端だけ。どちらも結べるのに道が無い時は替えない（段なしで出られるホームに「分かりません」と出さない。京葉線3・4番線がからむ東京14組） */
+  for(const kp of [ra&&rb?'':ra?'b':'a'])for(const pass of [0,1]){if(best)break;const A=isP(a)&&kp!=='a'?(sf(a)||own(a,true))[pass]:[a],B=isP(b)&&kp!=='b'?(sf(b)||own(b,false))[pass]:[b];   /* 2回目は名前の合う改札が無いホームだけ（あるのに段なしで行けない時に、別の路線の改札を勧めない） */
   for(const x of A)for(const y of B){if(x===y)continue;const r=route(x,y,m);if(!r)continue;let l=0;for(const e of r.ES)l+=e.h;const gc=r.ES.filter(e=>(e.gx||e.fx)&&![e.a,e.b].some(k=>k===x||k===y||k===x+'o'||k===y+'o')).length;
     if(gc&&(!isP(a)||!isP(b)))continue;l+=1e6*gc;   /* 外から・外への道は、途中で別の改札の中を通り抜けない（南海の改札を入って出る道になった） */
     if(l<bl){bl=l;best={r,from:x===a?null:x,to:y===b?null:y}}}}
@@ -1432,7 +1441,8 @@ function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.b
   labs.forEach(o=>{const on=RGS.has(o.id)&&!o.el.classList.contains('s')&&!o.el.classList.contains('g');o.el.classList.toggle('rg',on);if(on)o.el.classList.remove('dim')});const sec=Math.round(cur.sec/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
   /* 12.30 jikan_47: 所要時間は歩く時間とEVの待ちだけ。車いすの坂（g&2）の重み80秒は時間に入れないので、坂を通る車いすの道では一文を出す（短く出しすぎを伝えるため） */
-  if(SFG){const li=['ja','en','zh','ko'].indexOf(L),q=[];
+  if(SFG){const gl=(k,c,p)=>{if(!k)return;labs.forEach(o=>{const on=o.id===k||o.id+'o'===k;o.el.classList.toggle(c,on);if(on){o.el.classList.remove('dim');o.el.dataset.p=p}else if(o.id===(c==='s'?S.from:S.to))o.el.dataset.p=''})};gl(SFG.from,'s',t.sp);gl(SFG.to,'g',t.gp);   /* 地図の出発・到着の名札も、線の端の改札に付ける */
+    const li=['ja','en','zh','ko'].indexOf(L),q=[];
     if(SFG.to)q.push(['この改札から先、ホームまでの段なしの行き方は、この地図では分かりません。駅員に聞いてください','The map does not show a step-free way from this gate to the platform. Please ask station staff.','地图上没有从这个检票口到站台的无台阶路线。请询问车站工作人员。','이 개찰구에서 승강장까지 계단 없는 길은 이 지도에 없습니다. 역 직원에게 물어보세요.'][li]);
     if(SFG.from)q.push(['ホームからこの改札までの段なしの行き方は、この地図では分かりません。駅員に聞いてください','The map does not show a step-free way from the platform to this gate. Please ask station staff.','地图上没有从站台到这个检票口的无台阶路线。请询问车站工作人员。','승강장에서 이 개찰구까지 계단 없는 길은 이 지도에 없습니다. 역 직원에게 물어보세요.'][li]);
     if(window.__NSFFB&&(N[S.from]&&N[S.from].nsf||N[S.to]&&N[S.to].nsf))q.push(window.__NSFT&&window.__NSFT[li]||T[L].noSf);
