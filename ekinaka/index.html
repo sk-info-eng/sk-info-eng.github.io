@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-65';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-66';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -785,8 +785,11 @@ const WH=2.6; // wall height (m)
 const EST_C=0xffb020;
 function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,VL=O.l;if(!['stairs','esc','elev'].includes(e.t))return O;
     if(!e.__pc){const sp=fsplit(e);if(sp){const RA=N[e.a],RB=N[e.b],fw0=fltW(Y(RA.f)<Y(RB.f)?RA:RB,Y(RA.f)<Y(RB.f)?RB:RA),w0=2.4*(fw0?Math.min(3,Math.max(0.45,fw0/2.4)):1);
-      for(const pc of sp){if(!pc.flat){vertGeo({...e,__pc:pc},O);continue}const a=P3(pc.A),b=P3(pc.B),L=Math.hypot(b.x-a.x,b.z-a.z);if(L<0.05)continue;   /* 12.30 -64: a flat landing between the bends */
-        const g=new THREE.BoxGeometry(w0,0.2,L+w0*0.5);g.rotateY(Math.atan2(b.x-a.x,b.z-a.z));g.translate((a.x+b.x)/2,a.y-0.1,(a.z+b.z)/2);(e.est&&O.x?O.x:VG).push(g)}return O}}
+      for(const pc of sp){if(!pc.flat){vertGeo({...e,__pc:pc},O);continue}if(pc.skip)continue;const a=P3(pc.A),b=P3(pc.B),L=Math.hypot(b.x-a.x,b.z-a.z);if(L<0.05)continue;   /* 12.30 -64: a flat landing between the bends */
+        let g;if(pc.hull){
+          g=new THREE.ExtrudeGeometry(new THREE.Shape(pc.hull.map(p=>new THREE.Vector2(p[0],-p[1]))),{depth:0.2,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,a.y-0.2,0)}
+        else{const h=pc.hw,W=pc.m0+pc.m1,ux=(b.x-a.x)/L,uz=(b.z-a.z)/L,o=(pc.m1-pc.m0)/2;g=new THREE.BoxGeometry(W,0.2,L+h*2);g.rotateY(Math.atan2(ux,uz));g.translate((a.x+b.x)/2-uz*o,a.y-0.1,(a.z+b.z)/2+ux*o)}
+        (e.est&&O.x?O.x:VG).push(g)}return O}}
     const A=e.__pc?e.__pc.A:N[e.a],B=e.__pc?e.__pc.B:N[e.b];if(A.f===B.f||Math.abs(Y(A.f)-Y(B.f))<0.1)return O;let pa=P3(A),pb=P3(B);if(pa.y>pb.y)[pa,pb]=[pb,pa];
     const key=e.t+'|'+Math.min(A.f,B.f)+'|'+Math.max(A.f,B.f),rise=pb.y-pa.y;
     if(e.t==='elev'){const g=new THREE.BoxGeometry(2.4,rise,2.4);g.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VG,key,g);
@@ -798,7 +801,7 @@ function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,
     const T=g=>{g.rotateY(ang);g.translate(c0.x,c0.y-0.05,c0.z);return g};
     if(e.est){const slope=Math.atan2(rise,R),L=Math.hypot(rise,R),k=Math.max(3,Math.round(L/2.2));O.x=O.x||[];for(let i=0;i<k;i++){const g=new THREE.BoxGeometry(w*0.8,0.35,L/k*0.55);g.rotateX(-slope);const t=(i+0.5)/k;g.translate(0,rise*t+0.2,R*t);O.x.push(T(g))}return O}
     // too steep over the map's run: switchback lanes side by side (look/eki-parts.js foldLanes), lane k-1 ends at the top node
-    const K=window.foldLanes?foldLanes(R,rise,e):1,hk=rise/K,lw=w+0.3;
+    const K=window.foldLanes&&!e.__pc?foldLanes(R,rise,e):1,hk=rise/K,lw=w+0.3;
     for(let li=0;li<K;li++){const q=(li-(K-1)/2)*lw,fwd=(K-1-li)%2===0;
       const LT=g=>{if(!fwd){g.rotateY(Math.PI);g.translate(0,0,R)}g.translate(q,li*hk,0);return T(g)};
       const n=Math.max(K>1?3:6,Math.min(36,Math.round(hk/0.22))),sh=hk/n,sd=R/n;
@@ -867,13 +870,33 @@ function fsplit(e){const F=window.__FSH;if(!F||e.t!=='stairs')return null;const 
     for(const i of ord){if(!sl[i])continue;const r=Math.min(rem,0.8*L[i]/Hh);rr[i]=r;rem-=r}if(rem>1e-6){const ls=L.reduce((s0,l,i)=>s0+(sl[i]?l:0),0);L.forEach((l,i)=>{if(sl[i])rr[i]+=rem*l/ls})}
     FR=[];let c0=0;for(let i=0;i<P.length-2;i++){c0+=rr[i];FR.push(c0)}}
   const pts=[A];let acc=0;for(let i=1;i<P.length-1;i++){acc+=sl[i-1]?L[i-1]:0;const y=FR?ya+(yb-ya)*FR[i-1]:ya+(yb-ya)*acc/tot;pts.push({x:P[i][0],z:P[i][1],f:Yinv(y,A.f,B.f),v:1,id:k+'~'+i})}pts.push(B);
-  const out=[];for(let i=0;i+1<pts.length;i++)out.push({A:pts[i],B:pts[i+1],flat:!sl[i]});return FSC[k]=out}
+  /* the flights stop at the edge of the landing, half a width before the bend, unless that makes them steeper than 39 degrees; a bend between two flights gets a corner landing */
+  const lo_=ya<yb?A:B,hi_=ya<yb?B:A,fw_=fltW(lo_,hi_),hw=1.2*(fw_?Math.min(3,Math.max(0.45,fw_/2.4)):1),n_=pts.length-1,ln=i=>Math.hypot(pts[i+1].x-pts[i].x,pts[i+1].z-pts[i].z),dir=i=>{const l=ln(i)||1;return [(pts[i+1].x-pts[i].x)/l,(pts[i+1].z-pts[i].z)/l]};
+  const cvx_=P0=>{const H=P0.sort((p,q)=>p[0]-q[0]||p[1]-q[1]),cr=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]),hf=S=>{const r=[];for(const p of S){while(r.length>1&&cr(r[r.length-2],r[r.length-1],p)<=0)r.pop();r.push(p)}r.pop();return r};return [...hf(H),...hf(H.slice().reverse())]};
+  const tr=[];for(let i=0;i<n_;i++){const l=ln(i),H_=Math.abs(Y(pts[i].f)-Y(pts[i+1].f)),nb=(i>0?1:0)+(i<n_-1?1:0);tr.push(sl[i]&&nb?Math.max(0,Math.min(hw,(l-Math.max(H_/0.8,l*0.35))/nb)):0)}
+  const at=(i,d,f)=>{const u=dir(i);return {x:pts[i].x+u[0]*d,z:pts[i].z+u[1]*d,f,v:1,id:k+'~'+i+'_'+d.toFixed(1)}},out=[];
+  for(let i=0;i<n_;i++){const u=dir(i),l=ln(i);
+    if(sl[i]){const s0=i>0?tr[i]:0,s1=i<n_-1?tr[i]:0,a0=s0>0.05?at(i,s0,pts[i].f):pts[i],b0=s1>0.05?at(i,l-s1,pts[i+1].f):pts[i+1];
+      if(i>0&&!sl[i-1]&&a0!==pts[i])out.push({A:pts[i],B:a0,flat:true,skip:1});out.push({A:a0,B:b0,flat:false});
+      if(i<n_-1){if(!sl[i+1]){if(b0!==pts[i+1])out.push({A:b0,B:pts[i+1],flat:true,skip:1})}
+        else{const v=dir(i+1),c=pts[i+1],q=tr[i+1]>0.05?at(i+1,tr[i+1],c.f):{...c,x:c.x+v[0]*0.06,z:c.z+v[1]*0.06},s=tr[i],e2=tr[i+1];
+          out.push({A:b0,B:q,flat:true,hull:cvx_([[c.x-u[0]*s+u[1]*hw,c.z-u[1]*s-u[0]*hw],[c.x-u[0]*s-u[1]*hw,c.z-u[1]*s+u[0]*hw],[c.x+v[0]*e2+v[1]*hw,c.z+v[1]*e2-v[0]*hw],[c.x+v[0]*e2-v[1]*hw,c.z+v[1]*e2+v[0]*hw],[c.x+u[0]*hw+u[1]*hw*Math.sign(u[0]*v[1]-u[1]*v[0]||1),c.z+u[1]*hw-u[0]*hw*Math.sign(u[0]*v[1]-u[1]*v[0]||1)]])})}}
+    }else{const P_=[],end=(c,j,g)=>{   /* j: the piece next to this end; g: +1 when it leaves the landing, -1 when it arrives */
+        if(j>=0&&j<n_&&sl[j]){const w=dir(j),e0=-tr[j],q=[-w[0]*g,-w[1]*g];for(const s of [-1,1])for(const d of [e0,hw])P_.push([c.x+q[0]*d+q[1]*hw*s,c.z+q[1]*d-q[0]*hw*s])}
+        else for(let a=0;a<12;a++)P_.push([c.x+hw*1.035*Math.cos(a*Math.PI/6),c.z+hw*1.035*Math.sin(a*Math.PI/6)])};
+      end(pts[i],i-1,-1);end(pts[i+1],i+1,1);out.push({A:pts[i],B:pts[i+1],flat:true,hull:cvx_(P_),hw})}}
+  /* a rail along the outer edges of the landings: not across a flight or another landing */
+  const seg=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz||1,q=((x-a[0])*dx+(z-a[1])*dz)/L;return q*Math.sqrt(L)<-0.1||q>1+0.1/Math.sqrt(L)?9:Math.hypot(x-a[0]-q*dx,z-a[1]-q*dz)},ins=(x,z,H)=>H.every((a,i)=>{const b=H[(i+1)%H.length];return (b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0])>0.02});
+  for(const o of out){if(!o.hull)continue;o.rail=[];o.hull.forEach((a,i)=>{const b=o.hull[(i+1)%o.hull.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<0.15)return;const m=Math.max(1,Math.round(L/0.4));let s=-1;
+      const okk=q=>{const x=a[0]+(b[0]-a[0])*q,z=a[1]+(b[1]-a[1])*q;return !out.some(p=>p!==o&&(p.hull?ins(x,z,p.hull):!p.skip&&seg(x,z,[p.A.x,p.A.z],[p.B.x,p.B.z])<hw-0.05&&[p.A,p.B].some(v=>Math.abs(Y(v.f)-Y(o.A.f))<0.3&&Math.hypot(x-v.x,z-v.z)<hw+0.1)))};
+      for(let k=0;k<=m;k++){const g=k<m&&okk((k+0.5)/m);if(g&&s<0)s=k;if(!g&&s>=0){const f=s/m,e=k/m;if((e-f)*L>0.5)o.rail.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e]);s=-1}}})}
+  return FSC[k]=out}
 window.fsplit=fsplit;
 function flights(){const out=[];for(const e0 of E){if(!['stairs','esc','elev'].includes(e0.t))continue;if(window.__HIDEF&&window.__HIDEF.has(e0.a+'|'+e0.b))continue;const sp=fsplit(e0);for(const pc of (sp||[null])){if(pc&&pc.flat)continue;const e=e0,A=pc?pc.A:N[e.a],B=pc?pc.B:N[e.b];if(!A||!B||A.f===B.f)continue;
   const low=Y(A.f)<Y(B.f)?A:B,high=low===A?B:A,H=Math.abs(Y(A.f)-Y(B.f));if(H<0.1)continue;let s=0,c=1,R=0,x=low.x,z=low.z;
   if(e.t!=='elev'){const dx=high.x-low.x,dz=high.z-low.z,l=Math.hypot(dx,dz);R=Math.max(l<0.5?0:l,H*STEEP,1.2);if(l<0.5){s=1;c=0;x=high.x-R/2;z=high.z}else{s=dx/l;c=dz/l;x=high.x-s*R;z=high.z-c*R}}
   const RL=pc?(Y(N[e.a].f)<Y(N[e.b].f)?[N[e.a],N[e.b]]:[N[e.b],N[e.a]]):[low,high],fw=e.t==='elev'?0:fltW(RL[0],RL[1]),bw=e.t==='stairs'?2.4:1.3,wk=fw?Math.min(3,Math.max(0.45,fw/bw)):1;
-  const k=e.t==='elev'||!window.foldLanes?1:foldLanes(R,H,e),lw=(e.t==='stairs'?2.4:1.3)*wk+0.3;
+  const k=e.t==='elev'||pc||!window.foldLanes?1:foldLanes(R,H,e),lw=(e.t==='stairs'?2.4:1.3)*wk+0.3;
   out.push({e,low,high,H,R,s,c,x,z,k,w:k>1?k*lw+0.2:e.t==='stairs'?2.4*wk+0.2:e.t==='esc'?1.3*wk+0.4:2.6,sub:pc?1:0})}}return out}
 function cutOpenings(D,F){
   // every stair/escalator cuts the slabs it passes through: the cut-outs of one level are merged and subtracted from each
@@ -900,7 +923,7 @@ function cutOpenings(D,F){
       for(const [C,h] of [[cuts,h1],[cutsP,window.__FOLD?2.7:4.5]]){const t0=g.k>1?0:Math.max(0,(yf-h-y0)/g.H),a=g.R*t0;if(b-a<0.6)continue;let bb=b;if((yf>y0+g.H+0.01||g.sub)&&walkIn(f,g,a,b,hw-0.05)){bb=a;while(bb+0.3<=b&&!walkIn(f,g,a,bb+0.3,hw-0.05))bb+=0.3;bb-=0.3;if(bb-a<0.6)continue}   /* 12.29 -53: a floor just above the top (the +0.6 above) is cut only up to 0.3 m short of where a walk of it crosses: the route went over the hole (新宿 1F s45–s49, 東京 1F s766–s769) */const rc=[[a,-hw],[bb,-hw],[bb,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);(C[f]=C[f]||[]).push([[...rc,rc[0]]])}}}
   /* 12.30 -64: the flat landings of bent stairs (fsplit) open the slabs right above them (within head height) */
   for(const e of E){if(e.t!=='stairs')continue;const sp=fsplit(e);if(!sp)continue;const g0=F.find(g=>g.e===e);const hw=(g0?g0.w:2.6)/2+0.25;
-    for(const pc of sp){if(!pc.flat)continue;const A=pc.A,B=pc.B,y0=Y(A.f),L=Math.hypot(B.x-A.x,B.z-A.z);if(L<0.05)continue;const s_=(B.x-A.x)/L,c_=(B.z-A.z)/L;
+    for(const pc of sp){if(!pc.flat||pc.skip)continue;const A=pc.A,B=pc.B,y0=Y(A.f),L=Math.hypot(B.x-A.x,B.z-A.z);if(L<0.05)continue;const s_=(B.x-A.x)/L,c_=(B.z-A.z)/L;
       const rc=[[-hw,-hw],[L+hw,-hw],[L+hw,hw],[-hw,hw]].map(([l,q])=>[A.x+s_*l+c_*q,A.z+c_*l-s_*q]);
       const gL={x:A.x,z:A.z,s:s_,c:c_};   /* not where a walk of that floor crosses the landing's opening (the route would be drawn over the hole) */
       for(const f of LV){const yf=Y(f);if(yf>y0+0.5&&yf<=y0+3.45&&walkIn(f,gL,-hw,L+hw,hw-0.05))continue;if(yf>y0+0.5&&yf<=y0+3.45)(cuts[f]=cuts[f]||[]).push([[...rc,rc[0]]]);if(yf>y0+0.5&&yf<=y0+2.7)(cutsP[f]=cutsP[f]||[]).push([[...rc,rc[0]]])}}}
@@ -960,7 +983,7 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
   // landings where a flight or a gate ends with nothing under it
   const inCut=(x,z,f)=>((window.__CUTS||{})[f]||[]).some(c=>{const r=c[0];let h=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,zi]=r[i],[xj,zj]=r[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)h=!h}return h});
   let pads=0;const pad=(x,z,f,s,c,len)=>{const g=new THREE.BoxGeometry(3.6,0.3,len);g.rotateY(Math.atan2(s,c));g.translate(x,Y(f)-0.15,z);put('pad',f,g);pads++};
-  for(const g of F){const ends=g.e.t==='elev'?[[g.low.x,g.low.z,g.low.f,0],[g.high.x,g.high.z,g.high.f,0]]:[[g.x,g.z,g.low.f,-1],[g.high.x,g.high.z,g.high.f,1]];
+  for(const g of F){const ends=g.e.t==='elev'?[[g.low.x,g.low.z,g.low.f,0],[g.high.x,g.high.z,g.high.f,0]]:[[g.x,g.z,g.low.f,-1,g.low.v],[g.high.x,g.high.z,g.high.f,1,g.high.v]].filter(q=>!q[4]);
     /* a flight end that sits inside another flight's opening would get a board hanging in the opening (東京 中央線1・2番線): no board there */
     for(const [x,z,f,k] of ends)if(!covered(x,z,f)&&!inCut(x,z,f))pad(x+g.s*k*1.6,z+g.c*k*1.6,f,g.s,g.c,g.e.t==='elev'?3.6:3.4)}
   for(const id in N){const n=N[id];if(n.k==='gate'&&Number.isInteger(n.f)&&!covered(n.x,n.z,n.f))pad(n.x,n.z,n.f,0,1,4)}

@@ -847,13 +847,18 @@
       const SP=window.fsplit?window.fsplit(e):null, RA=N[e.a], RB=N[e.b];
       for (const pc of (SP||[null])) {
       const A=pc?pc.A:RA, B=pc?pc.B:RB;
-      if (pc&&pc.flat) {
+      if (pc&&pc.flat) { if (pc.skip) continue;
         if (!position(A)||!position(B)) continue;
         const yl=Y(A.f), L=Math.hypot(B.x-A.x,B.z-A.z); if (!valid(yl)||L<0.05) continue;
         let fw0=0; const lo0=Y(RA.f)<Y(RB.f)?RA:RB, hi0=lo0===RA?RB:RA;
         if (window.__FLT) for (const q of window.__FLT) if (Math.hypot(q[0]-lo0.x,q[1]-lo0.z)<0.3&&Math.hypot(q[2]-hi0.x,q[3]-hi0.z)<0.3) { fw0=q[4]; break; }
         const w0=2.4*(fw0?Math.min(3,Math.max(0.45,fw0/2.4)):1), gl=group(lo0.f+'|'+hi0.f,{f:'vall',fl:[lo0.f,hi0.f]},Y(lo0.f));
-        gl.solid.frame(A.x,yl,A.z,(B.x-A.x)/L,(B.z-A.z)/L).box(0,-0.1,L/2,w0,0.2,L+w0*0.5,0xaaa9a5);
+        if (pc.hull) { const b=gl.solid.frame(0,yl,0), Q=pc.hull, n=Q.length, q=(k,y)=>[Q[k%n][0],y,Q[k%n][1]];
+          for (let i=1;i<n-1;i++) { b.quad(q(0,0),q(i+1,0),q(i,0),q(i,0),0xaaa9a5); b.quad(q(0,-0.2),q(i,-0.2),q(i+1,-0.2),q(i+1,-0.2),0xaaa9a5); }
+          for (let i=0;i<n;i++) b.quad(q(i,-0.2),q(i,0),q(i+1,0),q(i+1,-0.2),0xaaa9a5);
+          for (const r of pc.rail||[]) { const l=Math.hypot(r[2]-r[0],r[3]-r[1]), c=gl.solid.frame(r[0],yl,r[1],(r[2]-r[0])/l,(r[3]-r[1])/l), m=Math.max(1,Math.round(l/1.2));
+            c.box(0,1,l/2,0.07,0.07,l,0xcf9750); c.box(0,0.55,l/2,0.04,0.04,l,0xd8e1e3); for (let i=0;i<=m;i++) c.box(0,0.5,0.04+(l-0.08)*i/m,0.05,1,0.05,0x9daeb7); }
+        } else gl.solid.frame(A.x,yl,A.z,(B.x-A.x)/L,(B.z-A.z)/L).box((pc.m0-pc.m1)/2,-0.1,L/2,pc.m0+pc.m1,0.2,L+pc.hw*2,0xaaa9a5);
         continue;
       }
       if (!position(A) || !position(B) || A.f===B.f) continue;
@@ -884,7 +889,7 @@
       const n=fn?Math.max(3,Math.min(phone?80:116,phone?Math.round(fn*0.6):fn)):Math.max(6,Math.min(phone?80:116,Math.round(H/(phone?0.32:0.29))));
       // route(): dir 2 starts at A, dir 1 at B, even if B is lower.
       const from=e.dir===2?A:e.dir===1?B:null, edir=from?(from===low?1:-1):0;
-      const k=e.t==='elev'?1:foldLanes(R,H,e);
+      const k=e.t==='elev'||pc?1:foldLanes(R,H,e);   /* a piece of a bent stair is never split into lanes */
       if (k===1) {
         const b=g.solid.frame(...frame);
         if (e.t==='stairs') stairs(b,R,H,n,phone,col,g.data.fl,platforms);
