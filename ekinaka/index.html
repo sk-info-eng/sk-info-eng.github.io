@@ -66,6 +66,8 @@ select.lsel{margin-left:auto;flex:none;width:auto;min-height:38px;font:inherit;f
 .lb.fl{display:none;background:none;border:0;box-shadow:none;font-size:14px;font-weight:700;pointer-events:none;color:var(--mut);transform:translate(-100%,-50%)}
 .lb.s,.lb.g{background:var(--route);color:#fff;border-color:color-mix(in srgb,var(--route) 55%,#fff);font-weight:700;z-index:2;font-size:12.5px;padding:4px 8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--route) 30%,transparent),0 2px 10px #0008}
 .lb.s::before,.lb.g::before{content:attr(data-p) " ";opacity:.85}
+/* -75 点検: 出発・到着の名札が長いと「（入る側・⚠推定）」の終わりが右の階の列の下で切れた（幅390）。画面の幅から階の列の分を引いた幅で折り返す */
+.lb.s,.lb.g{white-space:normal;max-width:calc(100% - 84px);width:max-content}
 .lb.dim{opacity:.85;font-size:11px;padding:2px 6px;background:var(--lb);color:var(--mut)}
 .lb.dim.gate{background:var(--dgate);color:var(--dgatei);border-color:color-mix(in srgb,var(--dgatei) 30%,transparent)}
 .lb.dim.lm,.lb.lm{display:block;opacity:1;font-size:13px;padding:4px 8px;box-shadow:0 0 0 3px var(--route);z-index:2}
@@ -400,7 +402,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-74';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-75';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -493,7 +495,7 @@ async function defReal(id){
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1;if(p.gest)n.gest=1});
   if(O)addOsm(O);
   finish();markGates((D.gl||[]).filter(w=>!(D.glV||[]).some(q=>q[0]===w[0]&&Math.hypot(q[1]-(w[1]+w[w.length-2])/2,q[2]-(w[2]+w[w.length-1])/2)<0.5)),/* 12.30 -56: D.glV rows (kaisatsu_2) are drawn only: the routes already pass those gates by D.tg/D.fx, and as gate lines they made 233 Tokyo routes longer */D.tg,D.fx,D.tgin,D.fxa);(D.tgx||[]).forEach(k=>{if(N['t'+k])N['t'+k].tx=1});(D.glEst||[]).forEach(([f,x,z])=>{let b=null,bd=20;for(const k in N){const n=N[k];if(n.k!=='gate'||n.f!==f)continue;const d=Math.hypot(n.x-x,n.z-z);if(d<bd){bd=d;b=n}}if(b)b.gwest=1});   /* 12.30 -57: the gate nearest an estimated-width row (within 20 m: 東京 丸の内中央口 has its row 17 m inside, where OSM says the paid area starts) says so on its tag */fixNames();
-  window.__NSFT=O&&Array.isArray(O.nsfT)?O.nsfT:null;   /* 駅ごとの案内文（東京 新幹線14〜19番線のEV、12.29）。無い駅は t.noSf（新宿 小田急） */
+  window.__NSFT=O&&Array.isArray(O.nsfT)?O.nsfT:null;window.__NSFFB=!(O&&O.nsfFb===0);   /* 難波の文は「改札を行き先にすると」なので、改札までの道を出した時は添えない（-75） */   /* 駅ごとの案内文（東京 新幹線14〜19番線のEV、12.29）。無い駅は t.noSf（新宿 小田急） */
   if(O&&O.nsf)O.nsf.forEach(i=>{if(N['s'+i])N['s'+i].nsf=1});   /* platforms with an elevator we cannot place (新宿 小田急 地下ホーム ⇔ 南口改札の中, 12.29): say so instead of 「行けません」 */
   if(D.tga)for(const k in D.tga)if(N['t'+k])N['t'+k].fa=D.tga[k];if(D.parea)for(const k in D.parea)if(N['s'+k])N['s'+k].fa=D.parea[k];   // fare areas (conn/fare_edges.py)
   const def=(ja,i)=>{for(const k in N)if(N[k].nm&&N[k].nm[0]===ja)return k;const w=i?'plat':'gate',ks=Object.keys(N).filter(k=>N[k].k===w&&N[k].nm),pref=ks.find(k=>i?/\d番線/.test(N[k].nm[0]):/改札/.test(N[k].nm[0]));return pref||ks[0]};
@@ -600,7 +602,7 @@ function routeCore(s,g,m,oneway=true,inner=false,noOut=false,keepA=null){
 const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
 const label=id=>isSp(id)?SPN(id):nm(N[id]);
 function steps(r){
-  const t=T[L],TK=isReal(),P=r.P,out=[{ic:'start',t:t.start(label(S.from)),u:arN(N[P[0]]),i:0}];let walk=0,vc=0,rs=null;
+  const t=T[L],TK=isReal(),P=r.P,out=[{ic:'start',t:t.start(SFG&&SFG.from?sfName(SFG.from):label(S.from)),u:arN(N[P[0]]),i:0}];let walk=0,vc=0,rs=null;
   const LMS=Object.values(N).filter(n=>(n.nm||n.wc)&&!n.minor),rnd=m=>Math.max(5,m<50?Math.round(m/5)*5:Math.round(m/10)*10);
   const landmark=(k,next)=>{const n=N[P[k]],RR=TK?30:10;let best=null,bd=RR;
     for(const c of LMS){if(c.f!==n.f||c.id===S.from||c.id===r.goal||c.id===S.to||(c.k==='plat'&&((N[r.goal]&&N[r.goal].k==='plat')||(N[S.to]&&N[S.to].k==='plat'))))continue   /* trips now end on any point of the platform (platSet), so r.goal can be a stair head there: go by S.to too */;const d=Math.hypot(c.x-n.x,c.z-n.z);if(d<bd){bd=d;best=c}}
@@ -667,7 +669,7 @@ function steps(r){
   out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;   /* a flight that lands at a platform is named by it: 「3・4番線 まで」, not 「3階 まで」 (点検 12.28) */
     const en=N[P[Math.min(P.length-1,s.j+1)]],dn=en?vdest(en):flName(s.f1);s.dn=dn;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],dn,up)}
     let es=0;for(let q=s.i;q<=s.j;q++)if(r.ES[q]&&r.ES[q].est)es=r.ES[q].t==='elev'?2:1;s.est=es;s.u=(en?flAt(s.f1,en.x,en.z):flName(s.f1))+(es?' · ⚠ '+(es===2&&t.wev?t.wev:t.west):'');s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
-  out.push({ic:'end',t:t.end(isSp(S.to)?SPN(S.to):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last)),u:arN(last),i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
+  out.push({ic:'end',t:t.end(SFG&&SFG.to?sfName(SFG.to):isSp(S.to)?SPN(S.to):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last)),u:arN(last),i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
 }
 
 // ---------- extra strings ----------
@@ -1394,14 +1396,34 @@ function rail(){if(!DEF)return;const used=cur?new Set(cur.P.map(id=>N[id].f)):ne
   $('fls').setAttribute('aria-label','Floors');
   // the floor list scrolls itself to the floor in use (点検 12.28: 横向きのスマホで3つ半しか見えず、どの階か分からない)
   {const c=$('fls').querySelector('.cur')||$('fls').querySelector('.on');if(c){const L0=$('fls'),t=c.offsetTop-(L0.clientHeight-c.offsetHeight)/2;if(t<L0.scrollTop||t>L0.scrollTop+L0.clientHeight-c.offsetHeight*1.5||L0.scrollTop===0)L0.scrollTop=Math.max(0,t)}}}
-let RGS=new Set();
+let RGS=new Set(),SFG=null;const GOWN={};
+/* sfGate: a platform with no step-free way to any gate: the gates of its own line (the fast way from the platform crosses one gate line at most), and the
+   step-free way from the other end to the nearest of them. {r, from, to}: from/to are the gate put in place of the platform */
+function sfGate(a,b,m){const isP=k=>N[k]&&N[k].k==='plat';if(!isP(a)&&!isP(b))return null;
+  const TG=Object.keys(N).filter(k=>N[k].tg&&!/o$/.test(k));
+  const own=(p,out)=>{const key=p+(out?'>':'<');if(GOWN[key])return GOWN[key];
+    let c=TG.filter(g=>{const r=out?route(p,g,'fast'):route(g,p,'fast');return r&&r.ES.filter(e=>e.gx||e.fx).length<=1});
+    const ln=[];for(const w0 of N[p].nm[0].split(/[\s　・（(）)]+/))if(/線/.test(w0)){const w=w0.replace(/^(都営|東京メトロ|JR|Osaka|Metro)/,'');for(const v of [w,w.replace(/線$/,'')])if(v.length>=2&&!/番線|ホーム/.test(v)&&!/^(新宿|東京|秋葉原|中野|難波)$/.test(v))ln.push(v)}   /* 都営新宿線の「新宿」で西武新宿駅の改札を選ばない */
+    const c2=c.filter(g=>{const q=N[g].nm?N[g].nm[0]:sfName(g);return ln.some(w=>q.includes(w))});   /* その路線の名前の付いた改札を先に */
+    return GOWN[key]=[c2.length?c2:c,c2.length?[]:c]};
+  let best=null,bl=1e18;
+  for(const pass of [0,1]){if(best)break;const A=isP(a)?own(a,true)[pass]:[a],B=isP(b)?own(b,false)[pass]:[b];   /* 2回目は名前の合う改札が無いホームだけ（あるのに段なしで行けない時に、別の路線の改札を勧めない） */
+  for(const x of A)for(const y of B){if(x===y)continue;const r=route(x,y,m);if(!r)continue;let l=0;for(const e of r.ES)l+=e.h;const gc=r.ES.filter(e=>(e.gx||e.fx)&&![e.a,e.b].some(k=>k===x||k===y||k===x+'o'||k===y+'o')).length;
+    if(gc&&(!isP(a)||!isP(b)))continue;l+=1e6*gc;   /* 外から・外への道は、途中で別の改札の中を通り抜けない（南海の改札を入って出る道になった） */
+    if(l<bl){bl=l;best={r,from:x===a?null:x,to:y===b?null:y}}}}
+  return best}
+const sfName=k=>{const n=N[k];if(n&&n.nm)return nm(n);let o=null,bd=25;for(const c of Object.values(N))if(c.nm&&c.tg&&c.f===n.f){const d=Math.hypot(c.x-n.x,c.z-n.z);if(d<bd){bd=d;o=c}}return o?nm(o):T[L].leg.gate};
 function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.body.classList.toggle('bfm',S.mode==='bf');texts();if(!DEF)return;setTimeout(bumpL,0);
   if(!N[S.from])S.from=null;if(S.to&&!N[S.to]&&!isSp(S.to))S.to=null;$('clr').hidden=!S.from&&!S.to;$('clr').setAttribute('aria-label',t.clr);$('clr').title=t.clr;
   labs.forEach(o=>{const isS=o.id===S.from,isG=o.id===S.to;o.el.classList.toggle('dim',!!(S.from&&S.to)&&S.from!==S.to&&!isS&&!isG);o.el.classList.toggle('s',isS);o.el.classList.toggle('g',isG);o.el.dataset.p=isS?t.sp:isG?t.gp:''});
   ST=[];$('rn').innerHTML='';const fail=msg=>{cur=null;$('sum').innerHTML=`<span class="err">${msg}</span>`;$('steps').innerHTML='';$('strip').innerHTML='';$('go').disabled=true;drawRoute();goStep(-1)};
   if(!S.from||!S.to){fail(t.noSel);$('sum').innerHTML=`<span>${esc(t.noSel)}</span>`;placeRow(S.from,'nfrom','ffrom');placeRow(S.to,'nto','fto');return}
   if(S.from===S.to)return fail(t.same);
-  cur=route(S.from,S.to,S.mode);if(!cur)return fail(S.mode==='fast'?t.none:(N[S.from]&&N[S.from].nsf||N[S.to]&&N[S.to].nsf)?(window.__NSFT&&window.__NSFT[li()]||t.noSf):t.noEv);
+  SFG=null;cur=route(S.from,S.to,S.mode);
+  /* 12.30 -75 点検 tsugi_73: 段なしでホームと改札を結べない時は「案内できません」で終わらず、その路線の改札までの段なしの道を出す
+     （行き先の近くまで行けて、次に何をすればよいか分かるように）。エレベーターの位置は推定で描かない */
+  if(!cur&&S.mode!=='fast'){const fb=sfGate(S.from,S.to,S.mode);if(fb){cur=fb.r;SFG=fb}}
+  if(!cur)return fail(S.mode==='fast'?t.none:(N[S.from]&&N[S.from].nsf||N[S.to]&&N[S.to].nsf)?(window.__NSFT&&window.__NSFT[li()]||t.noSf):t.noEv);
   if(isSp(S.to))labs.forEach(o=>{if(o.id===cur.goal){o.el.classList.remove('dim');o.el.classList.add('g');o.el.dataset.p=t.gp}});
   const st=steps(cur);ST=st.out;
   /* the gates the route passes keep their names on the map, on a phone too, where every other name hides (点検 12.28 スマホ:
@@ -1410,6 +1432,11 @@ function update(){const t=T[L];save();setTimeout(routeHist,0);FF=null;document.b
   labs.forEach(o=>{const on=RGS.has(o.id)&&!o.el.classList.contains('s')&&!o.el.classList.contains('g');o.el.classList.toggle('rg',on);if(on)o.el.classList.remove('dim')});const sec=Math.round(cur.sec/10)*10||10;TOT=t.time(sec);$('go').disabled=false;
   $('sum').innerHTML=`<b>${t.time(sec)}</b><span>${t.meta(st.walk,st.vc)}</span>`;
   /* 12.30 jikan_47: 所要時間は歩く時間とEVの待ちだけ。車いすの坂（g&2）の重み80秒は時間に入れないので、坂を通る車いすの道では一文を出す（短く出しすぎを伝えるため） */
+  if(SFG){const li=['ja','en','zh','ko'].indexOf(L),q=[];
+    if(SFG.to)q.push(['この改札から先、ホームまでの段なしの行き方は、この地図では分かりません。駅員に聞いてください','The map does not show a step-free way from this gate to the platform. Please ask station staff.','地图上没有从这个检票口到站台的无台阶路线。请询问车站工作人员。','이 개찰구에서 승강장까지 계단 없는 길은 이 지도에 없습니다. 역 직원에게 물어보세요.'][li]);
+    if(SFG.from)q.push(['ホームからこの改札までの段なしの行き方は、この地図では分かりません。駅員に聞いてください','The map does not show a step-free way from the platform to this gate. Please ask station staff.','地图上没有从站台到这个检票口的无台阶路线。请询问车站工作人员。','승강장에서 이 개찰구까지 계단 없는 길은 이 지도에 없습니다. 역 직원에게 물어보세요.'][li]);
+    if(window.__NSFFB&&(N[S.from]&&N[S.from].nsf||N[S.to]&&N[S.to].nsf))q.push(window.__NSFT&&window.__NSFT[li]||T[L].noSf);
+    $('rn').innerHTML+=q.map(x=>`<span class="rnote">⚠ ${esc(x)}</span>`).join('')}
   if(S.mode==='bf'&&cur.ES.some(e=>e.t==='walk'&&(e.g&2)))$('rn').innerHTML+=`<span class="rnote">⚠ ${esc(({ja:'坂でかかる時間は所要時間に含みません',en:'The time shown does not include extra time on slopes.',zh:'所需时间不包括坡道上多花的时间。',ko:'소요 시간에는 경사로에서 더 걸리는 시간이 포함되지 않습니다.'})[L]||'')}</span>`;
   /* notes for a route that passes a place changed after the map data (D.rnote: box, floor, 4 languages; 新宿 西口地下の仮の通路 12.19〜) */
   /* q.ae=[点,点]: 段なしの道で使わないことにした線。その線を使えたら q.d m（既定10）以上短くなる道の時だけ出す（回り道の理由の注意。12.29 東京 北のりかえ口の西の段） */
