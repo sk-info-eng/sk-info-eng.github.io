@@ -333,7 +333,8 @@
         if (!WALKN.has(n.id)&&over(n,x,z)) continue;   // 12.29 -51: the pad of a dead end (no walk from it) would hang over another flight that runs below it (heads hit it: 東京 t60-t257 under the pad of s324). Where a walk starts there, the pad stays: it carries the walk
         seen.add(key);
         const sq=[[x-1.7,z-1.7],[x+1.7,z-1.7],[x+1.7,z+1.7],[x-1.7,z+1.7],[x-1.7,z-1.7]];
-        const o=n===a?b:a, PCL=window.polygonClipping;
+        let o=n===a?b:a; const PCL=window.polygonClipping;
+        { const sp=window.fsplit?window.fsplit(e):null; if (sp) { const pc=n===a?sp[0]:sp[sp.length-1], q=n===a?pc.B:pc.A; o={x:q.x,z:q.z,f:o.f}; } }   /* 12.30 -64: a bent stair (fsplit) leaves this end along its first piece, not toward its other end */
         let polys=[[sq]];
         // 12.29 -51: at the top of a flight, the part of the pad over the flight's own last steps is left out (it hung 1.7 m back over them and heads hit it).
         // Up to 0.5 m stays under the end so the end stands on it (less on a steep flight: at most 0.3 m below the pad). The rest of the pad stays: walks leave it to every side
@@ -346,6 +347,27 @@
             if (!walkIn(n.f,band,n,ux,uz)) try { polys=PCL.difference([sq],[band]); } catch (_) { polys=[[sq]]; }   /* 12.29 -53: not where a walk crosses the band (新宿 s520–s526: walks between three stair tops lost their floor) */
           }
         }
+        // 12.30 -64: the other bent stairs (fsplit) that go down from this pad in their own direction get their band too (東京 t274: t191 and t192, t32: t31 and t33)
+        if (PCL&&window.fsplit&&!FLS.some(g=>(g.a===n.id||g.b===n.id)&&N[g.a===n.id?g.b:g.a].f>n.f)) for (const g of FLS) {
+          if (g===e||g.t!=='stairs'||(g.a!==n.id&&g.b!==n.id)) continue; const sp=window.fsplit(g); if (!sp) continue;
+          const atA=g.a===n.id, q=atA?sp[0].B:sp[sp.length-1].A, of=N[atA?g.b:g.a].f; if (!(n.f>of)) continue;
+          const L=Math.hypot(x-q.x,z-q.z); if (L<=1) continue;
+          const ux=(x-q.x)/L,uz=(z-q.z)/L,dh=Math.abs(Y(N[g.a].f)-Y(N[g.b].f))||1,back=Math.min(.5,.3*L/dh);
+          const P=(l,qq)=>[x+ux*l-uz*qq,z+uz*l+ux*qq];let band=[P(-back,-1),P(-2.6,-1),P(-2.6,1),P(-back,1),P(-back,-1)];
+          { const wide=[P(-back,-1.8),P(-2.6,-1.8),P(-2.6,1.8),P(-back,1.8),P(-back,-1.8)]; if (!walkIn(n.f,wide,n,ux,uz)) band=wide; }
+          if (!walkIn(n.f,band,n,ux,uz)) try { polys=PCL.difference(polys,[band]); } catch (_) {}
+        }
+        // 12.30 -64: a later piece of a bent stair from this pad that turns back under it (東京 t32-t33: down 1.6 m, then back under the pad) takes the strip where it runs 0.3–3.45 m below the pad
+        if (PCL&&window.fsplit) { const yn=Y(n.f); for (const g of FLS) {
+          if (g.t!=='stairs'||(g.a!==n.id&&g.b!==n.id)) continue; const sp=window.fsplit(g); if (!sp) continue;
+          for (const pc of sp) { if (pc.flat||pc.A===n||pc.B===n) continue;
+            const ga=pc.A,gb=pc.B,dx=gb.x-ga.x,dz=gb.z-ga.z,L=Math.hypot(dx,dz); if (L<0.5) continue;
+            const ya=Y(ga.f),dy=Y(gb.f)-ya; if (Math.abs(dy)<1e-6) continue;
+            const tA=(yn-0.3-ya)/dy,tB=(yn-3.45-ya)/dy,t0=Math.max(0,Math.min(tA,tB)),t1=Math.min(1,Math.max(tA,tB)); if (t1-t0<0.01) continue;
+            const ux=dx/L,uz=dz/L,hw=1.5,Q=(t,q)=>[ga.x+dx*t-uz*q,ga.z+dz*t+ux*q], quad=[Q(t0,-hw),Q(t1,-hw),Q(t1,hw),Q(t0,hw),Q(t0,-hw)];
+            if (walkIn(n.f,quad,null,0,0)) continue;
+            try { polys=PCL.difference(polys,[quad]); } catch (_) {}
+          } } }
         for (const pg of polys) {
           const rs=pg.map((r,k)=>ring(T,r.slice(0,-1).flat(),k>0)).filter(Boolean);
           if (rs.length) solid(f,rs,'landing');

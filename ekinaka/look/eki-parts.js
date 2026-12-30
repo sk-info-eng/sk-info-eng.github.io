@@ -843,7 +843,19 @@
       if (!e || !['stairs','esc','elev'].includes(e.t)) continue;
       // D.hideflt: a real flight whose mapped ends are too close to draw (an 80-degree board); its openings' edges still show
       if (window.__HIDEF && window.__HIDEF.has(e.a+'|'+e.b)) continue;
-      const A=N[e.a], B=N[e.b];
+      // 12.30 -64 折れ線の段: a stair whose source line bends (index fsplit, D.fshape) is drawn piece by piece; the flat pieces are landings
+      const SP=window.fsplit?window.fsplit(e):null, RA=N[e.a], RB=N[e.b];
+      for (const pc of (SP||[null])) {
+      const A=pc?pc.A:RA, B=pc?pc.B:RB;
+      if (pc&&pc.flat) {
+        if (!position(A)||!position(B)) continue;
+        const yl=Y(A.f), L=Math.hypot(B.x-A.x,B.z-A.z); if (!valid(yl)||L<0.05) continue;
+        let fw0=0; const lo0=Y(RA.f)<Y(RB.f)?RA:RB, hi0=lo0===RA?RB:RA;
+        if (window.__FLT) for (const q of window.__FLT) if (Math.hypot(q[0]-lo0.x,q[1]-lo0.z)<0.3&&Math.hypot(q[2]-hi0.x,q[3]-hi0.z)<0.3) { fw0=q[4]; break; }
+        const w0=2.4*(fw0?Math.min(3,Math.max(0.45,fw0/2.4)):1), gl=group(lo0.f+'|'+hi0.f,{f:'vall',fl:[lo0.f,hi0.f]},Y(lo0.f));
+        gl.solid.frame(A.x,yl,A.z,(B.x-A.x)/L,(B.z-A.z)/L).box(0,-0.1,L/2,w0,0.2,L+w0*0.5,0xaaa9a5);
+        continue;
+      }
       if (!position(A) || !position(B) || A.f===B.f) continue;
       const ya=Y(A.f),yb=Y(B.f);
       if (!valid(ya) || !valid(yb) || Math.abs(ya-yb)<1e-4) continue;
@@ -860,8 +872,10 @@
       }
       // PLATEAU width and step count where this flight matches one (conn/plateau_heights.py).
       let fw=0,fn=0;
+      { const lw0=pc?(Y(RA.f)<Y(RB.f)?RA:RB):low, hw0=pc?(lw0===RA?RB:RA):high;
       if (e.t!=='elev' && window.__FLT) for (const q of window.__FLT)
-        if (Math.hypot(q[0]-low.x,q[1]-low.z)<0.3 && Math.hypot(q[2]-high.x,q[3]-high.z)<0.3) { fw=q[4]; fn=q[5]; break; }
+        if (Math.hypot(q[0]-lw0.x,q[1]-lw0.z)<0.3 && Math.hypot(q[2]-hw0.x,q[3]-hw0.z)<0.3) { fw=q[4]; fn=q[5]; break; } }
+      if (pc&&fn) fn=Math.max(3,Math.round(fn*H/Math.abs(Y(RA.f)-Y(RB.f))));   /* a piece has its share of the steps */
       const wk=fw?Math.min(3,Math.max(0.45,fw/(e.t==='stairs'?2.4:1.3))):1;
       const frame=[x,g.y-(e.t==='elev'?0:0.05),z,s,c,wk];
       const col=TH[e.t] ?? (e.t==='stairs'?0xe28b35:e.t==='esc'?0x1cbba4:0x367bc9);
@@ -896,6 +910,7 @@
           const ex=(fwd?high.x:x)+c*(q+lw/2), ez=(fwd?high.z:z)-s*(q+lw/2);
           g.solid.frame(ex,y+h,ez,s,c).box(0,-0.1,fwd?0.75:-0.75,2*lw,0.2,1.5,0xaaa9a5);
         }
+      }
       }
     }
     if (all) {

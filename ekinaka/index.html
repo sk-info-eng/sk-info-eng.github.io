@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-63';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-64';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -481,7 +481,7 @@ async function defReal(id){
     const el=f=>{const x=e.find(q=>q[0]===f);if(x)return x[1];let lo=null,hi=null;for(const q of e){if(q[0]<f)lo=q;else if(q[0]>f&&!hi)hi=q}
       if(!lo)return hi[1]-6*(hi[0]-f);if(!hi)return lo[1]+6*(f-lo[0]);return lo[1]+(f-lo[0])/(hi[0]-lo[0])*(hi[1]-lo[1])};
     YMAP=f=>(el(f)-e1)*k/9}
-  window.__FLT=D.flt||null;window.__FOLD=!!D.lev;window.__FOLDMAX=D.lev?3:5;
+  window.__FLT=D.flt||null;window.__FSH=D.fshape||null;   /* 12.30 -64 折れ線の段: D.fshape['t1|t2']=[[x,z],…] 国の元データの折れ点（描くだけ。道の計算・手順は1本の線のまま） */window.__FOLD=!!D.lev;window.__FOLDMAX=D.lev?3:5;
   // D.fold: real flights kept at their mapped ends that would be steeper than 50 degrees (Namba, Akihabara): only these are drawn as switchbacks
   window.__HIDEF=Array.isArray(D.hideflt)?new Set(D.hideflt.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;
   window.__FOLDSET=Array.isArray(D.fold)?new Set(D.fold.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;
@@ -783,14 +783,18 @@ const WH=2.6; // wall height (m)
 // platforms that look like platforms: tracks (ballast, sleepers, rails) beside them, a white edge and the yellow tactile strip
 // one stair flight, escalator or elevator shaft as geometry lists (main body, handrails, glass, edge lines)
 const EST_C=0xffb020;
-function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,VL=O.l;if(!['stairs','esc','elev'].includes(e.t))return O;const A=N[e.a],B=N[e.b];if(A.f===B.f||Math.abs(Y(A.f)-Y(B.f))<0.1)return O;let pa=P3(A),pb=P3(B);if(pa.y>pb.y)[pa,pb]=[pb,pa];
+function vertGeo(e,O){const put=(o,key,g)=>o.push(g);const VG=O.m,VR=O.r,VS=O.g,VL=O.l;if(!['stairs','esc','elev'].includes(e.t))return O;
+    if(!e.__pc){const sp=fsplit(e);if(sp){const RA=N[e.a],RB=N[e.b],fw0=fltW(Y(RA.f)<Y(RB.f)?RA:RB,Y(RA.f)<Y(RB.f)?RB:RA),w0=2.4*(fw0?Math.min(3,Math.max(0.45,fw0/2.4)):1);
+      for(const pc of sp){if(!pc.flat){vertGeo({...e,__pc:pc},O);continue}const a=P3(pc.A),b=P3(pc.B),L=Math.hypot(b.x-a.x,b.z-a.z);if(L<0.05)continue;   /* 12.30 -64: a flat landing between the bends */
+        const g=new THREE.BoxGeometry(w0,0.2,L+w0*0.5);g.rotateY(Math.atan2(b.x-a.x,b.z-a.z));g.translate((a.x+b.x)/2,a.y-0.1,(a.z+b.z)/2);(e.est&&O.x?O.x:VG).push(g)}return O}}
+    const A=e.__pc?e.__pc.A:N[e.a],B=e.__pc?e.__pc.B:N[e.b];if(A.f===B.f||Math.abs(Y(A.f)-Y(B.f))<0.1)return O;let pa=P3(A),pb=P3(B);if(pa.y>pb.y)[pa,pb]=[pb,pa];
     const key=e.t+'|'+Math.min(A.f,B.f)+'|'+Math.max(A.f,B.f),rise=pb.y-pa.y;
     if(e.t==='elev'){const g=new THREE.BoxGeometry(2.4,rise,2.4);g.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VG,key,g);
       const c=new THREE.BoxGeometry(1.5,2.2,1.5);c.translate(pa.x,pa.y+1.1,pa.z);put(VS,key,c);
       const ed=new THREE.EdgesGeometry(new THREE.BoxGeometry(2.4,rise,2.4));ed.translate(pa.x,(pa.y+pb.y)/2,pa.z);put(VL,key,ed);return O}
     // local frame: x across, y up, z along the climb; a flight needs some run even when the data puts both ends on one spot
     let dx=pb.x-pa.x,dz=pb.z-pa.z,run=Math.hypot(dx,dz);if(run<0.5){dx=1;dz=0;run=0}const ux=dx/(Math.hypot(dx,dz)),uz=dz/(Math.hypot(dx,dz));
-    const R=Math.max(run,rise*STEEP,1.2),c0=run?new THREE.Vector3(pb.x-ux*R,pa.y,pb.z-uz*R):new THREE.Vector3(pb.x-ux*R/2,pa.y,pb.z-uz*R/2),ang=Math.atan2(ux,uz),fw=fltW(A.f<B.f?A:B,A.f<B.f?B:A),w=(e.t==='stairs'?2.4:1.3)*(fw?Math.min(3,Math.max(0.45,fw/(e.t==='stairs'?2.4:1.3))):1);
+    const R=Math.max(run,rise*STEEP,1.2),c0=run?new THREE.Vector3(pb.x-ux*R,pa.y,pb.z-uz*R):new THREE.Vector3(pb.x-ux*R/2,pa.y,pb.z-uz*R/2),ang=Math.atan2(ux,uz),fw=e.__pc?fltW(...(Y(N[e.a].f)<Y(N[e.b].f)?[N[e.a],N[e.b]]:[N[e.b],N[e.a]])):fltW(A.f<B.f?A:B,A.f<B.f?B:A),w=(e.t==='stairs'?2.4:1.3)*(fw?Math.min(3,Math.max(0.45,fw/(e.t==='stairs'?2.4:1.3))):1);
     const T=g=>{g.rotateY(ang);g.translate(c0.x,c0.y-0.05,c0.z);return g};
     if(e.est){const slope=Math.atan2(rise,R),L=Math.hypot(rise,R),k=Math.max(3,Math.round(L/2.2));O.x=O.x||[];for(let i=0;i<k;i++){const g=new THREE.BoxGeometry(w*0.8,0.35,L/k*0.55);g.rotateX(-slope);const t=(i+0.5)/k;g.translate(0,rise*t+0.2,R*t);O.x.push(T(g))}return O}
     // too steep over the map's run: switchback lanes side by side (look/eki-parts.js foldLanes), lane k-1 ends at the top node
@@ -847,12 +851,25 @@ const PIP=(x,z,p)=>{let r=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){co
 const inSp=(x,z,s)=>{if(!s||!s.p||s.p.length<6||!PIP(x,z,s.p))return false;for(const h of s.h||[])if(PIP(x,z,h))return false;return true};
 // PLATEAU width of a flight (conn/plateau_heights.py), drawn width = PLATEAU width; 0 when unknown
 const fltW=(low,high)=>{const F=window.__FLT;if(!F)return 0;for(const q of F)if(Math.hypot(q[0]-low.x,q[1]-low.z)<0.3&&Math.hypot(q[2]-high.x,q[3]-high.z)<0.3)return q[4];return 0};
-function flights(){const out=[];for(const e of E){if(!['stairs','esc','elev'].includes(e.t))continue;if(window.__HIDEF&&window.__HIDEF.has(e.a+'|'+e.b))continue;const A=N[e.a],B=N[e.b];if(!A||!B||A.f===B.f)continue;
+/* 12.30 -64 折れ線の段: a stair whose source line (国の歩行空間データ) bends is drawn along the bends, for the picture only: routes, lengths and steps
+   still use the one link. Turn pieces (between two bends) up to 3.5 m long are flat landings; the rise is shared by the other pieces in proportion to
+   their length (⚠ the heights of the landings are estimated). Returns null, or the pieces as {A,B,flat} with A,B plain points {x,z,f} (not in N). */
+const Yinv=(y,f0,f1)=>{let lo=Math.min(f0,f1),hi=Math.max(f0,f1);if(y<=Y(lo))return lo;if(y>=Y(hi))return hi;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(Y(m)<y)lo=m;else hi=m}return (lo+hi)/2};
+const FSC={};
+function fsplit(e){const F=window.__FSH;if(!F||e.t!=='stairs')return null;const k=e.a+'|'+e.b;if(k in FSC)return FSC[k];
+  let P=F[k],rev=false;if(!P){P=F[e.b+'|'+e.a];rev=true}const A=N[e.a],B=N[e.b];if(!P||P.length<3||!A||!B||A.f===B.f)return FSC[k]=null;
+  P=(rev?P.slice().reverse():P.slice()).map(q=>[q[0],q[1]]);if(Math.hypot(P[0][0]-A.x,P[0][1]-A.z)>1||Math.hypot(P[P.length-1][0]-B.x,P[P.length-1][1]-B.z)>1)return FSC[k]=null;
+  P[0]=[A.x,A.z];P[P.length-1]=[B.x,B.z];const L=[];for(let i=0;i+1<P.length;i++)L.push(Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]));
+  let sl=L.map((l,i)=>i===0||i===L.length-1||l>3.5);   /* only a turn piece (between two bends) is a landing; the end pieces climb */if(!sl.some(Boolean))sl=L.map(()=>true);const tot=L.reduce((s,l,i)=>s+(sl[i]?l:0),0),ya=Y(A.f),yb=Y(B.f);
+  const pts=[A];let acc=0;for(let i=1;i<P.length-1;i++){acc+=sl[i-1]?L[i-1]:0;const y=ya+(yb-ya)*acc/tot;pts.push({x:P[i][0],z:P[i][1],f:Yinv(y,A.f,B.f),v:1,id:k+'~'+i})}pts.push(B);
+  const out=[];for(let i=0;i+1<pts.length;i++)out.push({A:pts[i],B:pts[i+1],flat:!sl[i]});return FSC[k]=out}
+window.fsplit=fsplit;
+function flights(){const out=[];for(const e0 of E){if(!['stairs','esc','elev'].includes(e0.t))continue;if(window.__HIDEF&&window.__HIDEF.has(e0.a+'|'+e0.b))continue;const sp=fsplit(e0);for(const pc of (sp||[null])){if(pc&&pc.flat)continue;const e=e0,A=pc?pc.A:N[e.a],B=pc?pc.B:N[e.b];if(!A||!B||A.f===B.f)continue;
   const low=Y(A.f)<Y(B.f)?A:B,high=low===A?B:A,H=Math.abs(Y(A.f)-Y(B.f));if(H<0.1)continue;let s=0,c=1,R=0,x=low.x,z=low.z;
   if(e.t!=='elev'){const dx=high.x-low.x,dz=high.z-low.z,l=Math.hypot(dx,dz);R=Math.max(l<0.5?0:l,H*STEEP,1.2);if(l<0.5){s=1;c=0;x=high.x-R/2;z=high.z}else{s=dx/l;c=dz/l;x=high.x-s*R;z=high.z-c*R}}
-  const fw=e.t==='elev'?0:fltW(low,high),bw=e.t==='stairs'?2.4:1.3,wk=fw?Math.min(3,Math.max(0.45,fw/bw)):1;
+  const RL=pc?(Y(N[e.a].f)<Y(N[e.b].f)?[N[e.a],N[e.b]]:[N[e.b],N[e.a]]):[low,high],fw=e.t==='elev'?0:fltW(RL[0],RL[1]),bw=e.t==='stairs'?2.4:1.3,wk=fw?Math.min(3,Math.max(0.45,fw/bw)):1;
   const k=e.t==='elev'||!window.foldLanes?1:foldLanes(R,H,e),lw=(e.t==='stairs'?2.4:1.3)*wk+0.3;
-  out.push({e,low,high,H,R,s,c,x,z,k,w:k>1?k*lw+0.2:e.t==='stairs'?2.4*wk+0.2:e.t==='esc'?1.3*wk+0.4:2.6})}return out}
+  out.push({e,low,high,H,R,s,c,x,z,k,w:k>1?k*lw+0.2:e.t==='stairs'?2.4*wk+0.2:e.t==='esc'?1.3*wk+0.4:2.6,sub:pc?1:0})}}return out}
 function cutOpenings(D,F){
   // every stair/escalator cuts the slabs it passes through: the cut-outs of one level are merged and subtracted from each
   // floor, walkway, platform and deck piece there (polygon difference, so a cut may run across piece edges or overlap another)
@@ -870,12 +887,18 @@ function cutOpenings(D,F){
   const WK={};for(const e of E){if(e.t!=='walk')continue;const a=N[e.a],b=N[e.b];if(a&&b&&a.f===b.f)(WK[a.f]=WK[a.f]||[]).push([a.x,a.z,b.x,b.z])}
   const walkIn=(f,g,la,lb,hw)=>{const W=WS[f];WS[f]=WK[f]||[];const r=wallIn(f,g,la,lb,hw);WS[f]=W;return r};
   for(const g of F){if(g.e.t==='elev'||g.sym)continue;const y0=Y(g.low.f);
-    for(const f of LV){const yf=Y(f);if(!(yf>y0+0.5&&yf<=y0+g.H+0.6))continue;   /* 12.29 -51: +0.6 (was +0.01): flights that end on the 0 (ground) level of the national data reach 0.28 m below the 1F slab, so 1F was never cut over them and heads hit it (東京 t268-t267 and 9 more) */
-      const t1=g.k>1?1:Math.min(1,(yf+0.3-y0)/g.H),b=Math.min(g.R*t1,g.R-0.25),hw=g.w/2+0.25,R=a=>[[a,-hw],[b,-hw],[b,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);
+    for(const f of LV){const yf=Y(f);if(!(yf>y0+0.5&&yf<=y0+g.H+(g.sub&&g.high.v?3.45:0.6)))continue;   /* 12.30 -64: a piece of a bent stair (fsplit) that ends below a floor (at a landing) also cuts the slab above it within head height */   /* 12.29 -51: +0.6 (was +0.01): flights that end on the 0 (ground) level of the national data reach 0.28 m below the 1F slab, so 1F was never cut over them and heads hit it (東京 t268-t267 and 9 more) */
+      const t1=g.k>1?1:Math.min(1,(yf+0.3-y0)/g.H),b=g.sub&&g.high.v&&t1>=1?g.R:Math.min(g.R*t1,g.R-0.25),hw=g.w/2+0.25,R=a=>[[a,-hw],[b,-hw],[b,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);
       /* platforms keep the 2.7 m opening: they are drawn thin (no 1.2 m slab under them), and a longer opening cut the walkway lines on them */
       /* 12.29: where a wall stands across the longer part of the opening (between 3.45 m and 2.7 m), keep 2.7 m there: otherwise the wall is left standing over the hole */
       let h1=window.__FOLD?3.45:4.5;if(window.__FOLD&&g.k<=1){const ta=Math.max(0,(yf-3.45-y0)/g.H)*g.R,tb=Math.max(0,(yf-2.7-y0)/g.H)*g.R;if(tb-ta>0.05&&(wallIn(f,g,ta,tb,hw-0.05)||walkIn(f,g,ta,tb,hw-0.05)))h1=2.7}
-      for(const [C,h] of [[cuts,h1],[cutsP,window.__FOLD?2.7:4.5]]){const t0=g.k>1?0:Math.max(0,(yf-h-y0)/g.H),a=g.R*t0;if(b-a<0.6)continue;let bb=b;if(yf>y0+g.H+0.01&&walkIn(f,g,a,b,hw-0.05)){bb=a;while(bb+0.3<=b&&!walkIn(f,g,a,bb+0.3,hw-0.05))bb+=0.3;bb-=0.3;if(bb-a<0.6)continue}   /* 12.29 -53: a floor just above the top (the +0.6 above) is cut only up to 0.3 m short of where a walk of it crosses: the route went over the hole (新宿 1F s45–s49, 東京 1F s766–s769) */const rc=[[a,-hw],[bb,-hw],[bb,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);(C[f]=C[f]||[]).push([[...rc,rc[0]]])}}}
+      for(const [C,h] of [[cuts,h1],[cutsP,window.__FOLD?2.7:4.5]]){const t0=g.k>1?0:Math.max(0,(yf-h-y0)/g.H),a=g.R*t0;if(b-a<0.6)continue;let bb=b;if((yf>y0+g.H+0.01||g.sub)&&walkIn(f,g,a,b,hw-0.05)){bb=a;while(bb+0.3<=b&&!walkIn(f,g,a,bb+0.3,hw-0.05))bb+=0.3;bb-=0.3;if(bb-a<0.6)continue}   /* 12.29 -53: a floor just above the top (the +0.6 above) is cut only up to 0.3 m short of where a walk of it crosses: the route went over the hole (新宿 1F s45–s49, 東京 1F s766–s769) */const rc=[[a,-hw],[bb,-hw],[bb,hw],[a,hw]].map(([l,q])=>[g.x+g.s*l+g.c*q,g.z+g.c*l-g.s*q]);(C[f]=C[f]||[]).push([[...rc,rc[0]]])}}}
+  /* 12.30 -64: the flat landings of bent stairs (fsplit) open the slabs right above them (within head height) */
+  for(const e of E){if(e.t!=='stairs')continue;const sp=fsplit(e);if(!sp)continue;const g0=F.find(g=>g.e===e);const hw=(g0?g0.w:2.6)/2+0.25;
+    for(const pc of sp){if(!pc.flat)continue;const A=pc.A,B=pc.B,y0=Y(A.f),L=Math.hypot(B.x-A.x,B.z-A.z);if(L<0.05)continue;const s_=(B.x-A.x)/L,c_=(B.z-A.z)/L;
+      const rc=[[-hw,-hw],[L+hw,-hw],[L+hw,hw],[-hw,hw]].map(([l,q])=>[A.x+s_*l+c_*q,A.z+c_*l-s_*q]);
+      const gL={x:A.x,z:A.z,s:s_,c:c_};   /* not where a walk of that floor crosses the landing's opening (the route would be drawn over the hole) */
+      for(const f of LV){const yf=Y(f);if(yf>y0+0.5&&yf<=y0+3.45&&walkIn(f,gL,-hw,L+hw,hw-0.05))continue;if(yf>y0+0.5&&yf<=y0+3.45)(cuts[f]=cuts[f]||[]).push([[...rc,rc[0]]]);if(yf>y0+0.5&&yf<=y0+2.7)(cutsP[f]=cutsP[f]||[]).push([[...rc,rc[0]]])}}}
   const ring=a=>{const r=[];for(let i=0;i+1<a.length;i+=2)r.push([a[i],a[i+1]]);if(r.length&&(r[0][0]!==r[r.length-1][0]||r[0][1]!==r[r.length-1][1]))r.push(r[0]);return r};
   const flat=r=>r.slice(0,-1).flat().map(v=>Math.round(v*100)/100);
   const bb=rs=>{let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(const r of rs)for(const [x,z] of r){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}return [x0,z0,x1,z1]};
@@ -1081,9 +1104,12 @@ function pin(p,head,ring){const g=new THREE.Group(),h=4*RS,dt=!isReal();
   [stem,hd,rg].forEach(m=>m.renderOrder=8);g.add(stem,hd,rg);g.position.copy(p);g.position.y-=0.85;g.userData.ring=rg;routeG.add(g);PINS.push(g)}
 function drawRoute(){
   scene.remove(routeG);routeG=new THREE.Group();scene.add(routeG);curve=null;CHEV=[];PINS=[];dim();VC.forEach(o=>o.el.remove());VC.length=0;if(!cur)return;
-  const pts=cur.P.map(id=>P3(N[id],0.9)),path=new THREE.CurvePath();
-  for(let i=0;i<pts.length-1;i++)path.add(new THREE.LineCurve3(pts[i],pts[i+1]));
-  curve=path;CUM=[0];for(let i=1;i<pts.length;i++)CUM.push(CUM[i-1]+pts[i].distanceTo(pts[i-1]));CP=pts;clen=CUM[CUM.length-1]||1;
+  const pts=cur.P.map(id=>P3(N[id],0.9)),path=new THREE.CurvePath();CUM=[0];
+  /* 12.30 -64: over a stair drawn along its bends (fsplit), the line follows the bends too; CP keeps one point per route node and CUM the length along the line up to it */
+  for(let i=0;i<pts.length-1;i++){const e=cur.ES&&cur.ES[i],sp=e&&e.t==='stairs'?fsplit(e):null;let q=[pts[i],pts[i+1]];
+    if(sp){const fwd=e.a===cur.P[i],L=sp.map(pc=>P3(pc.A,0.9));L.push(P3(sp[sp.length-1].B,0.9));q=fwd?L:L.reverse();q[0]=pts[i];q[q.length-1]=pts[i+1]}
+    let d=0;for(let j=0;j+1<q.length;j++){path.add(new THREE.LineCurve3(q[j],q[j+1]));d+=q[j].distanceTo(q[j+1])}CUM.push(CUM[i]+d)}
+  curve=path;CP=pts;clen=CUM[CUM.length-1]||1;
   RS=isReal()?Math.min(2.4,Math.max(1.2,Math.hypot(DEF.bbox[2]-DEF.bbox[0],DEF.bbox[3]-DEF.bbox[1])/420)):1;
   const dt=!isReal(),segs=Math.min(4000,Math.max(40,pts.length*12));
   TUBE=new THREE.Mesh(new THREE.TubeGeometry(path,segs,0.5*Math.min(RS,1.4),8,false),new THREE.MeshBasicMaterial({color:TH.route,transparent:true,depthTest:dt}));TUBE.renderOrder=5;
