@@ -134,8 +134,9 @@
       for(let i=0;i<TE.UV.length;i+=2){const x=TE.UV[i],z=TE.UV[i+1];TE.UV[i]=x*ca+z*sa;TE.UV[i+1]=z*ca-x*sa}const o=TE.mesh(door(new THREE.MeshBasicMaterial({map:paint(n,n.w,n.w,[n.px,n.px]),side:THREE.DoubleSide})));o.name='ten';G.add(o)}
     const HB=(T.hb||[]).map(r=>({0:r[0],p:r.slice(1)}));   /* stair openings: no band floats over them */
     const EB=Buf(),TJ=Buf(),TD=Buf(),K=T.ntex.map(Buf),h=T.ntex[0].h,face=(k,a,b,f,nx,nz,u0,u1)=>{const y=Y(f)+.02,t=Y(f)+Math.min(h,lim);K[k].quad([a[0],y,a[1]],[b[0],y,b[1]],[b[0],t,b[1]],[a[0],t,a[1]],[nx,0,nz],0xffffff,[[u0,0],[u1,0],[u1,1],[u0,1]])};
-    for(const q of T.kb||[]){const P=pts(q.slice(3));let run=0;for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.05)continue;const nx=(b[1]-a[1])/L,nz=-(b[0]-a[0])/L;
-        for(const e of [1,-1]){const k=q[e>0?1:2],w=T.ntex[k].w,o=.06*e;face(k,[a[0]+nx*o,a[1]+nz*o],[b[0]+nx*o,b[1]+nz*o],q[0],nx*e,nz*e,run/w,(run+L)/w);
+    for(const q of T.kb||[]){const P=pts(q.slice(3));let run=0,W=0;for(let i=0;i+1<P.length;i++){const l=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(l>=.05)W+=l}
+      for(let i=0;i+1<P.length;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.05)continue;const nx=(b[1]-a[1])/L,nz=-(b[0]-a[0])/L;
+        for(const e of [1,-1]){const k=q[e>0?1:2],w=T.ntex[k].w,o=.06*e;face(k,[a[0]+nx*o,a[1]+nz*o],[b[0]+nx*o,b[1]+nz*o],q[0],nx*e,nz*e,...(e>0&&(T.ntex[k].x||[]).length?[(W-run)/w,(W-run-L)/w]:[run/w,(run+L)/w]));   /* 文字のある模様は、裏の面（e=1）を反対の端から数える。同じ向きに貼ると鏡文字になる（12.31 点検） */
           if(L>.6&&k!==4&&!HB.some(r=>r[0]===q[0]&&hit(r.p,{x:(a[0]+b[0])/2+nx*.3*e,z:(a[1]+b[1])/2+nz*.3*e}))){const y=Y(q[0])+.03,i=.07*e,m=.52*e;EB.quad([a[0]+nx*i,y,a[1]+nz*i],[b[0]+nx*i,y,b[1]+nz*i],[b[0]+nx*m,y,b[1]+nz*m],[a[0]+nx*m,y,a[1]+nz*m],[0,1,0],0x8c8a84)}}run+=L}}   /* a darker stone band along the foot of each wall */
     const up=(p,e,a0,a1,b0,b1)=>{const t=T.ntex[8],L=Math.hypot(e[0]-p[0],e[1]-p[1]);K[8].quad([p[0],a0,p[1]],[e[0],a1,e[1]],[e[0],b1,e[1]],[p[0],b0,p[1]],[(e[1]-p[1])/L,0,-(e[0]-p[0])/L],0xffffff,[[0,a0/t.h],[L/t.w,a1/t.h],[L/t.w,b1/t.h],[0,b0/t.h]])};
     for(const q of T.sw||[]){const y=Y(q[0])+.02;up([q[1],q[2]],[q[3],q[4]],y,y,y+q[5],y+q[6])}   /* the filled-in side under each flight */

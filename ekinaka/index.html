@@ -402,7 +402,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-77';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-78';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -462,10 +462,12 @@ function addOsm(O){const id=i=>i<0?'t'+(-i-1):'s'+i;
   O.pois.forEach((p,i)=>{
     if(p.k==='plat'){if(p.show&&!p.ok&&!p.dup){const n=N['s'+p.n];if(n&&!n.nm){n.nm=['ja','en','zh','ko'].map((l,j)=>p.ln[j]);n.k='note';n.nodest=1}return}if(!p.ok||p.dup)return;const n=N['s'+p.n];if(!n||n.nm)return;const r=p.ref||[];n.nm=['ja','en','zh','ko'].map((l,j)=>(p.ln?p.ln[j]+' ':'')+PLN[l](r));n.k='plat';n.pref=r;n.pln=p.ln||null;if(p.est){n.est=1;E.forEach(e=>{if(e.a===n.id||e.b===n.id)e.est=1})}return}
     // a shop on a floor the map does not have (conn/shop_floor.py: nf, the old point m0): guided to the nearest point, with the floor in its name
-    const m=N['t'+(p.nf&&p.m0!=null?p.m0:p.m)];if(!m)return;const k='q'+i,n={id:k,f:m.f,x:p.nf?m.x:p.x,z:p.nf?m.z:p.z,a:m.a,minor:1};N[k]=n;   /* nf: the shop stands at the point it is guided to (秋葉原 しゃぶ葉: a 23 m line over the street, 点検 -11) */
+    /* na: 店やロッカーの場所が地図の床の外で、入口までの道が分からない物。線が壁を抜けるので、一番近い通路までの案内にして、名前でそう伝える（12.31 点検）。ロッカーも外さずに残す（探す人が、有ることも分からなくならないように。-78） */
+    const m=N['t'+(p.nf&&p.m0!=null?p.m0:p.m)];if(!m)return;const at=p.nf||p.na,k='q'+i,n={id:k,f:m.f,x:at?m.x:p.x,z:at?m.z:p.z,a:m.a,minor:1};N[k]=n;   /* nf: the shop stands at the point it is guided to (秋葉原 しゃぶ葉: a 23 m line over the street, 点検 -11) */
     E.push({a:k,b:m.id,t:'walk',g:0,h:Math.max(0.5,Math.hypot(n.x-m.x,n.z-m.z))});
-    if(p.k==='locker'){n.lock=1;return}
+    if(p.na)n.na=1;if(p.k==='locker'){n.lock=1;return}
     const ja=String(p.ja),en=String(p.en||p.ja);n.nm=[ja,en,String(p.zh||en),String(p.ko||en)];n.k='shop';
+    if(p.na)n.nm=[`${n.nm[0]}（近くまで・入口は地図に無い）`,`${n.nm[1]} (nearby point, entrance not on the map)`,`${n.nm[2]}（到附近，入口不在地图上）`,`${n.nm[3]} (근처까지·입구는 지도에 없음)`];
     if(p.nf){const f=p.f,J=f>0?f+'階':'地下'+(-f)+'階',G=f>0?f+'F':'B'+(-f)+'F';n.nfl=f;n.nm=[`${n.nm[0]}（${J}・地図に無い階）`,`${n.nm[1]} (${G}, not on the map)`,`${n.nm[2]}（${G}・地图上没有此楼层）`,`${n.nm[3]} (${G}·지도에 없는 층)`]}});
   // a shop standing on a platform is joined to a point of that platform: the data's nearest point can be on the next platform,
   // across the tracks (点検 12.28 中野: 3・4番線の t237 → 5・6番線の NewDays, the trip 3・4→5・6 walked over two tracks)
@@ -599,7 +601,7 @@ function routeCore(s,g,m,oneway=true,inner=false,noOut=false,keepA=null){
   let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=gw(e)+xg;const v=P[i+1];if(GATEN&&i+1<P.length-1&&N[v].tg&&!N[v].tgs)gp+=GATEP+xg});
   return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),sec:ES.reduce((a,e,i)=>a+cost(e)-(i&&evRide(ES[i-1],e,P[i-1],P[i+1])?40:0),0),goal,raw:dist[goal]||0};   /* sec: 画面に出す所要時間。道を選ぶための重み（改札60秒・エレベーター70秒・段の階ごと12秒・坂80秒など）を入れない（12.30） */
 }
-const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
+const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const NAL_T={ja:'（近くの通路まで。ロッカーの入口は地図に無い）',en:' (to a nearby passage; the locker entrance is not on the map)',zh:'（到附近的通道，储物柜入口不在地图上）',ko:' (근처 통로까지·로커 입구는 지도에 없음)'};const SPE=(id,g)=>SPN(id)+(g&&g.na&&g.lock?(NAL_T[L]||NAL_T.en):'');   /* -78: 地図の床の外のロッカーへは近くの通路まで。止まる所がロッカーの前だと思わせない */const isSp=id=>!!SPN(id);
 const label=id=>isSp(id)?SPN(id):nm(N[id]);
 function steps(r){
   const t=T[L],TK=isReal(),P=r.P,out=[{ic:'start',t:t.start(SFG&&SFG.from?sfName(SFG.from):label(S.from)),u:arN(N[P[0]]),i:0}];let walk=0,vc=0,rs=null;
@@ -665,11 +667,11 @@ function steps(r){
     if(rs!==null)walkRun(rs,i,t.k[e.t]);
     if(cont){lastS.j=i;lastS.f1=B.f}else out.push({ic:e.t,i,j:i,f0:A.f,f1:B.f});
   });
-  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,SFG&&SFG.to?sfName(SFG.to):isSp(S.to)?SPN(S.to):(N[S.to]&&N[S.to].k==='plat'&&last.id!==S.to)?nm(N[S.to]):nmNear(last));   /* a trip ends on any point of the platform: that point has no name of its own (点検 12.28: 「地下4階の方へ」「3階 まで」) */
+  const last=N[P[P.length-1]];if(rs!==null)walkRun(rs,P.length-1,SFG&&SFG.to?sfName(SFG.to):isSp(S.to)?SPE(S.to,last):(N[S.to]&&N[S.to].k==='plat'&&last.id!==S.to)?nm(N[S.to]):nmNear(last));   /* a trip ends on any point of the platform: that point has no name of its own (点検 12.28: 「地下4階の方へ」「3階 まで」) */
   out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;   /* a flight that lands at a platform is named by it: 「3・4番線 まで」, not 「3階 まで」 (点検 12.28) */
     const en=N[P[Math.min(P.length-1,s.j+1)]],dn=en?vdest(en):flName(s.f1);s.dn=dn;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],dn,up)}
     let es=0;for(let q=s.i;q<=s.j;q++)if(r.ES[q]&&r.ES[q].est)es=r.ES[q].t==='elev'?2:1;s.est=es;s.u=(en?flAt(s.f1,en.x,en.z):flName(s.f1))+(es?' · ⚠ '+(es===2&&t.wev?t.wev:t.west):'');s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
-  out.push({ic:'end',t:t.end(SFG&&SFG.to?sfName(SFG.to):isSp(S.to)?SPN(S.to):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last)),u:arN(last),i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
+  out.push({ic:'end',t:t.end(SFG&&SFG.to?sfName(SFG.to):isSp(S.to)?SPE(S.to,last):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last)),u:arN(last),i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
 }
 
 // ---------- extra strings ----------
@@ -1337,7 +1339,7 @@ function kindOf(n){return n.wc&&!n.nm?'wc':n.k==='gate'?'gate':n.k==='plat'?'pla
 const wcFeat=n=>n&&n.wcx?Object.keys(WCF[L]).filter(k=>n.wcx[k]).map(k=>WCF[L][k]).join('・'):'';
 function placeRow(id,nmEl,flEl){if(!id){$(nmEl).textContent=T[L].pickPh;$(flEl).textContent='';if(nmEl==='nto')$('wto').hidden=true;return}const t=T[L],g=isSp(id)?cur&&N[cur.goal]:N[id],w=wcFeat(g),we=nmEl==='nto'&&$('wto');
   if(we){we.textContent=w;we.hidden=!w}
-  if(isSp(id)){$(nmEl).textContent=SPN(id);$(flEl).textContent=g?flName(g.f):'';return}
+  if(isSp(id)){$(nmEl).textContent=SPE(id,g);$(flEl).textContent=g?flName(g.f):'';return}
   $(nmEl).textContent=g?nm(g):'—';$(flEl).textContent=g?flAt(g.f,g.x,g.z)+(g.tx?' · '+(TXI_T[L]||TXI_T.en):''):''}
 const WCF={ja:{ost:'オストメイト',bed:'介助用ベッド',baby:'おむつ交換台',chair:'ベビーチェア'},en:{ost:'Ostomate',bed:'Adult changing bed',baby:'Baby changing',chair:'Baby seat'},
   zh:{ost:'造口人设施',bed:'护理床',baby:'换尿布台',chair:'婴儿座椅'},ko:{ost:'오스토메이트',bed:'성인용 침대',baby:'기저귀 교환대',chair:'유아 의자'}};
