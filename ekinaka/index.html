@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-55';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-56';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -491,7 +491,7 @@ async function defReal(id){
   const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;if(p.x)n.wcx=p.x;return}if(n.nm)return;if(seen.has(p.ja)&&p.src!=='osm')return;if(p.src==='osm'&&(seen.has(p.ja)||/地図データに無い/.test(p.ja))){n.nodest=1;n.nolab=1}seen.add(p.ja);   /* a gate OSM adds (conn/osm_gates.py) keeps its name for the steps even when it repeats one, but is no label or destination then */
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1;if(p.gest)n.gest=1});
   if(O)addOsm(O);
-  finish();markGates(D.gl||[],D.tg,D.fx,D.tgin,D.fxa);(D.tgx||[]).forEach(k=>{if(N['t'+k])N['t'+k].tx=1});fixNames();
+  finish();markGates((D.gl||[]).filter(w=>!(D.glV||[]).some(q=>q[0]===w[0]&&Math.hypot(q[1]-(w[1]+w[w.length-2])/2,q[2]-(w[2]+w[w.length-1])/2)<0.5)),/* 12.30 -56: D.glV rows (kaisatsu_2) are drawn only: the routes already pass those gates by D.tg/D.fx, and as gate lines they made 233 Tokyo routes longer */D.tg,D.fx,D.tgin,D.fxa);(D.tgx||[]).forEach(k=>{if(N['t'+k])N['t'+k].tx=1});fixNames();
   window.__NSFT=O&&Array.isArray(O.nsfT)?O.nsfT:null;   /* 駅ごとの案内文（東京 新幹線14〜19番線のEV、12.29）。無い駅は t.noSf（新宿 小田急） */
   if(O&&O.nsf)O.nsf.forEach(i=>{if(N['s'+i])N['s'+i].nsf=1});   /* platforms with an elevator we cannot place (新宿 小田急 地下ホーム ⇔ 南口改札の中, 12.29): say so instead of 「行けません」 */
   if(D.tga)for(const k in D.tga)if(N['t'+k])N['t'+k].fa=D.tga[k];if(D.parea)for(const k in D.parea)if(N['s'+k])N['s'+k].fa=D.parea[k];   // fare areas (conn/fare_edges.py)
@@ -1113,7 +1113,7 @@ function flowChevrons(dt){if(!CHEV.length)return;FLOW+=dt*7*RS;const lo=SK<0?0:U
 function dim(only,soft){const TK=isReal(),fl=cur?new Set(cur.P.map(id=>N[id].f)):null,FMIN=fl?Math.min(...[...fl].filter(f=>DEF.floors.includes(f))):0,ed=cur?new Set(cur.ES.map(e=>e.a+e.b)):null;
   // overview with nothing chosen: a street level with neither platforms nor ticket gates (Namba 1F, bright pavements)
   // is drawn lighter so the station itself stands out
-  let FG=null;if(!only&&!cur){const ks=Object.values(N).filter(n=>n.k==='plat'||(n.k==='gate'&&!n.exit&&/改札|Gate/.test((n.nm||[''])[0])));FG=new Set([0,1].filter(f=>ks.length&&!ks.some(n=>n.f===f)&&DEF.floors.includes(f)));if(!FG.size)FG=null}   /* the street (東京 0階 地上（屋外）) too: 点検 12.28 外の道が駅より目立つ */
+  let FG=null;if(!only&&!cur){const ks=Object.values(N).filter(n=>n.k==='plat'||(n.k==='gate'&&(n.tg||!n.exit)&&/改札|Gate/.test((n.nm||[''])[0])));   /* 12.30 -56: a gate the fare lines use (n.tg) counts though its kind is exit (秋葉原: 6 of 7 gates are kind=exit, so its 1F was drawn at 0.4 and the gates showed through) */FG=new Set([0,1].filter(f=>ks.length&&!ks.some(n=>n.f===f)&&DEF.floors.includes(f)));if(!FG.size)FG=null}   /* the street (東京 0階 地上（屋外）) too: 点検 12.28 外の道が駅より目立つ */
   world.children.forEach(o=>{const u=o.userData;if(u.f===undefined||u.f===null)return;
     const vin=S2=>u.fl&&S2.has(u.fl[0])&&S2.has(u.fl[1]);
     const OMAX=only?Math.max(...only):0;let a=1;if(only)a=u.f==='vall'?(vin(only)?0.6:u.fl&&(only.has(u.fl[0])||only.has(u.fl[1]))?0.75:0.04):u.f==='v'?(ed&&ed.has(u.e)?1:0.15):u.f===soft?0.28:only.has(u.f)?1:typeof u.f==='number'&&u.f>OMAX?0.04:0.07;

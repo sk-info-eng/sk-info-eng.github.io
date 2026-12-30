@@ -341,7 +341,8 @@
           const L=Math.hypot(x-o.x,z-o.z);
           if (L>1) {
             const ux=(x-o.x)/L,uz=(z-o.z)/L,dh=Math.abs(Y(a.f)-Y(b.f))||1,back=Math.min(.5,.3*L/dh),hw=1.0;   /* the middle 2 m of the flight: walks leaving the pad beside the flight keep their floor */
-            const P=(l,q)=>[x+ux*l-uz*q,z+uz*l+ux*q],band=[P(-back,-hw),P(-2.6,-hw),P(-2.6,hw),P(-back,hw),P(-back,-hw)];
+            const P=(l,q)=>[x+ux*l-uz*q,z+uz*l+ux*q];let band=[P(-back,-hw),P(-2.6,-hw),P(-2.6,hw),P(-back,hw),P(-back,-hw)];
+            { const wide=[P(-back,-1.8),P(-2.6,-1.8),P(-2.6,1.8),P(-back,1.8),P(-back,-1.8)]; if (!walkIn(n.f,wide,n,ux,uz)) band=wide; }   /* 12.30 -56: where no walk uses the strips beside the flight, they go too (新宿 1F (-18.5,92): a thin floor stuck out over the hole without a rail) */
             if (!walkIn(n.f,band,n,ux,uz)) try { polys=PCL.difference([sq],[band]); } catch (_) { polys=[[sq]]; }   /* 12.29 -53: not where a walk crosses the band (新宿 s520–s526: walks between three stair tops lost their floor) */
           }
         }
