@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-72';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-73';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -1022,7 +1022,7 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
       if(!spot){window.__pierDrop=(window.__pierDrop||0)+1;continue}const p=new THREE.BoxGeometry(1.3,h,1.3);p.translate(spot[0],yb+h/2,spot[1]);put('pier',f,p);(window.__piers=window.__piers||[]).push([spot[0],spot[1],f])}}
     else if(f<gnd){for(let i=0;i<d.p.length;i+=2){const j=(i+2)%d.p.length,ax=d.p[i],az=d.p[i+1],bx=d.p[j],bz=d.p[j+1],L=Math.hypot(bx-ax,bz-az);if(L<0.5)continue;
       const w=new THREE.BoxGeometry(L,6.5,0.3);w.rotateY(-Math.atan2(bz-az,bx-ax));w.translate((ax+bx)/2,top-0.7+3.25,(az+bz)/2);put('tun',f,w)}}}
-  const mk=(k,col,op,dw)=>{for(const f in G[k]){const m=new THREE.Mesh(mergeGeos(G[k][f]),new THREE.MeshLambertMaterial({color:col,transparent:op<1,opacity:op,depthWrite:dw}));m.userData={f:+f,o:op};world.add(m)}};
+  const mk=(k,col,op,dw)=>{for(const f in G[k]){const m=new THREE.Mesh(mergeGeos(G[k][f]),new THREE.MeshLambertMaterial({color:col,transparent:op<1,opacity:op,depthWrite:dw}));if(k==='deck')m.material.onBeforeCompile=s=>{s.uniforms.uT=(window.EKI_TOWN&&EKI_TOWN.U)||{value:0};s.vertexShader='varying float vDn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vDn=step(normal.y,-.5);');s.fragmentShader='uniform float uT;varying float vDn;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*.8*uT*vDn;')};m.userData={f:+f,o:op};world.add(m)}};
   mk('pad',TH.light?0xe3d3a8:0x8c8168,0.97,true);mk('deck',TH.light?0x9aa1a6:0x5c636a,1,true);mk('pier',TH.light?0xa9b0b5:0x666d74,1,true);mk('tun',TH.light?0x8b949b:0x4a525a,0.32,false);
   // the ground: a faint plane at street level so elevated decks stand on something and underground reads as underground
   if(D.bbox){const [a,b,c2,d2]=D.bbox,w=Math.abs(c2-a)+160,h=Math.abs(d2-b)+160,g=new THREE.PlaneGeometry(w,h);g.rotateX(-Math.PI/2);g.translate((a+c2)/2,Y(gnd)-1.31,(b+d2)/2);
