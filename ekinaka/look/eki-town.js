@@ -172,7 +172,7 @@
       /* X: out of sight from under a ceiling: everything standing above the highest ceiling, platform roofs, wires */
       const X=Buf(),XL=Buf(),XC=Buf(),tf=T.ten?Math.max(...T.solid.filter(q=>q.t).map(q=>q.f)):1e9;
       for(const s of T.solid){const Q=s.f>tf?X:B;const r=pts(s.p),H=(s.h||[]).map(pts);let a=h(s.f,s.a),b=h(s.f,s.b);if(s.k==='c'){const d=Math.max(0,a-Y(s.f)-lim);a-=d;b-=d}if(b<=a)continue;if(s.k==='c'){(s.t&&T.ten?(TEF[(T.tenf||{})[s.f]?s.f:'*']=TEF[(T.tenf||{})[s.f]?s.f:'*']||Buf()):CE).face(r,H,a,-1,s.t&&T.ten?0xffffff:s.dk?0xb4b2aa:0xd4d4ce,s.t&&T.ten?1:0);CE.face(r,H,b,1,0x9b9d9c);continue}
-        Q.face(r,H,b,1,s.c);s.k==='r'?CE.face(r,H,a,-1,0xaeb4b5):Q.face(r,H,a,-1,s.c);walls(Q,r,a,b,s.c);H.forEach(q=>walls(Q,q,a,b,s.c,true))}
+        Q.face(r,H,b,1,s.c);s.l?L.face(r,H,a,-1,0xffffff):s.k==='r'?CE.face(r,H,a,-1,0xaeb4b5):Q.face(r,H,a,-1,s.c);walls(Q,r,a,b,s.c);H.forEach(q=>walls(Q,q,a,b,s.c,true))}
       for(const b of T.box){const lamp=b[8]<0,y=Math.min(b[3],b[3]>2.5?lim-.1:9);box(b[2]>tf?(lamp?XL:X):lamp?L:B,b[0],Y(b[2])+y,b[1],b[4],b[5],b[6],b[7],lamp?0xffffff:b[8])}
       // platform roofs: low along the middle, rising to the edges, on steel frames
       for(const r of T.roof){const n=r.s.length/3,yc=Y(r.f)+3.5,ye=yc+.75,[ux,uz]=r.u,v=(i,s,y)=>[r.s[i*3]-uz*r.s[i*3+2]*s,y,r.s[i*3+1]+ux*r.s[i*3+2]*s];

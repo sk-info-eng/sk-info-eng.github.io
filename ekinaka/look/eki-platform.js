@@ -643,6 +643,21 @@
     batch.quad(D,C,G,H,colour); batch.quad(E,F,B,A,colour);
   }
 
+  // A post never stands on the yellow tactile strip: on a narrow platform it
+  // moves in under the board, step by step, until its foot is clear.
+  function legAt(f,P,s,reach) {
+    const onStrip = a => (f.strips || []).some(p => [-.14,.14].some(i => [-.17,.17].some(j => {
+      const q = P(s*a+i,0,j); let hit = false;
+      for (const g of p.rings) for (let k = 0, m = g.length-1; k < g.length; m = k++) {
+        if (g[k].z > q[2] !== g[m].z > q[2] &&
+          q[0] < (g[m].x-g[k].x)*(q[2]-g[k].z)/(g[m].z-g[k].z)+g[k].x) hit = !hit;
+      }
+      return hit;
+    })));
+    for (let a = reach; a >= .28; a -= .06) if (!onStrip(a)) return a;
+    return reach;
+  }
+
   function signs(f,poly,art,phone) {
     const span = poly.hi-poly.lo;
     const count = Math.max(1,Math.round(span/40)), step = span/count;
@@ -663,7 +678,7 @@
           const b = s*.099;
           art.quad(P(-s*w/2,y-h/2,b),P(s*w/2,y-h/2,b),
             P(s*w/2,y+h/2,b),P(-s*w/2,y+h/2,b),white,...poly.face);
-          const x = s*(w/2-.13), ground = f.y+.092, bottom = y-h/2-.05;
+          const x = s*legAt(f,P,s,w/2-.13), ground = f.y+.092, bottom = y-h/2-.05;
           housing(f.metal,P,x,(ground+bottom)/2,0,.085,bottom-ground,.085,0x939ca3);
           if (!phone) {
             housing(f.metal,P,x,ground+.023,0,.22,.046,.28,0x4f5962);
@@ -729,6 +744,7 @@
       const f = floor(s.o), p = polygon(s);
       if (!p || !f) continue;
       deck(T,p,f.stud,f.y+.128,.30);
+      (f.strips = f.strips || []).push(p);
     }
     assign(D,N,floors);
 
