@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-64';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-65';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -857,11 +857,16 @@ const fltW=(low,high)=>{const F=window.__FLT;if(!F)return 0;for(const q of F)if(
 const Yinv=(y,f0,f1)=>{let lo=Math.min(f0,f1),hi=Math.max(f0,f1);if(y<=Y(lo))return lo;if(y>=Y(hi))return hi;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(Y(m)<y)lo=m;else hi=m}return (lo+hi)/2};
 const FSC={};
 function fsplit(e){const F=window.__FSH;if(!F||e.t!=='stairs')return null;const k=e.a+'|'+e.b;if(k in FSC)return FSC[k];
-  let P=F[k],rev=false;if(!P){P=F[e.b+'|'+e.a];rev=true}const A=N[e.a],B=N[e.b];if(!P||P.length<3||!A||!B||A.f===B.f)return FSC[k]=null;
+  let P=F[k],rev=false;if(!P){P=F[e.b+'|'+e.a];rev=true}let HF=null;if(P&&!Array.isArray(P)){HF=P.h||null;P=P.p}const A=N[e.a],B=N[e.b];if(!P||P.length<3||!A||!B||A.f===B.f)return FSC[k]=null;   /* {p,h}: h = the heights of the bends as fractions of the rise from the first point (fshape_65: chosen so the pieces clear the floors above) */
   P=(rev?P.slice().reverse():P.slice()).map(q=>[q[0],q[1]]);if(Math.hypot(P[0][0]-A.x,P[0][1]-A.z)>1||Math.hypot(P[P.length-1][0]-B.x,P[P.length-1][1]-B.z)>1)return FSC[k]=null;
   P[0]=[A.x,A.z];P[P.length-1]=[B.x,B.z];const L=[];for(let i=0;i+1<P.length;i++)L.push(Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]));
   let sl=L.map((l,i)=>i===0||i===L.length-1||l>3.5);   /* only a turn piece (between two bends) is a landing; the end pieces climb */if(!sl.some(Boolean))sl=L.map(()=>true);const tot=L.reduce((s,l,i)=>s+(sl[i]?l:0),0),ya=Y(A.f),yb=Y(B.f);
-  const pts=[A];let acc=0;for(let i=1;i<P.length-1;i++){acc+=sl[i-1]?L[i-1]:0;const y=ya+(yb-ya)*acc/tot;pts.push({x:P[i][0],z:P[i][1],f:Yinv(y,A.f,B.f),v:1,id:k+'~'+i})}pts.push(B);
+  let FR=null;if(HF&&HF.length===P.length-2)FR=rev?HF.slice().reverse().map(v=>1-v):HF.slice();
+  else if(window.__FSMODE==='top'||window.__FSMODE==='bot'){   /* test only: the rise taken first next to the upper (top) or lower (bot) end, at most 0.8 m a metre */
+    const up=Y(B.f)>Y(A.f),ord=[...L.keys()];const fromHi=window.__FSMODE==='top';if(up===fromHi)ord.reverse();const rr=L.map(()=>0);let rem=1,Hh=Math.abs(yb-ya)||1;
+    for(const i of ord){if(!sl[i])continue;const r=Math.min(rem,0.8*L[i]/Hh);rr[i]=r;rem-=r}if(rem>1e-6){const ls=L.reduce((s0,l,i)=>s0+(sl[i]?l:0),0);L.forEach((l,i)=>{if(sl[i])rr[i]+=rem*l/ls})}
+    FR=[];let c0=0;for(let i=0;i<P.length-2;i++){c0+=rr[i];FR.push(c0)}}
+  const pts=[A];let acc=0;for(let i=1;i<P.length-1;i++){acc+=sl[i-1]?L[i-1]:0;const y=FR?ya+(yb-ya)*FR[i-1]:ya+(yb-ya)*acc/tot;pts.push({x:P[i][0],z:P[i][1],f:Yinv(y,A.f,B.f),v:1,id:k+'~'+i})}pts.push(B);
   const out=[];for(let i=0;i+1<pts.length;i++)out.push({A:pts[i],B:pts[i+1],flat:!sl[i]});return FSC[k]=out}
 window.fsplit=fsplit;
 function flights(){const out=[];for(const e0 of E){if(!['stairs','esc','elev'].includes(e0.t))continue;if(window.__HIDEF&&window.__HIDEF.has(e0.a+'|'+e0.b))continue;const sp=fsplit(e0);for(const pc of (sp||[null])){if(pc&&pc.flat)continue;const e=e0,A=pc?pc.A:N[e.a],B=pc?pc.B:N[e.b];if(!A||!B||A.f===B.f)continue;
