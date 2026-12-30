@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-69';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-70';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -415,6 +415,7 @@ const zoneAt=(f,x,z)=>Number.isFinite(x)?((window.__D3||{}).spaces||[]).find(s=>
 const arN=n=>{const z_=n&&zoneAt(n.f,n.x,n.z);return z_?z_.dn[li()]||z_.dn[0]:AREA[n.a][li()]};   /* a named deck says its name, else the floor */
 const flAt=(f,x,z)=>{const s=zoneAt(f,x,z);return s?s.dn[li()]||s.dn[0]:flName(f)};
 const nm=n=>n.nm?(n.nm[li()]??n.nm[1]):n.wc&&T[L].wc?(n.wcAcc?T[L].wca:T[L].wc):n.evl&&T[L].ev?T[L].ev:(AREA[n.a][li()]??AREA[n.a][1]);
+function evRide(e0,e,p0,v){/* 同じ縦の EV で止まらずに次の階へ乗り続ける: 前の線も今の線も階が変わり、向きが同じで、真上・真下（1.5m以内）。国のデータの「乗り場→かご」のような同じ階の EV の線は含めない */if(!e0||e0.t!=='elev'||e.t!=='elev')return false;const A=N[p0],B=N[v],U=N[e.a===v?e.b:e.a];if(!A||!B||!U)return false;const d1=U.f-A.f,d2=B.f-U.f;return d1!==0&&d2!==0&&(d1>0)===(d2>0)&&Math.hypot(A.x-B.x,A.z-B.z)<1.5&&Math.hypot(A.x-U.x,A.z-U.z)<1.5}
 function cost(e){return e.t==='walk'?e.h/1.3:e.t==='gate'?8+e.h/1.3:e.t==='stairs'?e.d/0.5:e.t==='esc'?e.d/0.6+4:40+e.v}
 function finish(){ADJ={};for(const k in N)ADJ[k]=[];E.forEach(e=>{if(e.t==='elev'){N[e.a].ev=1;N[e.b].ev=1;if(e.est){N[e.a].evest=1;N[e.b].evest=1}}});   /* evest: a lift whose place is estimated (12.29 難波 namba_40: wheelchair users look for it, so its label says so) */
   E.forEach(e=>{const A=N[e.a],B=N[e.b];e.h=e.h||Math.hypot(A.x-B.x,A.z-B.z);e.v=Math.abs(A.f-B.f)*H;e.d=Math.hypot(e.h,e.v);e.c=cost(e);ADJ[e.a].push(e);ADJ[e.b].push(e)})}
@@ -574,13 +575,13 @@ function routeCore(s,g,m,oneway=true,inner=false){
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
-    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(m!=='fast'&&(e.g&16))continue;/* g&16 (12.29: was &4, but 東京の国交省の線に g=4 が148本あり段なしの道が切れた): whether this way has steps is not known (新宿 小田急10番線へ, 12.29): never in a step-free route */if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(e.t==='elev'?(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.29: 階段を使わない時は 40（70 だと東京の5・6番線行きでESの道を約180m余分に歩かせた。5駅の全組で長くなる組0）*/+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!N[v].tgs&&!isGoal(v)?GATEP+xg:0)+((e.gx||e.fx)?(e.gx&&(e.gx===s||e.gx===g)?-gw(e):xg):0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
+    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(m!=='fast'&&(e.g&16))continue;/* g&16 (12.29: was &4, but 東京の国交省の線に g=4 が148本あり段なしの道が切れた): whether this way has steps is not known (新宿 小田急10番線へ, 12.29): never in a step-free route */if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;const nd=du+e.c-(evRide(prev[u]&&prev[u].e,e,prev[u]&&prev[u].u,v)?40+(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.30 -70: 同じEVで途中の階を通り抜ける時は待ちを2回数えない（東京 5・6番線のEV s1040-s1039-s1196 が2回待ちになり、段なしで山手線5・6→日本橋口が188m長い道へ） */+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(e.t==='elev'?(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.29: 階段を使わない時は 40（70 だと東京の5・6番線行きでESの道を約180m余分に歩かせた。5駅の全組で長くなる組0）*/+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!N[v].tgs&&!isGoal(v)?GATEP+xg:0)+((e.gx||e.fx)?(e.gx&&(e.gx===s||e.gx===g)?-gw(e):xg):0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
   // one-way escalators are never walked the wrong way: no route is better than a route that cannot be walked
   if(goal===null||goal===s)return null;const P=[goal],ES=[];let c=goal;while(c!==s){ES.unshift(prev[c].e);c=prev[c].u;P.unshift(c)}
   if(P[0]!==s0)P[0]=s0;if(goal===g&&g!==g0)P[P.length-1]=g0;   // the outer copy stands on the gate's own spot
   // the gate weight steers the search only; it is not walking time
   let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=gw(e)+xg;const v=P[i+1];if(GATEN&&i+1<P.length-1&&N[v].tg&&!N[v].tgs)gp+=GATEP+xg});
-  return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),sec:ES.reduce((a,e)=>a+cost(e),0),goal,raw:dist[goal]||0};   /* sec: 画面に出す所要時間。道を選ぶための重み（改札60秒・エレベーター70秒・段の階ごと12秒・坂80秒など）を入れない（12.30） */
+  return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),sec:ES.reduce((a,e,i)=>a+cost(e)-(i&&evRide(ES[i-1],e,P[i-1],P[i+1])?40:0),0),goal,raw:dist[goal]||0};   /* sec: 画面に出す所要時間。道を選ぶための重み（改札60秒・エレベーター70秒・段の階ごと12秒・坂80秒など）を入れない（12.30） */
 }
 const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const isSp=id=>!!SPN(id);
 const label=id=>isSp(id)?SPN(id):nm(N[id]);
