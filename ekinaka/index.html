@@ -400,7 +400,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-62';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-63';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -942,6 +942,7 @@ function connectWorld(D,F){const gnd=Number.isFinite(D.ground)?D.ground:0,G={pad
     for(const e of lowE){const A=N[e.a],B=N[e.b];if(Math.max(A.f,B.f)>=f)continue;if(segD(x,z,A.x,A.z,B.x,B.z)<1.2+0.65)return false}
     for(const g of F){if(Y(g.low.f)>=Y(f))continue;const hw=g.w/2+0.65;if(g.e.t==='elev'){if(Math.hypot(x-g.low.x,z-g.low.z)<1.9)return false;continue}
       const u=(x-g.x)*g.s+(z-g.z)*g.c,q=(x-g.x)*g.c-(z-g.z)*g.s;if(u>-0.65&&u<g.R+0.65&&Math.abs(q)<hw)return false}
+    for(const r of (D.gl||[]))if(r[0]<f&&segD(x,z,r[1],r[2],r[3],r[4])<3.2)return false;   /* 12.30 -63 点検 kazari_61: nor right in front of a row of ticket gates (東京 7 piers, one 0.3 m from the machines) */
     for(const r of (D.rails||[])){if(r[0]>=f||r[0]<gnd)continue;for(let i=1;i+3<r.length;i+=2)if(segD(x,z,r[i],r[i+1],r[i+2],r[i+3])<2.3)return false}   /* nor on a track of a lower level (点検 12.28: 東京 中央線の柱が3番線の線路に) */
     return true};
   window.__piers=[];window.__pierDrop=0;
