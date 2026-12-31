@@ -191,7 +191,7 @@
     };
     function solid(f,rings,k) {
       const column=k==='column', base=k==='base', out=k==='out', flat=k==='walk'||k==='landing'||k==='est'||out;
-      const depth=column?H:out?.04:base?1.2:(k==='esc'||k==='stairs')?.3:
+      const depth=column?H:out?.04:base?1.2:(k==='esc'||k==='stairs')?.06:
         (k==='shop'||k==='wc'||k==='elev')?.12:.25;
       const top=f.y+(column?H:base?-.05:out?-.08:flat?0:.02+depth), bottom=top-depth;
       const batch=column?f.col:base&&D.estCorrV?f.dark:base||flat?f.base:f.rooms;
@@ -276,7 +276,7 @@
           const d=a.distanceTo(b);
           if (d<(wall?.05:.001)) continue;
           if (!wall) {
-            line(f,a,b,f.y+.4,TH.tread,.73);
+            line(f,a,b,f.y+.1,TH.tread,.73);
             continue;
           }
           const dir=b.clone().sub(a).normalize(), right=new T.Vector2(dir.y,-dir.x);
