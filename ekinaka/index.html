@@ -402,7 +402,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-95';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-96';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -555,7 +555,12 @@ var AREAC={};function endAreas(k){const n=N[k];if(!n)return [];if(n.k==='plat')r
 /* 両端が改札の中（ホームか乗換口）の道:
    ・出発でも到着でもない区域の改札内（別の新幹線・別の会社）を通り抜ける道は、通り抜けない道があればそちらにする（東京 山手線→東海道新幹線 中央のりかえ口が東北新幹線の中を通った。その切符が無い人は通れない）
    ・途中で外へ出て入り直す道（外へ出る線を2回通る）は、改札の中だけで着ける道があればそちらにする（-71。切符が使えなくなったり運賃が余分にかかったりする）。中だけの道が無い時はそのまま */
-function route(s,g,m,oneway=true){let r=route0(s,g,m,oneway);if(!r)return r;
+/* -96: 時間の差が数秒以内（TIEW）で、通る改札の数と上り下りの数が同じなら、歩く距離が短い道を選ぶ（丸の内の店→山手線で、計算上1秒速いだけの道が200m長かった）。重みは変えず、距離を少し重く見た道（DB 秒/m）をもう1本探して比べるだけ */
+let DB=0;const TIEW=5,TIEB=0.5;
+const rLen=r=>r.ES.reduce((a,e)=>a+e.h,0),rGate=r=>r.ES.filter((e,i)=>gateAt(r,i)).length,rVert=r=>{let v=0,p=false;for(const e of r.ES){const q=N[e.a].f!==N[e.b].f;if(q&&!p)v++;p=q}return v};
+function route(s,g,m,oneway=true){const r=routeA(s,g,m,oneway);if(!r||DB)return r;let b=null;DB=TIEB;try{b=routeA(s,g,m,oneway)}finally{DB=0}
+  if(!b||b.P.join()===r.P.join())return r;const lb=rLen(b);if(lb>rLen(r)-10)return r;if(b.cost-TIEB*lb>r.cost+TIEW)return r;if(rGate(b)!==rGate(r)||rVert(b)!==rVert(r))return r;return b}
+function routeA(s,g,m,oneway=true){let r=route0(s,g,m,oneway);if(!r)return r;
   const inE=k=>N[k]&&(N[k].k==='plat'||N[k].tx);if(!inE(s)||!inE(g))return r;
   const A=new Set([...endAreas(s),...endAreas(g)]),third=q=>q.P.some(k=>typeof N[k].fa==='number'&&!A.has(N[k].fa));
   if(A.size&&third(r)){const r2=routeCore(s,g,m,oneway,true,false,A);if(r2)r=r2}
@@ -595,7 +600,7 @@ function routeCore(s,g,m,oneway=true,inner=false,noOut=false,keepA=null){
   const push=x=>{hp.push(x);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hp[p][0]<=hp[i][0])break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
   const pop=()=>{const top=hp[0],end=hp.pop();if(hp.length){hp[0]=end;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
   while(hp.length){const [du,u]=pop();if(done.has(u))continue;done.add(u);if(isGoal(u)){goal=u;break}
-    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(noOut&&outX(e))continue;if(m!=='fast'&&(e.g&16))continue;/* g&16 (12.29: was &4, but 東京の国交省の線に g=4 が148本あり段なしの道が切れた): whether this way has steps is not known (新宿 小田急10番線へ, 12.29): never in a step-free route */if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;if(keepA&&typeof N[v].fa==='number'&&!keepA.has(N[v].fa))continue;const nd=du+e.c-(evRide(prev[u]&&prev[u].e,e,prev[u]&&prev[u].u,v)?40+(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.30 -70: 同じEVで途中の階を通り抜ける時は待ちを2回数えない（東京 5・6番線のEV s1040-s1039-s1196 が2回待ちになり、段なしで山手線5・6→日本橋口が188m長い道へ） */+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(e.t==='elev'?(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.29: 階段を使わない時は 40（70 だと東京の5・6番線行きでESの道を約180m余分に歩かせた。5駅の全組で長くなる組0）*/+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!N[v].tgs&&!isGoal(v)?GATEP+xg:0)+((e.gx||e.fx)?(e.gx&&(e.gx===s||e.gx===g)?-gw(e):xg):0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
+    for(const e of ADJ[u]){if(!ok.includes(e.t))continue;if(noOut&&outX(e))continue;if(m!=='fast'&&(e.g&16))continue;/* g&16 (12.29: was &4, but 東京の国交省の線に g=4 が148本あり段なしの道が切れた): whether this way has steps is not known (新宿 小田急10番線へ, 12.29): never in a step-free route */if(oneway&&e.dir&&(e.dir===2?e.a!==u:e.b!==u))continue;const v=e.a===u?e.b:e.a;if(done.has(v))continue;if(keepA&&typeof N[v].fa==='number'&&!keepA.has(N[v].fa))continue;const nd=du+e.c+DB*e.h-(evRide(prev[u]&&prev[u].e,e,prev[u]&&prev[u].u,v)?40+(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.30 -70: 同じEVで途中の階を通り抜ける時は待ちを2回数えない（東京 5・6番線のEV s1040-s1039-s1196 が2回待ちになり、段なしで山手線5・6→日本橋口が188m長い道へ） */+(m==='bf'&&e.g?((e.g&1)?400:0)+((e.g&2)?80:0):0)+(e.t==='elev'?(m==='fast'?70:m==='nostairs'?40:0):0)/* 12.29: 階段を使わない時は 40（70 だと東京の5・6番線行きでESの道を約180m余分に歩かせた。5駅の全組で長くなる組0）*/+((e.t==='stairs'||e.t==='esc')?12*Math.abs(N[e.a].f-N[e.b].f):0)+(GATEN&&N[v].tg&&!N[v].tgs&&!isGoal(v)?GATEP+xg:0)+((e.gx||e.fx)?(e.gx&&(e.gx===s||e.gx===g)?-gw(e):xg):0);/* each floor climbed costs like 12 m of walking: no detour over another floor when a direct way is near *//* a lift means waiting: without the step-free option, stairs and escalators nearby come first */if(nd<(dist[v]??Infinity)){dist[v]=nd;prev[v]={u,e};push([nd,v])}}}
   // one-way escalators are never walked the wrong way: no route is better than a route that cannot be walked
   if(goal===null||goal===s)return null;const P=[goal],ES=[];let c=goal;while(c!==s){ES.unshift(prev[c].e);c=prev[c].u;P.unshift(c)}
   if(P[0]!==s0)P[0]=s0;if(goal===g&&g!==g0)P[P.length-1]=g0;   // the outer copy stands on the gate's own spot
