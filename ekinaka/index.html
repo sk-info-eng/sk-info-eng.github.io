@@ -402,7 +402,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-90';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-91';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -1409,7 +1409,7 @@ let RGS=new Set(),SFG=null;const GOWN={},GCAN={};
 function sfGate(a,b,m){const isP=k=>N[k]&&N[k].k==='plat';if(!isP(a)&&!isP(b))return null;
   const TG=Object.keys(N).filter(k=>N[k].tg&&!/o$/.test(k));
   const own=(p,out)=>{const key=p+(out?'>':'<');if(GOWN[key])return GOWN[key];
-    let c=TG.filter(g=>{const r=out?route(p,g,'fast'):route(g,p,'fast');return r&&r.ES.filter(e=>e.gx||e.fx).length<=1});
+    let c=TG.filter(g=>{if(N[g].fa&&!N[g].tx&&typeof N[p].fa==='number'&&!N[g].fa.includes(N[p].fa))return false;const r=out?route(p,g,'fast'):route(g,p,'fast');return r&&r.ES.filter(e=>e.gx||e.fx).length<=1});
     const ln=[];for(const w0 of N[p].nm[0].split(/[\s　・（(）)]+/))if(/線/.test(w0)){const w=w0.replace(/^(都営|東京メトロ|JR|Osaka|Metro)/,'');for(const v of [w,w.replace(/線$/,'')])if(v.length>=2&&!/番線|ホーム/.test(v)&&!/^(新宿|東京|秋葉原|中野|難波)$/.test(v))ln.push(v)}   /* 都営新宿線の「新宿」で西武新宿駅の改札を選ばない */
     const c2=c.filter(g=>{const q=N[g].nm?N[g].nm[0]:sfName(g);return ln.some(w=>q.includes(w))});   /* その路線の名前の付いた改札を先に */
     return GOWN[key]=[c2.length?c2:c,c2.length?[]:c]};
@@ -1417,7 +1417,7 @@ function sfGate(a,b,m){const isP=k=>N[k]&&N[k].k==='plat';if(!isP(a)&&!isP(b))re
   const sf=p=>window.__NSFG&&N[p].nsf?[window.__NSFG,[]]:null;   /* エレベーターのある改札が分かっているホームは、その改札だけへ（無い改札へ案内しないため） */
   /* 両端がホームの時: 段なしで出られる方のホームはそのまま使い、だめな方だけを改札に替える（エレベーターのあるホームまで「分かりません」と言わないため）。どちらもだめな時だけ両方を替える */
   const ck=(p,out)=>{const k=p+(out?'>':'<')+m;if(!(k in GCAN))GCAN[k]=TG.some(g=>out?route(p,g,m):route(g,p,m));return GCAN[k]};   /* -76: このホームから段なしで行ける改札が1つでもあるか */
-  const both=isP(a)&&isP(b),ra=isP(a)&&(!both||!ck(a,true)),rb=isP(b)&&(!both||!ck(b,false));if(!ra&&!rb)return null;   /* 両端がホームの時、替えるのは段なしでどの改札とも結べない方の端だけ。どちらも結べるのに道が無い時は替えない（段なしで出られるホームに「分かりません」と出さない。京葉線3・4番線がからむ東京14組） */
+  const both=isP(a)&&isP(b),ra=isP(a)&&(!both||!ck(a,true)),rb=isP(b)&&(!both||!ck(b,false));if(!ra&&!rb)return null;if(rb&&!isP(a)&&!sf(b)&&own(b,false).flat().includes(a)||ra&&!isP(b)&&!sf(a)&&own(a,true).flat().includes(b))return null;   /* 両端がホームの時、替えるのは段なしでどの改札とも結べない方の端だけ。どちらも結べるのに道が無い時は替えない（段なしで出られるホームに「分かりません」と出さない。京葉線3・4番線がからむ東京14組） */
   for(const kp of [ra&&rb?'':ra?'b':'a'])for(const pass of [0,1]){if(best)break;const A=isP(a)&&kp!=='a'?(sf(a)||own(a,true))[pass]:[a],B=isP(b)&&kp!=='b'?(sf(b)||own(b,false))[pass]:[b];   /* 2回目は名前の合う改札が無いホームだけ（あるのに段なしで行けない時に、別の路線の改札を勧めない） */
   for(const x of A)for(const y of B){if(x===y)continue;const r=route(x,y,m);if(!r)continue;let l=0;for(const e of r.ES)l+=e.h;const gc=r.ES.filter(e=>(e.gx||e.fx)&&![e.a,e.b].some(k=>k===x||k===y||k===x+'o'||k===y+'o')).length;
     if(gc&&(!isP(a)||!isP(b)))continue;l+=1e6*gc;   /* 外から・外への道は、途中で別の改札の中を通り抜けない（南海の改札を入って出る道になった） */
