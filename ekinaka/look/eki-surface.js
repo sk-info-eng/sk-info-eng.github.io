@@ -392,6 +392,15 @@
       for (const sd of [-1,1]) line(f,new T.Vector2(a.x+ux*L*.15+sd*px,a.z+uz*L*.15+sd*pz),new T.Vector2(a.x+ux*L*.85+sd*px,a.z+uz*L*.85+sd*pz),f.y+.03,0xd2d7d5,.9);
     }
 
+    /* 12.31: gentle ramps between two floors. D.saka: {p:[x,z,…], a:[x,z,floor], b:[x,z,floor]} rises evenly from a to b */
+    for (const q of list(D.saka)) {
+      const f=floor(q.a[2]), g=floor(q.b[2]); if (!f||!g) continue;
+      let r=[]; for (let i=0;i<q.p.length;i+=2) r.push(new T.Vector2(q.p[i],q.p[i+1]));
+      if (T.ShapeUtils.area(r)<0) r.reverse();
+      const P=f.base.p, n=P.length, dx=q.b[0]-q.a[0], dz=q.b[1]-q.a[1], L=dx*dx+dz*dz;
+      solid(f,[r],'walk');
+      for (let i=n;i<P.length;i+=3) P[i+1]+=(g.y-f.y)*Math.max(0,Math.min(1,((P[i]-q.a[0])*dx+(P[i+2]-q.a[1])*dz)/L));
+    }
     for (const f of floors.values()) {
       const group=new T.Group();
       group.userData={f:f.id};
