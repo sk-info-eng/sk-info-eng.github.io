@@ -402,7 +402,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-98';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-99';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -487,14 +487,14 @@ async function defReal(id){
     const el=f=>{const x=e.find(q=>q[0]===f);if(x)return x[1];let lo=null,hi=null;for(const q of e){if(q[0]<f)lo=q;else if(q[0]>f&&!hi)hi=q}
       if(!lo)return hi[1]-6*(hi[0]-f);if(!hi)return lo[1]+6*(f-lo[0]);return lo[1]+(f-lo[0])/(hi[0]-lo[0])*(hi[1]-lo[1])};
     YMAP=f=>(el(f)-e1)*k/9}
-  window.__FLT=D.flt||null;window.__FSH=D.fshape||null;   /* 12.30 -64 折れ線の段: D.fshape['t1|t2']=[[x,z],…] 国の元データの折れ点（描くだけ。道の計算・手順は1本の線のまま） */window.__FOLD=!!D.lev;window.__NOUNF=Array.isArray(D.nounf)?new Set(D.nounf.flatMap(k=>{const [p,q]=k.split('|');return [p+'|'+q,q+'|'+p]})):null;   /* -98: 1本にすると下の端が同じ階の歩く線にかぶる段は、折った描き方のまま（conn/nounf_98.py） */window.__FOLDMAX=D.lev?3:5;
+  window.__FLT=D.flt||null;window.__FSH=D.fshape||null;   /* 12.30 -64 折れ線の段: D.fshape['t1|t2']=[[x,z],…] 国の元データの折れ点（描くだけ。道の計算・手順は1本の線のまま） */window.__FOLD=!!D.lev;window.__KOUSHA=Array.isArray(D.kousha)?D.kousha:null;   /* -99: 降車専用のホーム（行き先の時だけ到着の手順に注意） */window.__NOUNF=Array.isArray(D.nounf)?new Set(D.nounf.flatMap(k=>{const [p,q]=k.split('|');return [p+'|'+q,q+'|'+p]})):null;   /* -98: 1本にすると下の端が同じ階の歩く線にかぶる段は、折った描き方のまま（conn/nounf_98.py） */window.__FOLDMAX=D.lev?3:5;
   // D.fold: real flights kept at their mapped ends that would be steeper than 50 degrees (Namba, Akihabara): only these are drawn as switchbacks
   window.__HIDEF=Array.isArray(D.hideflt)?new Set(D.hideflt.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;
   window.__FOLDSET=Array.isArray(D.fold)?new Set(D.fold.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;
   N={};E=[];AREA={};if(typeof PSET==="object")for(const k in PSET)delete PSET[k];
   D.nodes.forEach(([x,z,f],i)=>{const a='o'+f;AREA[a]=flNames(f);N['t'+i]={id:'t'+i,f,x,z,a}});
   D.links.forEach(([a,b,d,t,g,dir,es])=>E.push({a:'t'+a,b:'t'+b,t,g:g||0,dir:dir||0,est:es?1:0,h:t==='walk'?Math.max(0.5,d):Math.max(0.5,Math.hypot(N['t'+a].x-N['t'+b].x,N['t'+a].z-N['t'+b].z))}));
-  window.__SIGW=D.sigw||null;   /* -95: 信号のある横断歩道（D.sigw、OSM の点の番号）。finish() で渡る線に信号待ちを足す（エレベーター1回分より遠い地上の回り道を、速い道として選ばないため。待ち時間は推定） */
+  window.__SIGW=D.sigw||null;   /* -95: 信号のある横断歩道（D.sigw、OSM の点の番号）。渡る線に信号待ちの時間を足す（エレベーター1回分より遠い地上の回り道を、速い道として選ばないため。待ち時間は推定） */
      const seen=new Set();D.pois.forEach(p=>{const n=N['t'+p.n];if(p.k==='wc'){n.wc=1;n.wcAcc=p.acc;if(p.x)n.wcx=p.x;return}if(n.nm)return;if(seen.has(p.ja)&&p.src!=='osm')return;if(p.src==='osm'&&(seen.has(p.ja)||/地図データに無い/.test(p.ja))){n.nodest=1;n.nolab=1}seen.add(p.ja);   /* a gate OSM adds (conn/osm_gates.py) keeps its name for the steps even when it repeats one, but is no label or destination then */
     const x=TOKYO_I18N[p.ja]||[],en=String(p.en);n.nm=[String(p.ja),en,String(p.zh||x[0]||en),String(p.ko||x[1]||en)];n.k=p.k==='fac'?'fac':'gate';if(p.kind==='exit')n.exit=1;if(p.down)n.down=1;if(p.gest)n.gest=1});
   if(O)addOsm(O);
@@ -608,7 +608,7 @@ function routeCore(s,g,m,oneway=true,inner=false,noOut=false,keepA=null){
   let gp=0;ES.forEach((e,i)=>{if((e.gx&&e.gx!==s&&e.gx!==goal)||e.fx)gp+=gw(e)+xg;const v=P[i+1];if(GATEN&&i+1<P.length-1&&N[v].tg&&!N[v].tgs)gp+=GATEP+xg});
   return {P,ES,cost:Math.max(0,(dist[goal]||0)-gp),sec:ES.reduce((a,e,i)=>a+cost(e)-(i&&evRide(ES[i-1],e,P[i-1],P[i+1])?40:0),0),goal,raw:dist[goal]||0};   /* sec: 画面に出す所要時間。道を選ぶための重み（改札60秒・エレベーター70秒・段の階ごと12秒・坂80秒など）を入れない（12.30） */
 }
-const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const NAL_T={ja:'（近くの通路まで。ロッカーの入口は地図に無い）',en:' (to a nearby passage; the locker entrance is not on the map)',zh:'（到附近的通道，储物柜入口不在地图上）',ko:' (근처 통로까지·로커 입구는 지도에 없음)'};const SPE=(id,g)=>SPN(id)+(g&&g.na&&g.lock?(NAL_T[L]||NAL_T.en):'');   /* -78: 地図の床の外のロッカーへは近くの通路まで。止まる所がロッカーの前だと思わせない */const isSp=id=>!!SPN(id);
+const SPN=id=>({WC:T[L].nwc,WCA:T[L].nwca,EV:T[L].nev,LOCK:T[L].nlock})[id];const NAL_T={ja:'（近くの通路まで。ロッカーの入口は地図に無い）',en:' (to a nearby passage; the locker entrance is not on the map)',zh:'（到附近的通道，储物柜入口不在地图上）',ko:' (근처 통로까지·로커 입구는 지도에 없음)'};const KSH_T={ja:' · ⚠降車専用のホーム（乗る電車は来ません）',en:' · ⚠ Arrival-only platform (no boarding here)',zh:' · ⚠仅供下车的站台（不能在此上车）',ko:' · ⚠하차 전용 승강장 (여기서는 탈 수 없음)'};const ksh=id=>window.__KOUSHA&&window.__KOUSHA.includes(id)?(KSH_T[L]||KSH_T.en):'';   /* -99: 京王線新宿のまん中のホームは降りる人だけ */const SPE=(id,g)=>SPN(id)+(g&&g.na&&g.lock?(NAL_T[L]||NAL_T.en):'');   /* -78: 地図の床の外のロッカーへは近くの通路まで。止まる所がロッカーの前だと思わせない */const isSp=id=>!!SPN(id);
 const label=id=>isSp(id)?SPN(id):nm(N[id]);
 function steps(r){
   const t=T[L],TK=isReal(),P=r.P,out=[{ic:'start',t:t.start(SFG&&SFG.from?sfName(SFG.from):label(S.from)),u:arN(N[P[0]]),i:0}];let walk=0,vc=0,rs=null;
@@ -678,7 +678,7 @@ function steps(r){
   out.forEach(s=>{if(s.f0===undefined)return;const up=s.f1>s.f0;   /* a flight that lands at a platform is named by it: 「3・4番線 まで」, not 「3階 まで」 (点検 12.28) */
     const en=N[P[Math.min(P.length-1,s.j+1)]],dn=en?vdest(en):flName(s.f1);s.dn=dn;if(s.f1===s.f0){s.t=t.flat(t.k[s.ic])}else{vc++;s.t=t.vert(t.k[s.ic],dn,up)}
     let es=0;for(let q=s.i;q<=s.j;q++)if(r.ES[q]&&r.ES[q].est)es=r.ES[q].t==='elev'?2:1;s.est=es;s.u=(en?flAt(s.f1,en.x,en.z):flName(s.f1))+(es?' · ⚠ '+(es===2&&t.wev?t.wev:t.west):'');s.arrow=s.f1===s.f0?'':(up?'↑ ':'↓ ')});
-  out.push({ic:'end',t:t.end(SFG&&SFG.to?sfName(SFG.to):isSp(S.to)?SPE(S.to,last):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last)),u:arN(last),i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
+  out.push({ic:'end',t:t.end(SFG&&SFG.to?sfName(SFG.to):isSp(S.to)?SPE(S.to,last):N[S.to]&&N[S.to].nm?nm(N[S.to]):nm(last))+ksh(S.to),u:arN(last),i:r.ES.length});return {out,walk:Math.round(walk/5)*5,vc};
 }
 
 // ---------- extra strings ----------
