@@ -402,7 +402,7 @@ ko:{ttl:n=>`${n} 3D 안내`,note:'시험판',hint:'한 손가락으로 이동 ·
  sides:{R:'오른쪽으로 돌아 ',L:'왼쪽으로 돌아 ',r:'오른쪽 비스듬히 ',l:'왼쪽 비스듬히 ',U:'되돌아서 '},turn:(d,m)=>`${d}약 ${m}m 걷기`,lm:n=>`표지: ${n}`}};
 const LANGS=['ja','en','zh','ko'],HTML_LANG={ja:'ja',en:'en',zh:'zh-Hans',ko:'ko'};let L='ja';const li=()=>Math.max(0,LANGS.indexOf(L));
 const stnName=x=>L==='ja'?x[1]:L==='en'?x[2]:(x[6]&&x[6][L==='zh'?0:1])||x[2];
-let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-97';
+let S={stn:null,from:'bM',to:'sM',mode:'fast',gap:1.8,skin:'night',lbl:'on'};const VER='2026.12.28-98';
 try{const s=JSON.parse(localStorage.getItem('ekinaka3d')||'null');if(s){S={...S,...s};if(s.lang&&LANGS.includes(s.lang))L=s.lang}}catch(e){}
 if(S.skinV!==2){S.skin='night';S.skinV=2}
 if(S.stnV!==2){if(!S.stn||S.stn==='minato'){S.stn='shinyokohama';S.from=null;S.to=null}S.stnV=2}
@@ -487,7 +487,7 @@ async function defReal(id){
     const el=f=>{const x=e.find(q=>q[0]===f);if(x)return x[1];let lo=null,hi=null;for(const q of e){if(q[0]<f)lo=q;else if(q[0]>f&&!hi)hi=q}
       if(!lo)return hi[1]-6*(hi[0]-f);if(!hi)return lo[1]+6*(f-lo[0]);return lo[1]+(f-lo[0])/(hi[0]-lo[0])*(hi[1]-lo[1])};
     YMAP=f=>(el(f)-e1)*k/9}
-  window.__FLT=D.flt||null;window.__FSH=D.fshape||null;   /* 12.30 -64 折れ線の段: D.fshape['t1|t2']=[[x,z],…] 国の元データの折れ点（描くだけ。道の計算・手順は1本の線のまま） */window.__FOLD=!!D.lev;window.__FOLDMAX=D.lev?3:5;
+  window.__FLT=D.flt||null;window.__FSH=D.fshape||null;   /* 12.30 -64 折れ線の段: D.fshape['t1|t2']=[[x,z],…] 国の元データの折れ点（描くだけ。道の計算・手順は1本の線のまま） */window.__FOLD=!!D.lev;window.__NOUNF=Array.isArray(D.nounf)?new Set(D.nounf.flatMap(k=>{const [p,q]=k.split('|');return [p+'|'+q,q+'|'+p]})):null;   /* -98: 1本にすると下の端が同じ階の歩く線にかぶる段は、折った描き方のまま（conn/nounf_98.py） */window.__FOLDMAX=D.lev?3:5;
   // D.fold: real flights kept at their mapped ends that would be steeper than 50 degrees (Namba, Akihabara): only these are drawn as switchbacks
   window.__HIDEF=Array.isArray(D.hideflt)?new Set(D.hideflt.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;
   window.__FOLDSET=Array.isArray(D.fold)?new Set(D.fold.flatMap(([a,b])=>['t'+a+'|t'+b,'t'+b+'|t'+a])):null;

@@ -310,6 +310,8 @@
   function foldLanes(R,H,e) {
     const pick=window.__FOLDSET&&e&&window.__FOLDSET.has(e.a+'|'+e.b);
     if (!(window.__FOLD||pick) || !(R>0)) return 1;
+    // an escalator is one straight flight up to 50 degrees, a stair up to 45: the slope comes from the drawn floor heights, and one real flight must not look like three
+    if (e && H<=R*(e.t==='esc'?1.2:1.0) && !(window.__NOUNF&&window.__NOUNF.has(e.a+'|'+e.b))) return 1;   // -98: except where the one flight's low end would sit over a walking line on the same floor (D.nounf)
     let k=Math.ceil(H/(R*Math.tan(40*PI/180)));
     if (k<=1) return 1;
     if (k%2===0) k++;
